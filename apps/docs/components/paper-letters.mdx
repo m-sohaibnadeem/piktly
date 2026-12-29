@@ -1,0 +1,63 @@
+---
+title: "Paper letters"
+description: "A name folded from strips of paper, as wide as there is room. Pull a letter up, or press one, and all of them jump."
+---
+
+[See it move](https://piktly.site/components/paper-letters)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/paper-letters.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/paper-letters.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/paper-letters.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/paper-letters.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { PaperWord } from '@/components/piktly/paper-letters';
+
+export function Example() {
+  return <PaperWord text="Piktly" colors={['#ffc83a', '#ff6a4d', '#a9d3ff', '#ff9ec4', '#14a06a']} />;
+}
+```
+
+## Made of
+
+- [Paper eyes](/components/paper-eyes)
+
+## PaperLetter
+
+A letter folded from one strip of paper. Make it taller, and the paper only gets longer: it is always as wide. A picture.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `char` (needed) | `string` |  | A to Z, 0 to 9, a full stop or a hyphen. |
+| `color` (needed) | `string` |  | The colour of the paper. |
+| `tall` | `number \| MotionValue<number>` | `REST` | How tall it is, where 100 is its width. |
+| `mood` | `Mood` | `'waits'` | How the letters feel. |
+| `look` | `Look \| null` | `'pointer'` | Where the eyes go. Without eyes: null. |
+| `size` | `number \| string` | `100` | In pixels, or any other width. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## PaperWord
+
+A name in folded paper, as wide as there is room. Its letters look at you, and stretch towards your hand. Press one, and all of them jump.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `text` (needed) | `string` |  | Your name. In any alphabet but A to Z, it is written in your own font. |
+| `colors` (needed) | `string[]` |  | The colours of the paper, one after the other. |
+| `mood` | `Mood` |  | How the letters feel. |
+| `eyes` | `boolean` | `true` | Without it, the letters have no eyes. |
+| `className` | `string` |  | A class of your own on the outermost element. |

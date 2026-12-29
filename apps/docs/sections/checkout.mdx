@@ -1,0 +1,117 @@
+---
+title: "Checkout"
+description: "The form and the receipt are one sheet of paper. Every letter that you type runs along one line of ink and is written on the receipt. To pay, that line becomes your signature, and the receipt is torn off along the perforation. With amounts, a code, delivery or collection, times, card checks that never leave the page, and a place for your payment provider’s own card field."
+---
+
+[See it move](https://piktly.site/sections/checkout)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/checkout.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/checkout.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/checkout.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/checkout.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { Checkout, CheckoutError } from '@/components/piktly/checkout';
+
+export function Example() {
+  return (
+    <Checkout
+      shop="Crumb & Son"
+      items={[
+        { id: 'rye', name: 'Dark rye', note: 'Baked on Tuesday', price: 7.5 },
+        { id: 'bun', name: 'Cardamom bun', price: 3.2, count: 3 },
+      ]}
+      ways={[
+        { id: 'collect', name: 'I’ll collect it', note: 'Miller’s Lane 4', place: 'Miller’s Lane 4' },
+        { id: 'bring', name: 'Bring it to me', note: 'By bike', price: 3.5, address: true },
+      ]}
+      times={['Tomorrow, 8:00', 'Tomorrow, 10:00']}
+      onPay={async (order) => {
+        // Give the order to your payment provider here, and wait for it.
+        await new Promise((r) => setTimeout(r, 1200));
+        if (order.card?.number.endsWith('0002')) throw new CheckoutError('Your bank said no', 'number');
+        return { number: '1042', title: 'See you at the counter' };
+      }}
+    />
+  );
+}
+```
+
+## Made of
+
+- [Flowing number](/components/flowing-number)
+- [Signature](/components/signature)
+
+## Checkout
+
+The form and the receipt are one sheet of paper. Every letter that you type runs along one line of ink and is written on the receipt.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `shop` (needed) | `string` |  | Your name, at the top of the receipt. |
+| `items` (needed) | `CheckoutItem[]` |  | What is in it, in order. |
+| `ways` | `CheckoutWay[]` | `[]` | How it can be brought. |
+| `times` | `string[]` | `[]` | Times to choose from. |
+| `pays` | `{ id: string; name: string; card?: boolean; note?: string }[]` | `CARD` | Ways to pay. With `card: true` the card is asked for. |
+| `card` | `ReactNode` |  | Your payment provider's own card field, in place of ours. Use it whenever real money is taken: then no card number touches your code, and `order.card` is empty. |
+| `onPay` (needed) | `(order: CheckoutOrder) => Promise<{ number?: string; title?: string; text?: string } \| void>` |  | Take the money. Return what stands on the receipt, or throw: a `CheckoutError` can say which field is wrong. |
+| `onCode` | `(code: string, sum: number) => Promise<{ off: number; name?: string }>` |  | Say what a code is worth, or throw. |
+| `onCount` | `(id: string, count: number) => void` |  | Called when somebody takes more or fewer. |
+| `onAgain` | `() => void` |  | Somebody starts again after paying. |
+| `defaultValue` | `Partial< Record<'name' \| 'mail' \| 'street' \| 'postcode' \| 'town' \| 'way' \| 'when' \| 'pay', string> >` | `{}` | The value it begins with, when it keeps its own. |
+| `sign` | `'$' \| '€' \| '£'` | `'$'` | The sign of the currency. |
+| `decimals` | `number` | `2` | How many digits after the point. |
+| `locale` | `string` | `'en-US'` | The language and place to write numbers and dates for, such as `de-DE`. |
+| `heading` | `1 \| 2 \| 3` | `2` | Which heading the title is, so that the outline of your page is right. |
+| `words` | `Partial<CheckoutWords>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type CheckoutItem = { id: string; name: string; note?: string; price: number; count?: number };
+
+type CheckoutWay = {
+  id: string;
+  name: string;
+  note?: string;
+  price?: number;
+  /** Ask where to bring it. */
+  address?: boolean;
+  /** What the receipt says if nobody has to be asked: your own address. */
+  place?: string;
+};
+
+type CheckoutOrder = {
+  items: { id: string; count: number }[];
+  total: number;
+  way?: string;
+  when?: string;
+  name: string;
+  mail: string;
+  address?: { street: string; postcode: string; town: string };
+  code?: string;
+  pay: string;
+  /**
+   * Only without `card`. Send it straight to your payment provider, never to your own server, and don't keep
+   * it: cards have strict rules.
+   */
+  card?: { number: string; until: string; code: string };
+};
+
+type CheckoutWords = typeof WORDS;
+```

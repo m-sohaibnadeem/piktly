@@ -1,0 +1,150 @@
+.pkm-ftiles {
+  container-type: inline-size;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 12px;
+}
+.pkm-ftile {
+  position: relative;
+  grid-column: span 12;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: clip;
+  border-radius: calc(var(--pk-round, 1) * 18px);
+  background: var(--_surface);
+  box-shadow:
+    0 0 0 1px var(--_line),
+    0 1px 2px light-dark(rgb(20 28 46 / 0.04), transparent);
+  --_line: light-dark(rgb(20 28 46 / 0.08), rgb(255 255 255 / 0.09));
+  scroll-margin-top: 104px;
+  color: var(--_ink);
+}
+.pkm-ftile-words {
+  padding: 26px 28px 0;
+}
+.pkm-ftile h3 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+.pkm-ftile p {
+  margin: 4px 0 0;
+}
+.pkm-ftile-words > p {
+  max-width: 34em;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--_soft);
+  text-wrap: pretty;
+}
+.pkm-ftile-words > :nth-child(3) {
+  margin-top: 14px;
+}
+.pkm-ftile-picture {
+  position: relative;
+  isolation: isolate;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-height: 208px;
+  padding: 30px 28px 28px;
+}
+.pkm-ftile-picture:has([data-fade]) {
+  padding-bottom: 0;
+}
+.pkm-ftile[data-first] {
+  flex-direction: column-reverse;
+}
+.pkm-ftile[data-first] .pkm-ftile-words {
+  padding: 0 28px 26px;
+}
+.pkm-ftile[data-first] .pkm-ftile-picture {
+  justify-content: center;
+  padding-bottom: 24px;
+}
+/* What is behind the picture fades out to all sides. */
+.pkm-ftile:is([data-ground='hatch'], [data-ground='dots']) .pkm-ftile-picture::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  mask-image: radial-gradient(70% 75% at 50% 62%, #000, transparent);
+}
+.pkm-ftile[data-ground='hatch'] .pkm-ftile-picture::before {
+  background: repeating-linear-gradient(135deg, var(--_line) 0 1px, transparent 1px 7px);
+}
+.pkm-ftile[data-ground='dots'] .pkm-ftile-picture::before {
+  background: radial-gradient(
+      circle,
+      light-dark(rgb(20 28 46 / 0.2), rgb(255 255 255 / 0.2)) 0.9px,
+      transparent 1.1px
+    )
+    50% 50% / 16px 16px;
+}
+/* Always dark. Its colours are written out: some builds work out light-dark() further up, where the page is light. */
+.pkm-ftile[data-ground='night'] {
+  --pk-ink: #f3f5f9;
+  --pk-soft: #99a2b4;
+  --pk-surface: #1a1f2b;
+  --pk-pen: #f3f5f9;
+  --_ink: #f3f5f9;
+  --_soft: #99a2b4;
+  --_surface: #1a1f2b;
+  --_pen: #f3f5f9;
+  --_hair: rgb(255 255 255 / 0.12);
+  --_line: rgb(255 255 255 / 0.06);
+  --_wash: rgb(255 255 255 / 0.08);
+  --pk-turn: #ff9257;
+  --pk-work: #8aa4ff;
+  --pk-done: #4fd6a0;
+  --pk-error: #ff7d8c;
+  color-scheme: dark;
+  background: #10141d;
+}
+@container (min-width: 700px) {
+  .pkm-ftile {
+    grid-column: span 6;
+  }
+  .pkm-ftile[data-span='12'] {
+    grid-column: span 12;
+  }
+}
+@container (min-width: 960px) {
+  .pkm-ftile[data-span='4'] {
+    grid-column: span 4;
+  }
+  .pkm-ftile[data-span='5'] {
+    grid-column: span 5;
+  }
+  .pkm-ftile[data-span='7'] {
+    grid-column: span 7;
+  }
+  .pkm-ftile[data-span='8'] {
+    grid-column: span 8;
+  }
+  .pkm-ftile[data-span='12'] {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
+  .pkm-ftile[data-span='12'] .pkm-ftile-words {
+    padding: 28px 0 28px 28px;
+  }
+}
+@container (max-width: 480px) {
+  .pkm-ftile-words {
+    padding: 22px 20px 0;
+  }
+  .pkm-ftile-picture {
+    padding: 26px 20px 20px;
+  }
+  .pkm-ftile[data-first] .pkm-ftile-words {
+    padding: 0 20px 22px;
+  }
+}

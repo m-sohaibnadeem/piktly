@@ -1,0 +1,67 @@
+---
+title: "App frame"
+description: "The frame of an app: its pages at the side, and at the bottom on a phone. What waits for you has a number."
+---
+
+[See it move](https://piktly.site/sections/app-frame)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/app-frame.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/app-frame.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/app-frame.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/app-frame.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { AppFrame } from '@/components/piktly/app-frame';
+
+export function Example() {
+  return (
+    <AppFrame logo="Plainrun" here="runs" pages={[{ id: 'runs', label: 'Runs', href: '/app/runs', mark: null, waits: 3 }]}>
+      <h1>Runs</h1>
+    </AppFrame>
+  );
+}
+```
+
+## AppFrame
+
+What stands around the pages of an app: beside them on a desk, and under the thumb on a phone.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `logo` (needed) | `ReactNode` |  | Your name or your sign. |
+| `pages` (needed) | `AppPage[]` |  | The pages of your app, each with a sign and an address. |
+| `here` (needed) | `string` |  | The page that is open. |
+| `action` | `ReactNode` |  | The most important thing to do, at the top of the side. |
+| `foot` | `ReactNode` |  | At the bottom of the side: who is signed in, and settings. |
+| `children` (needed) | `ReactNode` |  | What is inside it. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type AppPage = {
+  id: string;
+  label: string;
+  href: string;
+  mark: ReactNode;
+  /** How many things wait there for a person. */
+  waits?: number;
+};
+```

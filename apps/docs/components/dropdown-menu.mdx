@@ -1,0 +1,102 @@
+---
+title: "Dropdown menu"
+description: "The button grows into the menu and folds back into it. With submenus, checks, choices, and feedback in the button."
+---
+
+[See it move](https://piktly.site/components/dropdown-menu)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/dropdown-menu.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/dropdown-menu.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/dropdown-menu.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/dropdown-menu.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { DropdownMenu } from '@/components/piktly/dropdown-menu';
+
+export function Example({ copy, remove }: { copy: () => Promise<void>; remove: () => Promise<void> }) {
+  return (
+    <DropdownMenu
+      label="Share"
+      items={[
+        { id: 'copy', label: 'Copy link', icon: 'copy', onSelect: copy, done: 'Link copied' },
+        { type: 'line', id: 'line' },
+        { id: 'delete', label: 'Delete', icon: 'bin', danger: true, sure: 'Yes, delete it', onSelect: remove, done: 'Deleted' },
+      ]}
+    />
+  );
+}
+```
+
+## DropdownMenu
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `label` (needed) | `string` |  | The words in the button. |
+| `items` (needed) | `MenuEntry[]` |  | What is in it, in order. |
+| `icon` | `InkShape` |  | The icon before the words. Its line is redrawn when it changes. |
+| `compact` | `boolean` |  | Three dots instead of words. The label becomes the heading of the menu. |
+| `disabled` | `boolean` |  | Can be seen, but not used. |
+| `onOpenChange` | `(open: boolean) => void` |  | Called when it opens and when it closes. |
+
+## Types
+
+```ts
+type MenuAction = {
+  id: string;
+  label: string;
+  icon?: InkShape;
+  note?: string;
+  disabled?: boolean;
+  /** Shown at the end: "⌘D". It is only a label: your app listens for the keys. */
+  keys?: string;
+  /** What is set now, for a row that opens more: "Newest first". */
+  value?: string;
+  /** Red. */
+  danger?: boolean;
+  /** Asks once more, with these words. */
+  sure?: string;
+  onSelect?: () => unknown;
+  /** Said in the button when it has worked. If `onSelect` returns a promise, only after that. */
+  done?: string;
+  failed?: string;
+  /** Opens more rows in the same surface. */
+  items?: MenuEntry[];
+};
+
+type MenuEntry =
+  | MenuAction
+  | { type: 'line'; id: string }
+  | { type: 'title'; id: string; label: string }
+  | {
+      type: 'check';
+      id: string;
+      label: string;
+      icon?: InkShape;
+      note?: string;
+      checked: boolean;
+      disabled?: boolean;
+      onChange: (on: boolean) => void;
+    }
+  | {
+      type: 'choice';
+      id: string;
+      label: string;
+      value: string;
+      options: { value: string; label: string; note?: string; disabled?: boolean }[];
+      onChange: (value: string) => void;
+    };
+```

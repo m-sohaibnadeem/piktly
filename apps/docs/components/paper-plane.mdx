@@ -1,0 +1,70 @@
+---
+title: "Paper plane"
+description: "A sheet of paper that folds itself into a plane, with everything that is written on it, and flies for as long as something takes. It leaves when that went well. When it did not, it comes back and opens again."
+---
+
+[See it move](https://piktly.site/components/paper-plane)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/paper-plane.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/paper-plane.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/paper-plane.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/paper-plane.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { useState } from 'react';
+import { PaperPlane, type PaperPlaneProps } from '@/components/piktly/paper-plane';
+import { send } from '@/lib/letters'; // yours
+
+export function Example() {
+  const [state, setState] = useState<PaperPlaneProps['state']>('here');
+
+  const go = async () => {
+    setState('away');
+    try {
+      await send();
+      setState('sent');
+    } catch {
+      setState('here');
+    }
+  };
+
+  return (
+    <PaperPlane state={state} after={<p>It is on its way.</p>}>
+      <div style={{ padding: 32 }}>
+        <p>Dear Nora, there is a hole in it again.</p>
+        <button type="button" className="pkm-pill" data-strong onClick={go}>
+          Send
+        </button>
+      </div>
+    </PaperPlane>
+  );
+}
+```
+
+## PaperPlane
+
+A sheet of paper that folds itself. What you put on it is folded with it, words and all.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `state` (needed) | `'here' \| 'away' \| 'sent'` |  | `here`: it lies in the page and can be written on. `away`: it is on its way, for as long as that takes. `sent`: it has arrived. |
+| `children` (needed) | `ReactNode` |  | What is on the paper. |
+| `after` | `ReactNode` |  | What is there when it has gone. Put `data-land` on something in it, and that is where the plane goes. |
+| `onSent` | `() => void` |  | It has gone, and `after` is there. |
+| `className` | `string` |  | A class of your own on the outermost element. |

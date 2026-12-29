@@ -1,0 +1,127 @@
+---
+title: "Chat button"
+description: "Your agent in the corner of your website: a face whose mouth opens and is the conversation. It says what it is reading, where an answer is from, and when it doesn’t know. A person can take over."
+---
+
+[See it move](https://piktly.site/components/chat-button)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/chat-button.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/chat-button.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/chat-button.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/chat-button.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { ChatButton } from '@/components/piktly/chat-button';
+
+export function Example() {
+  return (
+    <ChatButton
+      name="Askerby"
+      hello="Hi, I answer from our help pages."
+      ideas={['How much is it?', 'Can I cancel?']}
+      onAsk={async (question, { signal }) => {
+        const answer = await fetch('/api/ask', { method: 'POST', body: question, signal }); // yours
+        if (!answer.ok) throw new Error('That didn’t work. Try again?');
+        return answer.text();
+      }}
+    />
+  );
+}
+```
+
+## Made of
+
+- [Chat line](/components/chat-line)
+- [Paper eyes](/components/paper-eyes)
+- [Paper mouth](/components/paper-mouth)
+- [Receipt button](/components/receipt-button)
+- [Reply line](/components/reply-line)
+
+## ChatButton
+
+Your agent in the corner of your website. It opens its mouth, and that is the conversation.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `name` (needed) | `string` |  | Who answers. |
+| `text` | `string` |  | Under the name: "Answers at once". |
+| `hello` (needed) | `string` |  | The first line. |
+| `ideas` | `string[]` | `[]` | Things that people can ask with one press, while nothing was said yet. |
+| `onAsk` (needed) | `Ask` |  | Give back the answer, or the words as they come, from your server or an AI SDK. Throw an Error to say what went wrong. |
+| `onPerson` | `FindPerson` |  | Finds somebody of your team. Without it, there is no button for it. |
+| `onHelped` | `(line: ChatLineData) => void` |  | They said that an answer helped. |
+| `note` | `ReactNode` |  | Under the line where you write. |
+| `defaultLines` | `ChatLineData[]` | `NONE` | What was said before, on another page or another day. |
+| `onLines` | `(lines: ChatLineData[]) => void` |  | Keep these for the next page. |
+| `open` | `boolean` |  | Open or close it yourself, together with `onOpenChange`. |
+| `defaultOpen` | `boolean` | `false` | What is open at the beginning. |
+| `onOpenChange` | `(open: boolean) => void` |  | Called when it opens and when it closes. |
+| `place` | `'corner' \| 'here'` |  | In the corner of the window, or here, inside of what it stands in. |
+| `above` | `string` |  | A selector for something at the end of the page that it should not cover. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `ref` | `Ref<ChatButtonHandle>` |  | Lets you tell it to do something from your code. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type ChatHelp = {
+  signal: AbortSignal;
+  /** Says what is being done until the first word is there: "Looking at your order". */
+  wait: (text: string) => void;
+  /** What comes with an answer that you give word by word. */
+  add: (extra: ChatExtra) => void;
+  /** Everything that was said before. */
+  before: { who: Who; text: string }[];
+  /** Who it is written to. A person has taken over: pass it on to them. */
+  to: 'agent' | 'person';
+};
+
+type ChatLineData = ChatExtra & {
+  id: number;
+  who: Who;
+  text: string;
+  wait?: string;
+  helped?: boolean;
+};
+
+type ChatLink = { label: string; href: string };
+
+type ChatPerson = {
+  name: string;
+  /** Under the name: "From the team". */
+  text?: string;
+  /** The first thing they say. */
+  hello?: string;
+  /** Who looks over the edge: a `PaperFriend`. */
+  friend?: ReactNode;
+  tone?: string;
+};
+
+type ChatReply = ChatExtra & { text: string };
+
+type ChatButtonHandle = {
+  open: () => void;
+  close: () => void;
+  /** Opens it, and asks this. */
+  ask: (text: string) => void;
+  /** Something that comes from outside, such as a person of your team who writes. */
+  say: (text: string, who?: 'agent' | 'person') => void;
+};
+```

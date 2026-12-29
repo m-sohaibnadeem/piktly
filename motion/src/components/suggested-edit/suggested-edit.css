@@ -1,0 +1,421 @@
+/* The page and the bar are one surface. The field and the marked-up words lie exactly on top of each other. */
+.pkm-mark {
+  --_surface: var(--pk-surface, light-dark(#fff, #1b201d));
+  --_ink: var(--pk-ink, light-dark(#141815, #f1f4f1));
+  --_soft: var(--pk-soft, light-dark(#5d655f, #a3aca6));
+  --_pen: var(--pk-pen, light-dark(#2b50c8, #8ca8ff));
+  --_error: light-dark(#c02626, #ff8080);
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  padding: 24px 24px 16px;
+  border-radius: calc(var(--pk-round, 1) * 28px);
+  color: var(--_ink);
+  font-size: 16px;
+  line-height: 24px;
+  text-align: start;
+  -webkit-tap-highlight-color: transparent;
+  background: linear-gradient(light-dark(rgb(255 255 255 / 0), rgb(255 255 255 / 0.035)), transparent 90px)
+    var(--_surface);
+  box-shadow:
+    0 0 0 0.5px light-dark(rgb(24 34 28 / 0.18), rgb(255 255 255 / 0.14)),
+    inset 0 1px 0 light-dark(#fff, rgb(255 255 255 / 0.1)),
+    0 2px 4px -1px light-dark(rgb(24 44 32 / 0.06), rgb(0 0 0 / 0.3)),
+    0 18px 36px -12px light-dark(rgb(24 44 32 / 0.13), rgb(0 0 0 / 0.45)),
+    0 40px 70px -28px light-dark(rgb(24 44 32 / 0.13), rgb(0 0 0 / 0.45));
+}
+.pkm-mark,
+.pkm-mark *,
+.pkm-mark *::before {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.pkm-mark .pkm-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:where(.pkm-mark) :where(button, input, textarea) {
+  appearance: none;
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  outline: none;
+  touch-action: manipulation;
+}
+:where(.pkm-mark) :where(button) {
+  cursor: pointer;
+}
+
+.pkm-mark-page {
+  position: relative;
+  min-height: 96px;
+  font-size: 18px;
+  line-height: 32px;
+  transition: height calc(0.45s / var(--pk-pace, 1)) cubic-bezier(0.3, 0.85, 0.25, 1);
+}
+.pkm-mark-words,
+.pkm-mark .pkm-mark-area {
+  display: block;
+  width: 100%;
+  font: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  word-spacing: 0;
+  text-indent: 0;
+  tab-size: 4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  hyphens: manual;
+  text-rendering: auto;
+  font-kerning: auto;
+  font-variant-ligatures: inherit;
+}
+.pkm-mark-words {
+  position: relative;
+  visibility: hidden;
+}
+.pkm-mark .pkm-mark-area {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  resize: none;
+  overflow: hidden;
+  caret-color: var(--_pen);
+}
+.pkm-mark-area::placeholder {
+  color: var(--_soft);
+  opacity: 1;
+}
+.pkm-mark-area::selection {
+  background: color-mix(in srgb, var(--_pen) 22%, transparent);
+}
+.pkm-mark-page[data-words] .pkm-mark-words {
+  visibility: visible;
+}
+.pkm-mark-page[data-words] .pkm-mark-area {
+  color: transparent;
+}
+.pkm-mark[data-phase='write'] .pkm-mark-words {
+  pointer-events: none;
+}
+.pkm-mark:not([data-phase='write']) .pkm-mark-area {
+  pointer-events: none;
+}
+.pkm-mark-w {
+  position: relative;
+  transition: color calc(0.25s / var(--pk-pace, 1));
+}
+.pkm-mark-words[data-scoped] .pkm-mark-w[data-soft] {
+  color: var(--_soft);
+}
+.pkm-mark-slot {
+  display: inline-block;
+  width: 16px;
+  margin-inline-end: 0.28em;
+}
+.pkm-mark-slot[data-empty] {
+  width: 0;
+  margin: 0;
+}
+.pkm-mark-change[role='button'] {
+  cursor: pointer;
+  outline: none;
+  border-radius: calc(var(--pk-round, 1) * 6px);
+}
+.pkm-mark-change[role='button']:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: 0 0 0 2px var(--_pen);
+}
+.pkm-mark-change {
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background 0.15s;
+}
+.pkm-mark-change[role='button']:hover {
+  background: color-mix(in srgb, var(--_pen) 11%, transparent);
+}
+.pkm-mark-change[data-back]:hover {
+  background: color-mix(in srgb, var(--_ink) 7%, transparent);
+}
+.pkm-mark-pens,
+.pkm-mark-air {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.pkm-mark-air > span {
+  position: absolute;
+  white-space: pre;
+  transform-origin: 50% 88%;
+}
+.pkm-mark-pen {
+  fill: none;
+  stroke: var(--_pen);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition:
+    stroke calc(0.25s / var(--pk-pace, 1)),
+    stroke-width calc(0.25s / var(--pk-pace, 1)),
+    opacity calc(0.25s / var(--pk-pace, 1));
+}
+.pkm-mark-pen[data-look='soft'] {
+  stroke: var(--_soft);
+  stroke-width: 1.25;
+  opacity: 0.7;
+}
+.pkm-mark-pen:is([data-look='scope'], [data-look='wait']) {
+  stroke-width: 1.5;
+}
+.pkm-mark-pen[data-look='scope'] {
+  opacity: 0.75;
+}
+.pkm-mark-pen[data-look='wait'] {
+  opacity: 0.55;
+}
+
+.pkm-mark-pen-nib {
+  fill: var(--_pen);
+}
+
+/* The foot: one point that opens into everything, and closes again. */
+.pkm-mark-page {
+  z-index: 1;
+}
+.pkm-mark-foot {
+  position: relative;
+  margin: 14px -8px 0;
+}
+.pkm-mark-blob {
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: 0;
+  border-radius: calc(var(--pk-round, 1) * 24px);
+  overflow: clip;
+  background: color-mix(in srgb, var(--_pen) 9%, transparent);
+  transition: background calc(0.3s / var(--pk-pace, 1));
+}
+.pkm-mark-blob[data-bad] {
+  background: color-mix(in srgb, var(--_error) 10%, transparent);
+}
+.pkm-mark-line,
+.pkm-mark-open {
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: 0;
+  visibility: hidden;
+  transition: visibility 0s 0.3s;
+}
+.pkm-mark-blob > [data-on] {
+  visibility: visible;
+  transition: none;
+}
+.pkm-mark-line {
+  height: 48px;
+  padding-inline-end: 48px;
+  width: max-content;
+}
+.pkm-mark-open {
+  width: 100cqi;
+  width: calc(100cqi + 16px);
+  height: 108px;
+}
+.pkm-mark .pkm-mark-short {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding-inline: 20px 12px;
+  font-size: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: default;
+}
+.pkm-mark-short[data-press] {
+  cursor: pointer !important;
+}
+.pkm-mark-blob[data-bad] .pkm-mark-short {
+  color: var(--_error);
+}
+.pkm-mark-short > .pkm-fit {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pkm-mark-asks {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 56px;
+  padding: 4px 12px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.pkm-mark-asks::-webkit-scrollbar {
+  display: none;
+}
+.pkm-mark-chip {
+  flex: none;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: calc(var(--pk-round, 1) * 18px);
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  background: var(--_surface);
+  box-shadow:
+    0 0 0 0.5px light-dark(rgb(24 34 60 / 0.14), rgb(255 255 255 / 0.12)),
+    0 1px 2px light-dark(rgb(24 34 60 / 0.08), rgb(0 0 0 / 0.3));
+}
+.pkm-mark-chip:hover {
+  color: var(--_pen);
+}
+.pkm-mark-row {
+  position: absolute;
+  inset-inline: 0 48px;
+  bottom: 0;
+  height: 48px;
+  margin: 0;
+}
+.pkm-mark .pkm-mark-ask {
+  width: 100%;
+  height: 100%;
+  padding-inline: 20px 8px;
+  font-size: 16px;
+  text-overflow: ellipsis;
+}
+.pkm-mark-ask::placeholder {
+  color: var(--_soft);
+  opacity: 1;
+}
+.pkm-mark-say {
+  position: absolute;
+  inset-inline: 20px 116px;
+  top: 18px;
+  height: 24px;
+  color: var(--_soft);
+  font-size: 15px;
+}
+.pkm-mark-say .pkm-written {
+  height: 24px;
+}
+.pkm-mark .pkm-mark-link {
+  position: absolute;
+  inset-inline-end: 8px;
+  top: 12px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: calc(var(--pk-round, 1) * 18px);
+  font-size: 15px;
+  font-weight: 500;
+}
+.pkm-mark-link:hover {
+  color: var(--_pen);
+}
+.pkm-mark-two {
+  position: absolute;
+  inset-inline-start: 4px;
+  bottom: 2px;
+  display: flex;
+}
+.pkm-mark-soft {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: calc(var(--pk-round, 1) * 22px);
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.pkm-mark-soft:hover {
+  color: var(--_pen);
+}
+.pkm-mark .pkm-mark-main {
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: 0;
+  height: 48px;
+  border-radius: calc(var(--pk-round, 1) * 24px);
+  overflow: clip;
+  color: light-dark(#fff, #0f1526);
+  font-weight: 500;
+  background: linear-gradient(rgb(255 255 255 / 0.16), rgb(255 255 255 / 0)) var(--_pen);
+  transition: opacity 0.2s;
+}
+.pkm-mark .pkm-mark-main[data-off] {
+  opacity: 0.4;
+  cursor: default;
+}
+.pkm-mark-mark .pkm-ink-still.pkm-ink .pkm-ink-write {
+  opacity: 1;
+  stroke-dashoffset: 0;
+}
+.pkm-mark-mark {
+  position: absolute;
+  inset-inline-start: 14px;
+  top: 14px;
+}
+.pkm-mark-size {
+  position: absolute;
+  visibility: hidden;
+  white-space: nowrap;
+}
+.pkm-mark-name {
+  position: absolute;
+  inset-inline-start: 41px;
+  top: 12px;
+  opacity: 0;
+  transition: opacity 0.1s;
+}
+.pkm-mark-name[data-on] {
+  opacity: 1;
+  transition: opacity 0.2s 0.2s;
+}
+.pkm-mark :is(.pkm-mark-chip, .pkm-mark-link, .pkm-mark-soft, .pkm-mark-short):focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: inset 0 0 0 2px var(--_pen);
+}
+.pkm-mark .pkm-mark-main:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow:
+    inset 0 0 0 2px var(--_pen),
+    inset 0 0 0 4px light-dark(#fff, #0f1526);
+}
+@container (max-width: 330px) {
+  .pkm-mark-soft:last-child > span:last-child {
+    display: none;
+  }
+  .pkm-mark-chip {
+    padding: 0 12px;
+  }
+  .pkm-mark-asks {
+    padding-inline: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-mark-page {
+    transition: none;
+  }
+}
+/* The line it draws itself is its ring: a page with a ring of its own must not put a second one around it. */
+.pkm-mark .pkm-mark-area:focus-visible {
+  outline: 2px solid transparent;
+}

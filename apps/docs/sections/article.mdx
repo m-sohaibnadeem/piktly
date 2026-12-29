@@ -1,0 +1,83 @@
+---
+title: "Article"
+description: "A page for a long text. Its first letter is cut out of marbled paper, a ribbon hangs beside it as long as you have read, and there is a pen for what you want to keep. At the end it says what to read next."
+---
+
+[See it move](https://piktly.site/sections/article)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/article.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/article.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/article.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/article.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { Article } from '@/components/piktly/article';
+
+export function Example() {
+  return (
+    <Article
+      title="Four hundred covers, and no two alike"
+      text="How a sheet of marbled paper is made."
+      by="Written by Tomas Brandt"
+      minutes={6}
+      parts={[{ id: 'water', title: 'First, the water', text: <p>It has to be thicker than water.</p> }]}
+      next={{ title: 'Who sews the books', href: '/sewing' }}
+    >
+      <p>There is a room behind the press where nobody wears anything they like.</p>
+    </Article>
+  );
+}
+```
+
+## Made of
+
+- [Marker](/components/marker)
+- [Ribbon](/components/ribbon)
+
+## Article
+
+A text to sit down with. A ribbon hangs beside it, as long as you have read, and there is a pen for what you want to keep.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `title` (needed) | `string` |  | The title. |
+| `text` | `ReactNode` |  | One or two sentences under the title. |
+| `above` | `ReactNode` |  | Small words above the title, such as the name of the magazine. |
+| `by` | `ReactNode` |  | Who wrote it, and when. |
+| `minutes` | `number` |  | How many minutes it takes. |
+| `children` | `ReactNode` |  | How it begins, before the first heading. Its first letter is cut out of marbled paper. |
+| `parts` | `ArticlePart[]` | `[]` | The rest of it. Each part gets a heading, and a row in the table of contents. |
+| `next` | `{ title: string; text?: ReactNode; href: string }` |  | What to read after it. |
+| `marks` | `Mark[]` |  | What somebody has marked. Keep it yourself, together with `onMarks`. |
+| `defaultMarks` | `Mark[]` |  | What is marked at the beginning. |
+| `onMarks` | `(marks: Mark[]) => void` |  | Called with all marks when one of them changes. |
+| `onRead` | `(part: number) => void` |  | Called with how much has been read, from 0 to 1, when somebody stops scrolling. |
+| `heading` | `1 \| 2` | `1` | Which heading the title is, so that the outline of your page is right. |
+| `top` | `number` |  | How far the ribbon is from the top of the window, such as the height of your navigation. |
+| `labels` | `Partial<typeof LABELS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type ArticlePart = {
+  /** Its heading gets this id, so that people can send a link to it. */
+  id: string;
+  title: string;
+  text: ReactNode;
+};
+```

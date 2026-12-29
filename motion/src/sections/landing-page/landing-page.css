@@ -1,0 +1,65 @@
+/* The navigation floats over the page. What sticks to the top of a section stays under it. */
+.pkm-land {
+  --pk-top: 76px;
+  container-type: inline-size;
+  width: 100%;
+}
+.pkm-land-nav {
+  position: sticky;
+  top: 12px;
+  z-index: 40;
+  width: min(1080px, 100% - 24px);
+  margin: 0 auto;
+}
+
+.pkm-land main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 128px;
+  width: min(1000px, 100% - 40px);
+  margin: 0 auto;
+  padding: 0 0 96px;
+}
+@container (max-width: 640px) {
+  .pkm-land main {
+    gap: 88px;
+    padding: 0 0 88px;
+  }
+}
+
+/* The first screen goes from edge to edge, and begins behind the navigation. */
+.pkm-land-first {
+  width: 100cqi;
+  justify-self: center;
+  margin-top: -68px;
+}
+
+.pkm-land-section {
+  scroll-margin-top: 96px;
+}
+.pkm-land .pkm-title {
+  margin-bottom: 40px;
+}
+.pkm-land-section[data-layout='slim'] {
+  width: 100%;
+  max-width: 680px;
+}
+.pkm-land-section[data-layout='sheet'] {
+  padding: clamp(24px, 5cqi, 56px) clamp(20px, 5cqi, 56px);
+  border-radius: calc(var(--pk-round, 1) * clamp(28px, 4cqi, 40px));
+  background: var(--_surface);
+  box-shadow: var(--_high);
+}
+.pkm-land-section[data-layout='beside'] > div:last-child {
+  justify-self: center;
+  width: 100%;
+  max-width: 440px;
+}
+@container (min-width: 860px) {
+  .pkm-land-section[data-layout='beside'] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 56px;
+  }
+}

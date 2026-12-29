@@ -1,0 +1,68 @@
+---
+title: "Tries"
+description: "Something did not work, it waited a little longer each time, and in the end it did."
+---
+
+[See it move](https://piktly.site/components/tries-line)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/tries-line.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/tries-line.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/tries-line.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/tries-line.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { TriesLine } from '@/components/piktly/tries-line';
+
+export function Example() {
+  return <TriesLine
+      title="Look up Okafor Studio"
+      tries={[
+        { id: 'a', at: '09:12:04', text: 'No answer', wait: '30 seconds later' },
+        { id: 'b', at: '09:12:34', text: 'Found', ok: true },
+      ]}
+    />;
+}
+```
+
+## Made of
+
+- [Piece](/components/piece)
+
+## TriesLine
+
+Something went wrong, it waited a little longer each time, and in the end it worked.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `title` (needed) | `string` |  | The title. |
+| `tries` (needed) | `Try[]` |  | Every try, with how long it waited after it. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type Try = {
+  id: string;
+  at: string;
+  text: string;
+  ok?: boolean;
+  /** How long it waited before the next one. */
+  wait?: string;
+};
+```

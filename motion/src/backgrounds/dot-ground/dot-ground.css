@@ -1,0 +1,22 @@
+.pkm-dots {
+  --_turn: var(--pk-turn, light-dark(#d4490c, #ff9257));
+  --pk-ground: var(--pk-dots, light-dark(#f4f6f5, #0c0e0d));
+  overflow: clip;
+  background: radial-gradient(
+      circle at 11px 11px,
+      light-dark(rgb(24 34 28 / 0.17), rgb(255 255 255 / 0.15)) 1px,
+      transparent 1.4px
+    )
+    0 0 / 22px 22px var(--pk-ground);
+}
+.pkm-dots > canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 600px;
+  height: 600px;
+  pointer-events: none;
+}
+.pkm-dots > :not(canvas) {
+  position: relative;
+}

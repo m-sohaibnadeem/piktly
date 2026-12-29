@@ -1,0 +1,108 @@
+/* Your own colours: --pk-glow for the point, --pk-pen for the way up. */
+.pkm-fline {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 28px;
+  margin: 24px max(20px, calc(50% - 540px)) 0;
+  padding: 22px 0 28px;
+  font-size: 15px;
+  line-height: 22px;
+}
+.pkm-fline > .pkm-cord {
+  stroke: color-mix(in srgb, var(--_ink) 34%, transparent);
+  stroke-width: 1.75;
+}
+.pkm-fline-point {
+  position: absolute;
+  top: -10px;
+  left: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--pk-glow, light-dark(#ee5a36, #ffcf8a));
+  pointer-events: none;
+}
+.pkm-fline-name {
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 600;
+}
+.pkm-fline ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pkm-fline :is(a, button) {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--pk-round, 1) * 6px);
+  background: none;
+  color: var(--_soft);
+  font: inherit;
+  text-decoration: none;
+  outline: none;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+.pkm-fline :is(a, button):is(:hover, :focus-visible),
+.pkm-fline [aria-current] {
+  color: var(--_ink);
+}
+.pkm-fline :is(a, button):focus-visible {
+  box-shadow: 0 0 0 2px var(--_pen);
+}
+.pkm-fline-end {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-inline-start: auto;
+}
+.pkm-fline small {
+  font-size: 14px;
+  color: var(--_soft);
+}
+.pkm-fline svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pkm-fline button svg {
+  transition: translate 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.pkm-fline button:hover svg {
+  translate: 0 -3px;
+}
+.pkm-fline-way {
+  position: fixed;
+  z-index: 60;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--_pen);
+  transform: scaleY(0);
+  pointer-events: none;
+}
+@media (max-width: 639px) {
+  .pkm-fline ul {
+    order: 3;
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-fline * {
+    transition: none !important;
+  }
+}

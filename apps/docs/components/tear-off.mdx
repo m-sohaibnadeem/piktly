@@ -1,0 +1,67 @@
+---
+title: "Tear-off calendar"
+description: "A pad of days on the wall. Pull the leaf down: it gives a little, tears from the side that you hold, and falls into its place under the pad. Nothing is lost: press a small leaf, and it flies back up."
+---
+
+[See it move](https://piktly.site/components/tear-off)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/tear-off.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/tear-off.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/tear-off.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/tear-off.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { TearOff } from '@/components/piktly/tear-off';
+
+export function Example() {
+  return (
+    <TearOff
+      label="Evenings"
+      days={[
+        { date: '2027-01-14', title: 'Ines Duarte reads', text: '19:30' },
+        { date: '2027-01-23', title: 'Marble your own paper', text: '10:00' },
+      ]}
+    />
+  );
+}
+```
+
+## TearOff
+
+A pad of days on the wall. Pull the leaf down: it gives a little, tears from the side that you hold, and falls into its place under the pad.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `days` (needed) | `TearDay[]` |  | The leaves, in order. Days that have none are left out. |
+| `at` | `number` |  | Which leaf is on top. The ones before it have been torn off. |
+| `defaultAt` | `number` | `0` | Which one it begins with, when it keeps that itself. |
+| `onAt` | `(at: number) => void` |  | Called with the new one. |
+| `locale` | `string` | `'en'` | For the names of the days and months, like `en` or `pt-PT`. |
+| `label` (needed) | `string` |  | What it is, for people who hear the page. |
+| `row` | `boolean` | `true` | The small leaves under it, one for each day. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type TearDay = {
+  /** Like `2026-03-14`. */
+  date: string;
+  title?: ReactNode;
+  text?: ReactNode;
+};
+```

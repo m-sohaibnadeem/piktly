@@ -1,0 +1,163 @@
+/* What only this template has: its colours, and where its parts stand. Exchange the colours of the paper here. */
+.pkm-lpaper {
+  overflow-x: clip;
+  background: light-dark(#fff, #111412);
+  -webkit-font-smoothing: antialiased;
+}
+.pkm-lpaper-logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.pkm-lpaper-bar {
+  position: sticky;
+  z-index: 20;
+  top: 12px;
+  max-width: 1320px;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 12px 24px 0;
+}
+
+/* The paper of the first screen goes on under the bar. */
+.pkm-lpaper {
+  --pk-sheet: light-dark(#ffc83a, #eab02c);
+  --pk-stage: var(--pk-sheet);
+  --pk-on-stage: #1d1604;
+}
+.pkm-lpaper-bar {
+  margin-bottom: -76px;
+}
+.pkm-lpaper .pkm-showfirst {
+  padding-top: 104px;
+}
+/* The same colour is under the drawing of it, for when it is not there yet. */
+.pkm-lpaper .pkm-folds {
+  background: var(--pk-sheet);
+  color: var(--pk-on-stage);
+}
+/* Bright places for the pictures. */
+.pkm-lpaper #how {
+  --pk-ground: #14a06a;
+}
+.pkm-lpaper #integrations {
+  --pk-board: #ff7d61;
+  --pk-on-board: #2b0b03;
+}
+.pkm-lpaper .pkm-fpaper {
+  margin-top: 88px;
+}
+.pkm-lpaper-bye {
+  max-width: 500px;
+  --pk-wide: clamp(50px, 15cqi, 74px);
+}
+
+/* The story of a customer: the same paper in another colour. */
+.pkm-lpaper[data-look='story'] {
+  --pk-sheet: light-dark(#a9d3ff, #8dbbec);
+  --pk-stage: var(--pk-sheet);
+  --pk-on-stage: #0a1a3d;
+}
+.pkm-lpaper[data-look='story'] .pkm-tale {
+  padding-top: 88px;
+}
+.pkm-lpaper[data-look='story'] .pkm-tale-whose {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.pkm-lpaper[data-look='story'] .pkm-tale-facts {
+  margin-top: -88px;
+  --pk-string: 128px;
+}
+.pkm-lpaper[data-look='story'] .pkm-beside {
+  --pk-said: #ff6a4d;
+  margin-top: 56px;
+}
+.pkm-lpaper-asked {
+  display: grid;
+  gap: 10px;
+  max-width: 460px;
+  margin-top: 22px;
+}
+.pkm-lpaper-cut {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px 48px;
+  padding: 48px 48px 22px;
+  border-radius: calc(var(--pk-round, 1) * 28px);
+  background: #5b3fd6;
+  color: #fff;
+}
+.pkm-lpaper .pkm-lpaper-note {
+  margin: 14px 4px 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: light-dark(#5d655f, #a3aca6);
+}
+@media (max-width: 1000px) {
+  .pkm-lpaper-cut {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 32px 24px 6px;
+  }
+}
+@media (max-width: 860px) {
+  .pkm-lpaper[data-look='story'] .pkm-tale-facts {
+    margin-top: 0;
+    --pk-string: 56px;
+  }
+}
+
+/* The help centre, and the book that is open. */
+.pkm-lpaper-in {
+  display: none !important;
+}
+@media (min-width: 688px) {
+  .pkm-lpaper-in {
+    display: inline-flex !important;
+  }
+}
+.pkm-lpaper[data-look='help'] {
+  --pk-sheet: light-dark(#ffb6d0, #d987a6);
+  --pk-stage: var(--pk-sheet);
+  --pk-on-stage: #35091d;
+}
+.pkm-lpaper-page {
+  padding: 104px 0 0;
+  max-width: 1320px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding-inline: 24px;
+}
+.pkm-lpaper-helped {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pkm-lpaper .pkm-hshelf-none p {
+  margin: 0 0 18px;
+}
+.pkm-lpaper-door {
+  --pk-wall: light-dark(#ff9ec4, #a84f77);
+  --pk-floor: light-dark(#ec6f9f, #7c3355);
+}
+@media (max-width: 860px) {
+  .pkm-lpaper-page {
+    padding: 92px 16px 0;
+  }
+}
+@media (max-width: 350px) {
+  .pkm-lpaper-bar {
+    padding-inline: 14px;
+  }
+  .pkm-lpaper-bar .pkm-nav-do .pkm-pill {
+    padding: 0 13px;
+  }
+}

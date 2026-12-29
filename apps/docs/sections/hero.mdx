@@ -1,0 +1,57 @@
+---
+title: "Hero"
+description: "The top of a page. The full stop falls out of the title and into the water, and where it falls in, a landscape made only of lines is drawn. Then it comes up as the sun, or as the moon at night."
+---
+
+[See it move](https://piktly.site/sections/hero)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/hero.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/hero.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/hero.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/hero.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { Hero } from '@/components/piktly/hero';
+
+export function Example() {
+  return (
+    <Hero title="Small things that feel made by hand" text="One or two sentences about what it is." note="Free. No account.">
+      <a className="pkm-pill" data-strong href="/start">Start</a>
+    </Hero>
+  );
+}
+
+// Search engines and screen readers get the title with the last word
+```
+
+## Made of
+
+- [Horizon](/backgrounds/horizon)
+
+## Hero
+
+The full stop falls out of the title and into the water, and where it falls in, the whole landscape is drawn. Then it comes up as the sun.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `title` (needed) | `string` |  | Without a full stop. That one is drawn, and it is the sun. |
+| `text` | `ReactNode` |  | The words under the title. |
+| `children` | `ReactNode` |  | Buttons. |
+| `note` | `ReactNode` |  | A small line under the buttons. |
+| `over` | `ReactNode` |  | A small line above the title. |
+| `after` | `number` | `900` | Milliseconds before the full stop falls. |
+| `className` | `string` |  | A class of your own on the outermost element. |

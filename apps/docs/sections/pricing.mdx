@@ -1,0 +1,69 @@
+---
+title: "Pricing"
+description: "Plans that open into each other, with a price that redraws itself while you slide the number of people."
+---
+
+[See it move](https://piktly.site/sections/pricing)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/pricing.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/pricing.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/pricing.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/pricing.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { Pricing } from '@/components/piktly/pricing';
+
+export function Example() {
+  return (
+    <Pricing
+      plans={[
+        { id: 'solo', name: 'Solo', note: 'For yourself', price: 12, features: ['Unlimited projects'] },
+        { id: 'team', name: 'Team', note: 'For working together', price: 9, people: { min: 2, max: 50 }, features: ['Shared projects', 'Roles'] },
+      ]}
+      defaultPlan="team"
+      onChoose={async (choice) => console.log(choice)}
+    />
+  );
+}
+```
+
+## Pricing
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `plans` (needed) | `Plan[]` |  | Your plans, with a price and what is in them. |
+| `defaultPlan` | `string` |  | The plan that is chosen at the beginning. |
+| `defaultPeople` | `number` | `5` | How many people at the beginning. |
+| `freeMonths` | `number` | `2` | Months not paid for on the yearly plan. |
+| `onChoose` (needed) | `(c: Choice) => Promise<void>` |  | Resolve when it worked, throw when it didn't. The message of the error is shown. |
+
+## Types
+
+```ts
+type Plan = {
+  id: string;
+  name: string;
+  note: string;
+  /** Per month. */
+  price: number;
+  /** Leave out for a flat price. */
+  people?: { min: number; max: number };
+  features: string[];
+};
+
+type Choice = { plan: string; yearly: boolean; people: number; perMonth: number };
+```

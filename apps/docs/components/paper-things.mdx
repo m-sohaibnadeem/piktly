@@ -1,0 +1,78 @@
+---
+title: "Paper things"
+description: "A slip with your own words, a calendar and a pencil: alone, or in the hand of a paper friend."
+---
+
+[See it move](https://piktly.site/components/paper-things)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/paper-things.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/paper-things.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/paper-things.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/paper-things.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { PaperFriend } from '@/components/piktly/paper-friend';
+import { PaperSlip, PaperThing } from '@/components/piktly/paper-things';
+
+export function Example() {
+  return (
+    <>
+      <PaperThing size={96}>
+        <PaperSlip text="$48" />
+      </PaperThing>
+      <PaperFriend shape="hill" color="#3f6cf6" holds={<PaperSlip text="$48" />} />
+    </>
+  );
+}
+```
+
+## PaperSlip
+
+A slip of paper with a torn edge, and a few letters on it: a price, a number, a name.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `text` (needed) | `string` |  | The words under the title. |
+| `tone` | `string` | `'#fffdf8'` | How much it stands out. |
+
+## PaperCalendar
+
+A page of a calendar.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `color` | `string` | `'#ff6a4d'` | The colour of the paper. |
+| `dots` | `string` | `'#3f6cf6'` | How many days the calendar shows. |
+
+## PaperPencil
+
+A pencil with an eraser.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `color` | `string` | `'#3f6cf6'` | The colour of the paper. |
+| `end` | `string` | `'#ff6a4d'` | What stands at the end of the row. |
+
+## PaperThing
+
+Any of them by itself, not in a hand. A picture, so nothing is read out.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `children` (needed) | `ReactNode` |  | One of the things above, or one of your own. |
+| `size` | `number \| string` | `64` | In pixels, or any other width. |
+| `className` | `string` |  | A class of your own on the outermost element. |

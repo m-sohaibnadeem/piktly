@@ -1,0 +1,47 @@
+---
+title: Your colours and your feel
+description: Set these once, and every part follows.
+---
+
+Without them you get ours. Light and dark come with `light-dark()`, so there is one place for both.
+
+```css title="styles.css"
+:root {
+  color-scheme: light dark;
+  --pk-pen: light-dark(#2b50c8, #8ca8ff);
+  --pk-ink: light-dark(#141815, #f1f4f1);
+  --pk-soft: light-dark(#5d655f, #a3aca6);
+  --pk-surface: light-dark(#fff, #1b201d);
+  --pk-paper: light-dark(#f7f8f6, #0c0f0d);
+}
+```
+
+| Variable | What it colours |
+| --- | --- |
+| `--pk-pen` | What is being drawn |
+| `--pk-ink` | Words |
+| `--pk-soft` | Quiet words |
+| `--pk-surface` | What things are made of |
+| `--pk-paper` | The page behind |
+
+## How it feels
+
+Three numbers next to your colours. They go for every part you have taken, in CSS and in the springs.
+
+```css title="styles.css"
+:root {
+  --pk-round: 1;
+  --pk-pace: 1;
+  --pk-bounce: 0;
+}
+```
+
+| Variable | What it does | From, to |
+| --- | --- | --- |
+| `--pk-round` | How round the corners are. 0 is square | 0, 2 |
+| `--pk-pace` | How fast things move. 2 is twice as fast | 0.4, 2 |
+| `--pk-bounce` | How much things swing before they rest | 0, 1 |
+
+Put them on `:root`. The springs read them there. Short fades and the drawn backgrounds keep their own time.
+
+You don't have to know the numbers. On [piktly](https://piktly.site/start#feel) you write one line by hand: how tight you turn becomes the corners, how fast you go the pace, and how far you swing the bounce. All parts there answer in your hand, and the three lines to copy stand next to it.

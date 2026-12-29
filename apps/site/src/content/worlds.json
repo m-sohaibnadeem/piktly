@@ -1,0 +1,51 @@
+[
+ {
+  "id": "open-air",
+  "title": "Open air",
+  "about": "Places outdoors, drawn with one pen. There is weather in them, and somebody lives there.",
+  "items": [
+   "horizon",
+   "meadow",
+   "flock",
+   "contours",
+   "rooftops",
+   "open-sea",
+   "night-sky",
+   "rain",
+   "forest"
+  ]
+ },
+ {
+  "id": "materials",
+  "title": "Materials",
+  "about": "Nothing is drawn here. The page is made of something, light falls on it, and it answers when you touch it.",
+  "items": [
+   "marble",
+   "knit",
+   "sand",
+   "folds",
+   "pins"
+  ]
+ },
+ {
+  "id": "dots",
+  "title": "Dots",
+  "about": "Every picture here is printed. It is nothing but points, and all of them come out of one.",
+  "items": [
+   "dot-ground",
+   "clouds",
+   "moon",
+   "whale"
+  ]
+ },
+ {
+  "id": "light",
+  "title": "Light",
+  "about": "One point shines, and the picture is what happens to its light on the way to you.",
+  "items": [
+   "glass",
+   "mist",
+   "pool"
+  ]
+ }
+]

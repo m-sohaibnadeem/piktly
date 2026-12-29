@@ -1,0 +1,85 @@
+/* One line of a conversation. --pk-tone is the colour of whoever says it. */
+.pkm-said {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+}
+.pkm-said[data-mine] {
+  justify-items: end;
+}
+.pkm-said-box {
+  max-width: min(88%, 420px);
+  padding: 10px 15px 11px;
+  border-radius: calc(var(--pk-round, 1) * 20px);
+  border-end-start-radius: calc(var(--pk-round, 1) * 6px);
+  background: color-mix(in srgb, var(--pk-tone, #ffc83a) 26%, var(--_surface));
+  font-size: 16px;
+  line-height: 23px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+  transform-origin: 0 100%;
+}
+:dir(rtl) > .pkm-said-box {
+  transform-origin: 100% 100%;
+}
+.pkm-said[data-mine] .pkm-said-box {
+  border-end-start-radius: calc(var(--pk-round, 1) * 20px);
+  border-end-end-radius: calc(var(--pk-round, 1) * 6px);
+  background: var(--_ink);
+  color: var(--_surface);
+}
+.pkm-said[data-failed] .pkm-said-box {
+  background: color-mix(in srgb, var(--_error) 12%, var(--_surface));
+}
+.pkm-said-box > span[aria-hidden] > span {
+  animation: pkm-said-word 0.22s ease-out backwards;
+}
+@keyframes pkm-said-word {
+  from {
+    opacity: 0;
+  }
+}
+.pkm-said-wait {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.pkm-said-wait > svg {
+  margin-inline-start: -2px;
+}
+.pkm-said-box > small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 5px;
+  font-size: 14px;
+  line-height: 20px;
+  color: color-mix(in srgb, currentColor 78%, transparent);
+}
+.pkm-said-box > small > a {
+  position: relative;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  border-radius: calc(var(--pk-round, 1) * 4px);
+}
+.pkm-said-box > small > a::after {
+  content: '';
+  position: absolute;
+  inset: -8px -10px;
+}
+.pkm-said-box > small > a:hover {
+  text-decoration-color: currentColor;
+}
+.pkm-said-box > small > a:focus-visible {
+  outline: 2px solid var(--_pen);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-said-box > span[aria-hidden] > span {
+    animation: none;
+  }
+}

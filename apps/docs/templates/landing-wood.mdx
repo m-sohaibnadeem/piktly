@@ -1,0 +1,57 @@
+---
+title: "Hush"
+description: "A landing page that begins in a wood at night, with something to listen to. The fireflies hear it. With everything that has changed."
+---
+
+[See it move](https://piktly.site/templates/landing-wood)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/landing-wood.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/landing-wood.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/landing-wood.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/landing-wood.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { LandingWood } from '@/components/piktly/landing-wood';
+import peaks from '@/lib/episode-12.json'; // made once with peaksOf()
+
+export default function Page() {
+  return <LandingWood src="/episode-12.mp3" peaks={peaks} />;
+}
+```
+
+## Made of
+
+- [Audio player](/components/audio-player)
+- [Changelog](/sections/changelog)
+- [Closing](/sections/closing)
+- [Feature grid](/sections/feature-grid)
+- [Page frame](/sections/landing-page)
+- [Opening over a wood](/sections/opening-wood)
+- [Questions](/sections/questions)
+- [Testimonials](/sections/testimonials)
+
+## LandingWood
+
+A page that begins in a wood at night. While something plays, the fireflies come to listen.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `duration` | `number` |  | In seconds. Until the file says it itself. |
+| `src` (needed) | `string` |  | The address of the sound. |
+| `peaks` | `readonly number[]` |  | How loud it is, from 0 to 1, many times a second. `peaksOf(src)` gives you that. Without it the line is straight. |

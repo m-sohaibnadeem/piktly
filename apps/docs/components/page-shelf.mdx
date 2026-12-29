@@ -1,0 +1,85 @@
+---
+title: "Page shelf"
+description: "Your help pages as books, and an empty place for everything that people ask and no page says. Write it, and the book is put in."
+---
+
+[See it move](https://piktly.site/components/page-shelf)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/page-shelf.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/page-shelf.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/page-shelf.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/page-shelf.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { PageShelf } from '@/components/piktly/page-shelf';
+
+export function Example() {
+  return (
+    <PageShelf
+      books={[
+        { title: 'Inviting people', color: '#6f8ffb', tall: 0.86 },
+        { title: 'Refunds', color: '#ffc83a', tall: 0.74 },
+        { title: 'Signing in', color: '#ff8a70', tall: 0.8 },
+      ]}
+      between={[1]}
+      gaps={[
+        {
+          id: 'schools',
+          question: 'Is there a price for schools?',
+          title: 'For schools',
+          color: '#fff3d6',
+          people: 12,
+          draft: 'Schools pay half. Write to us from your school address.',
+        },
+      ]}
+    />
+  );
+}
+```
+
+## Made of
+
+- [Book spine](/components/book-spine)
+- [Page gaps](/components/page-gaps)
+- [Receipt button](/components/receipt-button)
+
+## PageShelf
+
+Your help pages as books, and an empty place for everything that people ask and no page says.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `books` (needed) | `ShelfBook[]` |  | What there is already. |
+| `gaps` (needed) | `ShelfGap[]` |  | The empty places: what people ask, with a title, a colour and a draft. |
+| `between` (needed) | `number[]` |  | Before which of the books each gap is. |
+| `onAdd` | `(gap: Gap) => void` |  | Called with the one that was put in. |
+| `onUndo` | `(gap: Gap) => void` |  | Called with the one that was taken out again. |
+| `friend` | `(left: number) => ReactNode` |  | Somebody at the end of the shelf. It is told how many gaps are left. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type ShelfGap = Gap & {
+  /** What stands on the back of the new book. */
+  title: string;
+  color: string;
+};
+
+type ShelfBook = { title: string; color: string; /** From 0.7 to 1. */ tall?: number };
+```

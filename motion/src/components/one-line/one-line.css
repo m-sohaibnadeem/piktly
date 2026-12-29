@@ -1,0 +1,60 @@
+/* Your own colours: --pk-ink for what is drawn, --pk-glow for the pen. */
+.pkm-oneline {
+  width: 100%;
+  outline: none;
+  touch-action: pan-y;
+}
+.pkm-oneline > svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pkm-oneline > svg > g > path {
+  stroke: light-dark(rgb(24 34 28 / 0.2), rgb(255 255 255 / 0.22));
+}
+.pkm-oneline > svg > g > path + path {
+  stroke: var(--_ink);
+}
+.pkm-oneline:dir(rtl) > svg {
+  transform: scaleX(-1);
+}
+/* The pen. What can be taken hold of is larger than what is seen. */
+.pkm-oneline-pen {
+  fill: var(--pk-glow, light-dark(#ee5a36, #ffb27a));
+}
+.pkm-oneline-pen circle:first-child {
+  fill: transparent;
+}
+.pkm-oneline-pen circle:last-child {
+  scale: 1;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transition: scale calc(0.3s / var(--pk-pace, 1)) cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.pkm-oneline[data-draws] .pkm-oneline-pen {
+  cursor: grab;
+}
+.pkm-oneline[data-held] {
+  cursor: grabbing;
+  user-select: none;
+}
+.pkm-oneline[data-held] .pkm-oneline-pen circle:last-child {
+  scale: 1.5;
+}
+.pkm-oneline:focus-visible .pkm-oneline-pen circle:first-child {
+  stroke: var(--_pen);
+  stroke-width: calc(2px * var(--_px));
+}
+@media (hover: hover) {
+  .pkm-oneline[data-draws] .pkm-oneline-pen:hover circle:last-child {
+    scale: 1.35;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-oneline-pen circle:last-child {
+    transition: none;
+  }
+}

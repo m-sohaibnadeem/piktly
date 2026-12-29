@@ -1,0 +1,187 @@
+/* Steps under one line. Your own colours: --pk-ink, --pk-glow for the pen. */
+.pkm-how {
+  container-type: inline-size;
+}
+.pkm-how > div:last-child {
+  margin-top: 40px;
+}
+.pkm-how-steps {
+  --n: 3;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pkm-how-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+}
+.pkm-how-line[data-alone] {
+  grid-template-columns: minmax(0, 1fr);
+}
+/* The ground of the line is 16 of 100 above its lower edge, and the button stands in the middle of it. */
+.pkm-how-end {
+  position: relative;
+  margin-bottom: calc(var(--_ground, 20px) - 24px);
+}
+.pkm-base .pkm-how-end > :is(a, button) {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  margin: 0;
+  padding: 0 24px;
+  border: 0;
+  border-radius: calc(var(--pk-round, 1) * 24px);
+  background: none;
+  box-shadow: inset 0 0 0 1.5px var(--_ink);
+  color: var(--_ink);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  outline: none;
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color calc(0.3s / var(--pk-pace, 1)),
+    scale 0.15s;
+}
+/* The pen goes into it, and its ink runs out over the whole button. */
+.pkm-how-line[data-in] .pkm-oneline-pen circle:last-child {
+  scale: 0;
+}
+.pkm-how-end > :is(a, button)::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  inset-inline-start: 0;
+  width: 300px;
+  height: 300px;
+  margin: -150px;
+  border-radius: 50%;
+  background: var(--_ink);
+  scale: 0;
+  transition: scale calc(0.55s / var(--pk-pace, 1)) cubic-bezier(0.4, 0, 0.1, 1);
+}
+.pkm-how-line[data-in] .pkm-how-end > :is(a, button) {
+  color: var(--_surface);
+}
+.pkm-how-line[data-in] .pkm-how-end > :is(a, button)::before {
+  scale: 1.6;
+}
+.pkm-how-end > :is(a, button):active {
+  scale: 0.97;
+}
+.pkm-how-end > :is(a, button):focus-visible {
+  outline: 2px solid var(--_pen);
+  outline-offset: 3px;
+}
+/* What is drawn already is said in ink, and the one that the pen is at is said a little louder. */
+.pkm-how-steps button {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 14px 16px 16px;
+  border: 0;
+  border-radius: calc(var(--pk-round, 1) * 18px);
+  background: none;
+  color: var(--_soft);
+  font: inherit;
+  text-align: center;
+  outline: none;
+  cursor: pointer;
+  transition:
+    color calc(0.35s / var(--pk-pace, 1)),
+    background-color 0.15s;
+}
+.pkm-how-steps button:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--_pen);
+}
+.pkm-how-steps strong {
+  display: block;
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+.pkm-how-steps button > span {
+  display: block;
+  max-width: 30ch;
+  margin: 4px auto 0;
+  color: var(--_soft);
+  text-wrap: pretty;
+}
+.pkm-how-steps li:is([data-drawn], [data-now]) button {
+  color: var(--_ink);
+}
+.pkm-how-steps strong > span {
+  display: inline-block;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.75px no-repeat;
+  transition: background-size calc(0.45s / var(--pk-pace, 1)) cubic-bezier(0.4, 0, 0.1, 1);
+}
+.pkm-how-steps strong > span:dir(rtl) {
+  background-position-x: 100%;
+}
+.pkm-how-steps li[data-now] strong > span {
+  background-size: 100% 1.75px;
+}
+@media (hover: hover) {
+  .pkm-how-steps button:hover {
+    color: var(--_ink);
+    background: var(--_wash);
+  }
+}
+/* On a phone the pictures stay together, because they are one line, and what is said about them comes below. */
+@container (max-width: 640px) {
+  .pkm-how > div:last-child {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 28px;
+  }
+  .pkm-how-line {
+    display: contents;
+  }
+  .pkm-how-end {
+    order: 1;
+    margin: 20px 0 0;
+  }
+  .pkm-how-end > :is(a, button) {
+    width: 100%;
+  }
+  .pkm-how-line[data-in] .pkm-how-end > :is(a, button)::before {
+    scale: 4.4;
+  }
+  .pkm-how-steps {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 8px;
+  }
+  .pkm-how-steps button {
+    padding: 14px 4px;
+    text-align: start;
+  }
+  .pkm-how-steps button > span {
+    max-width: none;
+    margin-inline: 0;
+  }
+  .pkm-how-steps li + li button {
+    border-radius: 0;
+    box-shadow: inset 0 1px 0 var(--_hair);
+  }
+  .pkm-how-steps li + li button:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--_pen);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-how *,
+  .pkm-how *::before {
+    transition: none !important;
+  }
+}

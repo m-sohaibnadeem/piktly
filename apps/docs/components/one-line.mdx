@@ -1,0 +1,59 @@
+---
+title: "One line"
+description: "Pictures drawn with one line, from the first to the last. The pen can be sent to any of them, or pulled by hand. Take from the pictures that are here, or give it paths of your own."
+---
+
+[See it move](https://piktly.site/components/one-line)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/one-line.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/one-line.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/one-line.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/one-line.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { OneLine } from '@/components/piktly/one-line';
+
+export function Example() {
+  return <OneLine pictures={['cup', 'pencil', 'letter', 'van', 'house']} defaultAt={5} />;
+}
+```
+
+## OneLine
+
+Pictures that are all drawn with one line, without lifting the pen. Say how far it is, and the pen runs there and draws what lies between. Or take the pen, and draw them yourself.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `pictures` (needed) | `Picture[]` |  | What is drawn, from the beginning of the line to its end. |
+| `at` | `number` |  | How many of them are drawn. 1.5 is one and a half. |
+| `defaultAt` | `number` | `pictures.length` | How many are drawn at first, when you don’t keep that yourself. |
+| `onAt` | `(at: number) => void` |  | The pen has come this far, or somebody has pulled it here. |
+| `onPull` | `(at: number) => void` |  | The pen was let go here, or a key was pressed. |
+| `pull` | `boolean` | `true` | Take the pen and draw it yourself. |
+| `labels` | `string[]` |  | What each picture is, for people who hear the page. Without it, it is only decoration. |
+| `weight` | `number` | `2` | In pixels on the screen. |
+| `gap` | `number` |  | How much ground there is on both sides of a picture, in units of it. There is less on a phone by itself. |
+| `svg` | `Ref<SVGSVGElement>` |  | The drawing itself, to measure where something is in it. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type PictureName = keyof typeof PICTURES;
+
+type Picture = PictureName | (string & {});
+```

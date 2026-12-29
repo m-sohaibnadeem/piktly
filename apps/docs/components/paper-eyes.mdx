@@ -1,0 +1,64 @@
+---
+title: "Paper eyes"
+description: "A pair of eyes for anything: a button, a card, your logo. They follow the pointer, blink, and have four moods."
+---
+
+[See it move](https://piktly.site/components/paper-eyes)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/paper-eyes.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/paper-eyes.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/paper-eyes.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/paper-eyes.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { PaperEyes } from '@/components/piktly/paper-eyes';
+
+export function Example() {
+  return <PaperEyes mood="waits" mouth size={120} />;
+}
+```
+
+## Eyes
+
+Eyes for inside another drawing. That drawing says where they look, with `useLook`.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `mood` (needed) | `Mood` |  | How they feel. |
+| `at` (needed) | `[number, number][]` |  | The middle of each eye. |
+| `size` | `number` | `1` | 1 is 23 wide. |
+| `mouthAt` | `[number, number]` |  | The middle of the mouth. Without it, there is none. |
+
+## PaperEyes
+
+A pair of eyes to put on anything: a card, a button, your logo. A picture, so nothing is read out.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `mood` | `Mood` | `'waits'` | How they feel. |
+| `look` | `Look` | `'pointer'` | Where they look: `pointer`, or a place from -1 to 1. |
+| `mouth` | `boolean` | `false` | With a mouth under them. |
+| `size` | `number \| string` | `60` | In pixels, or any other width. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type Look = 'pointer' | [x: number, y: number];
+
+type Mood = 'waits' | 'asks' | 'happy' | 'rests';
+```

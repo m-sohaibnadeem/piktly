@@ -1,0 +1,138 @@
+/* Your own colours: --pk-glow for the point. */
+.pkm-bento {
+  --pad: 20px;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  grid-template-rows: 330px repeat(3, 72px);
+}
+.pkm-bento[data-wide] {
+  height: var(--high);
+}
+.pkm-bento[data-wide] > .pkm-bento-point {
+  display: block;
+}
+.pkm-bento > [data-tile] {
+  --open: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: clip;
+  border-radius: calc(var(--pk-round, 1) * 24px);
+  background: linear-gradient(
+      color-mix(in srgb, var(--_wash) calc((1 - var(--open)) * 100%), transparent),
+      color-mix(in srgb, var(--_wash) calc((1 - var(--open)) * 100%), transparent)
+    )
+    var(--_surface);
+  box-shadow: var(--_low);
+}
+.pkm-bento :is(h2, h3, h4) {
+  flex: none;
+  margin: 0;
+  padding: calc(var(--pad) + 4px) var(--pad) 0;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.pkm-bento [data-tile] :is(h2, h3, h4) button {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: start;
+  outline: none;
+  cursor: pointer;
+}
+.pkm-bento [data-tile] :is(h2, h3, h4) button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: calc(var(--pk-round, 1) * 24px);
+}
+.pkm-bento [data-tile] :is(h2, h3, h4) button:focus-visible::after {
+  box-shadow: inset 0 0 0 2px var(--_pen);
+}
+/* The words come out from under the title of the one that is open. */
+.pkm-bento-fold {
+  flex: none;
+  height: 0;
+  overflow: clip;
+  transition: height calc(0.45s / var(--pk-pace, 1)) cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+.pkm-bento [data-on] > .pkm-bento-fold {
+  height: var(--text, auto);
+}
+.pkm-bento-fold > div {
+  width: calc(var(--full, 100cqi) - 2px);
+  max-width: calc(42ch + 2 * var(--pad));
+  padding: 6px var(--pad) 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--_soft);
+  text-wrap: pretty;
+}
+.pkm-bento-show {
+  flex: 1;
+  min-height: 0;
+  padding: 14px var(--pad) 0;
+}
+.pkm-bento-show > * {
+  height: 100%;
+}
+.pkm-bento-show :is(a, button, input) {
+  position: relative;
+  z-index: 1;
+}
+/* One point, where all four of them meet. */
+.pkm-bento-point {
+  position: absolute;
+  z-index: 2;
+  left: -24px;
+  top: -24px;
+  display: none;
+  width: 48px;
+  height: 48px;
+  touch-action: none;
+  cursor: grab;
+}
+.pkm-bento-point:active {
+  cursor: grabbing;
+}
+.pkm-bento-point::before {
+  content: '';
+  position: absolute;
+  inset: 17px;
+  border-radius: 50%;
+  background: var(--pk-glow, light-dark(#ee5a36, #ffb27a));
+  transition: inset calc(0.3s / var(--pk-pace, 1)) cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.pkm-bento-point:active::before {
+  inset: 12px;
+}
+@media (hover: hover) {
+  .pkm-bento-point:hover::before {
+    inset: 14px;
+  }
+}
+@media (min-width: 700px) {
+  .pkm-bento {
+    --pad: 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-bento-point::before,
+  .pkm-bento-fold {
+    transition: none;
+  }
+}
+/* On top of each other, a closed one is only its title. */
+.pkm-bento:not([data-wide]) .pkm-bento-show {
+  opacity: calc(var(--open) * 6);
+}

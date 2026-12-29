@@ -1,0 +1,79 @@
+---
+title: "Run timeline"
+description: "One run, step by step: when each began, how long it took, what it cost and what came of it. Long waits for people are folded, so the work stays readable."
+---
+
+[See it move](https://piktly.site/components/run-timeline)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/run-timeline.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/run-timeline.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/run-timeline.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/run-timeline.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { RunTimeline } from '@/components/piktly/run-timeline';
+
+export function Example() {
+  return <RunTimeline
+    label="Invoice for Halden Print"
+    steps={[
+      { id: 'a', title: 'Create the invoice', state: 'done', start: 0, end: 900, cost: 0.002, said: 'Invoice 1042' },
+      { id: 'b', title: 'Ask me', state: 'done', start: 900, end: 840900, wait: true },
+      { id: 'c', title: 'Send it', state: 'done', start: 840900, end: 842000, cost: 0.002 },
+    ]}
+  />;
+}
+```
+
+## RunTimeline
+
+One run, step by step: when each began, how long it took, what it cost, and where it waited for somebody.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `steps` (needed) | `RunStep[]` |  | What was done, each with its beginning and its end in milliseconds. |
+| `label` (needed) | `string` |  | What it is called. Read out by screen readers. |
+| `now` | `number` |  | Milliseconds since it began, while it runs. |
+| `money` | `(cost: number) => string` | `dollars` | How a cost is written. |
+| `defaultOpen` | `string` |  | Open at first. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type RunState = 'idle' | 'run' | 'ask' | 'done' | 'fail' | 'skip';
+
+type RunStep = {
+  id: string;
+  title: string;
+  mark?: ReactNode;
+  state: RunState;
+  /** Milliseconds since the run began. Without an end, it is still going on. */
+  start?: number;
+  end?: number;
+  cost?: number;
+  /** It waited for a person. */
+  wait?: boolean;
+  /** What came of it, in one line. */
+  said?: ReactNode;
+  /** Everything about it. It opens in its place. */
+  more?: ReactNode;
+};
+```

@@ -1,0 +1,71 @@
+---
+title: "Language bubbles"
+description: "The same question in every language, as large as it was said. Point at one, and it is in yours."
+---
+
+[See it move](https://piktly.site/components/language-bubbles)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/language-bubbles.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/language-bubbles.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/language-bubbles.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/language-bubbles.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { LanguageBubbles } from '@/components/piktly/language-bubbles';
+
+export function Example() {
+  return (
+    <LanguageBubbles
+      yours="Where is my parcel?"
+      items={[
+        { lang: 'fr', label: 'French', text: 'Où est mon colis ?', color: '#ffc83a' },
+        { lang: 'de', label: 'German', text: 'Wo ist mein Paket?', color: '#fffdf8' },
+        { lang: 'es', label: 'Spanish', text: '¿Dónde está mi paquete?', color: '#ff9ec4' },
+      ]}
+    />
+  );
+}
+```
+
+## Made of
+
+- [Speech bubble](/components/speech-bubble)
+
+## LanguageBubbles
+
+The same question in every language, as large as it was said. Point at one, or press it, and it is in yours.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `items` (needed) | `LanguageBubble[]` |  | What is in it, in order. |
+| `yours` (needed) | `string` |  | The same question in your language: all of them ask it. |
+| `yourLang` | `string` | `'en'` | Your language, such as `en`. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type LanguageBubble = {
+  lang: string;
+  /** The name of the language, in your own. */
+  label: string;
+  text: string;
+  color: string;
+  /** Who says it. It is told whether it is being listened to. */
+  who?: (heard: boolean) => ReactNode;
+};
+```

@@ -1,0 +1,64 @@
+---
+title: "Plug cord"
+description: "A cord with a plug, for inside an <svg>. Give it a socket, and it goes there; take that away, and it hangs again."
+---
+
+[See it move](https://piktly.site/components/plug-cord)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/plug-cord.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/plug-cord.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/plug-cord.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/plug-cord.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { useState } from 'react';
+import { PlugCord } from '@/components/piktly/plug-cord';
+
+export function Example() {
+  const [on, setOn] = useState(false);
+  return (
+    <>
+      <svg viewBox="0 0 300 200" aria-hidden="true">
+        <PlugCord from={[60, 40]} to={on ? [220, 120] : undefined} />
+      </svg>
+      <button type="button" aria-pressed={on} onClick={() => setOn(!on)}>
+        Stripe
+      </button>
+    </>
+  );
+}
+```
+
+## PlugCord
+
+A cord with a plug, for inside an &lt;svg&gt;. Give it a socket, and it goes there; take it away, and it hangs again.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `from` (needed) | `Point` |  | Where it comes out. |
+| `to` | `Point` |  | The socket. Without it, the cord hangs down with its plug. |
+| `out` | `Point` | `[-1, 0]` | The side of the socket that it comes from, as a direction of length 1. |
+| `lane` | `number` |  | To what is below, it goes down along this line first, so that it is never over what is written there. |
+| `color` | `string` | `'#2f58de'` | The colour of the cord. |
+
+## Types
+
+```ts
+type Point = [x: number, y: number];
+```

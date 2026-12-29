@@ -1,0 +1,15 @@
+{
+  "name": "piktly",
+  "description": "Piktly for coding agents",
+  "owner": {
+    "name": "Piktly",
+    "url": "https://github.com/m-sohaibnadeem/piktly"
+  },
+  "plugins": [
+    {
+      "name": "piktly",
+      "source": "./packages/mcp",
+      "description": "Icons for coding agents: search 2601 free icons in ten styles, keep one style per project, start from ready-made icon lists, check finished screens, and move from other icon libraries. No sign-in."
+    }
+  ]
+}

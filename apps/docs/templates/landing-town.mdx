@@ -1,0 +1,59 @@
+---
+title: "Crumb & Son"
+description: "A landing page that begins in a town in the evening, with a checkout made of paper. When somebody has paid, one more house lights up."
+---
+
+[See it move](https://piktly.site/templates/landing-town)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/landing-town.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/landing-town.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/landing-town.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/landing-town.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { LandingTown } from '@/components/piktly/landing-town';
+import { CardField } from '@/components/card-field'; // from your payment provider
+import { pay } from '@/lib/payments'; // yours
+
+export default function Page() {
+  return <LandingTown onPay={pay} card={<CardField />} />;
+}
+```
+
+## Made of
+
+- [Checkout](/sections/checkout)
+- [Closing](/sections/closing)
+- [Feature grid](/sections/feature-grid)
+- [Page frame](/sections/landing-page)
+- [Opening over a town](/sections/opening-town)
+- [Questions](/sections/questions)
+- [Rooftops](/backgrounds/rooftops)
+- [Testimonials](/sections/testimonials)
+
+## LandingTown
+
+A page that begins in a town in the evening. When somebody has paid, one more house lights up.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `card` | `ReactNode` |  | Your payment provider's own card field, in place of ours. Use it whenever real money is taken: then no card number touches your code, and `order.card` is empty. |
+| `onCode` | `(code: string, sum: number) => Promise<{ off: number; name?: string }>` |  | Say what a code is worth, or throw. |
+| `onPay` (needed) | `(order: CheckoutOrder) => Promise<{ number?: string; title?: string; text?: string } \| void>` |  | Take the money. Return what stands on the receipt, or throw: a `CheckoutError` can say which field is wrong. |
+| `onAsk` | `(question: string) => Promise<ReactNode>` |  | People can ask something of their own. Return the answer, from your help pages, an assistant or a person: it is written like the others. |

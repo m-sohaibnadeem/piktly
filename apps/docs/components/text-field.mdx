@@ -1,0 +1,50 @@
+---
+title: "Text field"
+description: "One line to write in. What it is for stands in it, and steps up when you begin to write. What is wrong is said under it."
+---
+
+[See it move](https://piktly.site/components/text-field)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/text-field.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/text-field.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/text-field.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/text-field.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { useState } from 'react';
+import { TextField } from '@/components/piktly/text-field';
+
+export function Example() {
+  const [name, setName] = useState('');
+  return <TextField label="Your name" value={name} onChange={setName} autoComplete="name" />;
+}
+```
+
+## TextField
+
+One line to write in. What it is for stands in it, and steps up when you begin to write.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `label` (needed) | `string` |  | What it is called. Read out by screen readers. |
+| `value` (needed) | `string` |  | Keep the value yourself, together with `onChange`. |
+| `onChange` (needed) | `(value: string) => void` |  | Called with the new value. |
+| `wrong` | `string \| null` |  | What is wrong with it. It is said under the field. |
+| `hint` | `string` |  | What helps to write it. It stands where the mistake would be. |
+| `ref` | `Ref<HTMLInputElement>` |  | Lets you tell it to do something from your code. |

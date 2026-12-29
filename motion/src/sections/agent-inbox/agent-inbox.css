@@ -1,0 +1,331 @@
+/* Your own colours: --pk-ask for what waits for you, --pk-good for what is solved. */
+.pkm-inbox {
+  --_ask: var(--pk-ask, light-dark(#b84a00, #ffb066));
+  --_good: var(--pk-good, light-dark(#1c8a45, #6fd592));
+  container-type: inline-size;
+  border-radius: calc(var(--pk-round, 1) * 18px);
+  overflow: hidden;
+  background: var(--_surface);
+  font-size: 15px;
+  line-height: 22px;
+  text-align: start;
+}
+.pkm-inbox-grid {
+  display: grid;
+  grid-template-columns: 272px minmax(0, 1fr) 264px;
+  height: 486px;
+}
+.pkm-inbox p,
+.pkm-inbox h3,
+.pkm-inbox ul,
+.pkm-inbox dl,
+.pkm-inbox dd {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pkm-inbox-side,
+.pkm-inbox-rules {
+  min-height: 0;
+  overflow: hidden auto;
+  background: light-dark(rgb(20 24 21 / 0.028), rgb(255 255 255 / 0.028));
+}
+.pkm-inbox-side {
+  padding: 0 8px 8px;
+  border-inline-end: 1px solid var(--_hair);
+}
+.pkm-inbox-rules {
+  display: flex;
+  flex-direction: column;
+  padding: 0 20px 18px;
+  border-inline-start: 1px solid var(--_hair);
+}
+.pkm-inbox-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 56px;
+}
+.pkm-inbox-side > .pkm-inbox-head {
+  padding: 0 12px;
+}
+.pkm-inbox-head b {
+  font-weight: 600;
+}
+.pkm-inbox-head > span {
+  font-size: 14px;
+  color: var(--_soft);
+  transition: color 0.3s;
+}
+.pkm-inbox-head > [data-waits] {
+  color: var(--_ask);
+}
+
+.pkm-inbox-side button {
+  appearance: none;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  height: 60px;
+  margin: 0;
+  padding: 0 12px;
+  border: 0;
+  border-radius: calc(var(--pk-round, 1) * 12px);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.pkm-inbox-side button > * {
+  position: relative;
+  z-index: 1;
+}
+.pkm-inbox-side {
+  isolation: isolate;
+}
+.pkm-inbox-side button > i {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border-radius: calc(var(--pk-round, 1) * 12px);
+  background: light-dark(#fff, rgb(255 255 255 / 0.1));
+  box-shadow:
+    0 0 0 1px light-dark(rgb(24 34 28 / 0.09), transparent),
+    0 1px 3px light-dark(rgb(24 34 28 / 0.08), transparent);
+}
+.pkm-inbox-side button:focus-visible {
+  outline: 2px solid var(--_pen);
+  outline-offset: -2px;
+}
+.pkm-inbox-face {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--_ink) 10%, var(--_surface));
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  overflow: hidden;
+}
+.pkm-inbox-face[data-picture] {
+  place-items: start center;
+}
+.pkm-inbox-face svg {
+  width: 29px;
+  margin-top: 5px;
+}
+.pkm-inbox-who {
+  flex: 1;
+  min-width: 0;
+}
+.pkm-inbox-who > span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 20px;
+}
+.pkm-inbox-who > span:first-child {
+  font-weight: 500;
+}
+.pkm-inbox-who > span + span {
+  font-size: 14px;
+  color: var(--_soft);
+}
+.pkm-inbox-mark {
+  flex: none;
+  color: var(--_soft);
+  transition: color 0.3s;
+}
+.pkm-inbox-mark[data-state='asks'] {
+  color: var(--_ask);
+}
+.pkm-inbox-mark[data-state='asks'] path {
+  fill: currentColor;
+}
+.pkm-inbox-mark[data-state='solved'] {
+  color: var(--_good);
+}
+
+.pkm-inbox-main {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden auto;
+}
+.pkm-inbox-main > div {
+  padding: 0 28px 24px;
+}
+.pkm-inbox-top {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  height: 56px;
+}
+.pkm-inbox-top h3 {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 600;
+}
+.pkm-inbox-top time {
+  font-size: 14px;
+  color: var(--_soft);
+  font-variant-numeric: tabular-nums;
+}
+.pkm-inbox .pkm-inbox-said {
+  max-width: 34em;
+  font-size: 16px;
+  line-height: 25px;
+  text-wrap: pretty;
+}
+.pkm-inbox .pkm-found {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--_hair);
+}
+.pkm-inbox .pkm-inbox-ask {
+  margin-top: 14px;
+  font-weight: 500;
+}
+.pkm-inbox .pkm-draft {
+  margin-top: 14px;
+}
+.pkm-inbox .pkm-inbox-note {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 16px;
+  color: var(--_soft);
+}
+
+.pkm-inbox-do {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+.pkm-inbox-do > .pkm-pill:last-child:not(.pkm-receipt) {
+  margin-inline-start: auto;
+}
+.pkm-inbox-do > :dir(rtl) > .pkm-ink {
+  scale: -1 1;
+}
+
+.pkm-inbox-rules > ul > li {
+  padding: 12px 0;
+}
+.pkm-inbox-rules > ul > li + li {
+  border-top: 1px solid var(--_hair);
+}
+.pkm-inbox-rules dl {
+  display: flex;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 16px;
+}
+.pkm-inbox-rules dl > div {
+  flex: 1;
+}
+.pkm-inbox-rules dt {
+  font-size: 14px;
+  color: var(--_soft);
+}
+.pkm-inbox-rules dd {
+  margin-top: 6px;
+  height: 28px;
+}
+
+/* No room for three: the rules go under the rest. */
+@container (max-width: 960px) {
+  .pkm-inbox-grid {
+    grid-template-columns: 252px minmax(0, 1fr);
+    grid-template-rows: 486px auto;
+    height: auto;
+  }
+  .pkm-inbox-rules {
+    grid-column: 1 / -1;
+    padding: 0 28px 20px;
+    border-block-start: 1px solid var(--_hair);
+    border-inline: 0;
+  }
+  .pkm-inbox-rules > ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 40px;
+  }
+  .pkm-inbox-rules > ul > li {
+    padding: 4px 0 12px;
+  }
+  .pkm-inbox-rules > ul > li + li {
+    border: 0;
+  }
+}
+/* A phone: the people are in one row, and what they wrote has the whole width. */
+@container (max-width: 640px) {
+  .pkm-inbox-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+  .pkm-inbox-side {
+    padding: 0 0 10px;
+    border-inline: 0;
+    border-block-end: 1px solid var(--_hair);
+  }
+  .pkm-inbox-side > .pkm-inbox-head {
+    padding: 0 18px;
+  }
+  .pkm-inbox-side > ul {
+    display: flex;
+    gap: 4px;
+    padding: 2px 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .pkm-inbox-side li {
+    flex: none;
+  }
+  .pkm-inbox-side button {
+    gap: 8px;
+    height: 46px;
+    padding: 0 10px 0 7px;
+  }
+  .pkm-inbox-who > span + span {
+    display: none;
+  }
+  .pkm-inbox-main {
+    min-height: 500px;
+  }
+  .pkm-inbox-main > div {
+    padding: 0 18px 20px;
+  }
+  .pkm-inbox-top .pkm-inbox-face {
+    display: none;
+  }
+  .pkm-inbox-rules {
+    padding: 0 18px 18px;
+  }
+  .pkm-inbox-rules > ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pkm-inbox-rules > ul > li + li {
+    padding-top: 14px;
+    border-top: 1px solid var(--_hair);
+  }
+  .pkm-base .pkm-inbox-do .pkm-pill {
+    padding: 0 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-inbox-head > span,
+  .pkm-inbox-mark {
+    transition: none;
+  }
+}

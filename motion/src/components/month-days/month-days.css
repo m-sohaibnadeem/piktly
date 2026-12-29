@@ -1,0 +1,137 @@
+/* Free days are paper: --pk-day. */
+.pkm-month {
+  --_day: var(--pk-day, #ffc83a);
+  min-width: 0;
+}
+.pkm-month-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+}
+.pkm-month-bar > p {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  margin: 0;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.pkm-month-bar .pkm-written {
+  height: 100%;
+}
+.pkm-base .pkm-month-bar .pkm-tap {
+  width: 40px;
+  height: 40px;
+  border-radius: calc(var(--pk-round, 1) * 20px);
+  color: var(--_ink);
+}
+.pkm-month-wait {
+  margin-inline-end: 6px;
+  color: var(--_pen);
+}
+.pkm-month-names {
+  display: flex;
+  margin-top: 10px;
+}
+.pkm-month-names span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 20px;
+  text-align: center;
+  color: var(--_soft);
+}
+.pkm-month-view {
+  position: relative;
+  margin-top: 4px;
+  overflow: clip;
+  overflow-clip-margin: 2px;
+}
+.pkm-month-view > div {
+  position: absolute;
+  inset: 0;
+}
+.pkm-month-week {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  height: 46px;
+}
+.pkm-month-week > * {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  height: 46px;
+  font-size: 16px;
+  line-height: 24px;
+  font-variant-numeric: tabular-nums;
+}
+.pkm-month-week > span {
+  color: color-mix(in srgb, var(--_soft) 70%, transparent);
+}
+.pkm-month-week button {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--_ink);
+  font: inherit;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  isolation: isolate;
+}
+.pkm-month-week button::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 3px 4px;
+  border-radius: calc(var(--pk-round, 1) * 14px);
+  background: color-mix(in srgb, var(--_day) 30%, var(--_surface));
+  transition: background-color 0.15s;
+}
+.pkm-month-week button:hover::before {
+  background: light-dark(
+    color-mix(in srgb, var(--_day) 62%, var(--_surface)),
+    color-mix(in srgb, var(--_day) 42%, var(--_surface))
+  );
+}
+.pkm-month-week button[aria-pressed='true'] {
+  color: #1d1604;
+}
+.pkm-month-week button[aria-pressed='true']::before {
+  background: none;
+}
+.pkm-month-week button:focus-visible::before {
+  box-shadow:
+    0 0 0 2px var(--_surface),
+    0 0 0 4px var(--_pen);
+}
+.pkm-month-here {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  width: calc(100% / 7);
+  height: 46px;
+}
+.pkm-month-here::before {
+  content: '';
+  position: absolute;
+  inset: 3px 4px;
+  border-radius: calc(var(--pk-round, 1) * 14px);
+  background: var(--_day);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-month-week button::before {
+    transition: none;
+  }
+}

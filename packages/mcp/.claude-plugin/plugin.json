@@ -1,0 +1,22 @@
+{
+  "name": "piktly",
+  "displayName": "Piktly",
+  "version": "1.0.0",
+  "description": "Icons for coding agents: search 2601 free icons in ten styles, keep one style per project, start from ready-made icon lists, check finished screens, and move from other icon libraries. No sign-in.",
+  "author": {
+    "name": "Piktly",
+    "url": "https://github.com/m-sohaibnadeem/piktly"
+  },
+  "homepage": "https://piktly.site",
+  "repository": "https://github.com/m-sohaibnadeem/piktly",
+  "license": "MIT",
+  "keywords": [
+    "icons",
+    "svg",
+    "react",
+    "vue",
+    "svelte",
+    "design",
+    "mcp"
+  ]
+}

@@ -1,0 +1,68 @@
+---
+title: "Story steps"
+description: "A text in steps, and one picture that stays beside it while you read. The picture changes with what you read, and never jumps ahead."
+---
+
+[See it move](https://piktly.site/sections/story-steps)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/story-steps.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/story-steps.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/story-steps.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/story-steps.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { StorySteps } from '@/components/piktly/story-steps';
+
+export function Example() {
+  return (
+    <StorySteps
+      label="Halfmoon Bikes, from January to June"
+      items={[
+        { id: 'january', when: 'January', title: 'Sixty questions a day', text: <p>One person answered them.</p> },
+        { id: 'june', when: 'June', title: 'Home at five', text: <p>Two in three are solved already.</p> },
+      ]}
+      picture={(now) => <img src={`/story-${now + 1}.webp`} alt="" />}
+    />
+  );
+}
+```
+
+## StorySteps
+
+A text in steps, and one picture that stays beside it while you read. The picture changes with what you read, and never jumps ahead.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `items` (needed) | `StoryStep[]` |  | What is in it, in order. |
+| `picture` (needed) | `(now: number) => ReactNode` |  | One picture for all of them. It gets the step that is being read, and goes there. |
+| `label` (needed) | `string` |  | What this is, for people who can’t see it. |
+| `heading` | `2 \| 3` | `2` | Which heading the title is, so that the outline of your page is right. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type StoryStep = {
+  id: string;
+  /** A few small words above the title: when it was. */
+  when?: string;
+  title: string;
+  text: ReactNode;
+};
+```

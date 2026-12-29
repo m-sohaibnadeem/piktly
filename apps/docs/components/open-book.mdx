@@ -1,0 +1,64 @@
+---
+title: "Open book"
+description: "Two pages, and a pen that marks the line that is meant. On a phone there is one page at a time, and the other is turned to."
+---
+
+[See it move](https://piktly.site/components/open-book)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/open-book.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/open-book.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/open-book.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/open-book.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { OpenBook } from '@/components/piktly/open-book';
+
+export function Example({ page, line }: { page: number; line: number }) {
+  return (
+    <OpenBook
+      pages={[
+        {
+          title: 'Refund policy',
+          lines: ['We refund every payment within 30 days.', 'It goes back to your card in three to five days.'],
+        },
+        { title: 'Closing your account', lines: ['You can cancel at any time.', 'We keep your files for 90 days.'] },
+      ]}
+      page={page}
+      line={line}
+    />
+  );
+}
+```
+
+## OpenBook
+
+An open book, with one line marked. On a phone there is one page at a time: the one that is meant.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `pages` (needed) | `[BookPage, BookPage]` |  | The left one and the right one. |
+| `page` | `number` | `0` | The line that is meant: on which page, and which one. Without it, none is marked. |
+| `line` | `number` |  | The line that is marked, counted from 0. |
+| `reader` | `ReactNode` |  | Somebody who reads along, over the edge of the book. A picture, so nothing is read out. |
+| `first` | `number` | `14` | The number of the left page. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type BookPage = { title: string; lines: string[] };
+```

@@ -1,0 +1,112 @@
+---
+title: "Settings"
+description: "Settings that you read like a letter. The words you can change are underlined: press one, the line opens under it, and what you choose goes up into the sentence. Type in the middle of a sentence, pull a number, or press a word that has two sides. One press puts the same words into a list."
+---
+
+[See it move](https://piktly.site/sections/settings-page)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/settings-page.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/settings-page.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/settings-page.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/settings-page.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { SettingsPage } from '@/components/piktly/settings-page';
+
+export function Example() {
+  return (
+    <SettingsPage
+      sections={[
+        { id: 'you', label: 'You', says: ['My name is ', { kind: 'text', id: 'name', label: 'Name', value: 'Mara' }, '. Write to me in ', { kind: 'pick', id: 'lang', label: 'Language', value: 'English', options: ['Deutsch', 'English', 'Français'] }, '.'] },
+        { id: 'mail', label: 'Mail', says: [{ kind: 'flip', id: 'week', label: 'Weekly summary', value: true, on: 'Send me', off: 'Don’t send me' }, ' a summary on Mondays, and tell me about ', { kind: 'some', id: 'news', label: 'News', value: ['tips'], options: ['new features', 'tips', 'offers'] }, '. Sign me out after ', { kind: 'amount', id: 'out', label: 'Sign out after', value: 30, min: 1, max: 90, unit: 'days' }, '.'] },
+      ]}
+    />
+  );
+}
+
+// Every setting takes onChange. Return a promise: it waits for it, and if that fails the old words come back and yours say why. { kind: 'open', says, panel } opens anything else.
+```
+
+## Made of
+
+- [Flowing number](/components/flowing-number)
+
+## SettingsPage
+
+Settings that you read like a letter. The words that you can change are underlined: press one, and the line opens. What you choose goes up into the sentence, and what was there comes down.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `title` | `string` | `'Settings'` | The title. |
+| `text` | `string` |  | The words under the title. |
+| `sections` (needed) | `SettingsSection[]` |  | What can be set. Every setting is part of a sentence. |
+| `view` | `'letter' \| 'list'` |  | As a letter or as a list. |
+| `defaultView` | `'letter' \| 'list'` | `'letter'` | What it is at the beginning. |
+| `onView` | `(view: 'letter' \| 'list') => void` |  | Called when somebody changes it. |
+| `heading` | `'h1' \| 'h2' \| 'h3'` | `'h1'` | Which heading the title is, so that the outline of your page is right. |
+| `locale` | `string` | `'en-US'` | Decides between 1,000 and 1.000. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type Setting =
+  | ({
+      kind: 'text';
+      value: string;
+      /** Said while there is nothing. */
+      empty?: string;
+      type?: 'text' | 'email' | 'tel' | 'url';
+      /** Say what is wrong with it, if anything. */
+      check?: (value: string) => string | undefined;
+    } & Of<string>)
+  /** One of some. What you write here is what stands in the sentence. */
+  | ({ kind: 'pick'; value: string; options: string[] } & Of<string>)
+  /** As many as you like: "news, tips and offers". */
+  | ({ kind: 'some'; value: string[]; options: string[]; none?: string } & Of<string[]>)
+  | ({
+      kind: 'amount';
+      value: number;
+      min: number;
+      max: number;
+      step?: number;
+      unit?: string | ((n: number) => string);
+      /** While it is pulled. */
+      onPull?: (value: number) => void;
+      /** From 0 to 1: how lively the string is there. */
+      hum?: (value: number) => number;
+    } & Of<number>)
+  /** Two ways to say it. One press goes from one to the other. */
+  | ({ kind: 'flip'; value: boolean; on: string; off: string } & Of<boolean>)
+  /** Anything else. It opens under the line. */
+  | {
+      kind: 'open';
+      id: string;
+      label: string;
+      says: string;
+      danger?: boolean;
+      panel: ReactNode | ((close: () => void) => ReactNode);
+    };
+
+type SettingsSection = {
+  id: string;
+  label: string;
+  /** The letter: words, with the settings among them. */
+  says: (string | Setting)[];
+};
+```

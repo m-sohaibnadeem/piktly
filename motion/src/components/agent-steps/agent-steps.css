@@ -1,0 +1,525 @@
+/* The same material as the prompt box. Follows the page's color-scheme. */
+.pkm-steps {
+  --_surface: var(--pk-surface, light-dark(#fff, #1b201d));
+  --_ink: var(--pk-ink, light-dark(#141815, #f1f4f1));
+  --_soft: var(--pk-soft, light-dark(#5d655f, #a3aca6));
+  --_tint: var(--pk-tint, light-dark(rgb(20 24 21 / 0.055), rgb(255 255 255 / 0.075)));
+  --_edge: light-dark(rgb(24 34 28 / 0.18), rgb(255 255 255 / 0.14));
+  --_near: light-dark(rgb(24 44 32 / 0.06), rgb(0 0 0 / 0.3));
+  --_far: light-dark(rgb(24 44 32 / 0.1), rgb(0 0 0 / 0.45));
+  --_done: light-dark(#15803d, #4ade80);
+  --_error: light-dark(#c02626, #ff8080);
+  position: relative;
+  width: 100%;
+  border-radius: calc(var(--pk-round, 1) * 30px);
+  overflow: hidden;
+  color: var(--_ink);
+  background: linear-gradient(light-dark(rgb(255 255 255 / 0), rgb(255 255 255 / 0.035)), transparent 90px)
+    var(--_surface);
+  font-size: 15px;
+  line-height: 20px;
+  text-align: start;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow:
+    0 0 0 0.5px var(--_edge),
+    inset 0 1px 0 light-dark(#fff, rgb(255 255 255 / 0.1)),
+    0 1px 1px var(--_near),
+    0 3px 6px -1px var(--_near),
+    0 12px 24px -6px var(--_far),
+    0 32px 56px -16px var(--_far);
+}
+.pkm-steps,
+.pkm-steps *,
+.pkm-steps *::before {
+  box-sizing: border-box;
+  min-width: 0;
+}
+:where(.pkm-steps) :where(button) {
+  appearance: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  outline: none;
+  touch-action: manipulation;
+}
+:where(.pkm-steps) :where(ol, ul, li, p) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pkm-steps svg {
+  flex: none;
+}
+.pkm-steps .pkm-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.pkm-steps-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 60px;
+  padding-inline-end: 10px;
+}
+.pkm-steps-head > button:first-child {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  height: 60px;
+  padding: 0 10px 0 21px;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+}
+.pkm-steps-head > button:first-child > svg:last-child {
+  color: var(--_soft);
+}
+.pkm-steps-head .pkm-ink {
+  transition: color calc(0.3s / var(--pk-pace, 1));
+}
+.pkm-steps[data-state='done'] .pkm-steps-head .pkm-ink {
+  color: var(--_done);
+}
+.pkm-steps[data-state='failed'] .pkm-steps-head {
+  color: var(--_error);
+}
+.pkm-steps-title {
+  flex: 1;
+  height: 24px;
+}
+.pkm-steps-head .pkm-strand {
+  position: absolute;
+  inset: auto 22px -9px;
+  width: calc(100% - 44px);
+  height: 18px;
+  overflow: visible;
+  transition:
+    opacity calc(0.3s / var(--pk-pace, 1)),
+    bottom calc(0.3s / var(--pk-pace, 1));
+}
+.pkm-steps-head:has([aria-expanded='false']) .pkm-strand {
+  bottom: 1px;
+  inset-inline: 30px;
+  width: calc(100% - 60px);
+}
+.pkm-steps:not([data-state='working']) .pkm-steps-head:has([aria-expanded='false']) .pkm-strand {
+  opacity: 0;
+}
+.pkm-steps-stop {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 44px;
+}
+.pkm-steps-stop i {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: calc(var(--pk-round, 1) * 50%);
+  background: var(--_tint);
+  transition: background 0.15s;
+}
+.pkm-steps-stop i::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 2.25px;
+  background: currentColor;
+}
+.pkm-steps-stop:hover i {
+  background: color-mix(in srgb, var(--_ink) 12%, transparent);
+}
+.pkm-clock {
+  flex: none;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--_soft);
+  white-space: nowrap;
+}
+.pkm-clock > span {
+  vertical-align: -1.6px;
+  margin-inline-end: 1px;
+}
+
+.pkm-steps-fold {
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+.pkm-steps ol {
+  position: relative;
+  flex: 1;
+  padding: 12px 8px 14px;
+}
+.pkm-steps ol > li {
+  position: relative;
+  overflow: hidden;
+}
+.pkm-line {
+  position: absolute;
+  left: 12px;
+  width: 20px;
+  color: var(--_ink);
+  overflow: visible;
+  pointer-events: none;
+}
+.pkm-line line {
+  stroke: currentColor;
+  stroke-width: 1.5;
+  opacity: 0.26;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1;
+}
+.pkm-line[data-on] line {
+  stroke-dashoffset: 0;
+}
+.pkm-in {
+  top: 0;
+  height: 8px;
+}
+.pkm-in[data-on] line {
+  transition: stroke-dashoffset 0.07s 0.5s linear;
+}
+.pkm-top {
+  top: 0;
+  left: 20px;
+  height: 12px;
+}
+.pkm-top[data-on] line {
+  transition: stroke-dashoffset 0.12s linear;
+}
+.pkm-first[data-on] line {
+  transition-delay: 0.12s;
+}
+.pkm-out {
+  top: 28px;
+  height: calc(100% - 28px);
+}
+.pkm-out[data-on] line {
+  transition: stroke-dashoffset 0.18s 0.33s linear;
+}
+.pkm-step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: calc(var(--pk-round, 1) * 18px);
+  transition: background 0.15s;
+}
+.pkm-step:disabled {
+  cursor: default;
+}
+.pkm-step:not(:disabled):hover {
+  background: linear-gradient(90deg, transparent 38px, var(--_tint) 38px);
+}
+.pkm-node {
+  position: relative;
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.pkm-node svg {
+  display: block;
+}
+.pkm-node::before {
+  content: '';
+  position: absolute;
+  inset: 7.5px;
+  border-radius: 50%;
+  background: var(--_ink);
+  opacity: 0.22;
+  scale: 1;
+  transition:
+    scale 0.2s 0.45s,
+    opacity 0.2s 0.45s;
+}
+.pkm-steps li:not([data-status='waiting']) .pkm-node::before {
+  scale: 0;
+  opacity: 0;
+}
+.pkm-step-label {
+  flex: 1;
+  height: 20px;
+  transition: color calc(0.3s / var(--pk-pace, 1));
+}
+li:where(.pkm-steps *)[data-status='waiting'] .pkm-step-label,
+li:where(.pkm-steps *)[data-status='skipped'] .pkm-step-label,
+li:where(.pkm-steps *)[data-status='stopped'] .pkm-step-label {
+  color: var(--_soft);
+}
+li:where(.pkm-steps *)[data-status='active'] .pkm-step-label,
+li:where(.pkm-steps *)[data-status='asking'] .pkm-step-label {
+  font-weight: 550;
+}
+li:where(.pkm-steps *)[data-status='failed'] .pkm-step {
+  color: var(--_error);
+}
+li[data-status='failed']:has(.pkm-again) .pkm-clock {
+  visibility: hidden;
+}
+.pkm-again {
+  position: absolute;
+  top: 2px;
+  right: 8px;
+  height: 32px !important;
+  padding: 0 12px !important;
+  border-radius: calc(var(--pk-round, 1) * 16px);
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  background: var(--_tint) !important;
+}
+.pkm-again::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+}
+li:where(.pkm-steps *)[data-note] .pkm-step-label {
+  font-weight: 400;
+}
+.pkm-step-label small {
+  margin-inline-start: 8px;
+  font-weight: 400;
+  font-size: 14px !important;
+}
+li:where(.pkm-steps *)[data-status='failed'] .pkm-step-label small {
+  color: inherit;
+  opacity: 0.75;
+}
+.pkm-spool {
+  flex: 1;
+  color: var(--_soft);
+}
+.pkm-spool > span {
+  vertical-align: -2px;
+  margin-inline-end: 2px;
+}
+.pkm-thought {
+  color: var(--_soft);
+  white-space: pre-wrap;
+  text-wrap: pretty;
+}
+.pkm-more p {
+  overflow-wrap: anywhere;
+}
+.pkm-inner {
+  padding-top: 6px;
+}
+.pkm-more {
+  overflow: hidden;
+}
+.pkm-more > div {
+  padding: 4px 12px 12px 44px;
+  font-size: 14px;
+}
+
+.pkm-finds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pkm-finds li > * {
+  display: flex;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px;
+  align-items: center;
+  border-radius: calc(var(--pk-round, 1) * 16px);
+  background: var(--_tint);
+  color: inherit;
+  text-decoration: none;
+}
+.pkm-steps b {
+  font-weight: 500;
+}
+.pkm-steps small {
+  font-size: 13px;
+  color: var(--_soft);
+}
+.pkm-tasks li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 30px;
+}
+.pkm-finds em {
+  display: flex;
+  height: 32px;
+  align-items: center;
+  padding: 0 8px;
+  font-style: normal;
+  color: var(--_soft);
+}
+.pkm-tasks li > i {
+  width: 16px;
+}
+.pkm-tasks li[data-status='failed'] {
+  color: var(--_error);
+}
+.pkm-tasks li[data-status='skipped'] span,
+.pkm-tasks li[data-status='stopped'] span,
+.pkm-tasks li[data-status='note'] span {
+  color: var(--_soft);
+}
+.pkm-tasks small {
+  max-width: 55%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pkm-tasks span {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color calc(0.3s / var(--pk-pace, 1));
+}
+.pkm-tasks li[data-status='waiting'] span {
+  color: var(--_soft);
+}
+.pkm-tasks li[data-status='done'] .pkm-ink {
+  color: var(--_done);
+}
+.pkm-edit {
+  padding: 10px 14px 12px;
+  border-radius: calc(var(--pk-round, 1) * 16px);
+  background: var(--_tint);
+}
+.pkm-edit p {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 6px;
+  color: var(--_soft);
+}
+.pkm-edit p b {
+  flex: 1;
+  color: var(--_ink);
+}
+.pkm-edit p span > span {
+  vertical-align: -1.6px;
+}
+.pkm-added {
+  color: var(--_done);
+}
+.pkm-edit div {
+  font:
+    13px/22px ui-monospace,
+    'SF Mono',
+    Menlo,
+    monospace;
+  letter-spacing: 0;
+}
+.pkm-edit del,
+.pkm-edit ins {
+  display: block;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pkm-edit del {
+  color: var(--_soft);
+}
+.pkm-edit del span {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: top;
+}
+.pkm-edit del svg {
+  position: absolute;
+  inset: 7px 0 auto;
+  width: 100%;
+  height: 8px;
+}
+.pkm-edit del path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.35;
+  stroke-linecap: round;
+}
+.pkm-edit ins {
+  mask: linear-gradient(90deg, #000 45%, transparent 55%) 0 0 / 220% 100% no-repeat;
+  animation: pkm-in calc(0.6s / var(--pk-pace, 1)) 0.45s cubic-bezier(0.3, 0.1, 0.2, 1) backwards;
+}
+.pkm-count p {
+  margin-top: 4px;
+  color: var(--_soft);
+}
+.pkm-count p span > span {
+  color: var(--_ink);
+  vertical-align: -1.6px;
+  margin-inline-end: 1px;
+}
+.pkm-count[data-tone='done'] .pkm-progress {
+  color: var(--_done);
+}
+.pkm-count[data-tone='failed'] .pkm-progress {
+  color: var(--_error);
+}
+.pkm-ask {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pkm-ask p {
+  flex: 1 0 100%;
+  margin-bottom: 4px;
+  color: var(--_soft);
+  text-wrap: pretty;
+}
+.pkm-ask button {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: calc(var(--pk-round, 1) * 18px);
+  font-weight: 500;
+  background: var(--_tint);
+}
+.pkm-ask .pkm-yes {
+  color: light-dark(#fff, #101411);
+  background: linear-gradient(light-dark(#39413c, #fff), light-dark(#101411, #d9dfda));
+  box-shadow:
+    inset 0 1px 0 light-dark(rgb(255 255 255 / 0.28), #fff),
+    0 1px 2px light-dark(rgb(16 24 19 / 0.3), rgb(0 0 0 / 0.5)),
+    0 6px 12px -4px light-dark(rgb(16 24 19 / 0.4), rgb(0 0 0 / 0.6));
+}
+.pkm-steps button:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: inset 0 0 0 2px var(--pk-pen, light-dark(#2b50c8, #8ca8ff));
+}
+.pkm-steps-head > button:first-child:focus-visible {
+  outline: 2px solid transparent;
+  border-radius: calc(var(--pk-round, 1) * 30px);
+}
+.pkm-ask .pkm-yes:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow:
+    0 0 0 2px var(--_surface),
+    0 0 0 4px var(--pk-pen, light-dark(#2b50c8, #8ca8ff));
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-line line,
+  .pkm-node svg,
+  .pkm-node::before {
+    transition: none !important;
+  }
+  .pkm-edit ins {
+    animation: none;
+  }
+}

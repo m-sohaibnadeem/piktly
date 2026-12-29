@@ -1,0 +1,16 @@
+.pkm-tokens [data-k='note'] {
+  color: light-dark(#5d655f, #a3aca6);
+  font-style: italic;
+}
+.pkm-tokens [data-k='text'] {
+  color: light-dark(#17713a, #7fdc9e);
+}
+.pkm-tokens [data-k='word'] {
+  color: light-dark(#8a3ab0, #d3a2f0);
+}
+.pkm-tokens [data-k='num'] {
+  color: light-dark(#a04a12, #f0b07c);
+}
+.pkm-tokens [data-k='call'] {
+  color: light-dark(#1d5fa8, #8dc0f5);
+}

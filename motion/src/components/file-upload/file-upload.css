@@ -1,0 +1,406 @@
+/* Follows the page's color-scheme. */
+.pkm-up {
+  --_ink: var(--pk-ink, light-dark(#141815, #f1f4f1));
+  --_soft: var(--pk-soft, light-dark(#5d655f, #a3aca6));
+  --_surface: var(--pk-surface, light-dark(#fff, #1b201d));
+  --_pen: var(--pk-pen, light-dark(#2b50c8, #8ca8ff));
+  --_error: light-dark(#c02626, #ff8080);
+  --_tint: color-mix(in srgb, var(--_ink) 7%, transparent);
+  --_paper: light-dark(#fff, #2a312d);
+  position: relative;
+  width: 100%;
+  color: var(--_ink);
+  font-size: 16px;
+  line-height: 24px;
+  text-align: start;
+  -webkit-tap-highlight-color: transparent;
+}
+.pkm-up *,
+.pkm-up *::before {
+  box-sizing: border-box;
+}
+.pkm-up button {
+  appearance: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  outline: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.pkm-up svg {
+  display: block;
+  flex: none;
+}
+.pkm-up-card {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  height: 56px;
+  border-radius: calc(var(--pk-round, 1) * var(--_c, 28) * 1px);
+  overflow: clip;
+  background: linear-gradient(light-dark(rgb(255 255 255 / 0), rgb(255 255 255 / 0.03)), transparent 90px)
+    var(--_surface);
+  box-shadow:
+    0 0 0 0.5px light-dark(rgb(24 34 28 / 0.18), rgb(255 255 255 / 0.14)),
+    inset 0 1px 0 light-dark(#fff, rgb(255 255 255 / 0.08)),
+    0 2px 4px -1px light-dark(rgb(24 34 28 / 0.06), rgb(0 0 0 / 0.3)),
+    0 12px 24px -6px light-dark(rgb(24 44 32 / 0.1), rgb(0 0 0 / 0.45));
+}
+.pkm-up .pkm-written {
+  height: 100%;
+}
+.pkm-up[data-off] {
+  opacity: 0.5;
+}
+
+.pkm-up-head {
+  position: relative;
+  height: 56px;
+}
+.pkm-up .pkm-up-add {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 56px;
+  max-width: 100%;
+  padding: 0 22px 0 18px;
+  white-space: nowrap;
+}
+[dir='rtl'] .pkm-up-add {
+  padding: 0 18px 0 22px;
+}
+.pkm-up-add:disabled {
+  cursor: default !important;
+}
+.pkm-up-add::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: calc(var(--pk-round, 1) * 22px);
+  transition: background-color 0.15s;
+}
+.pkm-up-add:hover:enabled::before {
+  background: var(--_tint);
+}
+.pkm-up-add:focus-visible::before {
+  box-shadow: inset 0 0 0 2px var(--_pen);
+}
+.pkm-up-add > * {
+  position: relative;
+}
+.pkm-up-plus {
+  flex: none;
+  color: var(--_pen);
+}
+.pkm-up-add b {
+  flex: none;
+  font-weight: 550;
+}
+/* What fits is said until there is something in the list. Then it folds back into the button. */
+.pkm-up-hint {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--_soft);
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.22s cubic-bezier(0.3, 0.9, 0.25, 1);
+}
+.pkm-up[data-open] .pkm-up-hint {
+  position: absolute;
+  inset-inline-start: calc(100% - 12px);
+  clip-path: inset(0 100% 0 0);
+}
+[dir='rtl'] .pkm-up[data-open] .pkm-up-hint {
+  clip-path: inset(0 0 0 100%);
+}
+.pkm-up-sum {
+  pointer-events: none;
+  position: absolute;
+  inset-inline-end: 16px;
+  top: 16px;
+  width: 55%;
+  height: 24px;
+  text-align: end;
+  white-space: nowrap;
+  color: var(--_soft);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.pkm-up-sum i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 46px;
+  height: 24px;
+  margin-inline-start: 6px;
+  font-style: normal;
+  vertical-align: top;
+  color: var(--_ink);
+}
+.pkm-up-sum em {
+  font-style: normal;
+  color: var(--_error);
+}
+
+.pkm-up-zone {
+  position: relative;
+  height: 0;
+  overflow: clip;
+}
+.pkm-up-say {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 96px;
+  height: 24px;
+  text-align: center;
+  color: var(--_soft);
+  clip-path: inset(0 50% 0 50%);
+  transition: clip-path calc(0.28s / var(--pk-pace, 1)) cubic-bezier(0.3, 0.9, 0.25, 1);
+}
+.pkm-up-say[data-on] {
+  clip-path: inset(0 0 0 0);
+}
+.pkm-up-say[data-bad] {
+  color: var(--_error);
+}
+.pkm-up-layer {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+}
+.pkm-up-layer > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--_pen);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pkm-up-layer path[data-tight] {
+  stroke: var(--_error);
+}
+.pkm-up-fly {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 36px;
+  height: 44px;
+  opacity: 0;
+  will-change: transform;
+}
+
+.pkm-up-list {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+}
+.pkm-up-list[data-long] {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  mask: linear-gradient(transparent, #000 14px);
+}
+.pkm-up-row {
+  --_out: 0;
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: flex-end;
+  height: 72px;
+  padding: 0 6px 9px 16px;
+}
+[dir='rtl'] .pkm-up-row {
+  padding: 0 16px 9px 6px;
+}
+.pkm-up-list > li {
+  margin: 0;
+}
+.pkm-up-slot {
+  flex: none;
+  width: 36px;
+  height: 44px;
+  margin-bottom: 1px;
+}
+.pkm-up-sheet {
+  position: relative;
+  display: block;
+  width: 36px;
+  height: 44px;
+  color: color-mix(in srgb, var(--_ink) 62%, var(--_surface));
+}
+.pkm-up-sheet svg {
+  stroke: currentColor;
+}
+.pkm-up-sheet [data-paper] {
+  fill: var(--_paper);
+}
+.pkm-up-sheet b {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 9px;
+  text-align: center;
+  font-size: 10.5px;
+  line-height: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--_ink);
+}
+.pkm-up-sheet b[data-long] {
+  font-size: 9px;
+  letter-spacing: 0;
+}
+.pkm-up-sheet[data-pic] {
+  border-radius: calc(var(--pk-round, 1) * 6px);
+  overflow: hidden;
+  background: var(--_tint);
+  box-shadow: 0 0 0 0.5px light-dark(rgb(24 34 28 / 0.25), rgb(255 255 255 / 0.2));
+}
+.pkm-up-sheet img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* The words come out of the sheet, and go back into it. */
+.pkm-up-words {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  margin-inline-start: 14px;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path calc(0.4s / var(--pk-pace, 1)) cubic-bezier(0.3, 0.9, 0.25, 1);
+}
+:where(.pkm-up-row)[data-landed] > .pkm-up-words {
+  clip-path: inset(0 calc(var(--_out) * 100%) 0 0);
+}
+[dir='rtl'] .pkm-up-words {
+  clip-path: inset(0 0 0 100%);
+}
+[dir='rtl'] [data-landed] > .pkm-up-words {
+  clip-path: inset(0 0 0 calc(var(--_out) * 100%));
+}
+.pkm-up-name {
+  display: flex;
+  font-weight: 550;
+  line-height: 22px;
+  white-space: nowrap;
+}
+.pkm-up-name > :first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: pre;
+}
+.pkm-up-name > :nth-child(2) {
+  flex: none;
+}
+.pkm-up-note {
+  display: block;
+  height: 20px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--_soft);
+  white-space: nowrap;
+}
+.pkm-up-note[data-bad] {
+  color: var(--_error);
+}
+.pkm-up-part {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  color: var(--_ink);
+  font-variant-numeric: tabular-nums;
+}
+.pkm-up-part > :last-child {
+  margin-inline-start: 8px;
+  color: var(--_soft);
+}
+.pkm-up-tools {
+  position: relative;
+  flex: none;
+  display: flex;
+  height: 44px;
+}
+.pkm-up-tools button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: calc(var(--pk-round, 1) * 22px);
+  color: var(--_soft);
+}
+.pkm-up-tools button:hover {
+  background: var(--_tint);
+  color: var(--_ink);
+}
+.pkm-up-tools button:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: inset 0 0 0 2px var(--_pen);
+}
+.pkm-up-tick {
+  position: absolute;
+  inset-inline-start: 12px;
+  top: 12px;
+  color: var(--_pen);
+}
+.pkm-up-row .pkm-up-again {
+  color: var(--_error);
+}
+.pkm-up-tools,
+.pkm-up-line {
+  opacity: calc(1 - var(--_out));
+}
+.pkm-up-line {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 0;
+  width: calc(100% - 32px);
+  height: 18px;
+  overflow: visible;
+  pointer-events: none;
+}
+[dir='rtl'] .pkm-up-line {
+  scale: -1 1;
+}
+.pkm-up-line path {
+  stroke: color-mix(in srgb, var(--_ink) 15%, transparent);
+}
+.pkm-up-line path + path {
+  stroke: var(--_pen);
+}
+.pkm-up-line[data-bad] path + path {
+  stroke: var(--_error);
+}
+.pkm-up .pkm-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-up-words,
+  .pkm-up-hint,
+  .pkm-up-say {
+    transition: none;
+  }
+}

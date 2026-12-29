@@ -1,0 +1,54 @@
+---
+title: "Action button"
+description: "One button that tells the whole story: what it does, that it is working, and how it went."
+---
+
+[See it move](https://piktly.site/components/action-button)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/action-button.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/action-button.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/action-button.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/action-button.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { ActionButton } from '@/components/piktly/action-button';
+
+export function Example({ save }: { save: () => Promise<void> }) {
+  return <ActionButton onPress={save} busy="Saving" done="Saved">Save</ActionButton>;
+}
+```
+
+## ActionButton
+
+One button that tells the whole story: what it does, that it is working, and how it went.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `children` (needed) | `string` |  | What it does, in a word or two. |
+| `onPress` | `(e: MouseEvent<HTMLButtonElement>) => unknown` |  | Return a promise. The tick only comes when it has resolved. Throw an Error to say what went wrong: its message is shown as it is. |
+| `busy` | `string` |  | While it works. Without words the button draws itself together into a small loop. |
+| `done` | `string` | `'Done'` | What it says when it has worked. |
+| `failed` | `string` | `'Didn’t work. Try again'` | Said when it failed without a message of its own. |
+| `icon` | `InkShape` |  | The icon before the words. Its line is redrawn when it changes. |
+| `tone` | `'ink' \| 'soft' \| 'danger'` | `'ink'` | How much it stands out. |
+| `size` | `'small' \| 'medium' \| 'large'` | `'medium'` | How large it is. |
+| `full` | `boolean` |  | As wide as the space it is in. |
+| `rest` | `number` | `2400` | Milliseconds until it can be used again. 0 keeps it done. |
+| `state` | `State` |  | Steer it yourself, for example from a form library. |
+| `disabled` | `boolean` |  | Can be seen, but not used. |
+| `type` | `'button' \| 'submit'` | `'button'` | What the button does in a form. |
+| `className` | `string` |  | A class of your own on the outermost element. |

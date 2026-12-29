@@ -1,0 +1,38 @@
+/* Your own colour for good news: --pk-good. */
+.pkm-base .pkm-receipt {
+  gap: 0;
+  text-align: start;
+  transition:
+    background-color 0.3s,
+    color 0.3s,
+    scale 0.15s;
+}
+.pkm-receipt > span {
+  display: block;
+}
+.pkm-receipt > span:last-child {
+  overflow: clip;
+}
+.pkm-receipt > span:last-child > span {
+  display: inline-block;
+}
+.pkm-receipt-tick {
+  overflow: clip;
+}
+.pkm-base .pkm-receipt[aria-disabled] {
+  cursor: default;
+  scale: 1;
+}
+.pkm-base .pkm-receipt[data-over],
+.pkm-base .pkm-receipt[data-over]:hover {
+  background: color-mix(in srgb, var(--_ink) 0%, transparent);
+  font-weight: 600;
+}
+.pkm-base .pkm-receipt[data-over='good'] {
+  color: color-mix(in srgb, var(--pk-good, light-dark(#1c8a45, #6fd592)) 80%, var(--_ink));
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-base .pkm-receipt {
+    transition: none;
+  }
+}

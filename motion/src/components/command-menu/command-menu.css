@@ -1,0 +1,424 @@
+/* A small button that is also the whole menu: it moves to the middle and grows. Follows the page's color-scheme. */
+.pkm-cmd {
+  --_surface: var(--pk-surface, light-dark(#fff, #1b201d));
+  --_ink: var(--pk-ink, light-dark(#141815, #f1f4f1));
+  --_soft: var(--pk-soft, light-dark(#5d655f, #a3aca6));
+  --_pen: var(--pk-pen, light-dark(#2b50c8, #8ca8ff));
+  --_error: light-dark(#c02626, #ff8080);
+  --_edge:
+    0 0 0 0.5px light-dark(rgb(24 34 28 / 0.2), rgb(255 255 255 / 0.18)),
+    inset 0 1px 0 light-dark(#fff, rgb(255 255 255 / 0.08)),
+    0 1px 2px light-dark(rgb(24 44 32 / 0.08), rgb(0 0 0 / 0.3));
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: middle;
+  color: var(--_ink);
+  font-size: 16px;
+  line-height: 24px;
+  text-align: start;
+  -webkit-tap-highlight-color: transparent;
+}
+.pkm-cmd,
+.pkm-cmd *,
+.pkm-cmd *::before {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.pkm-cmd .pkm-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:where(.pkm-cmd) :where(button, input) {
+  appearance: none;
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  outline: none;
+  touch-action: manipulation;
+}
+:where(.pkm-cmd) :where(button) {
+  cursor: pointer;
+}
+.pkm-cmd .pkm-cmd-button {
+  position: relative;
+  display: block;
+  text-align: start;
+  width: 232px;
+  max-width: 100%;
+  height: 44px;
+  border-radius: calc(var(--pk-round, 1) * 22px);
+  background: var(--_surface);
+  box-shadow: var(--_edge);
+  transition: background 0.2s;
+}
+.pkm-cmd .pkm-cmd-button[data-compact] {
+  width: 44px;
+}
+.pkm-cmd-button:hover {
+  background: color-mix(in srgb, var(--_ink) 4%, var(--_surface)) !important;
+}
+.pkm-cmd-button:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: 0 0 0 2px var(--_pen) !important;
+}
+/* The place it left. */
+.pkm-cmd .pkm-cmd-button[data-away] {
+  background: none !important;
+  box-shadow: none !important;
+}
+.pkm-cmd-button[data-away] > * {
+  visibility: hidden;
+}
+.pkm-cmd .pkm-cmd-mark {
+  position: absolute;
+  inset-inline-start: 14px;
+  top: calc(50% - 9px);
+  width: 18px;
+  height: 18px;
+  display: block;
+  color: var(--_ink);
+  cursor: inherit;
+}
+button.pkm-cmd-mark:enabled {
+  cursor: pointer !important;
+}
+.pkm-cmd-mark svg {
+  display: block;
+}
+[dir='rtl'] button.pkm-cmd-mark:enabled svg {
+  scale: -1 1;
+}
+button.pkm-cmd-mark::before {
+  content: '';
+  position: absolute;
+  inset: -13px;
+  border-radius: calc(var(--pk-round, 1) * 22px);
+}
+.pkm-cmd-mark:focus-visible::before {
+  box-shadow: inset 0 0 0 2px var(--_pen);
+}
+.pkm-cmd-button[data-compact] .pkm-cmd-mark {
+  inset-inline-start: 13px;
+}
+.pkm-cmd-label,
+.pkm-cmd-hint {
+  position: absolute;
+  inset-inline: 42px 62px;
+  top: calc(50% - 12px);
+  height: 24px;
+  color: var(--_soft);
+  pointer-events: none;
+}
+:is(.pkm-cmd-label, .pkm-cmd-hint) .pkm-written {
+  height: 24px;
+}
+.pkm-cmd-button[data-face] .pkm-cmd-label {
+  color: var(--_ink);
+  inset-inline-end: 14px;
+}
+.pkm-cmd-button[data-face='cross'] {
+  color: var(--_error);
+}
+.pkm-cmd-hint[data-off] {
+  visibility: hidden;
+}
+.pkm-cmd kbd {
+  font: inherit;
+  font-size: 14px;
+  letter-spacing: 0.03em;
+  color: var(--_soft);
+  white-space: nowrap;
+}
+:is(.pkm-cmd-button, .pkm-cmd-field) > kbd {
+  position: absolute;
+  inset-inline-end: 15px;
+  top: calc(50% - 12px);
+  transition: opacity 0.15s;
+}
+.pkm-cmd kbd[data-off] {
+  opacity: 0;
+}
+@media (hover: none) {
+  .pkm-cmd kbd {
+    display: none;
+  }
+}
+
+/* The surface. It lies on top of the page, in the browser's own top layer. */
+.pkm-cmd .pkm-cmd-layer {
+  position: fixed;
+  z-index: 2147483000;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: none;
+  color: inherit;
+}
+.pkm-cmd-layer:not([data-open]) {
+  pointer-events: none;
+}
+.pkm-cmd-layer::backdrop {
+  display: none;
+}
+.pkm-cmd-dim {
+  position: absolute;
+  inset: 0;
+  background: light-dark(rgb(24 34 28 / 0.16), rgb(0 0 0 / 0.5));
+}
+.pkm-cmd-box {
+  position: absolute;
+  overflow: clip;
+  background: linear-gradient(light-dark(rgb(255 255 255 / 0), rgb(255 255 255 / 0.03)), transparent 90px)
+    var(--_surface);
+  box-shadow: var(--_edge);
+  transition: box-shadow calc(0.3s / var(--pk-pace, 1));
+}
+.pkm-cmd-box[data-open] {
+  box-shadow:
+    0 0 0 0.5px light-dark(rgb(24 34 28 / 0.22), rgb(255 255 255 / 0.2)),
+    inset 0 1px 0 light-dark(#fff, rgb(255 255 255 / 0.1)),
+    0 4px 8px -2px light-dark(rgb(24 34 28 / 0.1), rgb(0 0 0 / 0.4)),
+    0 28px 60px -12px light-dark(rgb(24 34 28 / 0.3), rgb(0 0 0 / 0.7));
+}
+.pkm-cmd-field {
+  position: relative;
+  z-index: 2;
+}
+.pkm-cmd .pkm-cmd-field input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding-inline-end: 60px;
+  caret-color: var(--_pen);
+  transition: padding calc(0.28s / var(--pk-pace, 1)) cubic-bezier(0.3, 0.85, 0.25, 1);
+}
+.pkm-cmd-box:not([data-open]) input {
+  opacity: 0;
+}
+.pkm-cmd-field .pkm-cmd-mark {
+  z-index: 1;
+}
+.pkm-cmd .pkm-cmd-end {
+  position: absolute;
+  inset-inline-end: 12px;
+  top: calc(50% - 22px);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: calc(var(--pk-round, 1) * 22px);
+  color: var(--_soft);
+  transition: color 0.15s;
+}
+.pkm-cmd-end:hover {
+  color: var(--_ink) !important;
+}
+.pkm-cmd-end:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: inset 0 0 0 2px var(--_pen);
+}
+.pkm-cmd-crumb {
+  position: absolute;
+  z-index: 1;
+  inset-inline-start: 56px;
+  top: calc(50% - 12px);
+  max-width: 45%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+  font-weight: 500;
+}
+.pkm-cmd-crumb i {
+  position: absolute;
+}
+
+.pkm-cmd-list {
+  position: relative;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.pkm-cmd-list::-webkit-scrollbar {
+  display: none;
+}
+.pkm-cmd-list[data-more] {
+  mask: linear-gradient(#000 calc(100% - 28px), transparent);
+}
+.pkm-cmd-row,
+.pkm-cmd-title,
+.pkm-cmd-say,
+.pkm-cmd-here {
+  position: absolute;
+  top: 0;
+  inset-inline: 8px;
+}
+.pkm-cmd-row,
+.pkm-cmd-title,
+.pkm-cmd-say {
+  transform-origin: 26px 50%;
+}
+[dir='rtl'] :is(.pkm-cmd-row, .pkm-cmd-title, .pkm-cmd-say) {
+  transform-origin: calc(100% - 26px) 50%;
+}
+.pkm-cmd-row {
+  display: flex;
+  align-items: center;
+  padding-inline: 16px 14px;
+  border-radius: calc(var(--pk-round, 1) * 18px);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+.pkm-cmd-row > :nth-child(2) {
+  flex: 0 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pkm-cmd-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-inline-end: 12px;
+  color: var(--_soft);
+  transition: color 0.15s;
+}
+.pkm-cmd-row[data-here] .pkm-cmd-icon {
+  color: inherit;
+}
+.pkm-cmd-icon > svg {
+  max-width: 20px;
+  max-height: 20px;
+}
+.pkm-cmd-row > small {
+  flex: 0 10 auto;
+  margin-inline-start: 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pkm-cmd small {
+  font-size: 14px;
+  color: var(--_soft);
+}
+.pkm-cmd-tail {
+  flex: 0 0 auto;
+  max-width: 45%;
+  margin-inline-start: auto;
+  padding-inline-start: 16px;
+  display: flex;
+  align-items: center;
+  color: var(--_soft);
+}
+.pkm-cmd-tail small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+[dir='rtl'] .pkm-cmd-tail .pkm-ink[data-act='right'] {
+  scale: -1 1;
+}
+.pkm-cmd-words {
+  color: var(--_soft);
+}
+.pkm-cmd-words mark {
+  background: none;
+  color: var(--_ink);
+}
+.pkm-cmd-row[aria-disabled] {
+  opacity: 0.45 !important;
+  cursor: default;
+}
+.pkm-cmd-row[data-danger] {
+  color: var(--_error);
+}
+.pkm-cmd-row[data-danger] :is(mark, .pkm-cmd-icon) {
+  color: inherit;
+}
+.pkm-cmd-row[data-look='ask'],
+.pkm-cmd-row[data-look='ask'] .pkm-cmd-icon {
+  color: var(--_pen);
+}
+.pkm-cmd-here {
+  height: 46px;
+  border-radius: calc(var(--pk-round, 1) * 18px);
+  background: color-mix(in srgb, var(--_ink) 6%, transparent);
+  transition: background 0.2s;
+}
+.pkm-cmd-here[data-ask] {
+  background: color-mix(in srgb, var(--_pen) 11%, transparent);
+}
+.pkm-cmd-here[data-danger] {
+  background: color-mix(in srgb, var(--_error) 14%, transparent);
+}
+.pkm-cmd-title {
+  padding: 10px 16px 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--_soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pkm-cmd-say {
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  color: var(--_soft);
+}
+.pkm-cmd-reply {
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  padding: 2px 24px 18px;
+  font-size: 16px;
+  line-height: 26px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.pkm-cmd-reply > i {
+  display: inline-block;
+  width: 0;
+}
+.pkm-cmd-reply > span {
+  animation: pkm-cmd-word calc(0.3s / var(--pk-pace, 1)) cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+@keyframes pkm-cmd-word {
+  from {
+    opacity: 0;
+  }
+}
+.pkm-cmd-reply .pkm-nib {
+  color: var(--_pen);
+}
+.pkm-cmd-reply[data-bad] {
+  color: var(--_error);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-cmd *,
+  .pkm-cmd *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* The line it draws itself is its ring: a page with a ring of its own must not put a second one around it. */
+.pkm-cmd .pkm-cmd-field input:focus-visible {
+  outline: 2px solid transparent;
+}

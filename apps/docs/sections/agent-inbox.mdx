@@ -1,0 +1,144 @@
+---
+title: "Agent inbox"
+description: "An inbox in which an agent does the work and asks before it does what counts. The button you press becomes the receipt, the one beside it takes it back, and the draft is the letter that was sent. At the side you decide what it may do alone."
+---
+
+[See it move](https://piktly.site/sections/agent-inbox)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/agent-inbox.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/agent-inbox.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/agent-inbox.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/agent-inbox.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { AgentInbox, type Talk } from '@/components/piktly/agent-inbox';
+
+const talks: Talk[] = [
+  {
+    id: 'maya',
+    name: 'Maya Chen',
+    topic: 'Charged twice',
+    at: '9:41',
+    text: 'My card was charged $48 twice. Can you send one of them back?',
+    found: [{ text: 'Two payments of $48.00, four minutes apart', from: 'Stripe' }],
+    draft: 'Hi Maya, you’re right, and I’m sorry. I’ve sent $48.00 back to your card.',
+    ask: {
+      rule: 'refund',
+      amount: 48,
+      answers: [
+        { label: 'Refund $48 and reply', doing: 'Refunding $48', done: 'Refunded $48', to: 'solved' },
+        { label: 'I’ll answer', doing: '', done: 'This one is yours', reply: false, to: 'yours' },
+      ],
+    },
+  },
+];
+
+export function Example({ answer }: { answer: (id: string, yes: boolean, reply?: string) => Promise<void> }) {
+  return (
+    <AgentInbox
+      agent="Askerby"
+      talks={talks}
+      rules={[
+        {
+          id: 'refund',
+          label: 'Refunds',
+          on: 'Pays back without asking',
+          off: 'Always asks you',
+          limit: { start: 20, step: 10, min: 10, max: 200 },
+        },
+      ]}
+      onAnswer={(talk, which, reply) => answer(talk.id, which === 0, reply)}
+    />
+  );
+}
+```
+
+## Made of
+
+- [Agent rule](/components/agent-rule)
+- [Draft letter](/components/draft-letter)
+- [Found list](/components/found-list)
+- [Receipt button](/components/receipt-button)
+
+## AgentInbox
+
+An inbox in which an agent does the work and asks before it does what counts.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `agent` (needed) | `string` |  | What the agent is called. |
+| `talks` (needed) | `Talk[]` |  | What people wrote, with what the agent found, its draft and what it asks you. |
+| `rules` (needed) | `Rule[]` |  | What it may do alone. The first answer to a question follows from these. |
+| `today` | `{ solved: number; alone: number }` |  | How many were solved before what is shown here, and how many of them by the agent alone. |
+| `sign` | `'$' \| '€' \| '£'` | `'$'` | Your currency sign for the limits. |
+| `onAnswer` | `( talk: Talk, answer: 0 \| 1, reply: string \| undefined, who: 'you' \| 'rule', ) => Promise<unknown> \| void` |  | Do it for real. While the promise is open, the button says that it is happening. |
+| `onUndo` | `(talk: Talk) => void` |  | Called with the talk when an answer is taken back. |
+| `open` | `string` |  | Which talk is open. Without it, the inbox keeps that by itself. |
+| `onOpen` | `(id: string) => void` |  | Called when something is opened. |
+| `onStates` | `(states: Record<string, State>) => void` |  | Tells you how each talk stands, whenever that changes. |
+| `face` | `(talk: Talk) => ReactNode` |  | A picture of somebody. Without it, there are the letters of the name. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type Answer = {
+  /** On the button: "Refund $48.00". */
+  label: string;
+  /** While it happens: "Refunding $48.00". */
+  doing: string;
+  /** Afterwards: "Refunded $48.00". */
+  done: string;
+  /** What is written to the customer. Without it, the draft is sent. `false` sends nothing. */
+  reply?: string | false;
+  /** Solved, or yours to answer. */
+  to: 'solved' | 'yours';
+};
+
+type Found = FoundItem;
+
+type Rule = AgentRuleShape;
+
+type State = 'asks' | 'busy' | 'solved' | 'yours';
+
+type Talk = {
+  id: string;
+  name: string;
+  topic: string;
+  /** When they wrote: "9:41". */
+  at: string;
+  text: string;
+  found?: Found[];
+  /** What the agent would write. It can be changed before it is sent. */
+  draft?: string;
+  /** It asks before it goes on. The first answer is the one it suggests. */
+  ask?: {
+    /** One line above the buttons, when the draft does not say it all. */
+    text?: string;
+    answers: [Answer, Answer];
+    /** The rule that would allow it. */
+    rule?: string;
+    /** How much it is, for rules with a limit. */
+    amount?: number;
+  };
+  /** Already over: what it wrote, and how it ended. */
+  over?: { reply?: string; to: 'solved' | 'yours'; note: string };
+};
+```

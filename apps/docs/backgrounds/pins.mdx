@@ -1,0 +1,65 @@
+---
+title: "Pins"
+description: "A background: thousands of steel pins that show the shape of the hand under them. Press, and a ring runs outwards. Give them a word, and they come up to say it. A ball rolls off whatever rises."
+---
+
+[See it move](https://piktly.site/backgrounds/pins)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/pins.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/pins.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/pins.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/pins.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { Pins } from '@/components/piktly/pins';
+
+export function Example() {
+  return (
+    <Pins say="Hello">
+      <div style={{ height: '100vh' }} />
+    </Pins>
+  );
+}
+```
+
+## Pins
+
+Thousands of steel pins. Your hand is under them, and they show its shape. A ball rolls off whatever comes up. They stay down where your words are.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` |  | What stands in front of it. |
+| `gap` | `number` | `15` | How far apart they stand, in pixels: 15. |
+| `say` | `string` | `''` | Words that the pins come up for, in lines. Short ones: “Hello”. Change them, and the pins change places. They are read out too. |
+| `at` | `number` | `0.42` | How far down those words stand, from 0 to 1: 0.42. |
+| `quiet` | `boolean` |  | The words are on your page already, so they aren’t read out twice. |
+| `around` | `RefObject<HTMLElement \| null>[]` |  | The pins stay down here, so that words can be read. What is marked with `data-stone` inside it is found by itself. |
+| `from` | `RefObject<HTMLElement \| null>` |  | The ball that rolls over them comes out of this, such as the full stop of a title. It gets `data-gone` then. |
+| `one` | `boolean` | `true` | False: the ball has no colour of its own, because that one is on your page. |
+| `fade` | `number` | `0.12` | How much of it fades at the foot: 0.12. |
+| `part` | `number` | `0.2` | Wait until this much of it is in view. |
+| `ref` | `Ref<PinsHandle>` |  | Lets you tell it to do something from your code. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type PinsHandle = {
+  /** A ring of pins comes up and runs outwards, from a place on the screen. */
+  wave: (at: { x: number; y: number }) => void;
+};
+```

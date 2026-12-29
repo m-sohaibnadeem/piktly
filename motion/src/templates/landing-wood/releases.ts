@@ -1,0 +1,88 @@
+import type { Release } from '../../sections/changelog/changelog';
+
+/** What has changed, newest first. */
+export const releases: Release[] = [
+  {
+    id: 'v3-2',
+    version: '3.2',
+    date: '2026-11-28',
+    title: 'You can hear left from right',
+    new: [
+      'Two microphones, as far apart as ears. An owl is now somewhere.',
+      'Chapters, for people who only want the rain.',
+    ],
+    better: ['The silence at 0:37 is four seconds longer.'],
+    fixed: ['The left boot no longer squeaks.'],
+  },
+  {
+    id: 'v3-1',
+    version: '3.1',
+    date: '2026-09-12',
+    title: 'For small speakers',
+    better: ['Quiet parts are easier to hear on a phone.', 'Episodes end slowly instead of all at once.'],
+    fixed: ['Episode 9 played episode 8.'],
+  },
+  {
+    id: 'v3',
+    version: '3.0',
+    date: '2026-06-21',
+    big: true,
+    title: 'A new wood',
+    text: 'We asked the forester, and she said yes. It is older, and there is no road for eleven kilometres.',
+    new: [
+      'Spruce wood at Lowbridge, all of season three.',
+      'A map of where we sat.',
+      'Every recording can be downloaded, whole.',
+      'Write to us, and we’ll tell you which bird it was.',
+    ],
+    better: ['A new recorder. It hisses less than the old one, and less than Mara.'],
+  },
+  {
+    id: 'v2-3',
+    version: '2.3',
+    date: '2026-02-02',
+    new: ['An episode from under the ice.'],
+    fixed: ['The wolf in episode 6 was Gustav’s dog. We say so now.', 'Dates were wrong in New Zealand.'],
+  },
+  {
+    id: 'v2-2',
+    version: '2.2',
+    date: '2025-11-05',
+    title: 'Slower, if you like',
+    new: ['Listen at four fifths of the speed. Rain gets very large.'],
+    better: ['The line shows how loud it is going to be.', 'It keeps its place when you close the page.'],
+    fixed: ['Headphone buttons work.'],
+  },
+  {
+    id: 'v2-1',
+    version: '2.1',
+    date: '2025-08-19',
+    better: ['Less wind in the microphone. We bought it a coat.'],
+  },
+  {
+    id: 'v2',
+    version: '2.0',
+    date: '2025-05-01',
+    big: true,
+    title: 'Nobody talks any more',
+    text: 'We listened to the first season again. The best parts were those where we forgot to say something.',
+    new: ['Episodes without a single word.', 'Notes to read, if you want to know what you hear.'],
+    better: ['They are half as long.', 'They sound the same loud everywhere.'],
+  },
+  { id: 'v1-3', version: '1.3', date: '2025-01-15', new: ['Snow.'], fixed: ['Cold batteries.'] },
+  {
+    id: 'v1-2',
+    version: '1.2',
+    date: '2024-10-30',
+    better: ['We talk a little less.', 'We walk more slowly.'],
+    fixed: ['A zip.', 'Another zip.'],
+  },
+  {
+    id: 'v1',
+    version: '1.0',
+    date: '2024-08-03',
+    big: true,
+    title: 'One microphone and a flask of tea',
+    new: ['The first episode. We talk through all of it.'],
+  },
+];

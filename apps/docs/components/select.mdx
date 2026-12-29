@@ -1,0 +1,87 @@
+---
+title: "Select"
+description: "The field is a window onto the list, one row high. It opens around the word that is chosen, which stays exactly where it is, and closes in on the next one. Long lists can be typed into. With more than one choice, each word goes from its row up to the line, and back again."
+---
+
+[See it move](https://piktly.site/components/select)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/select.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/select.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/select.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/select.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { Select } from '@/components/piktly/select';
+
+export function Example() {
+  return <Select label="Language" options={['Deutsch', 'English', 'Français']} defaultValue="English" />;
+}
+
+// value="English" and onChange={setLanguage} when you keep the choice yourself
+// options={[{ value: 'pro', label: 'Pro', hint: 'As many as you like', group: 'Plans', disabled: false }]}
+// filter adds a field to type in, for long lists. full, invalid, name="language" and required for forms
+// import { MultiSelect } from the same file: value={['Monday']}, and most={3} to choose no more than three
+```
+
+## Select
+
+The field is a window onto the list, one row high. It opens around the word that is chosen, which stays where it is, and closes in on the next.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `options` (needed) | `(Option \| string)[]` |  | What can be chosen. |
+| `label` (needed) | `string` |  | What is chosen here. Shown until something is. |
+| `filter` | `boolean` |  | A field to type in, for long lists. |
+| `full` | `boolean` |  | As wide as the place it is in. |
+| `disabled` | `boolean` |  | Can be seen, but not used. |
+| `invalid` | `boolean` |  | Shows that something is wrong with it. |
+| `name` | `string` |  | For forms. |
+| `required` | `boolean` |  | Something has to be chosen before the form can be sent. |
+| `words` | `SelectWords` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+| `value` | `string` |  | Keep the value yourself, together with `onChange`. |
+| `defaultValue` | `string` | `''` | The value it begins with, when it keeps its own. |
+| `onChange` | `(value: string) => void` |  | Called with the new value. |
+
+## MultiSelect
+
+The same for more than one. Each word goes from its row up to the line, and back again.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `options` (needed) | `(Option \| string)[]` |  | What can be chosen. |
+| `label` (needed) | `string` |  | What is chosen here. Shown until something is. |
+| `filter` | `boolean` |  | A field to type in, for long lists. |
+| `full` | `boolean` |  | As wide as the place it is in. |
+| `disabled` | `boolean` |  | Can be seen, but not used. |
+| `invalid` | `boolean` |  | Shows that something is wrong with it. |
+| `name` | `string` |  | For forms. |
+| `required` | `boolean` |  | Something has to be chosen before the form can be sent. |
+| `words` | `SelectWords` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+| `value` | `string[]` |  | Keep the value yourself, together with `onChange`. |
+| `defaultValue` | `string[]` | `[]` | The value it begins with, when it keeps its own. |
+| `onChange` | `(value: string[]) => void` |  | Called with the new value. |
+| `most` | `number` |  | How many can be chosen. |
+
+## Types
+
+```ts
+type SelectOption = Option;
+
+type SelectWords = Partial<typeof WORDS>;
+```

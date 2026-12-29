@@ -1,0 +1,32 @@
+.pkm-open-pins {
+  container-type: inline-size;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+.pkm-open-pins-low {
+  position: absolute;
+  inset: 62% 20px auto;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.pkm-open-pins-low p {
+  max-width: 40ch;
+  margin: 0;
+  font-size: 18px;
+  line-height: 28px;
+  text-wrap: balance;
+}
+.pkm-open-pins-low > div > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 24px;
+}
+.pkm-base .pkm-open-pins-low .pkm-pill {
+  height: 48px;
+  padding: 0 24px;
+  border-radius: calc(var(--pk-round, 1) * 24px);
+  font-size: 16px;
+}

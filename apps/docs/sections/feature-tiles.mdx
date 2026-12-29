@@ -1,0 +1,67 @@
+---
+title: "Feature tiles"
+description: "Tiles on twelve columns, each with a name, a sentence, and one picture that may fade out below."
+---
+
+[See it move](https://piktly.site/sections/feature-tiles)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/feature-tiles.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/feature-tiles.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/feature-tiles.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/feature-tiles.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { FeatureTile, FeatureTiles } from '@/components/piktly/feature-tiles';
+import { SpendBar } from '@/components/piktly/spend-bar';
+
+export default function Example() {
+  return (
+    <FeatureTiles>
+      <FeatureTile span={6} title="It stays under your limit" text="You see early where it is going.">
+        <SpendBar title="June" limit={500} used={240} expected={396} />
+      </FeatureTile>
+      <FeatureTile span={6} ground="night" title="You can look into every run" text="What it did, and when.">
+        <p>Your picture</p>
+      </FeatureTile>
+    </FeatureTiles>
+  );
+}
+```
+
+## FeatureTile
+
+What it is called, a sentence about it, and a picture of it.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `id` | `string` |  | An address on the page, for links to it. |
+| `title` (needed) | `string` |  | The title. |
+| `text` (needed) | `ReactNode` |  | The words under the title. |
+| `span` | `4 \| 5 \| 6 \| 7 \| 8 \| 12` | `4` | How many of twelve columns it takes. |
+| `ground` | `'plain' \| 'hatch' \| 'dots' \| 'night'` |  | Behind the picture. Night makes the whole tile dark. |
+| `first` | `boolean` |  | The picture stands above the words. |
+| `action` | `ReactNode` |  | Something to do, under the words. |
+| `children` (needed) | `ReactNode` |  | The picture. |
+
+## FeatureTiles
+
+Tiles on twelve columns, each with one picture.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `children` (needed) | `ReactNode` |  | What is inside it. |
+| `className` | `string` |  | A class of your own on the outermost element. |

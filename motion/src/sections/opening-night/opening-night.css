@@ -1,0 +1,12 @@
+.pkm-open-night .pkm-opening > div {
+  padding-top: clamp(128px, 19svh, 210px);
+}
+.pkm-open-night:not(:has(.pkm-open-night-front)) {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+.pkm-open-night-front {
+  width: min(1080px, 100% - 40px);
+  margin: 72px auto 0;
+  padding-bottom: 24px;
+}

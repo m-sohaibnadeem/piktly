@@ -1,0 +1,64 @@
+---
+title: "Clouds"
+description: "A background: a printed sky. Two inks, a few thousand dots, and nothing else. All of them come out of one point, which goes up and is the sun. Your hand is the wind, and a press blows a hole into the clouds."
+---
+
+[See it move](https://piktly.site/backgrounds/clouds)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/clouds.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/clouds.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/clouds.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/clouds.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { Clouds } from '@/components/piktly/clouds';
+
+export function Example() {
+  return (
+    <Clouds cover={0.5}>
+      <div style={{ height: '100vh' }} />
+    </Clouds>
+  );
+}
+```
+
+## Clouds
+
+Clouds, printed in dots. The point is the sun: they are bright on its side. Your hand is the wind, and blows them away. It is only a picture: readers of the screen are not told of it.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` |  | What stands in front of them. |
+| `cover` | `number` | `0.5` | How much of the sky they cover, from 0 to 1. Change it, and they gather or go. |
+| `wind` | `number` | `1` | How fast they go by. 0 is a picture that stands still. |
+| `gap` | `number` | `8` | From one dot to the next, in pixels: 8. |
+| `around` | `RefObject<HTMLElement \| null>[]` |  | The dots leave room here, so that words can be read. What is marked with `data-stone` inside it is found by itself. |
+| `from` | `RefObject<HTMLElement \| null>` |  | All dots come out of this, such as the full stop of a title, and then it becomes the sun. It gets `data-gone` then. |
+| `one` | `boolean` | `true` | False: the sun is not drawn, because that one point is on your page. |
+| `fade` | `number` | `0.12` | How much of it fades at the foot: 0.12. |
+| `part` | `number` | `0.2` | Wait until this much of it is in view. |
+| `ref` | `Ref<CloudsHandle>` |  | Lets you tell it to do something from your code. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type CloudsHandle = {
+  /** Blows a hole into them, at a place on the screen. */
+  wave: (at: { x: number; y: number }) => void;
+};
+```

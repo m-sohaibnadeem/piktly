@@ -1,0 +1,61 @@
+---
+title: "Words on wool"
+description: "The first screen of a page: a title on a jumper. The full stop falls on the chart, and from there it is knitted. Press it and it gets a hole, and the full stop comes and mends it."
+---
+
+[See it move](https://piktly.site/sections/opening-knit)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/opening-knit.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/opening-knit.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/opening-knit.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/opening-knit.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { OpeningKnit } from '@/components/piktly/opening-knit';
+
+export function Example() {
+  return (
+    <OpeningKnit title="Things that last are mended" text="Send us the jumper with the hole.">
+      <a className="pkm-pill" data-strong href="/start">
+        Send us one
+      </a>
+    </OpeningKnit>
+  );
+}
+```
+
+## Made of
+
+- [Knit](/backgrounds/knit)
+- [Opening words](/components/opening)
+
+## OpeningKnit
+
+Words on a jumper. The full stop of the title falls on the chart, and from there it is knitted. Press it and it has a hole, and the point mends it.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `title` (needed) | `string` |  | One line, or two with a line break. Its full stop is drawn. |
+| `text` | `ReactNode` |  | The words under the title. |
+| `children` | `ReactNode` |  | Buttons. |
+| `size` | `number` |  | How wide a stitch is, in pixels: 21. |
+| `fade` | `number` |  | How much of it fades at the foot: 0.12. |
+| `chart` | `keyof typeof CHARTS \| string[]` |  | One of the patterns, or a chart of your own: rows of signs that are repeated, where every sign that is not a dot is a stitch in the second colour. |
+| `heading` | `1 \| 2` |  | Which heading the title is, so that the outline of your page is right. |
+| `front` | `ReactNode` |  | What comes after the words, on the same wool. It is smoother under what is marked with `data-stone`. |
+| `ref` | `Ref<KnitHandle>` |  | Lets you tell it to do something from your code. |
+| `className` | `string` |  | A class of your own on the outermost element. |

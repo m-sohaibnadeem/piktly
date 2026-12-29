@@ -1,0 +1,62 @@
+---
+title: "Feature grid"
+description: "Every feature is one line. Folded up it is an icon; press it, and the same line runs out into a drawing, while the tile grows and the others make room. One point flies from drawing to drawing, and the line can be plucked. Six drawings come with it, or bring your own."
+---
+
+[See it move](https://piktly.site/sections/feature-grid)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/feature-grid.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/feature-grid.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/feature-grid.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/feature-grid.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { FeatureGrid } from '@/components/piktly/feature-grid';
+
+export function Example() {
+  return <FeatureGrid items={[{ picture: 'calendar', title: 'One calendar', text: 'Every booking on one page.' }, { picture: 'plane', title: 'Kind reminders', text: 'One message the day before.' }, { picture: 'cup', title: 'Home by six', text: 'The day adds itself up.' }, { picture: 'pencil', title: 'Your own', text: 'One of our signs, which grows.' }]} />;
+}
+
+// Drawings: shop, calendar, people, plane, parcel, cup. Your own: picture={{ icon: 'M4 18L10 11…', line: 'M6 178H90…' }}, one stroke each: the icon on a 24 px grid, the line on 320 by 200, from the left edge at 178 to where the point should sit.
+```
+
+## FeatureGrid
+
+Every feature is one line. Folded up it is an icon; press it, and the same line runs out into a drawing, while the tile grows and the others make room.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `items` (needed) | `Feature[]` |  | What is in it, in order. |
+| `open` | `number` |  | Open or close it yourself, together with `onOpenChange`. |
+| `defaultOpen` | `number` | `0` | What is open at the beginning. |
+| `onOpen` | `(index: number) => void` |  | Called when something is opened. |
+| `level` | `2 \| 3 \| 4` | `3` | Where the ground lies, from 0 at the top to 1 at the foot. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type Feature = {
+  title: string;
+  text: ReactNode;
+  /**
+   * One of ours, or your own: `icon` is one stroke on a 24 px grid, `line` one stroke on 320 by 200 that
+   * comes in from the left at 178 and ends where the point should be.
+   */
+  picture: PictureName | keyof typeof SHAPES | { icon: string; line?: string };
+};
+```

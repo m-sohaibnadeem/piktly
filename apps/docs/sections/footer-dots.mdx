@@ -1,0 +1,52 @@
+---
+title: "Footer in dots"
+description: "The end of a page, with your name over the whole width, made of dots in your own font. All of them come out of its full stop. Go through them with your hand, or press, and they find their way back."
+---
+
+[See it move](https://piktly.site/sections/footer-dots)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/footer-dots.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/footer-dots.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/footer-dots.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/footer-dots.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { FooterDots } from '@/components/piktly/footer-dots';
+
+export function Example() {
+  return (
+    <FooterDots
+      name="Pigeon"
+      note="Made by the sea."
+      links={[{ title: 'Help', items: [{ label: 'First steps', href: '/help' }, { label: 'Write to us', href: '/contact' }] }]}
+    />
+  );
+}
+```
+
+## FooterDots
+
+The end of a page, with your name over the whole width, made of dots. All of them come out of its full stop. Go through them with your hand, or press.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `name` (needed) | `string` |  | Set in your own font, as big as there is room. Any language will do. |
+| `gap` | `number` | `9` | From one dot to the next, in pixels. They get closer by themselves when the name is small. |
+| `links` | `FootColumn[]` | `[]` | Columns of links, each with a title. |
+| `note` | `ReactNode` |  | The last small line. |
+| `top` | `string` |  | The words of the link to the top. Empty, and there is none. |
+| `className` | `string` |  | A class of your own on the outermost element. |

@@ -1,0 +1,57 @@
+---
+title: "Full stop to press"
+description: "A call to action with one sentence, and its full stop is all there is to do. It falls out of the sentence and is a button. Press it, and it opens for an email. When that is sent, it goes back up and is a full stop again."
+---
+
+[See it move](https://piktly.site/sections/call-full-stop)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/call-full-stop.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/call-full-stop.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/call-full-stop.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/call-full-stop.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { CallFullStop } from '@/components/piktly/call-full-stop';
+import { subscribe } from '@/lib/letters'; // yours: returns a promise
+
+export function Example() {
+  return (
+    <CallFullStop
+      title="That is all there is to say"
+      text="Leave your email, and we write once a month."
+      label="Write to me"
+      onEmail={subscribe}
+    />
+  );
+}
+```
+
+## CallFullStop
+
+One sentence, and its full stop is all there is to do. It falls out of the sentence and is a button; press it, and it opens for an email.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `title` (needed) | `string` |  | The last sentence. Its full stop is the button. |
+| `text` | `string` |  | The words under the title. |
+| `label` (needed) | `string` |  | What is written on the button. |
+| `onEmail` | `(email: string) => void \| Promise<unknown>` |  | Asks for an email there, and hands it to you. Return a promise, and it waits for it. |
+| `href` | `string` |  | Or it only goes somewhere. |
+| `heading` | `2 \| 3` | `2` | Which heading the title is, so that the outline of your page is right. |
+| `note` | `ReactNode` |  | Something small under it, such as “No card needed.” |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |

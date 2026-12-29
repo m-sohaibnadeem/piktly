@@ -1,0 +1,17 @@
+name: Icon request
+description: Ask for an icon that is missing
+labels: [icon]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: What should the icon show?
+    validations:
+      required: true
+  - type: textarea
+    id: use
+    attributes:
+      label: Where would you use it?
+      description: Please describe it in words. We draw every icon from scratch and cannot use artwork from other sets.
+    validations:
+      required: true

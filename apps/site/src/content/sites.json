@@ -1,0 +1,216 @@
+[
+ {
+  "name": "plainrun",
+  "of": "landing-workflow",
+  "brand": "Plainrun",
+  "line": "Write it down once. It runs from then on.",
+  "says": "Say what should happen. It does the work, and stops where you want to decide.",
+  "title": "Plainrun, the whole website",
+  "about": "A website and an app for software that does the work: landing page, signing in and up, runs, workflows, approvals, settings and the legal texts. With every page at its address in Next.js.",
+  "yours": [
+   [
+    "words.ts",
+    "Every word, name and price on the pages."
+   ],
+   [
+    "legal.ts",
+    "Security, privacy and terms. They are examples: let somebody who knows the law read yours."
+   ],
+   [
+    "places.ts",
+    "Every address. Change one, and all links to it follow."
+   ],
+   [
+    "server.ts",
+    "Signing in, inviting, connecting a tool, and what a step does. Nothing is sent yet: put your own code here."
+   ],
+   [
+    "start.ts",
+    "The made-up runs and workflows that you see at first."
+   ],
+   [
+    "shell.tsx",
+    "The logo, the bar and the frame around the app."
+   ],
+   [
+    "landing-workflow.css",
+    "The colours, in the first lines."
+   ]
+  ],
+  "routes": [
+   {
+    "to": "/",
+    "title": "Landing page",
+    "file": "app/page.tsx"
+   },
+   {
+    "to": "/sign-in",
+    "title": "Sign in",
+    "file": "app/sign-in/page.tsx"
+   },
+   {
+    "to": "/sign-up",
+    "title": "Sign up",
+    "file": "app/sign-up/page.tsx"
+   },
+   {
+    "to": "/new-password",
+    "title": "A new password",
+    "file": "app/new-password/page.tsx"
+   },
+   {
+    "to": "/join/[id]",
+    "title": "An invitation",
+    "file": "app/join/[id]/page.tsx"
+   },
+   {
+    "to": "/app/welcome",
+    "title": "First page after signing up",
+    "file": "app/app/welcome/page.tsx"
+   },
+   {
+    "to": "/app/runs",
+    "title": "Runs",
+    "file": "app/app/runs/page.tsx"
+   },
+   {
+    "to": "/app/runs/[id]",
+    "title": "One run",
+    "file": "app/app/runs/[id]/page.tsx"
+   },
+   {
+    "to": "/app/workflows",
+    "title": "Workflows",
+    "file": "app/app/workflows/page.tsx"
+   },
+   {
+    "to": "/app/workflows/[id]",
+    "title": "One workflow",
+    "file": "app/app/workflows/[id]/page.tsx"
+   },
+   {
+    "to": "/app/approvals",
+    "title": "Approvals",
+    "file": "app/app/approvals/page.tsx"
+   },
+   {
+    "to": "/app/control",
+    "title": "What it may do",
+    "file": "app/app/control/page.tsx"
+   },
+   {
+    "to": "/app/settings/you",
+    "title": "You",
+    "file": "app/app/settings/you/page.tsx"
+   },
+   {
+    "to": "/app/settings/team",
+    "title": "Your team",
+    "file": "app/app/settings/team/page.tsx"
+   },
+   {
+    "to": "/app/settings/tools",
+    "title": "Your tools",
+    "file": "app/app/settings/tools/page.tsx"
+   },
+   {
+    "to": "/app/settings/plan",
+    "title": "Plan and bills",
+    "file": "app/app/settings/plan/page.tsx"
+   },
+   {
+    "to": "/security",
+    "title": "Security",
+    "file": "app/security/page.tsx"
+   },
+   {
+    "to": "/privacy",
+    "title": "Privacy",
+    "file": "app/privacy/page.tsx"
+   },
+   {
+    "to": "/terms",
+    "title": "Terms",
+    "file": "app/terms/page.tsx"
+   },
+   {
+    "to": "",
+    "title": "Not found",
+    "file": "app/not-found.tsx"
+   },
+   {
+    "to": "",
+    "title": "Something broke",
+    "file": "app/error.tsx"
+   }
+  ]
+ },
+ {
+  "name": "askerby",
+  "of": "landing-paper",
+  "brand": "Askerby",
+  "line": "Support that asks before it acts",
+  "says": "Askerby answers your customers from your own help pages, and asks you first when it isn’t sure.",
+  "title": "Askerby, the whole website",
+  "about": "A website for support that answers by itself: landing page, customer story, help centre, signing in and up. With every page at its address in Next.js.",
+  "yours": [
+   [
+    "words.ts",
+    "Every word, name and price on the pages."
+   ],
+   [
+    "addresses.ts",
+    "Every address. Change one, and all links to it follow."
+   ],
+   [
+    "server.ts",
+    "The chat, the demo calendar, the email list and signing in. Nothing is sent yet: put your own code here."
+   ],
+   [
+    "shell.tsx",
+    "The logo, the bar and the end of every page."
+   ],
+   [
+    "landing-paper.css",
+    "The colours, in the first lines."
+   ]
+  ],
+  "routes": [
+   {
+    "to": "/",
+    "title": "Landing page",
+    "file": "app/page.tsx"
+   },
+   {
+    "to": "/customers/halfmoon",
+    "title": "A customer story",
+    "file": "app/customers/halfmoon/page.tsx"
+   },
+   {
+    "to": "/help",
+    "title": "Help centre",
+    "file": "app/help/page.tsx"
+   },
+   {
+    "to": "/help/[page]",
+    "title": "One page of help",
+    "file": "app/help/[page]/page.tsx"
+   },
+   {
+    "to": "/sign-in",
+    "title": "Sign in",
+    "file": "app/sign-in/page.tsx"
+   },
+   {
+    "to": "/sign-up",
+    "title": "Sign up",
+    "file": "app/sign-up/page.tsx"
+   },
+   {
+    "to": "/new-password",
+    "title": "A new password",
+    "file": "app/new-password/page.tsx"
+   }
+  ]
+ }
+]

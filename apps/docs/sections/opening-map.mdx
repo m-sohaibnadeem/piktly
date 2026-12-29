@@ -1,0 +1,56 @@
+---
+title: "Opening over a map"
+description: "The first screen of a page: words over a map that stands up. The full stop of the title falls on it and goes for a walk."
+---
+
+[See it move](https://piktly.site/sections/opening-map)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/opening-map.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/opening-map.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/opening-map.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/opening-map.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { OpeningMap } from '@/components/piktly/opening-map';
+
+export function Example() {
+  return (
+    <OpeningMap title="Everybody works from somewhere" text="The full stop goes for a walk.">
+      <a className="pkm-pill" data-strong href="#more">
+        Begin
+      </a>
+    </OpeningMap>
+  );
+}
+```
+
+## Made of
+
+- [Contours](/backgrounds/contours)
+- [Opening words](/components/opening)
+
+## OpeningMap
+
+Words over a map that stands up. The full stop of the title falls on it and goes for a walk.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `title` (needed) | `string` |  | One line, or two with a line break. Its full stop is drawn. |
+| `text` | `ReactNode` |  | The words under the title. |
+| `children` | `ReactNode` |  | Buttons. |
+| `heading` | `1 \| 2` |  | Which heading the title is, so that the outline of your page is right. |
+| `className` | `string` |  | A class of your own on the outermost element. |

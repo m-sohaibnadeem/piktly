@@ -1,0 +1,74 @@
+---
+title: "Cookie notice"
+description: "Asks about cookies, with a biscuit. What people say yes to jumps into it as a piece of chocolate, and out again when they say no. Afterwards it is a small biscuit in the corner, to change your mind with. No is as easy as yes."
+---
+
+[See it move](https://piktly.site/components/cookie-notice)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/cookie-notice.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/cookie-notice.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/cookie-notice.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/cookie-notice.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { CookieNotice } from '@/components/piktly/cookie-notice';
+
+export function Example({ said, keep }: { said: string[] | null; keep: (kinds: string[]) => void }) {
+  return (
+    <CookieNotice
+      value={said}
+      onChange={keep}
+      kinds={[
+        { id: 'needed', label: 'What keeps the page working', needed: true },
+        { id: 'count', label: 'Counting', text: 'How many people read a page, not who' },
+      ]}
+      more={<a href="/privacy">All of it, in long</a>}
+    />
+  );
+}
+```
+
+## CookieNotice
+
+Asks about cookies, with a biscuit. What people say yes to jumps into it as a piece of chocolate, and out again when they say no.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `kinds` (needed) | `CookieKind[]` |  | What you ask for. The needed ones come first and are not asked about. |
+| `value` | `string[] \| null` |  | The ids that somebody has said yes to. Null: they have not been asked yet. Keep it yourself, for example in a cookie. |
+| `defaultValue` | `string[] \| null` | `null` | The value it begins with, when it keeps its own. |
+| `onChange` | `(value: string[]) => void` |  | Called with the new value. |
+| `title` | `string` | `'Would you like a biscuit?'` | The title. |
+| `text` | `ReactNode` |  | The words under the title. |
+| `more` | `ReactNode` |  | A link to the long version. |
+| `fixed` | `boolean` | `true` | In the corner of the window. False: where you put it. |
+| `side` | `'start' \| 'end'` | `'start'` | In which corner it stands. |
+| `wait` | `number` | `900` | How long it lets people look at the page first, in milliseconds. |
+| `labels` | `Partial<typeof LABELS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type CookieKind = {
+  id: string;
+  label: string;
+  text?: ReactNode;
+  /** The page does not work without it, so nobody is asked. */
+  needed?: boolean;
+};
+```

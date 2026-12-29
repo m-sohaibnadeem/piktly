@@ -1,0 +1,78 @@
+---
+title: "Sources"
+description: "The numbers in an AI answer. Each one opens into the page it stands for, shows which words it is for, and folds back into the number."
+---
+
+[See it move](https://piktly.site/components/sources)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/sources.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/sources.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/sources.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/sources.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { Cite, Sources } from '@/components/piktly/sources';
+
+export function Example() {
+  return (
+    <Sources
+      sources={[
+        { id: 'sleep', title: 'How sea otters sleep', url: 'https://example.com/sleep', quote: 'Pairs were seen holding paws.' },
+        { id: 'fur', title: 'Fur, not fat', url: 'https://example.com/fur', quote: 'The air in their dense fur keeps them warm.' },
+      ]}
+    >
+      <p>Sea otters sometimes hold paws.<Cite ids="sleep" /> Their fur keeps them warm.<Cite ids="fur" /></p>
+    </Sources>
+  );
+}
+```
+
+## Cite
+
+A number in the text. Put it after the words it is for, or put those words inside it.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `ids` (needed) | `string \| string[]` |  | The `id` of a source, or several. |
+| `children` | `ReactNode` |  | What is inside it. |
+
+## Sources
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `sources` (needed) | `Source[]` |  | In the order of their numbers: the first one is 1. |
+| `children` (needed) | `ReactNode` |  | The answer, with a `Cite` after the words that a source is for. |
+| `finding` | `boolean` | `false` | The AI is still looking. More sources may come. |
+| `onOpen` | `(source: Source) => void` |  | A source was opened in the text. |
+
+## Types
+
+```ts
+type Source = {
+  id: string;
+  title: string;
+  url: string;
+  /** The words on that page that say it. Only pass words that are really there. */
+  quote?: string;
+  /** "Nature". Without it, the address of the page. */
+  site?: string;
+  /** "March 2024", as you want it to read. */
+  date?: string;
+  /** The page can no longer be opened. */
+  gone?: boolean;
+};
+```

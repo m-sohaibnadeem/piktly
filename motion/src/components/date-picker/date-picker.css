@@ -1,0 +1,558 @@
+/* Follows the page's color-scheme. */
+.pkm-date {
+  --_ink: var(--pk-ink, light-dark(#141815, #f1f4f1));
+  --_soft: var(--pk-soft, light-dark(#5d655f, #a3aca6));
+  --_surface: var(--pk-surface, light-dark(#fff, #1b201d));
+  --_pen: var(--pk-pen, light-dark(#2b50c8, #8ca8ff));
+  --_error: light-dark(#c02626, #ff8080);
+  --_tint: color-mix(in srgb, var(--_ink) 7%, transparent);
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+  max-width: 100%;
+  height: 44px;
+  color: var(--_ink);
+  font-size: 16px;
+  line-height: 24px;
+  text-align: start;
+  -webkit-tap-highlight-color: transparent;
+}
+.pkm-date[data-full] {
+  display: block;
+  width: 100%;
+}
+.pkm-date *,
+.pkm-date *::before,
+.pkm-date *::after {
+  box-sizing: border-box;
+}
+.pkm-date-size {
+  display: block;
+  visibility: hidden;
+  width: max-content;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.pkm-date:not([data-full]) .pkm-date-size {
+  margin: 0 20px 0 44px;
+}
+.pkm-date[data-full] .pkm-date-size {
+  position: absolute;
+}
+.pkm-date-card button {
+  appearance: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  outline: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.pkm-date .pkm-date-card {
+  z-index: 1;
+  display: block;
+  inset: auto;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--pk-round, 1) * var(--_c, 22) * 1px);
+  overflow: clip;
+  color: inherit;
+  background: linear-gradient(light-dark(rgb(255 255 255 / 0), rgb(255 255 255 / 0.03)), transparent 90px)
+    var(--_surface);
+  box-shadow:
+    0 0 0 0.5px light-dark(rgb(24 34 28 / 0.18), rgb(255 255 255 / 0.14)),
+    inset 0 1px 0 light-dark(#fff, rgb(255 255 255 / 0.08)),
+    0 2px 4px -1px light-dark(rgb(24 34 28 / 0.06), rgb(0 0 0 / 0.3)),
+    0 12px 24px -6px light-dark(rgb(24 44 32 / 0.1), rgb(0 0 0 / 0.45));
+  transition: box-shadow calc(0.25s / var(--pk-pace, 1));
+}
+.pkm-date .pkm-date-card[data-open] {
+  z-index: 2147483000;
+  box-shadow:
+    0 0 0 0.5px light-dark(rgb(24 34 28 / 0.2), rgb(255 255 255 / 0.16)),
+    inset 0 1px 0 light-dark(#fff, rgb(255 255 255 / 0.08)),
+    0 4px 10px -2px light-dark(rgb(24 34 28 / 0.08), rgb(0 0 0 / 0.4)),
+    0 30px 60px -16px light-dark(rgb(24 44 32 / 0.28), rgb(0 0 0 / 0.7));
+}
+.pkm-date[data-off] {
+  opacity: 0.5;
+}
+.pkm-date-mark {
+  position: absolute;
+  inset-inline-start: 16px;
+  top: 13px;
+  width: 18px;
+  height: 18px;
+  color: var(--_pen);
+  pointer-events: none;
+}
+.pkm-date-mark svg {
+  display: block;
+}
+.pkm-date-text {
+  position: absolute;
+  inset-inline-start: 44px;
+  top: 10px;
+  font-weight: 500;
+  pointer-events: none;
+}
+.pkm-date-text[data-empty] {
+  font-weight: 400;
+  color: var(--_soft);
+}
+.pkm-date-text[data-away] {
+  visibility: hidden;
+}
+.pkm-date .pkm-date-open {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 44px;
+  border-radius: calc(var(--pk-round, 1) * 22px);
+}
+.pkm-date-open[inert] {
+  display: none;
+}
+.pkm-date-open:not(:disabled):hover {
+  background: var(--_tint);
+}
+.pkm-date-open:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: inset 0 0 0 2px var(--_pen);
+}
+.pkm-date .pkm-date-open:disabled {
+  cursor: default;
+}
+.pkm-date .pkm-date-shut {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  width: 42px;
+  height: 44px;
+}
+.pkm-date-field {
+  appearance: none;
+  position: absolute;
+  inset-inline: 44px 16px;
+  top: 4px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  background: linear-gradient(var(--_pen), var(--_pen)) 0 calc(100% - 2px) / 0 1.5px no-repeat;
+  color: transparent;
+  font: inherit;
+  font-weight: 500;
+  caret-color: var(--_pen);
+  transition: background-size calc(0.35s / var(--pk-pace, 1)) cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+.pkm-date[data-rtl] .pkm-date-field {
+  background-position-x: 100%;
+}
+.pkm-date-field[inert] {
+  visibility: hidden;
+}
+.pkm-date-field:focus {
+  background-size: 100% 1.5px;
+}
+.pkm-date-field[data-typed] {
+  color: inherit;
+}
+.pkm-date-field[data-bad] {
+  background-image: linear-gradient(var(--_error), var(--_error));
+}
+.pkm-date-field::selection {
+  color: transparent;
+  background: color-mix(in srgb, var(--_pen) 22%, transparent);
+}
+.pkm-date-field[data-typed]::selection {
+  color: inherit;
+}
+.pkm-date-note {
+  position: absolute;
+  inset-inline: 44px 16px;
+  top: 40px;
+  height: 20px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--_soft);
+}
+.pkm-date-note[data-loud] {
+  color: var(--_error);
+}
+.pkm-date-note > .pkm-written {
+  height: 100%;
+}
+.pkm-date-body {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 66px;
+  padding: 0 12px;
+}
+.pkm-date-bar {
+  display: flex;
+  align-items: center;
+  height: 44px;
+}
+.pkm-date-title {
+  position: relative;
+  height: 40px;
+  margin-inline: -8px auto !important;
+  padding: 0 12px !important;
+  border-radius: calc(var(--pk-round, 1) * 20px);
+  font-weight: 600 !important;
+}
+.pkm-date-title::first-letter {
+  text-transform: uppercase;
+}
+.pkm-date-title:disabled {
+  cursor: default !important;
+}
+.pkm-date-turn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 40px;
+  border-radius: calc(var(--pk-round, 1) * 20px);
+}
+.pkm-date-turn svg {
+  rotate: 90deg;
+}
+.pkm-date-turn:disabled {
+  opacity: 0.3;
+  cursor: default !important;
+}
+.pkm-date-body :is(.pkm-date-title, .pkm-date-turn, .pkm-date-foot button):not(:disabled):hover {
+  background: var(--_tint);
+}
+.pkm-date-body button:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: inset 0 0 0 2px var(--_pen);
+}
+.pkm-date-days {
+  position: relative;
+  touch-action: none;
+}
+.pkm-date-names {
+  display: flex;
+  height: 24px;
+}
+.pkm-date-names span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-align: center;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--_soft);
+}
+.pkm-date-view {
+  position: relative;
+  height: 240px;
+}
+.pkm-date-days[data-turning] .pkm-date-view {
+  margin: -4px 0;
+  padding: 4px 0;
+  height: 248px;
+  overflow: clip;
+  mask: linear-gradient(transparent, #000 6px, #000 calc(100% - 6px), transparent);
+}
+.pkm-date-strip {
+  position: relative;
+  height: 240px;
+}
+.pkm-date-week {
+  position: absolute;
+  inset-inline: 0;
+  display: flex;
+  height: 40px;
+}
+.pkm-date-line {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.pkm-date-days[data-turning] .pkm-date-line {
+  inset: 4px 0;
+}
+.pkm-date-line {
+  overflow: clip;
+  overflow-clip-margin: 1px;
+}
+.pkm-date-line svg {
+  display: block;
+  width: 100%;
+  height: 240px;
+  overflow: visible;
+}
+.pkm-date[data-rtl] .pkm-date-line svg {
+  scale: -1 1;
+}
+.pkm-date-line path {
+  fill: none;
+  stroke: var(--_pen);
+  stroke-width: 1.75;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 1.02 1.02;
+  stroke-dashoffset: 1.02;
+  opacity: 0;
+  transition:
+    stroke-dashoffset calc(0.3s / var(--pk-pace, 1)) cubic-bezier(0.4, 0, 0.3, 1),
+    opacity 0.1s 0.25s;
+}
+.pkm-date-line [data-wash] {
+  fill: var(--_pen);
+  stroke: none;
+  transition: opacity calc(0.25s / var(--pk-pace, 1));
+}
+.pkm-date-line[data-on] path {
+  opacity: 1;
+  stroke-dashoffset: 0;
+  transition:
+    stroke-dashoffset calc(0.5s / var(--pk-pace, 1)) cubic-bezier(0.4, 0, 0.3, 1),
+    opacity 0.15s;
+}
+.pkm-date-line[data-on] [data-wash] {
+  opacity: 0.1;
+}
+.pkm-date-line[data-loose] path:not([data-wash]) {
+  opacity: 0.5;
+}
+.pkm-date-week button {
+  position: relative;
+  flex: none;
+  height: 40px;
+  border-radius: calc(var(--pk-round, 1) * 20px);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.2s;
+  touch-action: none;
+}
+.pkm-date-week button::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 2px;
+  width: 36px;
+  height: 36px;
+  margin-left: -18px;
+  border-radius: 50%;
+}
+.pkm-date-week button:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: none;
+}
+.pkm-date-week button:focus-visible::before {
+  box-shadow: 0 0 0 2px var(--_pen);
+}
+.pkm-date-week [data-far] {
+  color: color-mix(in srgb, var(--_soft) 62%, transparent);
+}
+.pkm-date-week [data-in] {
+  color: var(--_ink);
+}
+.pkm-date-week [data-edge] {
+  color: var(--_pen);
+  font-weight: 650;
+}
+.pkm-date-week button[data-off] {
+  color: color-mix(in srgb, var(--_soft) 45%, transparent);
+  cursor: default;
+}
+.pkm-date-week button[data-shut]::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 19.5px;
+  width: 20px;
+  height: 1.25px;
+  margin-left: -10px;
+  rotate: -24deg;
+  border-radius: 1px;
+  background: currentColor;
+}
+.pkm-date-week [aria-current]:not([data-shut])::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--_pen);
+}
+.pkm-date-palm {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 36px;
+  height: 36px;
+  margin: -18px;
+  border-radius: 50%;
+  background: var(--_tint);
+  pointer-events: none;
+  scale: 0.3;
+  opacity: 0;
+  transition:
+    translate calc(0.22s / var(--pk-pace, 1)) cubic-bezier(0.2, 0.9, 0.3, 1),
+    scale 0.2s cubic-bezier(0.2, 0.9, 0.3, 1),
+    opacity 0.15s;
+}
+.pkm-date-palm[data-on] {
+  scale: 1;
+  opacity: 1;
+}
+.pkm-date-days[data-turning] .pkm-date-palm {
+  opacity: 0;
+}
+.pkm-date-fly {
+  position: absolute;
+  z-index: 2;
+  font-size: 16px;
+  line-height: normal;
+  font-weight: 500;
+  color: var(--_ink);
+  pointer-events: none;
+  will-change: transform;
+}
+.pkm-leaf {
+  position: relative;
+  display: block;
+  width: 18px;
+  height: 18px;
+  perspective: 60px;
+}
+.pkm-leaf > svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pkm-leaf > svg [data-dot] {
+  stroke-width: 2.4;
+  transition: opacity 0.2s;
+}
+.pkm-leaf[data-day] [data-dot] {
+  opacity: 0;
+}
+.pkm-leaf > b {
+  position: absolute;
+  inset: 6.4px 2.4px 2.4px;
+  display: grid;
+  place-items: center;
+  border-radius: 0 0 1.6px 1.6px;
+  background: var(--_surface);
+  transform-origin: 50% 0;
+  backface-visibility: hidden;
+  font-size: 8.5px;
+  line-height: 1;
+  font-weight: 750;
+  font-style: normal;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.pkm-date-days[data-pulling] button {
+  cursor: grabbing;
+}
+.pkm-date-near {
+  position: relative;
+}
+.pkm-date-far {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: repeat(4, 1fr) / repeat(3, 1fr);
+  will-change: transform;
+}
+.pkm-date-far button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: 6px 4px;
+  border-radius: calc(var(--pk-round, 1) * 26px);
+}
+.pkm-date-far button:not(:disabled):hover {
+  background: var(--_tint);
+}
+.pkm-date-far [data-mine] {
+  color: var(--_pen);
+  font-weight: 650;
+  box-shadow: inset 0 0 0 1.75px var(--_pen);
+}
+.pkm-date-far button:disabled {
+  color: color-mix(in srgb, var(--_soft) 45%, transparent);
+  cursor: default;
+}
+.pkm-date-far button:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: inset 0 0 0 2px var(--_pen);
+}
+.pkm-date-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-height: 12px;
+  padding: 6px 0 12px;
+}
+.pkm-date-foot:not(:has(button)) {
+  padding: 6px 0;
+}
+.pkm-date-foot > span {
+  flex: 1;
+}
+.pkm-date-foot > button:first-child {
+  margin-inline-start: -8px !important;
+}
+.pkm-date-foot button {
+  height: 40px;
+  padding: 0 12px;
+  border-radius: calc(var(--pk-round, 1) * 20px);
+  font-size: 15px;
+  font-weight: 500;
+}
+.pkm-date .pkm-date-foot [data-main] {
+  margin-inline-start: 6px;
+  padding: 0 18px;
+  color: light-dark(#fff, #101411);
+  background: linear-gradient(light-dark(#39413c, #fff), light-dark(#101411, #d9dfda));
+}
+.pkm-date .pkm-date-foot [data-main]:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow:
+    0 0 0 2px var(--_surface),
+    0 0 0 4px var(--_pen);
+}
+.pkm-date .pkm-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-date-line path,
+  .pkm-date-field {
+    transition: none !important;
+  }
+}
+.pkm-date input.pkm-date-field:focus-visible {
+  outline: 2px solid transparent;
+}

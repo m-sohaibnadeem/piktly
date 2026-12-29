@@ -1,0 +1,48 @@
+---
+title: "Before and after"
+description: "The first picture is a sheet of paper that lies on the second one. Roll it up, and the roll gets thicker; pull one end, and it goes ahead of the other. Throw it, press beside it, or use the arrow keys."
+---
+
+[See it move](https://piktly.site/sections/before-after)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/before-after.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/before-after.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/before-after.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/before-after.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { BeforeAfter } from '@/components/piktly/before-after';
+
+export function Example() {
+  return <BeforeAfter label="The old and the new page" before={<img src="/old.png" alt="The old page" />} after={<img src="/new.png" alt="The new page" />} />;
+}
+```
+
+## BeforeAfter
+
+The first picture is a sheet of paper that lies on the second one. Roll it up, and roll it out again. Pull one end, and it goes ahead of the other.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `label` (needed) | `string` |  | What is compared, for people who don't see it. |
+| `before` (needed) | `ReactNode` |  | The sheet on top. |
+| `after` (needed) | `ReactNode` |  | What is under it. |
+| `value` | `number` |  | How much of the sheet lies flat, from 0 to 100. |
+| `defaultValue` | `number` | `50` | The value it begins with, when it keeps its own. |
+| `onChange` | `(value: number) => void` |  | Called with the new value. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |

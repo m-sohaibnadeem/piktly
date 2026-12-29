@@ -1,0 +1,65 @@
+---
+title: "Code block"
+description: "Tabs of code where only what is different changes: every word that both have walks to its new place. For install commands, or before and after. Copies, numbers lines and points at them."
+---
+
+[See it move](https://piktly.site/components/code-block)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/code-block.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/code-block.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/code-block.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/code-block.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { CodeBlock } from '@/components/piktly/code-block';
+
+export function Example() {
+  return <CodeBlock label="Install" files={[{ name: 'npm', lang: 'sh', code: 'npm install motion' }, { name: 'pnpm', lang: 'sh', code: 'pnpm add motion' }]} />;
+}
+```
+
+## Made of
+
+- [Tabs](/components/tabs)
+
+## CodeBlock
+
+Change the tab, and only what is different changes. Every word that both have walks to its new place.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `files` (needed) | `CodeFile[]` |  | The files, each with a name, its code and its language. `mark` lights up lines. |
+| `file` | `string` |  | The file that is shown, if you keep it yourself. |
+| `defaultFile` | `string` | `files[0]?.name` | The file at the beginning. |
+| `onFile` | `(name: string) => void` |  | Called with the file that was chosen. |
+| `label` | `string` |  | What it is called. Read out by screen readers. |
+| `numbers` | `boolean` |  | Numbers in front of the lines. |
+| `onCopy` | `(code: string) => void` |  | Called with the code that was copied. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type CodeFile = {
+  name: string;
+  code: string;
+  lang?: string;
+  /** Lines to point at, from 1. */
+  mark?: number[];
+};
+```

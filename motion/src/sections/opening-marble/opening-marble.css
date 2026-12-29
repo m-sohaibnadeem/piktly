@@ -1,0 +1,62 @@
+.pkm-open-marble {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 104px 16px 72px;
+}
+.pkm-open-marble-label {
+  position: relative;
+  width: min(740px, 100%);
+  padding: clamp(44px, 9vw, 76px) clamp(12px, 5vw, 48px);
+  background: var(--pk-label, light-dark(#fdfaf3, #1a1f26));
+  box-shadow:
+    0 1px 1px rgb(20 20 30 / 0.22),
+    0 10px 22px -8px rgb(20 20 30 / 0.3);
+}
+.pkm-open-marble-label :is(h1, h2) {
+  font-size: clamp(42px, 11.4cqi, 80px);
+}
+.pkm-open-marble-label p {
+  text-wrap: pretty;
+}
+/* Two lines go around it once, as with a pen and a ruler. */
+.pkm-open-marble-label > svg {
+  position: absolute;
+  inset: 11px;
+  width: calc(100% - 22px);
+  height: calc(100% - 22px);
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: color-mix(in srgb, var(--_ink) 55%, transparent);
+}
+.pkm-open-marble-label rect {
+  width: calc(100% - 1px);
+  height: calc(100% - 1px);
+  stroke-dasharray: 1 1;
+  animation: pkm-open-marble 1.5s cubic-bezier(0.5, 0, 0.2, 1) backwards;
+}
+.pkm-open-marble-label rect:last-child {
+  width: calc(100% - 9px);
+  height: calc(100% - 9px);
+  stroke-width: 0.5;
+  animation-delay: 0.25s;
+}
+@keyframes pkm-open-marble {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+.pkm-open-marble-above {
+  margin-bottom: 26px;
+  font-size: 15px;
+  line-height: 20px;
+  text-align: center;
+  color: var(--_soft);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-open-marble-label rect {
+    animation: none;
+  }
+}

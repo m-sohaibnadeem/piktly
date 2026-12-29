@@ -1,0 +1,68 @@
+---
+title: "Job text"
+description: "A field for a job in your own words. What was understood gets a line under it, and lights up when you point at what it became."
+---
+
+[See it move](https://piktly.site/components/job-text)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/job-text.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/job-text.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/job-text.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/job-text.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { useState } from 'react';
+import { JobText } from '@/components/piktly/job-text';
+
+export function Example() {
+  const [text, setText] = useState('When a contract is signed, …');
+  return <JobText label="What should happen" value={text} onChange={setText} parts={[{ id: 'a', from: 0, to: 25 }]} />;
+}
+```
+
+## JobText
+
+A field for a job in your own words. What was understood of it has a line under it.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `value` (needed) | `string` |  | Keep the value yourself, together with `onChange`. |
+| `onChange` | `(value: string) => void` |  | Called with the new value. |
+| `label` (needed) | `string` |  | What it is called. Read out by screen readers. |
+| `placeholder` | `string` |  | What the empty field says. |
+| `parts` | `TextPart[]` | `[]` | Which words were understood, and as what. They may not overlap. |
+| `active` | `string \| null` |  | The part that is pointed at, here or somewhere else. |
+| `onActive` | `(id: string \| null) => void` |  | The caret is in a part, or in none. |
+| `onDone` | `() => void` |  | Ctrl or Command and Enter. |
+| `maxLength` | `number` | `600` | How many characters may be written. |
+| `children` | `ReactNode` |  | Under the text, on the same sheet. |
+| `ref` | `Ref<JobTextHandle>` |  | Lets you tell it to do something from your code. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type TextPart = { id: string; from: number; to: number };
+
+type JobTextHandle = {
+  focus: () => void;
+  /** Where these words are in the window right now. */
+  placeOf: (id: string) => { x: number; y: number } | null;
+};
+```

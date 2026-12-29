@@ -1,0 +1,43 @@
+{
+  "name": "@piktly/web",
+  "version": "1.0.0",
+  "description": "Piktly for the web: SVG files, sprites, icon fonts and the <piktly-icon> Web Component.",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/piktly-icon.js",
+  "exports": {
+    ".": "./dist/piktly-icon.js",
+    "./ui-sdk.css": "./dist/ui-sdk.css",
+    "./ui-sdk-*.css": "./dist/ui-sdk-*.css",
+    "./svg/*": "./svg/*",
+    "./dist/*": "./dist/*",
+    "./codepoints.json": "./codepoints.json"
+  },
+  "files": [
+    "dist",
+    "svg",
+    "codepoints.json"
+  ],
+  "sideEffects": [
+    "./dist/piktly-icon.js",
+    "*.css"
+  ],
+  "keywords": [
+    "icons",
+    "svg",
+    "svg-icons",
+    "icon-library",
+    "piktly",
+    "web"
+  ],
+  "homepage": "https://piktly.site",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/m-sohaibnadeem/piktly.git",
+    "directory": "packages/web"
+  },
+  "bugs": "https://github.com/m-sohaibnadeem/piktly/issues",
+  "publishConfig": {
+    "access": "public"
+  }
+}

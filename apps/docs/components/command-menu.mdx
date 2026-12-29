@@ -1,0 +1,96 @@
+---
+title: "Command menu"
+description: "A search button that moves to the middle, grows into every command of your app, and folds back with the result in it. Finds things by a few letters, opens pages inside itself, and can let an AI answer."
+---
+
+[See it move](https://piktly.site/components/command-menu)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/command-menu.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/command-menu.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/command-menu.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/command-menu.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { CommandMenu, type Command } from '@/components/piktly/command-menu';
+
+const commands: Command[] = [
+  { id: 'new', label: 'New note', icon: 'plus', group: 'Notes', words: 'create write', onSelect: () => console.log('new'), done: 'New note' },
+  { id: 'move', label: 'Move to a folder', icon: 'folder', group: 'Notes', ask: 'Which folder?', items: [
+    { id: 'home', label: 'Home', icon: 'folder', onSelect: () => console.log('home'), done: 'Moved to Home' },
+    { id: 'work', label: 'Work', icon: 'folder', onSelect: () => console.log('work'), done: 'Moved to Work' },
+  ] },
+  { id: 'delete', label: 'Delete this note', icon: 'bin', danger: true, sure: 'Yes, delete it', onSelect: () => console.log('delete'), done: 'Deleted' },
+];
+
+export function Example() {
+  return <CommandMenu commands={commands} />; // opens with ⌘K, or Ctrl K
+}
+```
+
+## CommandMenu
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `commands` (needed) | `Command[]` |  | What can be done. A command can lead to more of them, ask first, wait, and say that it worked. |
+| `label` | `string` | `'Search'` | In the button. |
+| `placeholder` | `string` | `label` | In the field, when it is open. The same as the label if you leave it out. |
+| `compact` | `boolean` |  | Only the icon. |
+| `hotkey` | `string \| null` | `'k'` | With ⌘ on a Mac, and Ctrl elsewhere. `null` for none. |
+| `search` | `(text: string, about: { page: string \| null; signal: AbortSignal }) => Promise<Command[]>` |  | Look somewhere else too, such as on your server. |
+| `ask` | `(question: string, about: { signal: AbortSignal }) => Promise<string> \| AsyncIterable<AnswerPart>` |  | Let an AI answer what is typed. Plain text. |
+| `remember` | `string` |  | Keep the last used ones in this browser, under this name. |
+| `onOpenChange` | `(open: boolean) => void` |  | Called when it opens and when it closes. |
+
+## Types
+
+```ts
+type Command = {
+  id: string;
+  label: string;
+  /** A name of an ink icon, or any icon of your own. */
+  icon?: InkShape | ReactNode;
+  /** A few soft words after the label. */
+  note?: string;
+  /** Other words people may type for it: "dark night colour". */
+  words?: string;
+  /** The heading it stands under. */
+  group?: string;
+  /** "⌘D". It is only a label: your app listens for the keys. */
+  keys?: string;
+  /** This is how it is set now. */
+  checked?: boolean;
+  disabled?: boolean;
+  /** Red. */
+  danger?: boolean;
+  /** Asks once more, with these words. */
+  sure?: string;
+  onSelect?: () => unknown;
+  /** Said in the button while it works: "Sending". */
+  doing?: string;
+  /** Said in the button when it has worked. If `onSelect` returns a promise, only after that. */
+  done?: string;
+  failed?: string;
+  /** Stay open, for something you may want to change twice. */
+  stay?: boolean;
+  /** Opens more commands in the same surface. */
+  items?: Command[];
+  /** What the field says then: "Move to which folder?" */
+  ask?: string;
+};
+
+type AnswerPart = string | { run: string[] };
+```

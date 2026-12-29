@@ -1,0 +1,53 @@
+---
+title: "Paper sky"
+description: "A sky of paper over hills. The sun goes to the time that you give it, and everything has the light of that hour."
+---
+
+[See it move](https://piktly.site/components/paper-sky)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/paper-sky.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/paper-sky.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/paper-sky.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/paper-sky.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { PaperSky } from '@/components/piktly/paper-sky';
+
+export function Example({ hour }: { hour: number }) {
+  return (
+    <div style={{ height: 260 }}>
+      <PaperSky hour={hour} />
+    </div>
+  );
+}
+```
+
+## Made of
+
+- [Paper eyes](/components/paper-eyes)
+
+## PaperSky
+
+A sky of paper. The sun goes to the time that you give it, and everything has the light of that hour.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `hour` (needed) | `number` |  | The time of the day: 14.5 is half past two. |
+| `mood` | `Mood` | `'waits'` | How the sun feels. |
+| `horizon` | `number` | `0.78` | How far down the sun and the moon come up and go down: 0 is the top, 1 the bottom. |
+| `children` | `ReactNode` |  | Who stands between the hills. |
+| `className` | `string` |  | A class of your own on the outermost element. |

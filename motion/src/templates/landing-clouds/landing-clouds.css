@@ -1,0 +1,4 @@
+.pkm-land > .pkm-fdots {
+  margin-top: 40px;
+  border-top: 1.75px solid var(--_pen);
+}

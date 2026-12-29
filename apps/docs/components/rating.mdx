@@ -1,0 +1,59 @@
+---
+title: "Rating"
+description: "Stars that fill with ink, which runs from one into the next. Whole or half stars, one word for each, or only the result with the number of ratings."
+---
+
+[See it move](https://piktly.site/components/rating)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/rating.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/rating.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/rating.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/rating.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { Rating } from '@/components/piktly/rating';
+
+export function Example() {
+  return (
+    <div>
+      <Rating label="How was your stay?" says={['Bad', 'Poor', 'Fine', 'Good', 'Great']} />
+      <Rating label="Reviews" value={4.3} readOnly count={1204} size={20} />
+    </div>
+  );
+}
+```
+
+## Rating
+
+The stars are glasses standing next to each other, and the ink runs from one into the next.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `value` | `number` |  | Keep the value yourself, together with `onChange`. |
+| `defaultValue` | `number` | `0` | The value it begins with, when it keeps its own. |
+| `onChange` | `(value: number) => void` |  | Called with the new value. |
+| `label` (needed) | `string` |  | What it is called. Read out by screen readers. |
+| `max` | `number` | `5` | The largest value. |
+| `half` | `boolean` |  | Halves too. |
+| `says` | `string[]` |  | One word for every star: ["Bad", …, "Great"]. |
+| `readOnly` | `boolean` |  | Only shows a value, such as 4.3. |
+| `count` | `number` |  | How many people have said so. |
+| `size` | `number` | `32` | How large it is. |
+| `name` | `string` |  | Its name when a form is sent. |
+| `disabled` | `boolean` |  | Can be seen, but not used. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |

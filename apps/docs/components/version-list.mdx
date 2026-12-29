@@ -1,0 +1,68 @@
+---
+title: "Version list"
+description: "Everything it was before, on one line. Going back is a new version, so nothing is ever lost."
+---
+
+[See it move](https://piktly.site/components/version-list)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/version-list.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/version-list.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/version-list.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/version-list.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { VersionList } from '@/components/piktly/version-list';
+
+export function Example() {
+  return <VersionList
+    label="Versions"
+    versions={[
+      { id: 'b', title: 'Asks from $5,000 on', who: 'Mara Lindqvist', when: 'Tuesday' },
+      { id: 'a', title: 'First version', who: 'Mara Lindqvist', when: '2 June' },
+    ]}
+    onBack={(id) => console.log(id)}
+  />;
+}
+```
+
+## VersionList
+
+Everything that something has been, on one line. Going back adds a version, and takes none away.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `versions` (needed) | `Version[]` |  | The newest first. That one is in use. |
+| `onBack` | `(id: string) => void` |  | Put it on top as a new version. The ones between stay in the list, so going back can be undone as well. |
+| `label` (needed) | `string` |  | What it is called. Read out by screen readers. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type Version = {
+  id: string;
+  /** What was changed, in a few words. */
+  title: string;
+  who: string;
+  when: string;
+  /** What it was like. It opens in its place. */
+  children?: ReactNode;
+};
+```

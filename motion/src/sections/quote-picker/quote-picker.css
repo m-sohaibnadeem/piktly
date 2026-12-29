@@ -1,0 +1,134 @@
+.pkm-quotes {
+  container-type: inline-size;
+}
+.pkm-quotes-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+  gap: 40px 64px;
+}
+.pkm-quotes-said {
+  display: grid;
+}
+.pkm-quotes figure {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 6px;
+  transition:
+    opacity 0.12s,
+    translate 0s 0.12s,
+    visibility 0s 0.12s;
+}
+.pkm-quotes figure[data-on] {
+  visibility: visible;
+  opacity: 1;
+  translate: 0;
+  transition:
+    opacity 0.25s 0.1s,
+    translate 0.35s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.pkm-quotes blockquote {
+  margin: 0;
+  font-size: clamp(24px, 3.6cqi, 42px);
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
+}
+.pkm-quotes figcaption {
+  margin-top: auto;
+  padding-top: 24px;
+  font-size: 17px;
+  line-height: 26px;
+  color: var(--_soft);
+}
+.pkm-quotes figure > .pkm-pill {
+  align-self: flex-start;
+  margin-top: 14px;
+}
+.pkm-quotes [role='tablist'] {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  margin-inline: -10px;
+  isolation: isolate;
+}
+.pkm-quotes [role='tab'] {
+  appearance: none;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  min-height: 68px;
+  margin: 0;
+  padding: 10px;
+  border: 0;
+  border-radius: calc(var(--pk-round, 1) * 14px);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  text-align: start;
+  cursor: pointer;
+}
+.pkm-quotes [role='tab'] > * {
+  position: relative;
+  z-index: 1;
+}
+.pkm-quotes [role='tab'] > i {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border-radius: calc(var(--pk-round, 1) * 14px);
+  background: var(--_wash);
+}
+.pkm-quotes [role='tab']:focus-visible {
+  outline: 2px solid var(--_pen);
+  outline-offset: -2px;
+}
+.pkm-quotes [role='tab'] > :is(b, img) {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: color-mix(in srgb, var(--_ink) 10%, var(--_surface));
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.pkm-quotes [role='tab'] > b[data-face] {
+  place-items: start center;
+  width: 56px;
+  height: 56px;
+  overflow: hidden;
+}
+.pkm-quotes b > svg {
+  width: 47px;
+  margin-top: 8px;
+}
+.pkm-quotes small {
+  display: block;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--_soft);
+}
+@container (max-width: 860px) {
+  .pkm-quotes-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-quotes figure,
+  .pkm-quotes figure[data-on] {
+    translate: 0;
+    transition: none;
+  }
+}

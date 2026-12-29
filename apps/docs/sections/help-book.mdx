@@ -1,0 +1,67 @@
+---
+title: "Help book"
+description: "One help page, in its book. What else is in it stands on the left, and another page is turned to. What you looked for is marked."
+---
+
+[See it move](https://piktly.site/sections/help-book)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/help-book.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/help-book.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/help-book.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/help-book.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { HelpBook } from '@/components/piktly/help-book';
+import type { HelpBook as Book } from '@/components/piktly/help-shelf';
+
+const book: Book = {
+  id: 'money',
+  title: 'Money',
+  color: '#ffc83a',
+  pages: [
+    {
+      id: 'refunds',
+      title: 'Refunds',
+      href: '/help/refunds',
+      text: ['We refund every payment within 30 days.', ['Open Settings, then Billing.', 'Press Refund.']],
+    },
+  ],
+};
+
+export function Example({ page }: { page: string }) {
+  return <HelpBook book={book} page={page} back={{ label: 'All help pages', href: '/help' }} />;
+}
+```
+
+## Made of
+
+- [Help shelf](/sections/help-shelf)
+- [Marked text](/components/marked-text)
+
+## HelpBook
+
+One help page, in its book: what else is in it stands on the left, and another page is turned to.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `book` (needed) | `Book` |  | The book that the page is in. |
+| `page` (needed) | `string` |  | The id of the page that is open. |
+| `query` | `string` | `''` | What somebody was looking for. It is marked on the page. |
+| `back` | `{ label: string; href: string }` |  | Above the book: the way back. |
+| `end` | `ReactNode` |  | At the end of the page, such as “Did this help?”. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |

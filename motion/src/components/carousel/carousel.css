@@ -1,0 +1,85 @@
+.pkm-reel {
+  min-width: 0;
+}
+.pkm-reel ul {
+  display: flex;
+  margin: 0 -20px;
+  padding: 4px 20px 28px;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 20px;
+  scrollbar-width: none;
+  outline: none;
+  border-radius: calc(var(--pk-round, 1) * 24px);
+}
+.pkm-reel ul::-webkit-scrollbar {
+  display: none;
+}
+.pkm-reel ul:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: inset 0 0 0 2px var(--_pen);
+}
+.pkm-reel li {
+  flex: none;
+  width: var(--_slide);
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.pkm-reel li > * {
+  height: 100%;
+}
+.pkm-reel-foot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: -12px;
+}
+[dir='rtl'] .pkm-reel-foot {
+  flex-direction: row-reverse;
+}
+.pkm-reel-foot .pkm-tap[aria-disabled] {
+  opacity: 0.35;
+  cursor: default;
+  background: none;
+}
+.pkm-reel-dots {
+  position: relative;
+  display: flex;
+  height: 24px;
+}
+[dir='rtl'] .pkm-reel-dots {
+  transform: scaleX(-1);
+}
+.pkm-reel-dots svg {
+  position: absolute;
+  inset: 0;
+}
+.pkm-reel-dots circle {
+  fill: light-dark(#a9b1ac, #626b65);
+}
+.pkm-reel-dots line {
+  stroke: var(--_ink);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+.pkm-reel-dots button {
+  appearance: none;
+  position: relative;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--pk-round, 1) * 12px);
+  background: none;
+  outline: none;
+  cursor: pointer;
+}
+.pkm-reel-dots button:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: 0 0 0 2px var(--_pen);
+}

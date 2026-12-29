@@ -1,0 +1,182 @@
+/* Your own colour: --pk-turn for the time that moves. --pk-hour is how tall an hour is. */
+.pkm-weekp {
+  --_turn: var(--pk-turn, light-dark(#d4490c, #ff9257));
+  --_line: light-dark(rgb(20 30 26 / 0.09), rgb(255 255 255 / 0.09));
+  --_hour: var(--pk-hour, 54px);
+  container-type: inline-size;
+  font-size: 13px;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.pkm-weekp header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+}
+.pkm-weekp header > b {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.pkm-weekp header > div {
+  display: flex;
+  gap: 16px;
+}
+.pkm-weekp button {
+  position: relative;
+  padding: 6px 0;
+  border: 0;
+  border-radius: calc(var(--pk-round, 1) * 4px);
+  background: none;
+  color: var(--_soft);
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  cursor: pointer;
+  outline: none;
+  transition: color 0.2s;
+}
+.pkm-weekp button::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 3px;
+  height: 1.5px;
+  background: var(--_pen);
+  scale: 0 1;
+  transform-origin: 0 50%;
+  transition: scale 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.pkm-weekp button[aria-pressed='true'] {
+  color: var(--_ink);
+}
+.pkm-weekp button[aria-pressed='true']::after {
+  scale: 1 1;
+}
+.pkm-weekp button:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--_surface),
+    0 0 0 4px var(--_pen);
+}
+@media (hover: hover) {
+  .pkm-weekp button:hover {
+    color: var(--_ink);
+  }
+}
+@media (pointer: coarse) {
+  .pkm-weekp button {
+    padding-block: 12px;
+  }
+  .pkm-weekp button::after {
+    bottom: 9px;
+  }
+}
+.pkm-weekp-plan {
+  display: grid;
+  grid-template-columns: 44px repeat(var(--_days), minmax(0, 1fr));
+}
+.pkm-weekp-plan > section {
+  min-width: 0;
+  border-inline-start: 1px solid var(--_line);
+}
+.pkm-weekp h3 {
+  margin: 0;
+  padding: 0 0 8px 10px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--_soft);
+}
+.pkm-weekp-hours {
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pkm-weekp-hours li {
+  height: var(--_hour);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--_soft);
+  translate: 0 -8px;
+}
+/* A line for every hour. */
+.pkm-weekp ul {
+  position: relative;
+  height: calc(var(--_hours) * var(--_hour));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: repeating-linear-gradient(var(--_line) 0 1px, transparent 1px var(--_hour));
+  box-shadow: 0 1px var(--_line);
+}
+.pkm-weekp ul li {
+  position: absolute;
+  inset-inline: 3px;
+  padding: 1px 0;
+}
+.pkm-weekp ul li > div {
+  height: 100%;
+  padding: 6px 8px;
+  overflow: hidden;
+  border-radius: calc(var(--pk-round, 1) * 6px);
+  background: light-dark(#e9efeb, #1d2824);
+}
+.pkm-weekp ul b {
+  display: block;
+  font-weight: 550;
+  text-wrap: pretty;
+}
+.pkm-weekp ul span {
+  display: block;
+  color: var(--_soft);
+}
+/* The one that moves. It is as tall as it is long, down to the last minute, so its words have to stand under it. */
+.pkm-weekp li[data-moves] {
+  z-index: 1;
+  padding: 0;
+}
+.pkm-weekp li[data-moves]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: calc(var(--pk-round, 1) * 6px);
+  background: color-mix(in srgb, var(--_turn) 20%, var(--_surface));
+  transition:
+    background-color 0.35s,
+    border-radius 0.35s;
+}
+.pkm-weekp li[data-now]::before {
+  background: var(--_turn);
+  border-radius: 2px;
+}
+.pkm-weekp li[data-moves] > div {
+  position: relative;
+  height: auto;
+  overflow: visible;
+  background: none;
+  transition: translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.pkm-weekp li[data-now] > div {
+  translate: 0 2px;
+}
+.pkm-weekp li[data-moves] span {
+  color: var(--_ink);
+}
+/* Where there is little room, there is the end of the week. */
+@container (max-width: 520px) {
+  .pkm-weekp-plan {
+    grid-template-columns: 40px repeat(3, minmax(0, 1fr));
+  }
+  .pkm-weekp-plan > section:nth-last-child(n + 4) {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-weekp button::after,
+  .pkm-weekp li[data-moves]::before,
+  .pkm-weekp li[data-moves] > div {
+    transition: none;
+  }
+}

@@ -1,0 +1,87 @@
+/* Your own colours: --pk-stage behind it, --pk-on-stage for the words on it. */
+.pkm-tale {
+  --_ink: var(--pk-on-stage, var(--pk-ink, #141815));
+  --_soft: color-mix(in srgb, var(--_ink) 84%, transparent);
+  container-type: inline-size;
+  color: var(--_ink);
+}
+.pkm-tale-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr);
+  gap: 32px 72px;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 52px 24px 0;
+}
+.pkm-tale-whose {
+  margin-top: 36px;
+}
+.pkm-tale h1 {
+  max-width: 12em;
+  margin: 20px 0 0;
+  font-size: clamp(42px, 6cqi, 78px);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  outline: none;
+}
+.pkm-tale-in > div > p {
+  max-width: 32em;
+  margin: 22px 0 0;
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--_soft);
+  text-wrap: pretty;
+}
+.pkm-tale-facts {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  margin-bottom: -110px;
+}
+.pkm-tale-under {
+  height: 240px;
+  margin-top: 16px;
+}
+@container (max-width: 860px) {
+  .pkm-tale-in {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 28px;
+  }
+  .pkm-tale-facts {
+    margin: 0;
+  }
+  .pkm-tale-whose {
+    margin-top: 28px;
+  }
+  .pkm-tale-under {
+    height: 210px;
+    margin-top: 8px;
+  }
+}
+@container (max-width: 560px) {
+  .pkm-tale-in > div > p {
+    font-size: 17px;
+    line-height: 26px;
+  }
+}
+.pkm-tale:dir(rtl) .pkm-pill svg {
+  scale: -1 1;
+}
+.pkm-tale {
+  --_pen: var(--_ink);
+}
+.pkm-tale h1:focus-visible {
+  outline: 3px solid var(--_pen);
+  outline-offset: 8px;
+  border-radius: calc(var(--pk-round, 1) * 8px);
+}
+/* With no picture, there is room under the words. */
+.pkm-tale:not(:has(> .pkm-tale-under)) {
+  padding-bottom: 64px;
+}
+.pkm-tale:not(:has(> .pkm-tale-under)) .pkm-tale-facts {
+  margin-bottom: 0;
+}

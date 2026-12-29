@@ -1,0 +1,68 @@
+---
+title: "Week report"
+description: "A week of an agent’s work in bars: what it did alone, and what it asked you about. Point at a day, and the numbers are those of that day."
+---
+
+[See it move](https://piktly.site/components/week-report)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/week-report.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/week-report.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/week-report.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/week-report.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { WeekReport } from '@/components/piktly/week-report';
+
+const days = [
+  { label: 'Mon', name: 'Monday', alone: 38, shared: 6, reply: 40 },
+  { label: 'Tue', name: 'Tuesday', alone: 44, shared: 5, reply: 38 },
+  { label: 'Wed', name: 'Wednesday', alone: 41, shared: 9, reply: 52 },
+  { label: 'Thu', name: 'Thursday', alone: 47, shared: 4, reply: 35 },
+  { label: 'Fri', name: 'Friday', alone: 36, shared: 3, reply: 33 },
+];
+
+export function Example() {
+  return <WeekReport agent="Askerby" days={days} reply={40} />;
+}
+```
+
+## WeekReport
+
+A week of work in bars. Point at a day, and the numbers are those of that day.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `agent` (needed) | `string` |  | The name of the agent. |
+| `days` (needed) | `ReportDay[]` |  | One entry for each day: what it did alone, what it shared with you, and how fast. |
+| `reply` (needed) | `number` |  | Seconds until the first reply, the one in the middle of the whole week. It can’t be counted from the days. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type ReportDay = {
+  /** Under its bar: Mon */
+  label: string;
+  /** Above the numbers: Monday */
+  name: string;
+  alone: number;
+  shared: number;
+  /** Seconds until the first reply, the one in the middle. */
+  reply: number;
+};
+```

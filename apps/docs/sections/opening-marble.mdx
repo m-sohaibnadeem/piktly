@@ -1,0 +1,62 @@
+---
+title: "Words on marbled paper"
+description: "The first screen of a page: a title on a label, as on the cover of an old book, and around it paper that is being marbled. The full stop is the first drop of ink. Give it a comb from one of your buttons."
+---
+
+[See it move](https://piktly.site/sections/opening-marble)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/opening-marble.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/opening-marble.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/opening-marble.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/opening-marble.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { OpeningMarble } from '@/components/piktly/opening-marble';
+
+export function Example() {
+  return (
+    <OpeningMarble above="A press for four books a year" title="Read slowly" text="Each one is set, printed and sewn in one room.">
+      <a className="pkm-pill" data-strong href="/books">
+        See the books
+      </a>
+    </OpeningMarble>
+  );
+}
+```
+
+## Made of
+
+- [Marble](/backgrounds/marble)
+- [Opening words](/components/opening)
+
+## OpeningMarble
+
+Words on a label, as on the cover of an old book, and around it marbled paper that is being made. The full stop of the title is the first drop of ink.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `title` (needed) | `string` |  | One line, or two with a line break. Its full stop is drawn. |
+| `text` | `ReactNode` |  | The words under the title. |
+| `children` | `ReactNode` |  | Buttons. |
+| `size` | `number` |  | How large a drop is, in pixels: 30. |
+| `pattern` | `Pattern` |  | `stones` are drops as they fell. The others are combed: straight, in waves, or into curls. |
+| `inks` | `string[]` |  | Your own inks, as many as you like. Without them there are four. |
+| `seed` | `string` |  | Another word is another sheet. The same word is always the same one. |
+| `heading` | `1 \| 2` |  | Which heading the title is, so that the outline of your page is right. |
+| `above` | `ReactNode` |  | Small words above the title, on the same label, such as the number of the issue. |
+| `ref` | `Ref<MarbleHandle>` |  | Lets you tell it to do something from your code. |
+| `className` | `string` |  | A class of your own on the outermost element. |

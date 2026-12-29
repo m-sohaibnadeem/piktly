@@ -1,0 +1,99 @@
+---
+title: "Account form"
+description: "Signing in, signing up and a new password: three pages in one form. What two of them share stays where it is, and a code from the mail takes the place of the fields."
+---
+
+[See it move](https://piktly.site/components/account-form)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/account-form.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/account-form.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/account-form.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/account-form.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { AccountForm, type AccountPage } from '@/components/piktly/account-form';
+import { checkCode, sendCode, setPassword, signIn, signUp } from '@/lib/auth'; // yours
+
+export function Example({ page }: { page: AccountPage }) {
+  return (
+    <AccountForm
+      page={page}
+      links={{ in: '/sign-in', up: '/sign-up', forgot: '/new-password' }}
+      onSignIn={signIn} // throw an Error to say what is wrong
+      onSignUp={signUp}
+      onForgot={sendCode}
+      onCode={checkCode}
+      onPassword={setPassword}
+      after={<a href="/app">Open the app</a>}
+    />
+  );
+}
+```
+
+## Made of
+
+- [Action button](/components/action-button)
+- [One-time code](/components/one-time-code)
+- [Secret field](/components/secret-field)
+- [Text field](/components/text-field)
+
+## AccountForm
+
+Signing in, signing up, and a new password: three pages in one form. What two of them share stays where it is.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `page` (needed) | `AccountPage` |  | Signing in, signing up or a new password. |
+| `links` (needed) | `Record<AccountPage, string>` |  | The addresses of the three pages. |
+| `onSignIn` (needed) | `(who: { email: string; password: string }) => unknown` |  | All of these may return a promise. Throw an Error if it is wrong: its message is shown, and nobody comes in. |
+| `onSignUp` (needed) | `(who: { name: string; email: string; password: string }) => unknown` |  | Called with the name, the address and the password. Throw an `Error` to say what is wrong. |
+| `onForgot` (needed) | `(email: string) => unknown` |  | Sends a code to somebody who lost their password. Say the same whether you know the address or not. |
+| `onCode` (needed) | `(code: string, email: string, signal: AbortSignal) => unknown` |  | Called with the code and the address. Throw an `Error` when it is wrong. |
+| `onPassword` (needed) | `(password: string, email: string) => unknown` |  | Called with the new password and the address. |
+| `others` | `{ label: string; onPress: () => unknown }[]` |  | Other ways in, such as the sign-in of a company. |
+| `onDone` | `() => void` |  | It was right, and they are in. |
+| `after` | `ReactNode` |  | What people can do then. |
+| `email` | `string` |  | The address is known, such as from an invitation. It is not asked for. |
+| `before` | `ReactNode` |  | Between the title and the fields. |
+| `least` | `number` | `8` | How long a new password has to be. |
+| `heading` | `1 \| 2` | `1` | 1 when it is the page, and 2 when it stands in one. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+| `children` | `(form: ReactNode, now: AccountNow) => ReactNode` |  | Puts the form where you want it, and gives you what is going on in it. |
+
+## Types
+
+```ts
+type AccountPage = 'in' | 'up' | 'forgot';
+
+type AccountNow = {
+  page: AccountPage;
+  done: boolean;
+  /** There is a code on its way. */
+  sent: boolean;
+  problem: boolean;
+  /** The password is being written. */
+  secret: boolean;
+  /** The words that somebody is writing, unless they are the password. */
+  reads: string | null;
+  name: string;
+  /** How often something was wrong. */
+  rattle: number;
+};
+```

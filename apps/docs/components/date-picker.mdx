@@ -1,0 +1,91 @@
+---
+title: "Date picker"
+description: "Picks a day or a range. The button opens into one long roll of weeks, and the pen draws one line around the days, over the ends of the weeks. Type “friday” or “in 3 weeks” and it goes there, pull an end to another day, or go out to months and years."
+---
+
+[See it move](https://piktly.site/components/date-picker)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/date-picker.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/date-picker.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/date-picker.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/date-picker.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { DatePicker } from '@/components/piktly/date-picker';
+
+export function Example() {
+  return <DatePicker label="Due date" />;
+}
+
+// value="2026-12-24" and onChange={setDay} when you keep the date yourself
+// import { DateRangePicker } from the same file: value={{ from: '2026-12-24', to: '2027-01-02' }}
+// min, max and closed={(day) => taken.includes(day)} for days that can't be chosen
+// locale="de-DE" changes the names, the order, the first day of the week and what you can type
+```
+
+## DatePicker
+
+A date. The button opens into a roll of weeks, and the pen draws a ring around the day. Or type it: "24 dec", "friday", "in 3 weeks".
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `label` | `string` |  | What the date is for: "Arrival". Read out, and shown while nothing is chosen. |
+| `min` | `string` |  | The first and the last day that can be chosen, as "2026-12-24". |
+| `max` | `string` |  | The largest value. |
+| `closed` | `(day: string) => boolean` |  | Days that can't be chosen. A range doesn't go over them. |
+| `weekStart` | `number` |  | 0 is Sunday. Without it, what is usual for the `locale`. |
+| `locale` | `string` |  | The language and place to write numbers and dates for, such as `de-DE`. |
+| `full` | `boolean` |  | As wide as the place it is in. |
+| `disabled` | `boolean` |  | Can be seen, but not used. |
+| `name` | `string` |  | For forms. |
+| `words` | `Partial<DateWords>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+| `value` | `string` |  | "2026-12-24", or an empty text. |
+| `defaultValue` | `string` |  | The value it begins with, when it keeps its own. |
+| `onChange` | `(value: string) => void` |  | Called with the new value. |
+| `presets` | `{ label: string; value: string }[]` |  | Buttons under the days. Without it there is one for today. |
+
+## DateRangePicker
+
+Two dates and the days between them, with one line around all of them.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `label` | `string` |  | What the date is for: "Arrival". Read out, and shown while nothing is chosen. |
+| `min` | `string` |  | The first and the last day that can be chosen, as "2026-12-24". |
+| `max` | `string` |  | The largest value. |
+| `closed` | `(day: string) => boolean` |  | Days that can't be chosen. A range doesn't go over them. |
+| `weekStart` | `number` |  | 0 is Sunday. Without it, what is usual for the `locale`. |
+| `locale` | `string` |  | The language and place to write numbers and dates for, such as `de-DE`. |
+| `full` | `boolean` |  | As wide as the place it is in. |
+| `disabled` | `boolean` |  | Can be seen, but not used. |
+| `name` | `string` |  | For forms. |
+| `words` | `Partial<DateWords>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+| `value` | `DateRange \| null` |  | Keep the value yourself, together with `onChange`. |
+| `defaultValue` | `DateRange \| null` |  | The value it begins with, when it keeps its own. |
+| `onChange` | `(value: DateRange \| null) => void` |  | Called with the new value. |
+| `presets` | `{ label: string; value: DateRange }[]` |  | Choices that can be made with one press. |
+| `longest` | `number` |  | The most days in a range. |
+
+## Types
+
+```ts
+type DateWords = typeof WORDS;
+
+type DateRange = { from: string; to: string };
+```

@@ -1,0 +1,47 @@
+---
+title: "Paper pile"
+description: "A number that you can see: one sheet of paper for each. The marked ones on top can be lifted off."
+---
+
+[See it move](https://piktly.site/components/paper-pile)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/paper-pile.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/paper-pile.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/paper-pile.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/paper-pile.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { PaperPile } from '@/components/piktly/paper-pile';
+
+export function Example({ up }: { up: boolean }) {
+  return <PaperPile count={24} marked={6} lifted={up} size={130} />;
+}
+```
+
+## PaperPile
+
+As many sheets of paper as there are of something: a number that you can see. A picture, so say the number in words too.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `count` (needed) | `number` |  | One sheet for each of them. |
+| `marked` | `number` | `0` | So many more on top, in the other colour. |
+| `lifted` | `boolean` | `false` | Lifts the marked ones off. |
+| `room` | `number` | `count + marked` | For how many sheets there is room. Give piles that stand beside each other the same. |
+| `seed` | `number` | `0` | Another number, another pile: no two of them lie the same. |
+| `size` | `number \| string` | `120` | In pixels, or any other width. |
+| `className` | `string` |  | A class of your own on the outermost element. |

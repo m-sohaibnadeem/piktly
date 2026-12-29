@@ -1,0 +1,58 @@
+---
+title: "Week stacks"
+description: "A week as piles of paper, with one sheet for everything that was done. Choose a day, and the ones you were asked about are lifted off."
+---
+
+[See it move](https://piktly.site/components/week-stacks)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/week-stacks.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/week-stacks.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/week-stacks.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/week-stacks.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { WeekStacks } from '@/components/piktly/week-stacks';
+
+const days = [
+  { label: 'Mon', name: 'Monday', alone: 38, shared: 6, reply: 40 },
+  { label: 'Tue', name: 'Tuesday', alone: 44, shared: 5, reply: 38 },
+  { label: 'Wed', name: 'Wednesday', alone: 41, shared: 9, reply: 52 },
+  { label: 'Thu', name: 'Thursday', alone: 47, shared: 4, reply: 35 },
+  { label: 'Fri', name: 'Friday', alone: 36, shared: 3, reply: 33 },
+];
+
+export function Example() {
+  return <WeekStacks agent="Askerby" days={days} reply={40} />;
+}
+```
+
+## Made of
+
+- [Paper pile](/components/paper-pile)
+- [Week report](/components/week-report)
+
+## WeekStacks
+
+A week as piles of paper, with one sheet for every conversation. The coloured ones on top are those that you were asked about: choose a day, and they are lifted off.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `agent` (needed) | `string` |  | The name of the agent. |
+| `days` (needed) | `ReportDay[]` |  | One entry for each day: what it did alone, what it shared with you, and how fast. |
+| `reply` (needed) | `number` |  | The first reply over the whole week, in seconds. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |

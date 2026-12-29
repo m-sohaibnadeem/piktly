@@ -1,0 +1,22 @@
+.pkm-open-moon {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+.pkm-open-moon .pkm-opening {
+  display: grid;
+  align-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+.pkm-open-moon .pkm-opening p {
+  color: color-mix(in srgb, var(--_ink) 80%, transparent);
+}
+.pkm-open-moon .pkm-opening > div {
+  padding-block: 110px 90px;
+}
+@container (max-width: 859px) {
+  .pkm-open-moon .pkm-opening > div {
+    min-height: 100svh;
+    align-content: start;
+  }
+}

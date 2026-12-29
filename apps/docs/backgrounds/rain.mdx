@@ -1,0 +1,75 @@
+---
+title: "Rain"
+description: "A background: rain on still water, in pen lines. Every drop lands where it falls, its ring goes out from there, and rings add up where they meet. An umbrella opens over the hand, drops land on the edge of your card, and a point of your page can fall into the water and come back."
+---
+
+[See it move](https://piktly.site/backgrounds/rain)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/rain.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/rain.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/rain.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/rain.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { useRef } from 'react';
+import { Rain, type RainHandle } from '@/components/piktly/rain';
+
+export function Example() {
+  const card = useRef<HTMLDivElement>(null);
+  const water = useRef<RainHandle>(null);
+  return (
+    <Rain ref={water} roofs={[card]} level={0.6}>
+      <section style={{ minHeight: '90svh', display: 'grid', placeItems: 'center' }}>
+        <div ref={card} style={{ padding: 32, borderRadius: 24, background: 'Canvas' }}>
+          <button onClick={(e) => water.current?.ring({ x: e.clientX }, 1.5, true)}>Throw a stone</button>
+        </div>
+      </section>
+    </Rain>
+  );
+}
+```
+
+## Rain
+
+Rain on still water, in pen lines. Every drop lands where it falls, its ring goes out from there, and where rings meet they add up. A hand is given an umbrella.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` |  | What stands in front of it. |
+| `level` | `number` | `0.6` | Where the water begins, from the top: 0.6. It glides when this changes. |
+| `amount` | `number` | `1` | How hard it rains: 1. With 0 it stops. |
+| `wind` | `number` | `0.07` | How far the drops lean: 0.07. |
+| `umbrella` | `boolean` | `true` | An umbrella opens over the hand. |
+| `one` | `boolean` | `true` | False: no drop has another colour, because that one is a point on your page, for `drop` and `rise`. |
+| `roofs` | `RefObject<HTMLElement \| null>[]` |  | It lands on the upper edge of these. |
+| `around` | `RefObject<HTMLElement \| null>[]` |  | It is not drawn over these, so that words can be read. |
+| `part` | `number` | `0.25` | Wait until this much of it is in view. |
+| `ref` | `Ref<RainHandle>` |  | Lets you tell it to do something from your code. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type RainHandle = {
+  /** A ring on the water, at a place on the screen. Without a height it is somewhere in front of you. */
+  ring: (at: { x: number; y?: number }, by?: number, glow?: boolean) => void;
+  /** A point on the screen falls into the water. False when this browser cannot draw it. */
+  drop: (from: { x: number; y: number; r: number }, there?: () => void) => boolean;
+  /** The water throws it up again, and it arrives without any speed. */
+  rise: (to: () => { x: number; y: number; r: number }, there: () => void) => boolean;
+};
+```

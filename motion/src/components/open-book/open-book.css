@@ -1,0 +1,117 @@
+/* Your own colours: --pk-cover for the book, --pk-string for the marked line. Paper is paper in the dark too. */
+.pkm-open-book {
+  --_paper: light-dark(#fffdf6, #f4eddd);
+  --_print: #1d1a14;
+  --_string: var(--pk-string, #ffc83a);
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  padding: 10px 16px 0;
+}
+.pkm-open-book-reader {
+  position: absolute;
+  z-index: -1;
+  bottom: calc(100% - 44px);
+  inset-inline-start: calc(14% + 11.5px);
+  width: var(--pk-reader, clamp(96px, 18cqi, 136px));
+}
+.pkm-open-book-cover {
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 -30px;
+  border-radius: calc(var(--pk-round, 1) * 14px) calc(var(--pk-round, 1) * 14px) 0 0;
+  background: var(--pk-cover, #ff6a4d);
+  box-shadow: 0 30px 60px -10px rgb(6 14 60 / 0.55);
+}
+.pkm-open-book-pages {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.pkm-open-book-pages article {
+  position: relative;
+  min-height: 330px;
+  padding: 30px 30px 48px;
+  background: linear-gradient(90deg, transparent 82%, rgb(70 40 0 / 0.16)) var(--_paper);
+  color: var(--_print);
+  box-shadow:
+    -3px 0 0 -1px color-mix(in srgb, var(--_paper) 82%, #6b4a10),
+    -6px 0 0 -2px color-mix(in srgb, var(--_paper) 90%, #6b4a10);
+  border-start-start-radius: calc(var(--pk-round, 1) * 8px);
+}
+.pkm-open-book-pages article + article {
+  background: linear-gradient(270deg, transparent 82%, rgb(70 40 0 / 0.16)) var(--_paper);
+  box-shadow:
+    3px 0 0 -1px color-mix(in srgb, var(--_paper) 82%, #6b4a10),
+    6px 0 0 -2px color-mix(in srgb, var(--_paper) 90%, #6b4a10);
+  border-start-start-radius: 0;
+  border-start-end-radius: calc(var(--pk-round, 1) * 8px);
+}
+.pkm-open-book h4 {
+  margin: 0 0 14px;
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.pkm-open-book article p {
+  margin: 0 0 12px;
+  font-size: 16px;
+  line-height: 25px;
+  color: #5a5346;
+  text-wrap: pretty;
+}
+.pkm-open-book article small {
+  position: absolute;
+  bottom: 16px;
+  inset-inline-start: 30px;
+  font-size: 12px;
+  line-height: 16px;
+  color: #6f675a;
+}
+.pkm-open-book article + article small {
+  inset-inline: auto 30px;
+}
+.pkm-open-book article span {
+  padding: 3px 0;
+  border-radius: calc(var(--pk-round, 1) * 4px);
+  background: linear-gradient(var(--_string), var(--_string)) 0 50% / 0 100% no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition:
+    background-size 0.35s cubic-bezier(0.3, 0.7, 0.2, 1),
+    color 0.2s;
+}
+.pkm-open-book article span[data-meant] {
+  background-size: 100% 100%;
+  color: var(--_print);
+}
+@container (max-width: 620px) {
+  .pkm-open-book-pages article {
+    padding: 22px 20px 44px;
+  }
+}
+@media (max-width: 640px) {
+  .pkm-open-book-pages {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pkm-open-book-pages article {
+    grid-area: 1 / 1;
+    min-height: 0;
+    padding-inline-start: 34px;
+    transition:
+      translate 0.4s cubic-bezier(0.3, 0.7, 0.2, 1),
+      visibility 0s;
+  }
+  .pkm-open-book-pages article:not([data-on]) {
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-open-book article span,
+  .pkm-open-book-pages article {
+    transition: none;
+  }
+}

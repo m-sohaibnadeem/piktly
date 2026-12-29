@@ -1,0 +1,74 @@
+---
+title: "Time slips"
+description: "Times on slips of paper, dealt from one pile. Take one, and the others go under it. Press it, and they come back."
+---
+
+[See it move](https://piktly.site/components/time-slips)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/time-slips.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/time-slips.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/time-slips.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/time-slips.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { useState } from 'react';
+import { TimeSlips } from '@/components/piktly/time-slips';
+
+const items = ['9:00', '10:30', '14:00', '15:30'].map((label) => ({ id: label, label }));
+
+export function Example() {
+  const [at, setAt] = useState<string | null>(null);
+  const [folded, setFolded] = useState(false);
+  return (
+    <TimeSlips
+      label="Times on Tuesday"
+      items={items}
+      value={at}
+      onChange={(id) => {
+        setAt(id);
+        setFolded(true);
+      }}
+      folded={folded}
+      onUnfold={() => setFolded(false)}
+    />
+  );
+}
+```
+
+## TimeSlips
+
+Times on slips of paper. They are dealt from one pile, and when you take one, the others go under it.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `label` (needed) | `string` |  | What they are: "Free times on Tuesday". |
+| `items` (needed) | `TimeSlip[]` |  | What is in it, in order. |
+| `value` (needed) | `string \| null` |  | Keep the value yourself, together with `onChange`. |
+| `onChange` (needed) | `(id: string) => void` |  | Called with the new value. |
+| `folded` | `boolean` | `false` | All of them lie on the chosen one. |
+| `onUnfold` | `() => void` |  | The pile was pressed. |
+| `onPoint` | `(id: string \| null) => void` |  | The one that somebody points at, or null. |
+| `another` | `string` | `'choose another time'` | Said for the pile: "2:30 PM, choose another time". |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type TimeSlip = { id: string; label: string };
+```

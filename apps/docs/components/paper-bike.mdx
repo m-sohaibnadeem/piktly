@@ -1,0 +1,48 @@
+---
+title: "Paper bike"
+description: "A bicycle made of paper. It can be built from its parts, in your colours, and when it goes somewhere its wheels turn exactly that far."
+---
+
+[See it move](https://piktly.site/components/paper-bike)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/paper-bike.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/paper-bike.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/paper-bike.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/paper-bike.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { PaperBike } from '@/components/piktly/paper-bike';
+
+export function Example() {
+  return <PaperBike built={3} color="#ff6a4d" size={280} />;
+}
+```
+
+## PaperBike
+
+A bicycle made of paper. It can be built from its parts, and when it goes somewhere, its wheels turn exactly that far.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `color` | `string` | `'#3f6cf6'` | The colour of the frame. |
+| `wheels` | `[string, string]` | `['#fffaf0', '#ff6a4d']` | The two halves of the wheels. |
+| `built` | `0 \| 1 \| 2 \| 3` | `3` | How far it is built: 0 is only the frame, then a wheel, another wheel, and at 3 it can be ridden. |
+| `gone` | `MotionValue<number>` |  | How far it has gone, in lengths of itself. The wheels turn as much as that takes. |
+| `rider` | `ReactNode` |  | Who sits on it. |
+| `arm` | `string` |  | The colour of the arm that holds on to it. Without it, nobody does. |
+| `size` | `number \| string` | `240` | In pixels, or any other width. |
+| `className` | `string` |  | A class of your own on the outermost element. |

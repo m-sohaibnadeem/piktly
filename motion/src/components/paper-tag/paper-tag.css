@@ -1,0 +1,61 @@
+/* How long the string is: --pk-string. It turns around the end of it. */
+.pkm-ptag {
+  --_long: var(--pk-string, 90px);
+  width: 100%;
+  max-width: 330px;
+  padding-top: calc(var(--_long) - 26px);
+  transform-origin: 50% 0;
+  --_ink: #1b1712;
+  --_soft: #675e50;
+  color: var(--_ink);
+}
+.pkm-ptag::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 0;
+  width: 3px;
+  height: var(--_long);
+  margin-left: -1.5px;
+  border-radius: calc(var(--pk-round, 1) * 4px);
+  background: #1b1712;
+}
+/* The hole goes through the paper, and the corners at the top are cut off. */
+.pkm-ptag > div {
+  filter: drop-shadow(0 14px 18px rgb(10 26 61 / 0.2));
+}
+.pkm-ptag > div > * {
+  background: #fffdf8;
+}
+.pkm-ptag p {
+  margin: 0;
+  padding: 48px 24px 14px;
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  clip-path: polygon(42px 0, calc(100% - 42px) 0, 100% 42px, 100% 100%, 0 100%, 0 42px);
+  background: radial-gradient(circle at 50% 26px, #1b1712 7px, #f0dcae 7.5px 13px, #fffdf8 13.5px);
+}
+.pkm-ptag dl {
+  margin: -1px 0 0;
+  padding: 0 24px 20px;
+  border-radius: 0 0 calc(var(--pk-round, 1) * 14px) calc(var(--pk-round, 1) * 14px);
+}
+.pkm-ptag dl > div {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px dashed rgb(27 23 18 / 0.22);
+  font-size: 15px;
+  line-height: 22px;
+}
+.pkm-ptag dt {
+  color: var(--_soft);
+}
+.pkm-ptag dd {
+  margin: 0;
+  font-weight: 500;
+}

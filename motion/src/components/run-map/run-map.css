@@ -1,0 +1,135 @@
+.pkm-rmap {
+  --_gap: 26px;
+  --_turn: var(--pk-turn, light-dark(#d4490c, #ff9257));
+  --_work: var(--pk-work, light-dark(#3157f6, #8aa4ff));
+  --_done: var(--pk-done, light-dark(#0b8a5b, #4fd6a0));
+  font-size: 13px;
+  line-height: 18px;
+}
+.pkm-rmap ol {
+  display: grid;
+  column-gap: var(--_gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pkm-rmap li[data-state] {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  height: 38px;
+  padding: 0 10px;
+  border-radius: calc(var(--pk-round, 1) * 10px);
+  background: var(--_surface);
+  box-shadow: 0 0 0 1px var(--_hair);
+  transition:
+    box-shadow 0.25s,
+    color 0.25s,
+    background-color 0.25s;
+}
+.pkm-rmap b {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 550;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pkm-rmap-state {
+  display: grid;
+  flex: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+}
+.pkm-rmap-time {
+  flex: none;
+  color: var(--_soft);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+/* The line from the step before. It is drawn when the work has come that far. */
+.pkm-rmap li[data-state]:not(:first-child)::before,
+.pkm-rmap li[data-state]:not(:first-child)::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 0.75px);
+  right: calc(100% + 1px);
+  width: calc(var(--_gap) - 2px);
+  height: 1.5px;
+  background: var(--_hair);
+}
+.pkm-rmap li[data-state]:not(:first-child)::after {
+  background: var(--_ink);
+  scale: 0 1;
+  transform-origin: 0 50%;
+  transition: scale 0.35s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.pkm-rmap li[data-state]:not(:first-child):not([data-state='idle'], [data-state='skip'])::after {
+  scale: 1;
+}
+[dir='rtl'] .pkm-rmap li[data-state]:not(:first-child)::before,
+[dir='rtl'] .pkm-rmap li[data-state]:not(:first-child)::after {
+  right: auto;
+  left: calc(100% + 1px);
+  transform-origin: 100% 50%;
+}
+.pkm-rmap li:is([data-state='idle'], [data-state='skip']) {
+  color: var(--_soft);
+  background: none;
+}
+.pkm-rmap li:is([data-state='idle'], [data-state='skip']) .pkm-rmap-state {
+  box-shadow: inset 0 0 0 1.25px var(--_hair);
+}
+.pkm-rmap li[data-state='run'] {
+  box-shadow: 0 0 0 1.5px var(--_work);
+}
+.pkm-rmap li[data-state='run'] .pkm-rmap-state {
+  color: var(--_work);
+}
+.pkm-rmap li[data-state='done'] .pkm-rmap-state {
+  color: var(--_done);
+}
+.pkm-rmap li[data-state='ask'] {
+  box-shadow:
+    0 0 0 1.5px var(--_turn),
+    0 0 0 5px color-mix(in srgb, var(--_turn) 14%, transparent);
+}
+.pkm-rmap li[data-state='ask'] .pkm-rmap-state {
+  color: var(--_turn);
+}
+.pkm-rmap li[data-state='fail'] {
+  box-shadow: 0 0 0 1.5px var(--_error);
+  color: var(--_error);
+}
+.pkm-rmap-around {
+  position: relative;
+  height: 26px;
+  border: 1.5px dashed var(--_hair);
+  border-top: 0;
+  border-radius: 0 0 calc(var(--pk-round, 1) * 12px) calc(var(--pk-round, 1) * 12px);
+}
+.pkm-rmap-around span {
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  translate: -50% 0;
+  padding: 0 8px;
+  background: var(--pk-ground, var(--_surface));
+  color: var(--_soft);
+  font-size: 12px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+.pkm-rmap-around[data-taken] {
+  border-style: solid;
+  border-color: var(--_ink);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-rmap li[data-state],
+  .pkm-rmap li[data-state]:not(:first-child)::after {
+    transition: none;
+  }
+}

@@ -1,0 +1,234 @@
+.pkm-grid {
+  min-width: 0;
+  overflow: clip;
+  font-size: 15px;
+}
+.pkm-grid-scroll {
+  overflow: auto hidden;
+  outline: none;
+  border-radius: inherit;
+}
+.pkm-grid-scroll:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: inset 0 0 0 2px var(--_pen);
+}
+.pkm-grid-all {
+  position: relative;
+  min-width: 100%;
+  width: max-content;
+}
+.pkm-grid table {
+  position: relative;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.pkm-grid :is(th, td) {
+  padding: 0 14px;
+  height: 52px;
+  text-align: start;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.pkm-grid tr > :first-child {
+  padding-inline-start: 18px;
+}
+.pkm-grid tr > :nth-last-child(1 of :not(.pkm-grid-mark)) {
+  padding-inline-end: 18px;
+}
+.pkm-grid tbody th {
+  font-weight: 500;
+}
+.pkm-grid [data-end] {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.pkm-grid thead tr {
+  position: relative;
+  z-index: 3;
+}
+.pkm-grid thead tr > :not(.pkm-grid-mark) {
+  background: var(--_surface);
+}
+.pkm-grid thead :is(th, td) {
+  height: 44px;
+  border-bottom: 1px solid var(--_hair);
+  font-size: 14px;
+  color: var(--_soft);
+}
+.pkm-grid tbody tr:not(:last-child) > * {
+  border-bottom: 1px solid light-dark(#eff1ef, #282e2a);
+}
+.pkm-grid[data-live] tbody tr > * {
+  border-bottom-color: transparent !important;
+}
+.pkm-grid[data-amounts] .pkm-grid-all {
+  padding-bottom: 12px;
+}
+.pkm-grid tbody tr {
+  position: relative;
+  background: var(--_surface);
+  transform-origin: var(--_hold, 50%) 50%;
+  transition: background-color 0.15s;
+}
+.pkm-grid tbody td {
+  color: var(--_soft);
+  transition: color 0.3s;
+}
+.pkm-grid[data-many] :is(tbody td, tbody tr) {
+  transition: none;
+}
+.pkm-grid tbody [data-by] {
+  color: var(--_ink);
+}
+.pkm-grid-lines {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: light-dark(#e6e9e5, #2f3631);
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+.pkm-grid-lines [data-ink] {
+  stroke: var(--_pen);
+  stroke-width: 2.5;
+}
+.pkm-grid-lines [data-less] {
+  stroke: var(--pk-glow, light-dark(#ee5a36, #ffe2b0));
+  stroke-width: 2.5;
+}
+.pkm-grid-gone {
+  position: absolute;
+  inset: 0 auto auto 0;
+  pointer-events: none;
+}
+.pkm-grid .pkm-grid-gone table {
+  position: absolute;
+  left: 0;
+  transform-origin: 50% 100%;
+}
+.pkm-grid tbody tr[data-on] {
+  background: color-mix(in srgb, var(--_pen) 7%, var(--_surface));
+}
+@media (hover: hover) {
+  .pkm-grid tbody tr:hover:not([data-on]) {
+    background: color-mix(in srgb, var(--_ink) 2.5%, var(--_surface));
+  }
+  .pkm-grid thead button:hover {
+    color: var(--_ink);
+  }
+}
+.pkm-grid thead button {
+  appearance: none;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  outline: none;
+  cursor: pointer;
+}
+.pkm-grid thead [data-end] button {
+  margin-inline-start: 18px;
+}
+.pkm-grid thead th:not([data-end]) button {
+  margin-inline-end: 18px;
+}
+.pkm-grid thead [data-on] button {
+  color: var(--_ink);
+  font-weight: 500;
+}
+.pkm-grid thead button:focus-visible span {
+  box-shadow:
+    0 0 0 4px var(--_surface),
+    0 0 0 6px var(--_pen);
+  border-radius: 1px;
+}
+.pkm-grid thead .pkm-grid-mark {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  pointer-events: none;
+}
+.pkm-grid-mark svg {
+  width: 100%;
+  height: 44px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--_pen);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pkm-grid .pkm-grid-box {
+  width: 1px;
+  user-select: none;
+  padding-inline-end: 4px;
+}
+.pkm-grid .pkm-grid-box + * {
+  padding-inline-start: 10px;
+}
+.pkm-grid-none {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--_soft);
+}
+.pkm-grid-bar {
+  position: absolute;
+  z-index: 4;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 10px 0 14px;
+  border-radius: calc(var(--pk-round, 1) * 22px) calc(var(--pk-round, 1) * 22px) 0 0;
+  border-bottom: 1px solid var(--_hair);
+  background: var(--_surface);
+  clip-path: inset(0 100% 0 0);
+  visibility: hidden;
+  transition:
+    clip-path calc(0.32s / var(--pk-pace, 1)) cubic-bezier(0.3, 0.1, 0.2, 1),
+    visibility 0s 0.32s;
+}
+[dir='rtl'] .pkm-grid-bar {
+  padding: 0 14px 0 10px;
+  clip-path: inset(0 0 0 100%);
+}
+.pkm-grid .pkm-grid-bar[data-on] {
+  clip-path: inset(0 0 0 0);
+  visibility: visible;
+  transition:
+    clip-path calc(0.32s / var(--pk-pace, 1)) cubic-bezier(0.3, 0.1, 0.2, 1),
+    visibility 0s;
+}
+.pkm-grid-many {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.pkm-grid-do {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-inline-start: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-grid .pkm-grid-bar,
+  .pkm-grid .pkm-grid-bar[data-on] {
+    transition: none;
+  }
+}

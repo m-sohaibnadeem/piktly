@@ -1,0 +1,78 @@
+---
+title: "Bookshelf"
+description: "Books on a shelf, each as thick as it is long, with marbled paper on the covers. Take one out, and it turns its front to you while the others move up. A ribbon hangs out of the one you have begun."
+---
+
+[See it move](https://piktly.site/components/bookshelf)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/bookshelf.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/bookshelf.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/bookshelf.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/bookshelf.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { Bookshelf } from '@/components/piktly/bookshelf';
+
+export function Example() {
+  return (
+    <Bookshelf
+      label="Our books"
+      defaultOpen={0}
+      books={[
+        { title: 'The Slow Ferry', by: 'Duarte', long: 212, text: 'Eleven people and a goat wait for a boat.', action: <a href="/ferry">Read it</a>, begun: true },
+        { title: 'Small Repairs', by: 'Lindqvist', long: 96, text: 'Essays about glue and string.' },
+        { title: 'Salt', by: 'Haddad', long: 120, text: 'It is in everything, and she counts.' },
+      ]}
+    />
+  );
+}
+```
+
+## Bookshelf
+
+Books on a shelf. Each one is as thick as it is long. Take one out, and it turns its cover to you, while the others move up.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `books` (needed) | `ShelfBook[]` |  | What stands on the shelf, from left to right. |
+| `open` | `number \| null` |  | Which one has been taken out. Null: none. |
+| `defaultOpen` | `number \| null` | `0` | What is open at the beginning. |
+| `onOpen` | `(open: number \| null) => void` |  | Called when something is opened. |
+| `label` (needed) | `string` |  | What stands on it, for people who hear the page. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type ShelfBook = {
+  title: string;
+  /** Who wrote it, or when. It is at the foot of the spine. */
+  by?: string;
+  /** What it is about, on the cover. */
+  text?: ReactNode;
+  /** How long it takes to read, or how many pages it has. The longest one is the thickest. */
+  long?: number;
+  /** What to do with it, such as a link. It is on the cover too. */
+  action?: ReactNode;
+  /** The colour of its cloth. Without one it gets one from the shelf. */
+  colour?: string;
+  /** How its cover is marbled. */
+  pattern?: Pattern;
+  /** Somebody is in the middle of it: a ribbon hangs out. */
+  begun?: boolean;
+};
+```

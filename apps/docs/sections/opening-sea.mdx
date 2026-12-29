@@ -1,0 +1,59 @@
+---
+title: "Opening over the sea"
+description: "The first screen of a page: words over the sea. The full stop of the title falls into it and comes up as a boat. Say how rough it is, and let a page come by in front of the water."
+---
+
+[See it move](https://piktly.site/sections/opening-sea)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/opening-sea.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/opening-sea.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/opening-sea.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/opening-sea.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { OpeningSea } from '@/components/piktly/opening-sea';
+
+export function Example() {
+  return (
+    <OpeningSea title="The tide is at six" text="The full stop goes to sea." rough={0.5}>
+      <a className="pkm-pill" data-strong href="#more">
+        Begin
+      </a>
+    </OpeningSea>
+  );
+}
+```
+
+## Made of
+
+- [Open sea](/backgrounds/open-sea)
+- [Opening words](/components/opening)
+
+## OpeningSea
+
+Words over the sea. The full stop of the title falls into it and comes up as a boat.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `title` (needed) | `string` |  | One line, or two with a line break. Its full stop is drawn. |
+| `text` | `ReactNode` |  | The words under the title. |
+| `children` | `ReactNode` |  | Buttons. |
+| `heading` | `1 \| 2` |  | Which heading the title is, so that the outline of your page is right. |
+| `rough` | `number` |  | How rough it is, from 0 to 1. Change it when you like. |
+| `front` | `ReactNode` |  | What comes after the words, in front of the water. |
+| `behind` | `RefObject<HTMLElement \| null>[]` | `[]` | What else hides the water, such as your navigation. |
+| `className` | `string` |  | A class of your own on the outermost element. |

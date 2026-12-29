@@ -1,0 +1,74 @@
+---
+title: "How it works"
+description: "Your steps, drawn with one line that runs through all of them and into the button. It goes on at the pace of somebody who reads. Take the pen and go back, or press a step."
+---
+
+[See it move](https://piktly.site/sections/how-it-works)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/how-it-works.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/how-it-works.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/how-it-works.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/how-it-works.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { HowItWorks } from '@/components/piktly/how-it-works';
+
+export function Example() {
+  return (
+    <HowItWorks
+      title="Mended in three stitches"
+      steps={[
+        { picture: 'parcel', title: 'You send it', text: 'We send you a bag for it.' },
+        { picture: 'needle', title: 'We mend it', text: 'By hand, in a colour that you choose.' },
+        { picture: 'jumper', title: 'You wear it', text: 'For as long as it takes.' },
+      ]}
+    >
+      <a href="/start">Send us one</a>
+    </HowItWorks>
+  );
+}
+```
+
+## Made of
+
+- [One line](/components/one-line)
+- [Section title](/components/section-title)
+
+## HowItWorks
+
+How it works, in one line. The pen draws a picture for the first step, goes on to the next without being lifted, and runs into the button at the end.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `title` (needed) | `string` |  | The title. |
+| `text` | `ReactNode` |  | The words under the title. |
+| `heading` | `2 \| 3` | `2` | Which heading the title is, so that the outline of your page is right. |
+| `steps` (needed) | `HowStep[]` |  | Three are best, two or four are fine. |
+| `children` | `ReactNode` |  | A link or a button that the line runs into. It fills with ink when the pen gets there. |
+| `plays` | `boolean` | `true` | The pen goes on by itself, at the pace of somebody who reads, until it is touched. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type HowStep = {
+  title: string;
+  text?: ReactNode;
+  /** What is drawn for it. */
+  picture: Picture;
+};
+```

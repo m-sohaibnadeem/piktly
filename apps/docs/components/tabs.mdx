@@ -1,0 +1,60 @@
+---
+title: "Tabs"
+description: "Tabs and page are one sheet. Its edge goes up around the tab you choose, and runs to the next one like a wave that lifts every word it passes. Take the tab and carry it along, too. Without pages, it is one line under the words."
+---
+
+[See it move](https://piktly.site/components/tabs)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/tabs.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/tabs.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/tabs.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/tabs.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { Tabs } from '@/components/piktly/tabs';
+
+export function Example() {
+  return <Tabs label="Account" items={[{ id: 'profile', label: 'Profile', panel: <p>Your name</p> }, { id: 'team', label: 'Team', panel: <p>Your people</p> }]} />;
+}
+```
+
+## Tabs
+
+One line. It runs to the tab you choose, and bends on the way. Give the tabs something to show, and the line goes on around it: tabs and page are one sheet.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `items` (needed) | `TabItem[]` |  | What is in it, in order. |
+| `label` (needed) | `string` |  | What the tabs are for, for people who can't see them. |
+| `value` | `string` |  | Keep the value yourself, together with `onChange`. |
+| `defaultValue` | `string` |  | The value it begins with, when it keeps its own. |
+| `onChange` | `(id: string) => void` |  | Called with the new value. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type TabItem = {
+  id: string;
+  label: string;
+  /** What it shows. Leave it out if you show it yourself. */
+  panel?: ReactNode;
+  /** Makes them links to pages instead of tabs. Give it to all of them. */
+  href?: string;
+  disabled?: boolean;
+};
+```

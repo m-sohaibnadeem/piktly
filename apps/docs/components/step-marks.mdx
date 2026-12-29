@@ -1,0 +1,64 @@
+---
+title: "Step marks"
+description: "A whole workflow in one line of small signs. Where somebody is asked, it has a colour."
+---
+
+[See it move](https://piktly.site/components/step-marks)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/step-marks.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/step-marks.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/step-marks.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/step-marks.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { StepMarks } from '@/components/piktly/step-marks';
+import { ToolMark } from '@/components/piktly/tool-mark';
+
+export function Example() {
+  return (
+    <StepMarks
+      label="Invoices"
+      marks={[
+        { id: 'a', mark: <ToolMark name="contract" /> },
+        { id: 'b', mark: <ToolMark name="person" />, ask: true },
+        { id: 'c', mark: <ToolMark name="mail" /> },
+      ]}
+    />
+  );
+}
+```
+
+## StepMarks
+
+What a workflow is made of, as a row of marks on one line.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `marks` (needed) | `StepMark[]` |  | The steps, each with a sign. |
+| `label` (needed) | `string` |  | What it is called. Read out by screen readers. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type StepMark = {
+  id: string;
+  mark: ReactNode;
+  /** Here it waits for a person. */
+  ask?: boolean;
+};
+```

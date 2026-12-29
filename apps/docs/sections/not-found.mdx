@@ -1,0 +1,76 @@
+---
+title: "Not found"
+description: "A page for an address that is not there. The 404 is a maze, and every way out of it is a real page. It reads the address that was typed, and the ways out are the pages that may have been meant."
+---
+
+[See it move](https://piktly.site/sections/not-found)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/not-found.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/not-found.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/not-found.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/not-found.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client'; // app/not-found.tsx
+
+import { NotFound } from '@/components/piktly/not-found';
+
+export function Example() {
+  return (
+    <NotFound
+      title="You have lost the thread"
+      pages={[
+        { label: 'Home', href: '/', note: 'Where it all begins' },
+        { label: 'Prices', href: '/prices', words: 'plans pricing cost' },
+        { label: 'Contact', href: '/contact' },
+      ]}
+    />
+  );
+}
+```
+
+## Made of
+
+- [Maze](/components/maze)
+
+## NotFound
+
+The page for an address that leads nowhere. The number is a maze, its ways out are the pages that you may have meant, and whoever is in a hurry takes the link.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `title` | `string` | `'There is no such page'` | The title. |
+| `text` | `ReactNode` |  | The words under the title. |
+| `pages` (needed) | `NotFoundPage[]` |  | The pages that there are. The first is where people go who don’t know, such as the front page. |
+| `path` | `string` |  | What somebody has asked for. Without it, it is read from the address bar. |
+| `code` | `string` | `'404'` | The number that is the maze. |
+| `onOut` | `(exit: MazeExit) => void` |  | Opens a page without leaving the app. Without it, the link is opened. |
+| `heading` | `1 \| 2` | `1` | Which heading the title is, so that the outline of your page is right. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type NotFoundPage = {
+  label: string;
+  href: string;
+  note?: string;
+  /** Other words that people may have in the address. */
+  words?: string;
+};
+```

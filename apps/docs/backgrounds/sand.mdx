@@ -1,0 +1,82 @@
+---
+title: "Sand"
+description: "A background: a bed of raked sand with real light on it. Your words are the stones in it: one point falls into the sand and rakes around them. The hand rakes too, and what it does is put in order again. Press, and a stone falls. It can lie under a whole page."
+---
+
+[See it move](https://piktly.site/backgrounds/sand)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/sand.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/sand.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/sand.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/sand.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { Sand } from '@/components/piktly/sand';
+
+export function Example() {
+  return (
+    <Sand day={0.3}>
+      <div style={{ display: 'grid', placeItems: 'center', height: '100vh' }}>
+        <h1 data-stone="">Take your time</h1>
+      </div>
+    </Sand>
+  );
+}
+```
+
+## Sand
+
+A bed of raked sand with real light on it. Your words are the stones: one point rakes around them. The hand rakes too, and what it does is put in order again.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` |  | What lies in it. |
+| `around` | `RefObject<HTMLElement \| null>[]` |  | The words, and whatever else the rake has to go around. What is marked with `data-stone` inside it is found by itself. |
+| `laps` | `number` | `2` | How many times it goes around them, five lines at a time: 2. |
+| `stones` | `Stone[]` | `STONES` | Stones that lie there from the beginning. |
+| `day` | `number` | `0.3` | Where the light comes from: 0 in the morning, 1 in the evening. Change it, and the shadows wander. |
+| `from` | `RefObject<HTMLElement \| null>` |  | The one that rakes comes out of this, such as the full stop of a title. It gets `data-gone` then. |
+| `one` | `boolean` | `true` | False: the one that rakes has no colour of its own, because that one is a point on your page. |
+| `rake` | `boolean` | `true` | The hand rakes too: true. What it does is put in order again when it has gone. |
+| `long` | `boolean` | `false` | It is a whole page and not a part of one: the sand goes on for as long as the page does, and every part is raked when you come to it. |
+| `fade` | `number` | `0.12` | How much of it fades at the foot: 0.12. |
+| `part` | `number` | `0.2` | Wait until this much of it is in view. |
+| `ref` | `Ref<SandHandle>` |  | Lets you tell it to do something from your code. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type Stone = {
+  /** From 0 to 1. */
+  x: number;
+  y: number;
+  /** In pixels, from side to side. */
+  size?: number;
+  /** How it is turned, in degrees. */
+  turn?: number;
+};
+
+type SandHandle = {
+  /** Lets a stone fall there, a place on the screen, and rakes around it. */
+  drop: (at: { x: number; y: number }, size?: number) => void;
+  /** Takes all stones away that have fallen. */
+  clear: () => void;
+  /** Looks again where your words are. */
+  read: () => void;
+};
+```

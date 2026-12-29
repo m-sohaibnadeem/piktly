@@ -1,0 +1,76 @@
+---
+title: "Waiting line"
+description: "People who wait behind something and look over its edge. When one has what they came for, they are glad and leave; taken back, they are there again."
+---
+
+[See it move](https://piktly.site/components/waiting-line)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/waiting-line.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/waiting-line.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/waiting-line.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/waiting-line.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { WaitingLine } from '@/components/piktly/waiting-line';
+
+export function Example({ open, done }: { open: string; done: string[] }) {
+  return (
+    <WaitingLine
+      people={[
+        { id: 'maya', shape: 'hill', color: '#3f6cf6', at: 20 },
+        { id: 'tom', shape: 'cat', color: '#ff6a4d', at: 70 },
+      ]}
+      now={open}
+      gone={done}
+    >
+      <section>What they wait for</section>
+    </WaitingLine>
+  );
+}
+```
+
+## Made of
+
+- [Paper friend](/components/paper-friend)
+
+## WaitingLine
+
+People who wait behind something, and look over its edge. When one has what they came for, they are glad and leave; taken back, they are there again.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `people` (needed) | `Waiter[]` |  | Who waits, with a shape, a colour, and where they stand from 0 to 100. |
+| `now` | `string` |  | Whose turn it is: that one comes up, and holds up what it is about. |
+| `gone` (needed) | `string[]` |  | Who has an answer. They are happy, and go. |
+| `onPick` | `(id: string) => void` |  | Somebody was pressed. |
+| `children` (needed) | `ReactNode` |  | What they stand behind. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type Waiter = {
+  id: string;
+  shape: FriendShape;
+  color: string;
+  /** What it is about, held up while it is their turn. */
+  holds?: ReactNode;
+  /** Where they stand, from 0 to 100, and how large they are: 1 is as wide as `size`. */
+  at: number;
+  size?: number;
+};
+```

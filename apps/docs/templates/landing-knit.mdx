@@ -1,0 +1,55 @@
+---
+title: "Ravel"
+description: "A landing page on wool, for a company that mends jumpers. It begins with a hole that mends itself, shows how that goes with one line, compares the plans thread by thread, and ends with a letter that flies away."
+---
+
+[See it move](https://piktly.site/templates/landing-knit)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/landing-knit.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/landing-knit.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/landing-knit.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/landing-knit.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { LandingKnit } from '@/components/piktly/landing-knit';
+import { send } from '@/lib/letters'; // yours
+
+export default function Page() {
+  return <LandingKnit onSend={send} />;
+}
+```
+
+## Made of
+
+- [Compare plans](/sections/compare-plans)
+- [Contact](/sections/contact)
+- [Written footer](/sections/footer-written)
+- [How it works](/sections/how-it-works)
+- [Knit](/backgrounds/knit)
+- [Page frame](/sections/landing-page)
+- [Words on wool](/sections/opening-knit)
+- [Questions](/sections/questions)
+
+## LandingKnit
+
+A page on wool, for people who mend jumpers. Press it at the top, and see what they do.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `onSend` (needed) | `ContactProps['onSend']` |  | Somebody has written to you. When it throws, the letter comes back. |

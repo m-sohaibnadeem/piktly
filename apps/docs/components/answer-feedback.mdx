@@ -1,0 +1,51 @@
+---
+title: "Answer feedback"
+description: "Two thumbs under an answer. Press one and it takes the other one in, and the question why grows out of it. Folds back into a thank you."
+---
+
+[See it move](https://piktly.site/components/answer-feedback)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/answer-feedback.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/answer-feedback.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/answer-feedback.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/answer-feedback.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { AnswerFeedback } from '@/components/piktly/answer-feedback';
+
+export function Example({ send }: { send?: (x: { good: boolean; reasons: string[]; text: string }) => Promise<void> }) {
+  return <AnswerFeedback onVote={(good) => console.log(good)} onSend={(x) => send?.(x)} />;
+}
+```
+
+## AnswerFeedback
+
+Two thumbs. Press one and it takes the other one in, and the question why grows out of it.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `onVote` | `(good: boolean \| null) => void` |  | Called at once when a thumb is pressed, and with `null` when it is taken back. |
+| `onSend` | `(feedback: Feedback) => unknown` |  | With the reasons. Return a promise and it waits. Without this, only the thumbs are there. |
+| `reasons` | `{ good: string[]; bad: string[] }` | `REASONS` | What people can press to say why. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type Feedback = { good: boolean; reasons: string[]; text: string };
+```

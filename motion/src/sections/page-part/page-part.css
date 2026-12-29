@@ -1,0 +1,44 @@
+.pkm-part {
+  container-type: inline-size;
+  width: 100%;
+  max-width: 1320px;
+  margin: clamp(88px, 11vw, 152px) auto 0;
+  padding: 0 24px;
+  scroll-margin-top: 104px;
+}
+.pkm-part > header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(320px, 1fr);
+  align-items: end;
+  gap: 14px 64px;
+  padding-bottom: 40px;
+}
+.pkm-part h2 {
+  max-width: 14em;
+  margin: 0;
+  font-size: clamp(32px, 4cqi, 52px);
+  line-height: 1.06;
+  font-weight: 600;
+  letter-spacing: -0.038em;
+  text-wrap: balance;
+}
+.pkm-part > header p {
+  max-width: 34em;
+  margin: 0;
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--_soft);
+  text-wrap: pretty;
+}
+@container (max-width: 860px) {
+  .pkm-part > header {
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: 28px;
+  }
+}
+@container (max-width: 560px) {
+  .pkm-part > header p {
+    font-size: 17px;
+    line-height: 26px;
+  }
+}

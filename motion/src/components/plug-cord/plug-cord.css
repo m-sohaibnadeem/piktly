@@ -1,0 +1,9 @@
+.pkm-cord > path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.pkm-cord > marker > path {
+  fill: currentColor;
+}

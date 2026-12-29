@@ -1,0 +1,65 @@
+---
+title: "Opening over a whale"
+description: "The first screen of a page that is written all over with your own story. A whale swims through what is written, and goes after the full stop of the title."
+---
+
+[See it move](https://piktly.site/sections/opening-whale)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/opening-whale.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/opening-whale.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/opening-whale.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/opening-whale.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { OpeningWhale } from '@/components/piktly/opening-whale';
+
+export function Example() {
+  return (
+    <OpeningWhale
+      title="There is something under the words"
+      story="Somewhere below all this there is an animal as long as a street."
+    >
+      <a className="pkm-pill" data-strong href="#more">
+        Begin
+      </a>
+    </OpeningWhale>
+  );
+}
+```
+
+## Made of
+
+- [Opening words](/components/opening)
+- [Whale](/backgrounds/whale)
+
+## OpeningWhale
+
+Words at the foot of a page that is written all over, and a whale swims through what is written.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `title` (needed) | `string` |  | One line, or two with a line break. Its full stop is drawn. |
+| `text` | `ReactNode` |  | The words under the title. |
+| `children` | `ReactNode` |  | Buttons. |
+| `line` | `number` |  | From one line to the next, in pixels: 12. |
+| `size` | `number` |  | How long it is, as a part of the width of the scene: 0.74. |
+| `fade` | `number` | `0` | How much of it fades at the foot: 0.12. |
+| `story` | `string` |  | What is written all over it, again and again, and what the whale is made of. |
+| `heading` | `1 \| 2` |  | Which heading the title is, so that the outline of your page is right. |
+| `front` | `ReactNode` |  | What comes after the words, in the same picture. The letters leave room for what is marked with `data-stone`. |
+| `ref` | `Ref<WhaleHandle>` |  | Lets you tell it to do something from your code. |
+| `className` | `string` |  | A class of your own on the outermost element. |

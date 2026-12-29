@@ -1,0 +1,22 @@
+/* The team has a title of its own. Here it is as large as the others. */
+.pkm-land .pkm-staff {
+  gap: 40px;
+}
+.pkm-land .pkm-staff > header {
+  align-items: end;
+}
+.pkm-land .pkm-staff-title h2 {
+  max-width: 20ch;
+  font-size: 28px;
+  font-size: clamp(28px, 4.4cqi, 42px);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.pkm-land .pkm-staff-title p {
+  max-width: 44ch;
+  margin-top: 12px;
+  font-size: 18px;
+  line-height: 28px;
+  text-wrap: balance;
+}

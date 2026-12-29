@@ -1,0 +1,128 @@
+.pkm-deck {
+  display: inline-block;
+  max-width: 100%;
+}
+.pkm-deck > .pkm-pill {
+  max-width: 100%;
+}
+.pkm-deck > [data-away] {
+  visibility: hidden;
+}
+.pkm-deck-layer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: clip;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+.pkm-deck-layer::backdrop {
+  background: none;
+}
+.pkm-deck-shade {
+  position: absolute;
+  inset: 0;
+  background: light-dark(rgb(20 28 23 / 0.16), rgb(0 0 0 / 0.42));
+  opacity: 0;
+}
+.pkm-deck-card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: clip;
+  background: var(--_surface);
+  box-shadow: var(--_high);
+  will-change: transform;
+}
+.pkm-deck-in {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.pkm-deck-grip {
+  flex: none;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+.pkm-deck-grip:active {
+  cursor: grabbing;
+}
+.pkm-deck-line {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 24px;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--pk-round, 1) * 12px);
+  background: none;
+  color: light-dark(#a9b1ac, #69726c);
+  outline: none;
+  cursor: inherit;
+}
+button.pkm-deck-line {
+  cursor: pointer;
+}
+.pkm-deck-line path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pkm-deck-line:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: 0 0 0 2px var(--_pen);
+}
+@media (hover: hover) {
+  .pkm-deck-grip:hover .pkm-deck-line {
+    color: var(--_soft);
+  }
+}
+.pkm-deck-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 14px 10px 20px;
+}
+[dir='rtl'] .pkm-deck-head {
+  padding: 0 20px 10px 14px;
+}
+.pkm-deck h2 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  outline: none;
+}
+.pkm-deck-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.pkm-deck-fit {
+  display: flow-root;
+  padding: 4px 20px 20px;
+}
+.pkm-deck-foot {
+  flex: none;
+  padding: 12px 20px 20px;
+  border-top: 1px solid var(--_hair);
+}

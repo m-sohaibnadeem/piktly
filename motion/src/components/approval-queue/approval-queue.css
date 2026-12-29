@@ -1,0 +1,158 @@
+.pkm-queue {
+  --_turn: var(--pk-turn, light-dark(#d4490c, #ff9257));
+  container-type: inline-size;
+  font-size: 15px;
+  line-height: 20px;
+}
+.pkm-queue ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pkm-queue li {
+  border-radius: calc(var(--pk-round, 1) * 18px);
+  background: var(--_surface);
+  box-shadow: var(--_edge);
+  transition: box-shadow 0.25s;
+}
+.pkm-queue li[data-open] {
+  box-shadow:
+    0 0 0 1.5px var(--_turn),
+    0 18px 40px -22px color-mix(in srgb, var(--_turn) 60%, transparent);
+}
+.pkm-base .pkm-queue-row {
+  appearance: none;
+  display: grid;
+  grid-template-columns: 9px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 14px;
+  width: 100%;
+  min-height: 62px;
+  margin: 0;
+  padding: 14px 20px;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  outline: none;
+}
+.pkm-queue-row:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--_surface),
+    0 0 0 4px var(--_pen);
+}
+.pkm-queue-row > i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--_turn);
+}
+.pkm-queue-row > b {
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 550;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+  transition: font-size 0.2s;
+}
+.pkm-queue-row > small {
+  font-size: 14px;
+  color: var(--_soft);
+}
+.pkm-queue-in {
+  padding: 2px 20px 20px 43px;
+}
+.pkm-queue-in[data-two] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+  gap: 28px;
+}
+.pkm-queue-what {
+  min-width: 0;
+  padding: 18px 20px;
+  border-radius: calc(var(--pk-round, 1) * 12px);
+  background: var(--_wash);
+  font-size: 15px;
+  line-height: 23px;
+  overflow-wrap: anywhere;
+}
+.pkm-queue-what > :first-child {
+  margin-top: 0;
+}
+.pkm-queue-what > :last-child {
+  margin-bottom: 0;
+}
+.pkm-queue-said {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  padding: 0 20px 14px;
+  color: var(--_soft);
+}
+.pkm-queue-said b {
+  color: var(--_ink);
+  font-weight: 550;
+}
+.pkm-queue-said span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pkm-queue-keys {
+  display: none;
+  margin: 14px 20px 0;
+  font-size: 14px;
+  color: var(--_soft);
+}
+@media (hover: hover) {
+  .pkm-queue-keys {
+    display: block;
+  }
+}
+.pkm-queue-none {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 72px 20px;
+  text-align: center;
+}
+.pkm-queue-none p {
+  margin: 10px 0 0;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 550;
+  letter-spacing: -0.015em;
+}
+.pkm-queue-none small {
+  font-size: 15px;
+  color: var(--_soft);
+}
+@container (max-width: 720px) {
+  .pkm-queue-in {
+    padding: 2px 16px 18px;
+  }
+  .pkm-queue-in[data-two] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .pkm-base .pkm-queue-row {
+    padding: 14px 16px;
+  }
+  .pkm-queue-row > small {
+    grid-column: 2;
+  }
+}
+/* The keys work while the queue has the keyboard, and only then does it say so. */
+.pkm-queue-keys {
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.pkm-queue:focus-within .pkm-queue-keys {
+  opacity: 1;
+}

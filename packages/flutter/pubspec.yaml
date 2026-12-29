@@ -1,0 +1,45 @@
+name: piktly
+description: Piktly for Flutter — ten icon styles as fonts, with two-layer and animated widgets.
+version: 1.0.0
+homepage: https://github.com/m-sohaibnadeem/piktly
+
+environment:
+  sdk: ">=3.8.0 <4.0.0"
+  flutter: ">=3.32.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+flutter:
+  fonts:
+    - family: PiktlyThin
+      fonts:
+        - asset: fonts/Piktly-Thin.ttf
+    - family: PiktlyLight
+      fonts:
+        - asset: fonts/Piktly-Light.ttf
+    - family: PiktlyLine
+      fonts:
+        - asset: fonts/Piktly-Line.ttf
+    - family: PiktlyBold
+      fonts:
+        - asset: fonts/Piktly-Bold.ttf
+    - family: PiktlySharp
+      fonts:
+        - asset: fonts/Piktly-Sharp.ttf
+    - family: PiktlyTwotone
+      fonts:
+        - asset: fonts/Piktly-Twotone.ttf
+    - family: PiktlyDuotone
+      fonts:
+        - asset: fonts/Piktly-Duotone.ttf
+    - family: PiktlySolid
+      fonts:
+        - asset: fonts/Piktly-Solid.ttf
+    - family: PiktlySharpSolid
+      fonts:
+        - asset: fonts/Piktly-SharpSolid.ttf
+    - family: PiktlyBulk
+      fonts:
+        - asset: fonts/Piktly-Bulk.ttf

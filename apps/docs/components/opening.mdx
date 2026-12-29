@@ -1,0 +1,72 @@
+---
+title: "Opening words"
+description: "The large words at the top of a page, with a line of text and buttons. The full stop is a point, and what comes next can begin with it: hand it to the sea, the town, the map or the wood, and the picture grows out of it."
+---
+
+[See it move](https://piktly.site/components/opening)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/opening.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/opening.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/opening.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/opening.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { useRef } from 'react';
+import { OpenSea } from '@/components/piktly/open-sea';
+import { Opening } from '@/components/piktly/opening';
+
+export function Example() {
+  const stop = useRef<HTMLElement>(null);
+  return (
+    <OpenSea from={stop}>
+      <Opening title="It ends in a point" text="And the point falls into the water." stop={stop}>
+        <button type="button" className="pkm-pill" data-strong>
+          Begin
+        </button>
+      </Opening>
+    </OpenSea>
+  );
+}
+```
+
+## Opening
+
+The large words at the top of a page. The full stop is a point, and what comes next can begin with it.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `title` (needed) | `string` |  | One line, or two with a line break. Its full stop is drawn. |
+| `text` | `ReactNode` |  | The words under the title. |
+| `children` | `ReactNode` |  | Buttons. |
+| `heading` | `1 \| 2` | `1` | Which heading the title is, so that the outline of your page is right. |
+| `lay` | `'middle' \| 'side' \| 'foot' \| 'corners'` | `'middle'` | Where the words are. |
+| `stop` | `Ref<HTMLElement>` |  | The full stop. Hand it to a scene, and it goes there: with `data-gone` a pen-blue dot is left. |
+| `words` | `Ref<HTMLHeadingElement>` |  | The words and what is under them, so that a scene can leave room around them. |
+| `more` | `Ref<HTMLDivElement>` |  | Anything that goes underneath. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type OpeningWords = {
+  /** One line, or two with a line break. Its full stop is drawn. */
+  title: string;
+  text?: ReactNode;
+  /** Buttons. */
+  children?: ReactNode;
+};
+```

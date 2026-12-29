@@ -1,0 +1,294 @@
+/* --pk-turn is the colour of what waits for a person. --pk-ground is what the workflow lies on. */
+.pkm-flow {
+  --_turn: var(--pk-turn, light-dark(#d4490c, #ff9257));
+  --_ground: var(--pk-ground, var(--_surface));
+  width: 100%;
+  font-size: 15px;
+  line-height: 20px;
+}
+.pkm-flow ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pkm-flow-wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke-linecap: round;
+}
+.pkm-flow-wires path {
+  stroke: light-dark(rgb(24 34 28 / 0.2), rgb(255 255 255 / 0.2));
+  stroke-width: 1.5;
+}
+.pkm-flow-wires path + path {
+  stroke: var(--_ink);
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  visibility: hidden;
+  transition:
+    stroke-dashoffset 0.4s cubic-bezier(0.5, 0, 0.3, 1),
+    visibility 0s 0.4s;
+}
+.pkm-flow-wires g[data-on] path + path {
+  stroke-dashoffset: 0;
+  visibility: visible;
+  transition: stroke-dashoffset 0.4s cubic-bezier(0.5, 0, 0.3, 1);
+}
+.pkm-flow-step {
+  width: var(--_w);
+  max-width: 100%;
+  margin: 0 auto 12px;
+  overflow: clip;
+  overflow-clip-margin: 1px;
+  border-radius: calc(var(--pk-round, 1) * 14px);
+  background: var(--_surface);
+  box-shadow:
+    var(--_edge),
+    0 1px 2px light-dark(rgb(24 34 28 / 0.05), rgb(0 0 0 / 0.3));
+  transition:
+    box-shadow 0.2s,
+    opacity 0.2s;
+}
+.pkm-flow[data-ready] .pkm-flow-step {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 0;
+}
+.pkm-flow:not([data-ready]) > :is(.pkm-flow-wires, .pkm-flow-tag, .pkm-flow-gap, .pkm-flow-end) {
+  visibility: hidden;
+  position: absolute;
+}
+/* The lines come when the steps have landed. */
+.pkm-flow-wires g {
+  animation: pkm-flow-in 0.3s 0.5s backwards;
+}
+.pkm-flow-end {
+  animation: pkm-flow-in 0.3s 0.5s backwards;
+}
+/* The frame comes when the words have left the text. */
+.pkm-flow[data-ready] .pkm-flow-step {
+  animation: pkm-flow-born 0.34s 0.06s backwards;
+}
+@keyframes pkm-flow-born {
+  from {
+    background: transparent;
+    box-shadow: none;
+  }
+}
+.pkm-flow-mark,
+.pkm-flow-text small {
+  animation: pkm-flow-in 0.3s 0.16s backwards;
+}
+@keyframes pkm-flow-in {
+  from {
+    opacity: 0;
+  }
+}
+.pkm-base .pkm-flow-head {
+  appearance: none;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 11px;
+  width: 100%;
+  min-height: 58px;
+  margin: 0;
+  padding: 9px 13px 9px 11px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  outline: none;
+}
+.pkm-flow button.pkm-flow-head {
+  cursor: pointer;
+}
+.pkm-flow-mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: calc(var(--pk-round, 1) * 9px);
+  background: var(--_wash);
+  color: var(--_ink);
+}
+.pkm-flow-text {
+  display: block;
+  min-width: 0;
+}
+.pkm-flow-text b {
+  display: block;
+  font-weight: 550;
+  letter-spacing: -0.006em;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.pkm-flow-text small {
+  display: block;
+  margin-top: 1px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--_soft);
+}
+.pkm-flow-state {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  color: var(--_ink);
+}
+.pkm-flow-more {
+  padding: 2px 13px 13px;
+  animation: pkm-flow-in 0.24s 0.08s backwards;
+}
+.pkm-flow-step[data-state='run'] {
+  box-shadow:
+    0 0 0 1.5px var(--_ink),
+    0 8px 20px -8px light-dark(rgb(24 34 28 / 0.25), rgb(0 0 0 / 0.6));
+}
+.pkm-flow-step[data-state='ask'] {
+  box-shadow:
+    0 0 0 1.5px var(--_turn),
+    0 10px 26px -10px color-mix(in srgb, var(--_turn) 55%, transparent);
+}
+.pkm-flow-step[data-state='ask'] :is(.pkm-flow-state, .pkm-flow-mark) {
+  color: var(--_turn);
+}
+.pkm-flow-step[data-state='ask'] .pkm-flow-mark {
+  background: color-mix(in srgb, var(--_turn) 13%, transparent);
+}
+.pkm-flow-step[data-state='fail'] {
+  box-shadow: 0 0 0 1.5px var(--_error);
+}
+.pkm-flow-step[data-state='fail'] .pkm-flow-state {
+  color: var(--_error);
+}
+.pkm-flow-step[data-state='skip'] :is(.pkm-flow-head) {
+  opacity: 0.5;
+}
+.pkm-flow-step[data-chosen] {
+  box-shadow:
+    0 0 0 1.5px var(--_ink),
+    0 8px 20px -8px light-dark(rgb(24 34 28 / 0.25), rgb(0 0 0 / 0.6));
+}
+.pkm-flow-step[data-chosen][data-state='ask'] {
+  box-shadow:
+    0 0 0 1.5px var(--_turn),
+    0 10px 26px -10px color-mix(in srgb, var(--_turn) 55%, transparent);
+}
+.pkm-flow-step:has(> div > .pkm-flow-head:focus-visible) {
+  outline: 2px solid var(--_pen);
+  outline-offset: 3px;
+}
+.pkm-flow-step[data-gone] {
+  opacity: 0;
+  z-index: -1;
+}
+@media (hover: hover) {
+  .pkm-flow-step:has(> div > button.pkm-flow-head:hover):not(
+      [data-chosen],
+      [data-state='ask'],
+      [data-state='run'],
+      [data-state='fail']
+    ) {
+    box-shadow: 0 0 0 1px light-dark(rgb(24 34 28 / 0.4), rgb(255 255 255 / 0.4));
+  }
+}
+.pkm-flow-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 2px 8px;
+  border-radius: calc(var(--pk-round, 1) * 11px);
+  background: var(--_ground);
+  color: var(--_soft);
+  font-size: 13px;
+  line-height: 18px;
+  white-space: nowrap;
+  transition: color 0.2s;
+  animation: pkm-flow-in 0.3s 0.55s backwards;
+}
+.pkm-flow-tag[data-on] {
+  color: var(--_ink);
+  font-weight: 550;
+}
+.pkm-base .pkm-flow-gap {
+  appearance: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--_surface);
+  box-shadow: var(--_edge);
+  color: var(--_soft);
+  cursor: pointer;
+  outline: none;
+  transition:
+    opacity 0.15s,
+    color 0.15s,
+    background-color 0.15s;
+}
+.pkm-flow-gap::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+}
+.pkm-base .pkm-flow-gap:focus-visible {
+  opacity: 1;
+  box-shadow:
+    0 0 0 2px var(--_ground),
+    0 0 0 4px var(--_pen);
+}
+@media (hover: hover) {
+  .pkm-base .pkm-flow-gap {
+    opacity: 0;
+  }
+  .pkm-flow:is(:hover, :focus-within) .pkm-flow-gap {
+    opacity: 1;
+  }
+  .pkm-base .pkm-flow-gap:hover {
+    background: var(--_ink);
+    color: var(--_surface);
+  }
+}
+.pkm-flow-end {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--_ground);
+  box-shadow: inset 0 0 0 1.5px light-dark(rgb(24 34 28 / 0.2), rgb(255 255 255 / 0.2));
+  color: var(--_surface);
+  transition:
+    background-color 0.25s 0.3s,
+    box-shadow 0.25s 0.3s;
+}
+.pkm-flow-end[data-over] {
+  background: var(--_ink);
+  box-shadow: inset 0 0 0 1.5px var(--_ink);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-flow *,
+  .pkm-flow[data-ready] .pkm-flow-step {
+    animation: none;
+    transition: none;
+  }
+}

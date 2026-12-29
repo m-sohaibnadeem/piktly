@@ -1,0 +1,60 @@
+---
+title: "Book"
+description: "A book. Take a page anywhere at its edge and turn it: the paper bends where you hold it, and you see what is on its back. Two pages side by side where there is room, one on a phone. Arrow keys turn it too."
+---
+
+[See it move](https://piktly.site/components/book)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/book.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/book.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/book.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/book.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { Book } from '@/components/piktly/book';
+
+const pages = ['The Slow Ferry', '', 'The ferry has been late for as long as anybody can remember.', 'Nobody has ever minded.'];
+
+export function Example() {
+  return (
+    <Book
+      label="The Slow Ferry"
+      pages={pages.map((text, i) => (
+        <p key={i} style={{ padding: '12%' }}>
+          {text}
+        </p>
+      ))}
+    />
+  );
+}
+```
+
+## Book
+
+A book. Take a page anywhere at its edge and turn it: it bends where you hold it, and you see what is on its back. Let go, and it falls to the nearer side.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `pages` (needed) | `ReactNode[]` |  | The first is the front cover. With an even number, the last is the back cover. |
+| `at` | `number` |  | Which page is open, from 0. Where there is room for two, the one beside it is open too. |
+| `defaultAt` | `number` | `0` | Which one it begins with, when it keeps that itself. |
+| `onAt` | `(at: number) => void` |  | Called with the new one. |
+| `tall` | `number` | `1.4` | How tall a page is for its width: 1.4. |
+| `controls` | `boolean` | `true` | Buttons under it: true. |
+| `label` (needed) | `string` |  | What the book is called, for people who hear the page. |
+| `labels` | `Partial<typeof LABELS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |

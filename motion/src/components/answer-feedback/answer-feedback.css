@@ -1,0 +1,110 @@
+.pkm-fb {
+  width: 100%;
+}
+.pkm-fb-card {
+  position: relative;
+  max-width: 100%;
+  overflow: clip;
+  border-radius: calc(var(--pk-round, 1) * 20px);
+  background: transparent;
+  transition:
+    background-color 0.2s,
+    box-shadow calc(0.25s / var(--pk-pace, 1));
+}
+.pkm-fb-card[data-open] {
+  background: var(--_surface);
+  box-shadow: var(--_low);
+}
+.pkm-fb-top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 4px 0 2px;
+}
+.pkm-fb-thumb {
+  flex: none;
+  display: grid;
+  justify-items: center;
+}
+.pkm-fb-thumb .pkm-tap[aria-pressed='true'] {
+  color: var(--_pen);
+}
+.pkm-fb-say {
+  flex: 1;
+  min-width: 0;
+  padding-inline-start: 4px;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.pkm-base .pkm-tap.pkm-fb-shut {
+  position: absolute;
+  inset-inline-end: 4px;
+  opacity: 0;
+  visibility: hidden;
+}
+.pkm-base .pkm-fb-card[data-open] .pkm-fb-shut {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.2s 0.15s;
+}
+.pkm-fb-body {
+  display: grid;
+  gap: 12px;
+  max-width: 100cqi;
+  padding: 6px 12px 12px;
+}
+.pkm-fb-why {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pkm-base .pkm-fb-why .pkm-pill {
+  font-weight: 400;
+}
+.pkm-base .pkm-fb-why .pkm-pill[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--_pen) 12%, transparent);
+  color: var(--_pen);
+  font-weight: 500;
+}
+.pkm-base .pkm-fb-body textarea {
+  appearance: none;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: calc(var(--pk-round, 1) * 12px);
+  outline: none;
+  box-shadow: none;
+  background: var(--_wash);
+  color: var(--_ink);
+  caret-color: var(--_pen);
+  font: inherit;
+  font-size: 16px;
+  line-height: 24px;
+  resize: none;
+  field-sizing: content;
+  max-height: 160px;
+}
+.pkm-fb-body textarea::placeholder {
+  color: var(--_soft);
+  opacity: 1;
+}
+.pkm-base .pkm-fb-body textarea:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: 0 0 0 1.5px var(--_pen);
+}
+.pkm-fb-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.pkm-fb-foot > span {
+  min-width: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--_error);
+}

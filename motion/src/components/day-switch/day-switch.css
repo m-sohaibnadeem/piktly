@@ -1,0 +1,44 @@
+.pkm-day {
+  appearance: none;
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--pk-round, 1) * 99px);
+  background: #a9d3ff;
+  cursor: pointer;
+  overflow: hidden;
+  transition: background-color 0.35s;
+}
+.pkm-day svg {
+  display: block;
+  height: auto;
+}
+.pkm-day[aria-checked='true'] {
+  background: #1d2350;
+}
+.pkm-day:focus-visible {
+  outline: 3px solid var(--_pen);
+  outline-offset: 3px;
+}
+.pkm-day-sun {
+  fill: #ffc83a;
+}
+.pkm-day-shade {
+  fill: #1b0f00;
+  opacity: 0.1;
+}
+.pkm-day-bite {
+  fill: #1d2350;
+}
+.pkm-day-stars {
+  fill: none;
+  stroke: #ffe9b0;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-day {
+    transition: none;
+  }
+}

@@ -1,0 +1,73 @@
+/* Your own colours: --pk-pen for the line, --pk-glow for its end. */
+.pkm-fwritten {
+  position: relative;
+  padding: 56px max(20px, 50cqi - 540px) 56px;
+  container-type: inline-size;
+}
+.pkm-fwritten {
+  padding-inline: max(20px, calc(50% - 540px));
+}
+.pkm-fwritten-name {
+  width: 100%;
+  max-height: 280px;
+}
+.pkm-fwritten-name strong:not(.pkm-sr) {
+  display: block;
+  font-size: 42px;
+  font-size: clamp(42px, 12cqi, 150px);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+}
+.pkm-fwritten-list {
+  padding: 66px 0 0 14px;
+}
+.pkm-fwritten-list:dir(rtl) {
+  padding: 66px 14px 0 0;
+}
+.pkm-fwritten > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--_pen);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pkm-fwritten g circle {
+  fill: var(--_pen);
+  stroke: none;
+  scale: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: scale 0.25s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+.pkm-fwritten g circle[data-on] {
+  scale: 1.1;
+}
+.pkm-fwritten g path {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1.1;
+  transition: stroke-dashoffset 0.25s;
+}
+.pkm-fwritten g path[data-on] {
+  stroke-dashoffset: 0;
+}
+.pkm-fwritten-tip {
+  fill: var(--pk-glow, light-dark(#ee5a36, #ffe2b0));
+  stroke: none;
+}
+@media (max-width: 639px) {
+  .pkm-fwritten > svg {
+    stroke-width: 2.5;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-fwritten g * {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,126 @@
+.pkm-workday {
+  height: 100%;
+  min-height: 190px;
+  overflow: hidden;
+}
+.pkm-workday > .pkm-sky {
+  height: 100%;
+  min-height: 0;
+}
+.pkm-base.pkm-workday .pkm-sky-hill[data-near] {
+  height: 30%;
+  max-height: 176px;
+}
+.pkm-base.pkm-workday .pkm-sky-hill:not([data-near]) {
+  height: 42%;
+  max-height: 250px;
+}
+/* Everything is measured in the width of the room: the pile, whoever works there, and the bike. */
+.pkm-workday-room {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 86px;
+  translate: -50% 0;
+}
+.pkm-workday-room > div {
+  position: absolute;
+  bottom: 0;
+}
+.pkm-workday-pile {
+  left: -4%;
+  width: 25%;
+}
+.pkm-workday-pile > .pkm-pile {
+  position: relative;
+  z-index: 1;
+  margin-bottom: -55.56%;
+}
+.pkm-base .pkm-workday-pile > svg:last-child {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.pkm-workday .pkm-pile-shadow {
+  display: none;
+}
+.pkm-workday-who {
+  left: 19%;
+  width: 26%;
+  transform-origin: 50% 100%;
+}
+.pkm-workday-bike {
+  left: 38%;
+  width: 62%;
+}
+.pkm-workday dl {
+  position: absolute;
+  z-index: 3;
+  inset: auto 16px 16px;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr;
+  align-items: center;
+  width: fit-content;
+  min-width: min(400px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 8px 20px;
+  border-radius: calc(var(--pk-round, 1) * 18px);
+  background: #fffdf8;
+  color: #1b1712;
+  --_ink: #1b1712;
+}
+.pkm-workday dl > div {
+  padding: 0 14px;
+}
+.pkm-workday dl > div + div {
+  border-inline-start: 1px solid rgb(27 23 18 / 0.16);
+}
+.pkm-workday dl > div:first-child {
+  padding-inline-start: 0;
+}
+.pkm-workday dt {
+  font-size: 13px;
+  line-height: 18px;
+  color: #675e50;
+}
+.pkm-workday dd {
+  position: relative;
+  height: 24px;
+  margin: 0;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.pkm-workday dd .pkm-written {
+  height: 100%;
+}
+@media (max-width: 860px) {
+  .pkm-base.pkm-workday .pkm-sky-orb {
+    width: 56px;
+    height: 56px;
+    margin: -28px;
+  }
+  .pkm-workday-room {
+    left: 46.5%;
+    bottom: 58px;
+  }
+  .pkm-workday dl {
+    inset: auto 8px 8px;
+    padding: 5px 12px;
+    min-width: min(330px, calc(100% - 16px));
+  }
+  .pkm-workday dl > div {
+    padding: 0 12px;
+  }
+  .pkm-workday dt {
+    font-size: 12px;
+    line-height: 15px;
+  }
+  .pkm-workday dd {
+    height: 22px;
+    font-size: 16px;
+    line-height: 22px;
+  }
+}

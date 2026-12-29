@@ -1,0 +1,51 @@
+---
+title: "Reply piece"
+description: "Somebody asked, and the answer is written already, with where it is from."
+---
+
+[See it move](https://piktly.site/components/reply-piece)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/reply-piece.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/reply-piece.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/reply-piece.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/reply-piece.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { ReplyPiece } from '@/components/piktly/reply-piece';
+
+export function Example() {
+  return <ReplyPiece who="Bram Visser" when="08:22" from="Draft by Plainrun" reply="Hello Bram, please sign out on the phone once." source="From your help pages">
+      My new password doesn’t work on the phone.
+    </ReplyPiece>;
+}
+```
+
+## ReplyPiece
+
+Somebody asked, and the answer is written already.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `who` (needed) | `string` |  | Who asked. |
+| `when` (needed) | `string` |  | When they asked. |
+| `children` (needed) | `ReactNode` |  | What they wrote. |
+| `from` (needed) | `string` |  | Who answers, and what. |
+| `reply` (needed) | `ReactNode` |  | The answer that is ready to send. |
+| `source` | `string` |  | Where the answer is from. |
+| `className` | `string` |  | A class of your own on the outermost element. |

@@ -1,0 +1,64 @@
+---
+title: "Opening over a wood"
+description: "The first screen of a page: words over a wood at night. The full stop of the title flies off as the first firefly, and the others come and listen when something plays."
+---
+
+[See it move](https://piktly.site/sections/opening-wood)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/opening-wood.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/opening-wood.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/opening-wood.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/opening-wood.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { OpeningWood } from '@/components/piktly/opening-wood';
+
+export function Example() {
+  return (
+    <OpeningWood title="Nobody talks" text="Press play, and see who comes to listen.">
+      <a className="pkm-pill" data-strong href="#more">
+        Begin
+      </a>
+    </OpeningWood>
+  );
+}
+```
+
+## Made of
+
+- [Forest](/backgrounds/forest)
+- [Opening words](/components/opening)
+
+## OpeningWood
+
+Words over a wood at night. The full stop of the title flies off as the first firefly, and the others come to listen when something plays.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `title` (needed) | `string` |  | One line, or two with a line break. Its full stop is drawn. |
+| `text` | `ReactNode` |  | The words under the title. |
+| `children` | `ReactNode` |  | Buttons. |
+| `heading` | `1 \| 2` |  | Which heading the title is, so that the outline of your page is right. |
+| `wind` | `number` | `0.3` | From 0 to 1. Change it when you like. |
+| `fireflies` | `number` | `0.7` | How many fireflies, from 0 to 1. |
+| `owl` | `boolean` |  | An owl that looks at you. |
+| `front` | `ReactNode` |  | What stands under the words, in front of the wood. |
+| `gather` | `boolean` | `false` | The fireflies come and sit around what stands in front. |
+| `sound` | `() => number` |  | How loud it is right now, from 0 to 1. They shine with it. |
+| `behind` | `RefObject<HTMLElement \| null>[]` | `[]` | What else hides the wood, such as your navigation. |
+| `ref` | `Ref<ForestHandle>` |  | Lets you tell it to do something from your code. |
+| `className` | `string` |  | A class of your own on the outermost element. |

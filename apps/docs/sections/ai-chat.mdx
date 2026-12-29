@@ -1,0 +1,96 @@
+---
+title: "AI chat"
+description: "A whole conversation with an AI. It rains until somebody asks something. Then the full stop of the title falls into the water, and the rings go out while it thinks. Steps and sources are shown, and every answer can be stopped, written again and rated."
+---
+
+[See it move](https://piktly.site/sections/ai-chat)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/ai-chat.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/ai-chat.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/ai-chat.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/ai-chat.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { AIChat } from '@/components/piktly/ai-chat';
+
+export function Example() {
+  return (
+    <div style={{ height: '100dvh' }}>
+      <AIChat
+        ideas={['Is one Sunday in Lisbon enough?', 'What should I cook tonight?']}
+        ask={async function* (text, { signal, step, next }) {
+          step('Thinking about it', 'Thought about it');
+          const answer = await fetch('/api/chat', { method: 'POST', body: JSON.stringify({ text }), signal }); // your own server
+          if (!answer.ok || !answer.body) throw new Error('The server did not answer.');
+          const reader = answer.body.pipeThrough(new TextDecoderStream()).getReader();
+          for (let r = await reader.read(); !r.done; r = await reader.read()) yield r.value;
+          next(['Tell me more']); // what could be asked after this
+        }}
+      />
+    </div>
+  );
+}
+```
+
+## Made of
+
+- [Agent steps](/components/agent-steps)
+- [Answer feedback](/components/answer-feedback)
+- [Rain](/backgrounds/rain)
+- [Prompt box](/components/prompt-box)
+- [Streaming answer](/components/streaming-answer)
+
+## AIChat
+
+A whole conversation. The box starts in the middle and sinks to the bottom with the first question.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `ask` (needed) | `(text: string, help: AskHelp) => AsyncIterable<string>` |  | Give back the words as they come, from your server or an AI SDK. Throw an Error to say what went wrong. |
+| `title` | `string` | `'Ask me anything'` | The title. |
+| `text` | `ReactNode` |  | A sentence under the title. |
+| `heading` | `1 \| 2` | `2` | 1 when it is the title of the page. |
+| `rain` | `boolean` | `true` | The rain behind it. It stops when somebody asks something, and the water answers. False for the conversation alone. |
+| `onNew` | `() => void` |  | Somebody begins again. |
+| `ideas` | `string[]` | `[]` | Things to try, while nothing was said yet. |
+| `models` | `Model[]` |  | The models to choose from. |
+| `defaultModel` | `string` |  | The model that is chosen at the beginning. |
+| `tools` | `PromptBoxProps['tools']` |  | Tools that can be switched on for one message. |
+| `onFeedback` | `(turn: { ask: string; answer: string }, feedback: Feedback) => unknown` |  | Called with the question, the answer and what somebody thought of it. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type AskHelp = {
+  signal: AbortSignal;
+  /**
+   * Shows one more thing that it does. Give what to say when it is over: step('Searching the web', 'Read 4
+   * pages', 'search'). The one before is then done.
+   */
+  step: (label: string, done?: string, shape?: Step['shape'], found?: ReactNode) => void;
+  /** Where it has it from. The answer points at them with [1]. */
+  sources: (list: Source[]) => void;
+  /** What could be asked after this. */
+  next: (ideas: string[]) => void;
+  model?: string;
+  files: File[];
+  /** Everything that was said before. */
+  before: { ask: string; answer: string }[];
+};
+```

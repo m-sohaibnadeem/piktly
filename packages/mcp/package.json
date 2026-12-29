@@ -1,0 +1,52 @@
+{
+  "name": "@piktly/mcp",
+  "version": "1.0.0",
+  "description": "MCP server, CLI and skills for Piktly: lets AI agents (Claude, Cursor, Copilot, Codex) search 2,500+ icons, keep one style per project, check finished screens and move from other icon libraries.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "piktly-mcp": "./cli.js"
+  },
+  "exports": {
+    ".": "./lib.js",
+    "./server": "./server.js",
+    "./check": "./check.js",
+    "./migrate": "./migrate.js"
+  },
+  "files": [
+    "*.js",
+    "skills",
+    ".claude-plugin",
+    ".mcp.json",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@piktly/core": "workspace:^"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "icons",
+    "icon-search",
+    "ai-agents",
+    "claude",
+    "cursor",
+    "svg-icons",
+    "react-icons"
+  ],
+  "mcpName": "io.github.m-sohaibnadeem/piktly",
+  "homepage": "https://piktly.site",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/m-sohaibnadeem/piktly.git",
+    "directory": "packages/mcp"
+  },
+  "bugs": "https://github.com/m-sohaibnadeem/piktly/issues",
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,48 @@
+---
+title: "Piece"
+description: "A piece of your product for a picture: one surface with a thin edge, others behind it, and a soft end where it goes on."
+---
+
+[See it move](https://piktly.site/components/piece)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/piece.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/piece.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/piece.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/piece.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { Piece } from '@/components/piktly/piece';
+
+export function Example() {
+  return <Piece stack fade>
+      <p style={{ margin: 0, padding: 20, height: 160 }}>Invoice 1042</p>
+    </Piece>;
+}
+```
+
+## Piece
+
+A piece of your product for a picture: one surface with a thin edge, that fades out where it goes on.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `children` (needed) | `ReactNode` |  | What is inside it. |
+| `stack` | `boolean` |  | There are more of them behind it. |
+| `fade` | `boolean` |  | It goes on below, out of the picture. |
+| `className` | `string` |  | A class of your own on the outermost element. |

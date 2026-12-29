@@ -1,0 +1,151 @@
+/* A face in the corner, whose mouth is a room. Its paper is --pk-face, and --pk-on-face is written on it. */
+.pkm-base.pkm-mouth {
+  --_face: var(--pk-face, light-dark(#ffc83a, #eab02c));
+  --_on-face: var(--pk-on-face, #1d1604);
+  position: fixed;
+  z-index: 30;
+  bottom: var(--_gap);
+  inset-inline-end: var(--_gap);
+  width: 0;
+  height: 0;
+  visibility: hidden;
+}
+.pkm-mouth[data-place='here'] {
+  position: absolute;
+}
+.pkm-base.pkm-mouth[data-ready] {
+  visibility: visible;
+}
+.pkm-mouth-face,
+.pkm-mouth-head,
+.pkm-mouth-room,
+.pkm-mouth-press,
+.pkm-mouth-eyes,
+.pkm-mouth-behind,
+.pkm-mouth-news {
+  position: absolute;
+  bottom: 0;
+}
+.pkm-mouth-face,
+.pkm-mouth-head,
+.pkm-mouth-room,
+.pkm-mouth-behind,
+.pkm-mouth-press {
+  inset-inline-end: 0;
+}
+.pkm-mouth-face,
+.pkm-mouth-press {
+  border-radius: calc(var(--pk-round, 1) * 32px);
+  border-end-end-radius: calc(var(--pk-round, 1) * 12px);
+}
+/* A thin edge of white paper, so that it can be seen on any colour. */
+.pkm-mouth-face {
+  background: linear-gradient(102deg, transparent 66%, rgb(27 15 0 / 0.1) 66.2%) var(--_face);
+  box-shadow:
+    0 0 0 2.5px var(--_surface),
+    0 3px 8px light-dark(rgb(24 34 28 / 0.14), rgb(0 0 0 / 0.4)),
+    0 24px 56px -10px light-dark(rgb(24 34 28 / 0.34), rgb(0 0 0 / 0.7));
+}
+.pkm-mouth-eyes {
+  inset-inline-end: -28px;
+  width: 56px;
+  height: 30px;
+  margin-bottom: -15px;
+  pointer-events: none;
+}
+.pkm-mouth-behind {
+  width: 74px;
+  height: 92px;
+  transform-origin: 50% 100%;
+  pointer-events: none;
+}
+.pkm-mouth-news {
+  inset-inline-end: 24px;
+  bottom: 51px;
+  width: 52px;
+  transform-origin: 50% 60%;
+  pointer-events: none;
+}
+.pkm-mouth-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 22px 16px;
+  color: var(--_on-face);
+}
+.pkm-mouth-head p {
+  display: grid;
+  width: calc(50% - 46px);
+  margin: 0;
+}
+.pkm-mouth-head p > * {
+  position: relative;
+  display: block;
+  min-width: 0;
+  height: 20px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.pkm-mouth-head p > b {
+  height: 22px;
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.pkm-mouth-head .pkm-written {
+  height: 100%;
+}
+.pkm-base .pkm-mouth-head .pkm-tap {
+  width: 36px;
+  height: 36px;
+  border-radius: calc(var(--pk-round, 1) * 18px);
+  color: var(--_on-face);
+}
+.pkm-base .pkm-mouth-head .pkm-tap:focus-visible {
+  box-shadow: 0 0 0 3px var(--_on-face);
+}
+.pkm-mouth-room {
+  overflow: hidden;
+  background: var(--_surface);
+}
+.pkm-mouth-room > i {
+  position: absolute;
+  inset: 0;
+  background: #1b1712;
+  pointer-events: none;
+}
+.pkm-mouth-inside {
+  position: absolute;
+  bottom: 0;
+  inset-inline-end: 0;
+}
+.pkm-mouth-inside:focus {
+  outline: none;
+}
+.pkm-mouth-inside:focus-visible {
+  outline: 2px solid var(--_pen);
+  outline-offset: -4px;
+  border-radius: calc(var(--pk-round, 1) * 24px);
+}
+.pkm-mouth-press {
+  appearance: none;
+  width: 64px;
+  height: 64px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  outline: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.pkm-mouth-press:focus-visible {
+  box-shadow:
+    0 0 0 3px var(--_surface),
+    0 0 0 6px var(--_pen);
+}
+.pkm-mouth[data-open] .pkm-mouth-press {
+  visibility: hidden;
+}

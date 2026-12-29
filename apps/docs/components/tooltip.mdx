@@ -1,0 +1,55 @@
+---
+title: "Tooltip"
+description: "Words about a thing. They come out of it on a stem, and when you go on to the next thing the same drop swings over and its words are written again. With keys, a second sentence, and a name for buttons that are only an icon."
+---
+
+[See it move](https://piktly.site/components/tooltip)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/tooltip.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/tooltip.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/tooltip.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/tooltip.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { Tooltip } from '@/components/piktly/tooltip';
+
+export function Example() {
+  return (
+    <Tooltip text="Rename" keys="⌘ R">
+      <button type="button">Edit</button>
+    </Tooltip>
+  );
+}
+
+// text="Copied" while it is shown: the new words are written over the old
+// more="Anyone you invite can see it." adds a sentence
+// side="right" puts it there if there is room
+```
+
+## Tooltip
+
+Words about a thing. They come out of it on a stem, and go on to the next thing without letting go.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `text` (needed) | `string` |  | What it is, in a few words. |
+| `more` | `string` |  | A sentence more, when it needs one. |
+| `keys` | `string \| string[]` |  | The keys that do the same: "⌘ C" or ['⌘', 'C']. |
+| `side` | `Side` | `'top'` | Where it goes if there is room. |
+| `delay` | `number` | `450` | How long to wait before the first one, in milliseconds. The next ones come at once. |
+| `disabled` | `boolean` |  | Can be seen, but not used. |
+| `children` (needed) | `ReactElement` |  | One thing: a button, a link, a word. |

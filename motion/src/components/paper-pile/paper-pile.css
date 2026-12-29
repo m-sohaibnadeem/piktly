@@ -1,0 +1,42 @@
+/* Your own colours: --pk-sheets for the paper, --pk-asked for what is marked. */
+.pkm-pile {
+  --_sheets: var(--pk-sheets, #fffaf0);
+  --_asked: var(--pk-asked, #ff6a4d);
+  display: block;
+  height: auto;
+  overflow: visible;
+}
+.pkm-pile [data-side='left'] {
+  fill: color-mix(in srgb, var(--_sheets) 88%, #2a5a48);
+}
+.pkm-pile [data-side='right'] {
+  fill: color-mix(in srgb, var(--_sheets) 74%, #14503a);
+}
+.pkm-pile [data-side='top'] {
+  fill: var(--_sheets);
+}
+.pkm-pile [data-marked] [data-side='left'] {
+  fill: color-mix(in srgb, var(--_asked) 88%, #7a1200);
+}
+.pkm-pile [data-marked] [data-side='right'] {
+  fill: color-mix(in srgb, var(--_asked) 76%, #7a1200);
+}
+.pkm-pile [data-marked] [data-side='top'] {
+  fill: color-mix(in srgb, var(--_asked) 90%, #fff);
+}
+.pkm-pile [data-side='solid'] {
+  fill: color-mix(in srgb, var(--_sheets) 58%, #14503a);
+}
+.pkm-pile [data-marked] [data-side='solid'] {
+  fill: color-mix(in srgb, var(--_asked) 66%, #7a1200);
+}
+.pkm-pile-lines {
+  fill: none;
+  stroke: #7a1200;
+  stroke-opacity: 0.55;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.pkm-pile-shadow {
+  fill: rgb(0 40 24 / 0.3);
+}

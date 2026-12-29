@@ -1,0 +1,173 @@
+/* Your own colour for the paper: --pk-page. What is on a page is yours. */
+.pkm-book {
+  --_paper: var(--pk-page, light-dark(#fbf7ee, #23282f));
+  width: 100%;
+}
+.pkm-book-stage {
+  position: relative;
+  aspect-ratio: 2 / var(--_tall);
+  translate: var(--_x, -25%);
+  touch-action: pan-y;
+}
+.pkm-book-stage[data-one] {
+  aspect-ratio: 1 / var(--_tall);
+  translate: none;
+  overflow: clip;
+  overflow-clip-margin: 1px;
+}
+.pkm-book-page {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--_paper);
+  transform-origin: 0 0;
+  will-change: clip-path, transform;
+}
+.pkm-book-page[data-role='left'],
+[dir='rtl'] .pkm-book-page:is([data-role='right'], [data-role='front']) {
+  left: 0;
+}
+[dir='rtl'] .pkm-book-page[data-role='left'] {
+  left: 50%;
+}
+.pkm-book-stage[data-one] > .pkm-book-page.pkm-book-page {
+  left: 0;
+  width: 100%;
+}
+.pkm-book-page[data-role='front'] {
+  z-index: 2;
+}
+.pkm-book-page[data-role='back'] {
+  z-index: 3;
+}
+/* The paper bends towards the spine, and gets darker there. */
+.pkm-book-page::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    light-dark(rgb(30 24 14 / 0.2), rgb(0 0 0 / 0.5)),
+    light-dark(rgb(30 24 14 / 0.05), rgb(0 0 0 / 0.16)) 5%,
+    transparent 14%
+  );
+  box-shadow: inset 0 0 0 0.5px light-dark(rgb(40 34 24 / 0.12), rgb(255 255 255 / 0.08));
+}
+.pkm-book-page[data-side='left']::after {
+  background: linear-gradient(
+    -90deg,
+    light-dark(rgb(30 24 14 / 0.16), rgb(0 0 0 / 0.42)),
+    light-dark(rgb(30 24 14 / 0.04), rgb(0 0 0 / 0.13)) 5%,
+    transparent 14%
+  );
+}
+.pkm-book-stage[data-one] > .pkm-book-page::after {
+  background: none;
+}
+[dir='rtl'] .pkm-book-page::after {
+  scale: -1 1;
+}
+/* Light and shade along the fold: one strip, which lies on it. */
+.pkm-book-shade {
+  display: none;
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  transform: var(--_fold);
+  pointer-events: none;
+}
+.pkm-book-shade::before {
+  content: '';
+  position: absolute;
+  top: -260vh;
+  height: 520vh;
+  opacity: var(--_much, 0);
+}
+.pkm-book-page:is([data-role='front'], [data-role='back'], [data-role='right']) > .pkm-book-shade {
+  display: block;
+}
+.pkm-book-page[data-role='right'] > .pkm-book-shade::before {
+  left: -2px;
+  width: 120px;
+  background: linear-gradient(
+    90deg,
+    light-dark(rgb(20 16 10 / 0.42), rgb(0 0 0 / 0.8)),
+    light-dark(rgb(20 16 10 / 0.13), rgb(0 0 0 / 0.32)) 32%,
+    transparent
+  );
+}
+.pkm-book-page[data-role='front'] > .pkm-book-shade::before {
+  right: 0;
+  width: 60px;
+  background: linear-gradient(-90deg, light-dark(rgb(20 16 10 / 0.16), rgb(0 0 0 / 0.45)), transparent);
+}
+.pkm-book-page[data-role='back'] > .pkm-book-shade::before {
+  right: 0;
+  width: 130px;
+  background: linear-gradient(
+    -90deg,
+    light-dark(rgb(20 16 10 / 0.3), rgb(0 0 0 / 0.5)),
+    light-dark(rgb(20 16 10 / 0.05), rgb(0 0 0 / 0.1)) 14%,
+    light-dark(rgb(255 255 255 / 0.34), rgb(255 255 255 / 0.1)) 30%,
+    rgb(255 255 255 / 0) 55%,
+    light-dark(rgb(20 16 10 / 0.07), rgb(0 0 0 / 0.12))
+  );
+}
+/* The leaves underneath. */
+.pkm-book-pile {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    light-dark(#fff9ec, #323840) 0 1px,
+    light-dark(#cfc7b6, #14181c) 1px 1.5px
+  );
+  transition: width 0.35s;
+}
+.pkm-book-pile[data-side='left'],
+[dir='rtl'] .pkm-book-pile[data-side='right'] {
+  left: auto;
+  right: 100%;
+}
+.pkm-book-pile[data-side='right'],
+[dir='rtl'] .pkm-book-pile[data-side='left'] {
+  right: auto;
+  left: 100%;
+}
+.pkm-book-do {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 22px;
+}
+.pkm-book-where {
+  position: relative;
+  min-width: 108px;
+  font-size: 15px;
+  line-height: 20px;
+  text-align: center;
+  color: var(--_soft);
+  font-variant-numeric: tabular-nums;
+}
+.pkm-book-where > span:first-child {
+  visibility: hidden;
+}
+.pkm-book-where > .pkm-written {
+  position: absolute;
+  inset: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-book-pile {
+    transition: none;
+  }
+}

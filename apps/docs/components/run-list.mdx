@@ -1,0 +1,75 @@
+---
+title: "Run list"
+description: "Everything that ran, with what waits for you and what went wrong. Look through it by state or by words."
+---
+
+[See it move](https://piktly.site/components/run-list)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/run-list.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/run-list.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/run-list.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/run-list.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { RunList } from '@/components/piktly/run-list';
+
+export function Example() {
+  return <RunList label="All runs" runs={[{ id: '1', title: 'Invoices', about: 'Halden Print', state: 'ask', said: 'Send it?', when: '09:12' }]} />;
+}
+```
+
+## Made of
+
+- [Search field](/components/search-field)
+- [Tabs](/components/tabs)
+
+## RunList
+
+All runs, with the ones that wait for you never far away. A run changes its state where it stands.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `runs` (needed) | `RunListItem[]` |  | What ran, the newest first. |
+| `label` (needed) | `string` |  | What it is called. Read out by screen readers. |
+| `onOpen` | `(id: string) => void` |  | Called when something is opened. |
+| `onAgain` | `(id: string) => void` |  | For runs that went wrong. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type RunListState = 'run' | 'ask' | 'done' | 'fail';
+
+type RunListItem = {
+  id: string;
+  /** The workflow. */
+  title: string;
+  /** What this run is about. */
+  about: string;
+  state: RunListState;
+  /** What it does now, or how it ended. */
+  said?: string;
+  when: string;
+  took?: string;
+  cost?: string;
+  mark?: ReactNode;
+  href?: string;
+};
+```

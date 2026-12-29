@@ -1,0 +1,23 @@
+/* Your own colours: --pk-dust for the dots, --pk-glow for its light. A bright one is seen at night. */
+.pkm-moon {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  overflow: clip;
+}
+.pkm-moon > canvas {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--pk-dust, light-dark(#232a35, #f1eee4));
+  border: 0 solid var(--pk-glow, light-dark(#ee5a36, #ffd08c));
+  pointer-events: none;
+  transition:
+    color 1ms,
+    border-color 1ms;
+}
+.pkm-moon[data-plain] > canvas {
+  display: none;
+}

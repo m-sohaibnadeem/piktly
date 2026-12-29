@@ -1,0 +1,46 @@
+.pkm-says {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  min-height: 540px;
+  padding: 20px 18px 0;
+  overflow: clip;
+}
+.pkm-says > div {
+  --pk-say: clamp(18px, 4.6cqi, 28px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+.pkm-says > div > div {
+  width: 92%;
+  margin: 26px 0 -44px;
+}
+.pkm-says > div:nth-child(1) .pkm-bubble {
+  width: 132%;
+  margin-inline: 0 -32%;
+}
+.pkm-says > div:nth-child(2) .pkm-bubble {
+  width: 128%;
+  margin-bottom: 142px;
+  translate: 4% 0;
+}
+.pkm-says > div:nth-child(3) .pkm-bubble {
+  width: 124%;
+  margin-inline: -24% 0;
+  margin-bottom: 14px;
+}
+.pkm-says > div:nth-child(2) {
+  margin-inline-start: 0;
+}
+.pkm-says > div:nth-child(2) > div {
+  margin-top: 20px;
+}
+@media (max-width: 480px) {
+  .pkm-says {
+    min-height: 400px;
+    padding: 12px 6px 0;
+  }
+}

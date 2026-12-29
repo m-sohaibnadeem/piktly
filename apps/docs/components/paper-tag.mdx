@@ -1,0 +1,51 @@
+---
+title: "Paper tag"
+description: "A label on a string, with a few facts on it. Brush against it, and it swings."
+---
+
+[See it move](https://piktly.site/components/paper-tag)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/paper-tag.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/paper-tag.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/paper-tag.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/paper-tag.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { PaperTag } from '@/components/piktly/paper-tag';
+
+export function Example() {
+  return (
+    <PaperTag
+      title="Halfmoon Bikes"
+      items={[
+        { label: 'Makes', text: 'Bikes to order' },
+        { label: 'Team', text: '6 people' },
+      ]}
+    />
+  );
+}
+```
+
+## PaperTag
+
+A label on a string, with a few facts on it. Brush against it, and it swings.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `title` (needed) | `ReactNode` |  | Whose it is. |
+| `items` (needed) | `{ label: string; text: ReactNode }[]` |  | What there is to know about them, in a few words each. |
+| `className` | `string` |  | A class of your own on the outermost element. |

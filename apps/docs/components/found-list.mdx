@@ -1,0 +1,63 @@
+---
+title: "Found list"
+description: "What an agent found out before it did anything, and where. What it looked for and did not find is in the list too."
+---
+
+[See it move](https://piktly.site/components/found-list)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/found-list.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/found-list.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/found-list.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/found-list.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { FoundList } from '@/components/piktly/found-list';
+
+export function Example() {
+  return (
+    <FoundList
+      title="What it found"
+      items={[
+        { text: 'Two payments of $48.00, four minutes apart', from: 'Stripe' },
+        { text: 'No page about schools', missing: true },
+      ]}
+    />
+  );
+}
+```
+
+## FoundList
+
+What an agent found out before it did anything, and where.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `title` (needed) | `string` |  | The title. |
+| `items` (needed) | `FoundItem[]` |  | What is in it, in order. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type FoundItem = {
+  text: string;
+  /** Where it was found. */
+  from?: string;
+  /** It looked, and there is nothing. */
+  missing?: boolean;
+};
+```

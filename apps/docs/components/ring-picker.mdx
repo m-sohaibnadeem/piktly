@@ -1,0 +1,66 @@
+---
+title: "Ring picker"
+description: "Say what you use. The tools stand in a circle, a rubber band catches every one that you press, and lets it go again."
+---
+
+[See it move](https://piktly.site/components/ring-picker)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/ring-picker.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/ring-picker.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/ring-picker.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/ring-picker.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { useState } from 'react';
+import { RingPicker } from '@/components/piktly/ring-picker';
+
+const TOOLS = [
+  { id: 'mail', name: 'Email', mark: '@' },
+  { id: 'chat', name: 'Team chat', mark: '#' },
+  { id: 'files', name: 'Files', mark: '/' },
+  { id: 'billing', name: 'Billing', mark: '$' },
+  { id: 'contract', name: 'Contracts', mark: '§' },
+];
+
+export function Example() {
+  const [tools, setTools] = useState<string[]>([]);
+  return (
+    <RingPicker label="Your tools" tools={TOOLS} value={tools} onChange={setTools}>
+      <p>{tools.length} in use</p>
+    </RingPicker>
+  );
+}
+```
+
+## Made of
+
+- [Tool ring](/components/tool-ring)
+
+## RingPicker
+
+Say what you use. Every tool that you press is caught by the band, and pressed once more, it is let go.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `tools` (needed) | `RingItem[]` |  | Clockwise, from the top. |
+| `label` (needed) | `string` |  | What it is called. Read out by screen readers. |
+| `value` (needed) | `string[]` |  | Keep the value yourself, together with `onChange`. |
+| `onChange` (needed) | `(ids: string[]) => void` |  | Called with the new value. |
+| `children` | `ReactNode` |  | In the middle, such as what is ready for the tools that are held. |
+| `className` | `string` |  | A class of your own on the outermost element. |

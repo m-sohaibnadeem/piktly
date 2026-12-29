@@ -1,0 +1,120 @@
+.pkm-memb {
+  container-type: inline-size;
+}
+.pkm-memb form {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 26px;
+}
+.pkm-memb form > .pkm-pick {
+  margin-top: 6px;
+}
+.pkm-memb form > :nth-child(3) {
+  justify-self: start;
+  margin-top: 2px;
+}
+.pkm-memb form > p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--_soft);
+}
+.pkm-memb ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pkm-memb li {
+  border-top: 1px solid var(--_hair);
+}
+.pkm-memb li > div:first-child {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 32px;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 13px 0;
+}
+.pkm-memb li > div:first-child > .pkm-pick {
+  grid-column: 2 / 4;
+}
+.pkm-memb li .pkm-tap {
+  grid-row: 1;
+  grid-column: 3;
+}
+.pkm-memb li i {
+  display: none;
+}
+.pkm-memb b {
+  display: block;
+  overflow: hidden;
+  font-weight: 550;
+  line-height: 22px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pkm-memb b > span {
+  font-weight: 400;
+  color: var(--_soft);
+}
+.pkm-memb small {
+  display: block;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--_soft);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pkm-memb small a {
+  border-radius: calc(var(--pk-round, 1) * 4px);
+  color: var(--_ink);
+  text-underline-offset: 3px;
+  outline: none;
+}
+.pkm-memb small a:focus-visible {
+  box-shadow: 0 0 0 2px var(--_pen);
+}
+.pkm-memb li > div > .pkm-face,
+.pkm-memb b {
+  transition: opacity 0.2s ease;
+}
+.pkm-memb li[data-state='asked'] .pkm-face,
+.pkm-memb li[data-state='out'] :is(.pkm-face, b) {
+  opacity: 0.5;
+}
+.pkm-memb li[data-state='out'] .pkm-pill {
+  grid-column: 2 / 4;
+  justify-self: start;
+}
+.pkm-memb li p {
+  margin: -4px 0 14px;
+  padding-inline-start: 50px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--_soft);
+}
+@container (min-width: 600px) {
+  .pkm-memb form {
+    grid-template-columns: minmax(0, 1fr) 200px auto;
+    align-items: start;
+  }
+  .pkm-memb form > p {
+    grid-column: 1 / 4;
+  }
+  .pkm-memb li > div:first-child {
+    grid-template-columns: 36px minmax(0, 1fr) 200px 32px;
+  }
+  .pkm-memb li > div:first-child > .pkm-pick {
+    grid-column: 3;
+  }
+  .pkm-memb li .pkm-tap {
+    grid-column: 4;
+  }
+  .pkm-memb li i {
+    display: block;
+  }
+  .pkm-memb li[data-state='out'] .pkm-pill {
+    grid-column: 3 / 5;
+    justify-self: end;
+  }
+}

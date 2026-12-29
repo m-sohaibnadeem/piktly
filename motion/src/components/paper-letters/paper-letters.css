@@ -1,0 +1,50 @@
+.pkm-letter {
+  display: block;
+  height: auto;
+  overflow: visible;
+}
+/* The light comes from above: what lies flat is lighter than what stands, and a cut corner is the darkest. */
+.pkm-letter > path {
+  stroke-width: 0.7;
+}
+.pkm-letter > [data-face='flat'] {
+  fill: color-mix(in srgb, var(--_paper) 88%, #fff);
+  stroke: color-mix(in srgb, var(--_paper) 88%, #fff);
+}
+.pkm-letter > [data-face='up'] {
+  fill: var(--_paper);
+  stroke: var(--_paper);
+}
+.pkm-letter > [data-face='slant'] {
+  fill: color-mix(in srgb, var(--_paper) 84%, #1b0f00);
+  stroke: color-mix(in srgb, var(--_paper) 84%, #1b0f00);
+}
+.pkm-word {
+  container-type: inline-size;
+}
+.pkm-word > div {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.6cqi;
+  padding-top: 11cqi;
+  clip-path: inset(-40px -40px 0);
+  touch-action: pan-y;
+  cursor: pointer;
+  user-select: none;
+}
+.pkm-word-letter {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 220px;
+}
+.pkm-word-space {
+  flex: 40 1 0;
+}
+.pkm-word > b {
+  display: block;
+  font-size: clamp(42px, 17cqi, 240px);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,110 @@
+/* Your own colours: --pk-sheets for the paper, --pk-asked for what you were asked about. */
+.pkm-piles {
+  container-type: inline-size;
+  padding: 34px 36px 0;
+}
+.pkm-piles {
+  --_sheets: var(--pk-sheets, #fffaf0);
+  --_asked: var(--pk-asked, #ff6a4d);
+}
+.pkm-piles-facts {
+  color: #fff;
+}
+.pkm-piles-facts > p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 600;
+}
+.pkm-piles dl {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin: 14px 0 0;
+}
+.pkm-piles dt {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 15px;
+  line-height: 20px;
+}
+.pkm-piles dt[data-kind]::before {
+  content: '';
+  width: 11px;
+  height: 11px;
+  border-radius: calc(var(--pk-round, 1) * 4px);
+  background: var(--_sheets);
+}
+.pkm-piles dt[data-kind='shared']::before {
+  background: var(--_asked);
+}
+.pkm-piles dd {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 6px 0 0;
+}
+.pkm-piles dd small {
+  font-size: 14px;
+  line-height: 18px;
+}
+.pkm-piles-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  align-items: end;
+  gap: 8px;
+  margin-top: 4px;
+}
+.pkm-piles button {
+  appearance: none;
+  min-width: 0;
+  margin: 0;
+  padding: 0 0 20px;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 500;
+  text-align: center;
+  cursor: pointer;
+  outline: none;
+}
+.pkm-piles .pkm-pile {
+  margin-bottom: 10px;
+}
+.pkm-piles button > span {
+  padding: 2px 9px;
+  border-radius: calc(var(--pk-round, 1) * 12px);
+}
+.pkm-piles button[aria-pressed='true'] > span {
+  background: #fff;
+  color: #0b3f2d;
+}
+.pkm-piles button:focus-visible > span {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+@container (max-width: 560px) {
+  .pkm-piles dl {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .pkm-piles-week {
+    gap: 3px;
+    margin-top: 14px;
+  }
+  .pkm-piles button {
+    font-size: 13px;
+  }
+  .pkm-piles button > span {
+    padding: 2px 5px;
+  }
+}
+@media (max-width: 560px) {
+  .pkm-piles {
+    padding: 24px 20px 0;
+  }
+}

@@ -1,0 +1,135 @@
+[
+ {
+  "id": "first",
+  "title": "First screens",
+  "about": "What people see before they have done anything. A title, and something that happens because of its full stop.",
+  "items": [
+   "opening-window",
+   "hero",
+   "opening-product",
+   "opening-marble",
+   "opening-knit",
+   "opening-mist",
+   "opening-glass",
+   "opening-pool",
+   "opening-clouds",
+   "opening-moon",
+   "opening-whale",
+   "opening-map",
+   "opening-night",
+   "opening-sea",
+   "opening-town",
+   "opening-wood",
+   "opening-sand",
+   "opening-folds",
+   "opening-pins"
+  ]
+ },
+ {
+  "id": "show",
+  "title": "Show and prove",
+  "about": "How it goes, what it does, how many use it, and what they say about it.",
+  "items": [
+   "feature-tiles",
+   "run-window",
+   "customer-word",
+   "how-it-works",
+   "logo-row",
+   "bento-grid",
+   "feature-grid",
+   "numbers-row",
+   "before-after",
+   "testimonials",
+   "changelog",
+   "customer-names",
+   "agent-start",
+   "works-with",
+   "show-tile",
+   "quote-picker"
+  ]
+ },
+ {
+  "id": "read",
+  "title": "Read and come by",
+  "about": "For what takes an evening: something to read, and somewhere to go.",
+  "items": [
+   "journal",
+   "article",
+   "whats-on",
+   "story-opening",
+   "story-steps",
+   "help-shelf",
+   "help-book"
+  ]
+ },
+ {
+  "id": "buy",
+  "title": "Buy and ask",
+  "about": "Prices, the till, the questions in between, and a letter to you.",
+  "items": [
+   "pricing",
+   "compare-plans",
+   "checkout",
+   "questions",
+   "contact",
+   "plan-fit",
+   "demo-booking"
+  ]
+ },
+ {
+  "id": "call",
+  "title": "Calls to action",
+  "about": "The one thing to do. Each of them makes you want to do it.",
+  "items": [
+   "call-cover",
+   "call-full-stop",
+   "call-lamp",
+   "call-ticket",
+   "closing",
+   "closing-start"
+  ]
+ },
+ {
+  "id": "foot",
+  "title": "Footers",
+  "about": "The end of a page, signed.",
+  "items": [
+   "closing-glass",
+   "footer-dots",
+   "footer-written",
+   "footer-line",
+   "footer-paper"
+  ]
+ },
+ {
+  "id": "app",
+  "title": "App screens",
+  "about": "What comes after the sign-up, also when something goes wrong. Each does its job from beginning to end.",
+  "items": [
+   "app-frame",
+   "sheet-sign-in",
+   "stopped-run",
+   "two-texts",
+   "onboarding",
+   "ai-chat",
+   "agent-inbox",
+   "sign-in",
+   "door-sign-in",
+   "dashboard",
+   "settings-page",
+   "team-page",
+   "not-found",
+   "error-page"
+  ]
+ },
+ {
+  "id": "frame",
+  "title": "The frame",
+  "about": "What holds a page together.",
+  "items": [
+   "navigation-bar",
+   "page-part",
+   "landing-page"
+  ]
+ }
+]

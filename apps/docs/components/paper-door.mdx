@@ -1,0 +1,54 @@
+---
+title: "Paper door"
+description: "A front door with a round window. Somebody looks out, closes the blind while a password is written, and opens when it is right."
+---
+
+[See it move](https://piktly.site/components/paper-door)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/paper-door.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/paper-door.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/paper-door.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/paper-door.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { PaperDoor } from '@/components/piktly/paper-door';
+import { PaperFriend } from '@/components/piktly/paper-friend';
+
+export function Example({ open, secret }: { open: boolean; secret: boolean }) {
+  return (
+    <PaperDoor name="Askerby" open={open} blind={secret}>
+      <PaperFriend shape="hill" color="#ffc83a" size="88%" mood={open ? 'happy' : 'waits'} />
+    </PaperDoor>
+  );
+}
+```
+
+## PaperDoor
+
+A front door with a round window. A picture, so nothing is read out: say what happens beside it.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `name` | `string` | `''` | Who lives here. It is written on the plate. |
+| `open` | `boolean` | `false` | Open or close it yourself, together with `onOpenChange`. |
+| `blind` | `boolean` | `false` | The blind of the window is down: nobody looks. |
+| `letter` | `boolean` | `false` | A letter hangs out of the slot. |
+| `rattle` | `number` | `0` | Count up, and the door rattles, and stays shut. |
+| `color` | `string` | `'#3f6cf6'` | The colour of the door. |
+| `children` | `ReactNode` |  | Who is at home. Their eyes belong a little over the middle of the door. |
+| `size` | `number \| string` | `280` | In pixels, or any other width. |
+| `className` | `string` |  | A class of your own on the outermost element. |

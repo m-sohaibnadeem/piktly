@@ -1,0 +1,49 @@
+---
+title: "Book spine"
+description: "The back of a book, with its title. Put a few of them beside each other, and it is a shelf."
+---
+
+[See it move](https://piktly.site/components/book-spine)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/book-spine.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/book-spine.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/book-spine.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/book-spine.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { BookSpine } from '@/components/piktly/book-spine';
+
+export function Example() {
+  return (
+    <div style={{ display: 'flex', alignItems: 'flex-end', gap: 3, height: 240 }}>
+      <BookSpine title="Refunds" color="#ffc83a" tall={0.74} />
+      <BookSpine title="Signing in" color="#ff8a70" tall={0.9} />
+    </div>
+  );
+}
+```
+
+## BookSpine
+
+The back of a book, with its title. Put a few of them beside each other in a row that has a height, and it is a shelf.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `title` (needed) | `string` |  | The title. |
+| `color` (needed) | `string` |  | The colour of the binding. |
+| `tall` | `number` | `0.9` | A part of the height of what it stands in, from 0.6 to 1. |
+| `className` | `string` |  | A class of your own on the outermost element. |

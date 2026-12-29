@@ -1,0 +1,51 @@
+---
+title: "Footer in one line"
+description: "The end of a page in one line. The point lies on a string and rolls to where your hand is. Press the way up, and it draws a line to the top of the page and takes you along."
+---
+
+[See it move](https://piktly.site/sections/footer-line)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/footer-line.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/footer-line.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/footer-line.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/footer-line.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { FooterLine } from '@/components/piktly/footer-line';
+
+export function Example() {
+  return (
+    <FooterLine
+      name="Pigeon"
+      note="2026"
+      links={[{ label: 'Prices', href: '/prices' }, { label: 'Write to us', href: '/contact' }]}
+    />
+  );
+}
+```
+
+## FooterLine
+
+The end of a page in one line. The point lies on a string and rolls to where your hand is. Press the way up, and it draws a line to the top of the page and takes you along.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `name` (needed) | `ReactNode` |  | Your name or your sign. |
+| `links` | `{ label: string; href: string; here?: boolean }[]` | `[]` | The point lies under the one that is `here`. |
+| `note` | `ReactNode` |  | The last small words, such as the year. |
+| `top` | `string` | `'Up'` | What the way up is called. Empty, and there is none. |
+| `className` | `string` |  | A class of your own on the outermost element. |

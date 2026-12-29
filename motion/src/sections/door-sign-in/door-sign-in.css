@@ -1,0 +1,106 @@
+/* Your own colours: --pk-wall around the door, --pk-floor under it. */
+.pkm-dooron {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100svh;
+}
+.pkm-dooron-side {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 28px 32px;
+}
+.pkm-dooron-logo {
+  align-self: flex-start;
+}
+.pkm-dooron-logo a {
+  display: block;
+  padding: 6px;
+  margin: -6px;
+  border-radius: calc(var(--pk-round, 1) * 10px);
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+}
+.pkm-dooron .pkm-acc {
+  max-width: 400px;
+  margin: auto;
+  padding: 40px 0;
+}
+.pkm-dooron :is(.pkm-dooron-logo a, .pkm-dooron-note a):focus-visible {
+  outline: 2px solid var(--_pen);
+  outline-offset: 2px;
+}
+.pkm-dooron-note {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--_soft);
+}
+.pkm-dooron-note a {
+  color: inherit;
+}
+/* A wall and a floor, and a door between them. */
+.pkm-dooron-wall {
+  --_wide: min(66%, 42vh, 360px);
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 0;
+  margin: 12px;
+  margin-inline-start: 0;
+  border-radius: calc(var(--pk-round, 1) * 28px);
+  overflow: clip;
+  background:
+    linear-gradient(
+      transparent 78%,
+      rgb(40 10 60 / 0.16) 78%,
+      rgb(40 10 60 / 0.16) calc(78% + 10px),
+      transparent calc(78% + 10px)
+    ),
+    linear-gradient(var(--pk-wall, #ff9ec4) 78%, var(--pk-floor, #e96a9d) 78%);
+}
+.pkm-dooron-wall::after {
+  content: '';
+  flex: 0 0 0;
+  height: 22%;
+}
+.pkm-dooron-wall > .pkm-pdoor {
+  margin-bottom: 0;
+  position: absolute;
+  bottom: 21.4%;
+}
+@media (max-width: 860px) {
+  .pkm-dooron {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+  .pkm-dooron-wall {
+    order: -1;
+    justify-content: flex-start;
+    --_wide: 148px;
+    height: 292px;
+    margin: 8px 8px 0;
+  }
+  .pkm-dooron-wall > .pkm-pdoor {
+    bottom: 15%;
+    inset-inline-start: calc(68% - 74px);
+  }
+  .pkm-dooron-side {
+    position: relative;
+    padding: 0 20px 24px;
+  }
+  .pkm-dooron-logo {
+    position: absolute;
+    z-index: 2;
+    top: -276px;
+    inset-inline-start: 28px;
+    color: var(--pk-on-wall, #3b0a22);
+  }
+  .pkm-dooron .pkm-acc {
+    margin: 0 auto;
+    max-width: 480px;
+    padding: 28px 0 20px;
+  }
+}

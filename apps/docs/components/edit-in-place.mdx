@@ -1,0 +1,52 @@
+---
+title: "Edit in place"
+description: "Words that can be changed where they are. They lie on a line, and it becomes the line you write on: nothing else moves. Saves with a promise, and never loses what was typed."
+---
+
+[See it move](https://piktly.site/components/edit-in-place)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/edit-in-place.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/edit-in-place.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/edit-in-place.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/edit-in-place.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { EditInPlace } from '@/components/piktly/edit-in-place';
+
+export function Example({ save }: { save?: (name: string) => Promise<void> }) {
+  return <EditInPlace as="h2" label="the name" defaultValue="Summer catalogue" onSave={save} />;
+}
+```
+
+## EditInPlace
+
+The words lie on a line. Press them and the line becomes the pen's: you write on it, and nothing else moves.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `value` | `string` |  | Keep the value yourself, together with `onChange`. |
+| `defaultValue` | `string` | `''` | The value it begins with, when it keeps its own. |
+| `onSave` | `(value: string) => unknown` |  | Return a promise to save it. When it fails, the words stay in the field. |
+| `label` (needed) | `string` |  | What it is called. Read out by screen readers. |
+| `placeholder` | `string` | `'Nothing yet'` | What the empty field says. |
+| `lines` | `boolean` |  | Several lines. Enter is a new line, and Ctrl or ⌘ with Enter saves. |
+| `optional` | `boolean` |  | May be left empty. |
+| `maxLength` | `number` |  | How many letters at most. |
+| `as` | `ElementType` | `'span'` | The element that the words are in, such as "h2". |
+| `disabled` | `boolean` |  | Can be seen, but not used. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |

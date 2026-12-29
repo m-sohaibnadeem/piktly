@@ -1,0 +1,60 @@
+---
+title: "Receipt button"
+description: "A button that becomes what it did. It never leaves its place, so the keyboard does not lose it."
+---
+
+[See it move](https://piktly.site/components/receipt-button)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/receipt-button.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/receipt-button.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/receipt-button.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/receipt-button.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { useState } from 'react';
+import { ReceiptButton } from '@/components/piktly/receipt-button';
+
+export function Example() {
+  const [done, setDone] = useState(false);
+  return (
+    <ReceiptButton
+      strong
+      label={done ? 'Added to your calendar' : 'Add to calendar'}
+      shape={done ? 'check' : 'calendar'}
+      over={done ? 'good' : undefined}
+      onPress={() => setDone(true)}
+    />
+  );
+}
+```
+
+## ReceiptButton
+
+A button that becomes what it did. It never leaves its place, so the keyboard does not lose it.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `label` (needed) | `string` |  | What it does, and later what it did. |
+| `shape` | `InkShape \| null` | `null` | What is drawn in front of the words. `loop` while it works. |
+| `strong` | `boolean` |  | Filled, for the one button that matters. |
+| `over` | `'said' \| 'good'` |  | It was pressed, and is no button any more: words, or good news. |
+| `off` | `boolean` | `!!over` | It can’t be pressed. It stays where the keyboard is. |
+| `type` | `'button' \| 'submit'` | `'button'` | What the button does in a form. |
+| `onPress` | `() => void` |  | Called when it is pressed. |
+| `className` | `string` |  | A class of your own on the outermost element. |

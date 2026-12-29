@@ -1,0 +1,67 @@
+---
+title: "Choice"
+description: "One out of several. There is only one dot, because only one can be chosen: it is thrown from ring to ring and pulls a line behind it. As cards, or only the rings."
+---
+
+[See it move](https://piktly.site/components/choice)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/choice.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/choice.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/choice.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/choice.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { Choice } from '@/components/piktly/choice';
+
+export function Example() {
+  return <Choice label="Delivery" defaultValue="post" options={[{ value: 'post', label: 'By post', note: 'In three to five days', end: 'Free' }, { value: 'fast', label: 'Tomorrow', end: '$9' }]} />;
+}
+```
+
+## Choice
+
+There is only one dot, because only one can be chosen. It is thrown from ring to ring, and pulls a line behind it.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `options` (needed) | `(string \| ChoiceOption)[]` |  | What can be chosen. |
+| `value` | `string` |  | Keep the value yourself, together with `onChange`. |
+| `defaultValue` | `string` | `''` | The value it begins with, when it keeps its own. |
+| `onChange` | `(value: string) => void` |  | Called with the new value. |
+| `label` (needed) | `string` |  | What it is called. Read out by screen readers. |
+| `hideLabel` | `boolean` |  | Leaves out the label. Screen readers still hear it. |
+| `look` | `'cards' \| 'plain'` | `'cards'` | Cards with a line around the chosen one, or only the rings. |
+| `row` | `boolean` |  | Next to each other, when there is room. |
+| `name` | `string` |  | Its name when a form is sent. |
+| `required` | `boolean` |  | Something has to be chosen before the form can be sent. |
+| `disabled` | `boolean` |  | Can be seen, but not used. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type ChoiceOption = {
+  value: string;
+  label: string;
+  note?: string;
+  /** At the end of the row: a price, for example. */
+  end?: ReactNode;
+  /** Unfolds while it is chosen. */
+  more?: ReactNode;
+  disabled?: boolean;
+};
+```

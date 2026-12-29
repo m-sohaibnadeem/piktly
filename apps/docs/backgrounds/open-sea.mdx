@@ -1,0 +1,75 @@
+---
+title: "Open sea"
+description: "A background: water in pen lines, computed while you look. Every line is a row of waves that rises and falls. It answers the hand, rings go out where you press, and a small boat rides on it and sails there. The boat can be the full stop of your title. Say how rough it is, and change it when you like."
+---
+
+[See it move](https://piktly.site/backgrounds/open-sea)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/open-sea.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/open-sea.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/open-sea.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/open-sea.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { useRef, useState } from 'react';
+import { OpenSea } from '@/components/piktly/open-sea';
+
+export function Example() {
+  const title = useRef<HTMLDivElement>(null);
+  const [rough, setRough] = useState(0.4);
+  return (
+    <OpenSea rough={rough} around={[title]}>
+      <section style={{ minHeight: '90svh', display: 'grid', justifyItems: 'center', alignContent: 'start', paddingTop: '15svh' }}>
+        <div ref={title}>
+          <h1>Out on the water</h1>
+          <button onClick={() => setRough(rough > 0.5 ? 0.1 : 0.9)}>{rough > 0.5 ? 'Calm it down' : 'More wind'}</button>
+        </div>
+      </section>
+    </OpenSea>
+  );
+}
+```
+
+## OpenSea
+
+A sea of pen lines. Every line is a row of water that rises and falls, and one small boat rides on it. It is only a picture: readers of the screen are not told of it.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` |  | What stands in front of it. |
+| `level` | `number` | `0.46` | Where the horizon is, from 0 at the top to 1 at the foot. |
+| `rough` | `number` | `0.5` | How rough it is, from 0 to 1. Change it, and the sea gets up or calms down. |
+| `boat` | `boolean` | `true` | A small boat that rides the waves, and goes where you press. |
+| `from` | `RefObject<HTMLElement \| null>` |  | The boat comes out of this, such as the full stop of a title. It gets `data-gone` then. |
+| `fade` | `number` | `0.14` | How much of it fades at the foot: 0.14. |
+| `stay` | `boolean` |  | It stays on the screen while the page goes by in front of it. |
+| `around` | `RefObject<HTMLElement \| null>[]` |  | It is not drawn over these, so that words can be read. |
+| `behind` | `RefObject<HTMLElement \| null>[]` |  | These hide it, so the boat keeps clear of them. |
+| `part` | `number` | `0.2` | Wait until this much of it is in view. |
+| `ref` | `Ref<OpenSeaHandle>` |  | Lets you tell it to do something from your code. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type OpenSeaHandle = {
+  /** Something falls into the water there, a place on the screen. */
+  drop: (at: { x: number; y: number }, hard?: number) => void;
+  /** The boat sails there. */
+  sail: (at: { x: number; y: number }) => void;
+};
+```

@@ -1,0 +1,67 @@
+---
+title: "Ask stack"
+description: "Questions of an agent, one on top of the other. Your answer takes the first one away, and the next is there."
+---
+
+[See it move](https://piktly.site/components/ask-stack)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/ask-stack.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/ask-stack.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/ask-stack.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/ask-stack.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { AskStack } from '@/components/piktly/ask-stack';
+
+export function Example() {
+  return <AskStack
+      items={[
+        { id: 'a', title: 'Send invoice 1042', about: 'Halden Print, due in 14 days', value: '$7,400', why: 'It is over $5,000.', mark: null },
+        { id: 'b', title: 'Refund for ticket 318', about: 'Ines Duarte', value: '$120', why: 'You want to see every refund.', mark: null },
+      ]}
+    />;
+}
+```
+
+## AskStack
+
+Questions of an agent, one on top of the other. Your answer takes the first one away, and the next is there.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `items` (needed) | `StackedAsk[]` |  | What is in it, in order. |
+| `onAnswer` | `(id: string, yes: boolean) => void` |  | Called with the question, and with true for a yes. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type StackedAsk = {
+  id: string;
+  title: string;
+  /** For whom, and until when. */
+  about: ReactNode;
+  /** The number that matters. */
+  value?: string;
+  mark: ReactNode;
+  /** Why it asks. */
+  why?: ReactNode;
+};
+```

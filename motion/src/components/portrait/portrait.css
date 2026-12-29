@@ -1,0 +1,27 @@
+/* Somebody, drawn with a pen. Give --_paper and a colour on what is around it. */
+/* By day they are drawn on the paper. */
+.pkm-say-man {
+  --_skin: light-dark(var(--_paper), #e6e2d8);
+  --_mark: light-dark(currentColor, #171c1b);
+  --_deep: light-dark(currentColor, #1d2322);
+  --_fair: light-dark(var(--_paper), #6b7571);
+  --_deep-lines: light-dark(var(--_paper), #1d2322);
+  --_strand: light-dark(var(--_paper), #7d8783);
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  fill: var(--_fair);
+  stroke: light-dark(currentColor, #e6e2d8);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pkm-portrait {
+  --_paper: var(--pk-paper, light-dark(#f7f7f5, #0d100f));
+  display: inline-block;
+  flex: none;
+  max-width: 100%;
+  vertical-align: bottom;
+  overflow: hidden;
+}

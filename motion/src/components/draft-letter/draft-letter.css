@@ -1,0 +1,71 @@
+/* Your own colour: --pk-good for what is sent. */
+.pkm-draft :where(p) {
+  margin: 0;
+}
+/* A draft has a dashed edge. When it is sent, the edge closes and it is a letter. */
+.pkm-draft {
+  position: relative;
+  --_good: var(--pk-good, light-dark(#1c8a45, #6fd592));
+  font-size: 15px;
+  line-height: 22px;
+  padding: 12px 16px 16px;
+  border-radius: calc(var(--pk-round, 1) * 14px);
+}
+.pkm-draft::before,
+.pkm-draft::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.pkm-draft::before {
+  border: 1px dashed color-mix(in srgb, var(--_ink) 30%, transparent);
+}
+.pkm-draft::after {
+  z-index: 0;
+  background: color-mix(in srgb, var(--_good) 9%, transparent);
+  opacity: 0;
+}
+.pkm-draft[data-sent]::before {
+  opacity: 0;
+}
+.pkm-draft[data-sent]::after {
+  opacity: 1;
+}
+.pkm-draft > * {
+  position: relative;
+  z-index: 1;
+}
+.pkm-base.pkm-draft > p {
+  margin-bottom: 4px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--_soft);
+}
+.pkm-draft-text {
+  padding-inline-end: 40px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.pkm-draft .pkm-put-under {
+  opacity: 0;
+}
+.pkm-draft .pkm-put:is([data-on], :hover) .pkm-put-under {
+  opacity: 1;
+}
+.pkm-draft .pkm-put-row {
+  justify-content: space-between;
+}
+@container (max-width: 640px) {
+  .pkm-draft-text {
+    padding-inline-end: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-draft::before,
+  .pkm-draft::after {
+    transition: none;
+  }
+}

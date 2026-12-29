@@ -1,0 +1,73 @@
+---
+title: "Rooftops"
+description: "A background: a town in pen lines that grows out of one light. The light goes from window to window until people are at home, chimneys smoke, the clock on the tower shows the time, and a cat walks over the roofs and comes where you press. The light can be the full stop of your title. Say how many are at home, and change it when you like. In dark mode it is night."
+---
+
+[See it move](https://piktly.site/backgrounds/rooftops)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/rooftops.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/rooftops.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/rooftops.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/rooftops.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { useRef } from 'react';
+import { Rooftops } from '@/components/piktly/rooftops';
+
+export function Example() {
+  const stop = useRef<HTMLElement>(null);
+  const words = useRef<HTMLDivElement>(null);
+  return (
+    <Rooftops from={stop} around={[words]} lights={0.34}>
+      <div ref={words} style={{ minHeight: '90vh', paddingTop: '16vh', textAlign: 'center' }}>
+        <h1>Somebody is already up<i ref={stop} style={{ display: 'inline-block', width: 8, height: 8 }} /></h1>
+      </div>
+    </Rooftops>
+  );
+}
+```
+
+## Rooftops
+
+A town in pen lines that grows out of one light. It goes from window to window until people are at home, chimneys smoke, the clock on the tower is right, and a cat goes for a walk.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` |  | What stands in front of it. |
+| `level` | `number` | `0.5` | Where the first roofs are, from 0 at the top to 1 at the foot. |
+| `lights` | `number` | `0.34` | How many people are at home, from 0 to 1. Change it, and windows light up or go dark. |
+| `cat` | `boolean` | `true` | One cat that walks over the roofs, and comes where you press. |
+| `from` | `RefObject<HTMLElement \| null>` |  | The first light comes out of this, such as the full stop of a title. It gets `data-gone` then. |
+| `fade` | `number` | `0.14` | How much of it fades at the foot: 0.14. |
+| `stay` | `boolean` |  | It stays on the screen while the page goes by in front of it. |
+| `around` | `RefObject<HTMLElement \| null>[]` |  | The town is low where these are, so that words can be read. |
+| `behind` | `RefObject<HTMLElement \| null>[]` |  | These hide it, so the cat keeps clear of them. |
+| `part` | `number` | `0.2` | Wait until this much of it is in view. |
+| `ref` | `Ref<RooftopsHandle>` |  | Lets you tell it to do something from your code. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type RooftopsHandle = {
+  /**
+   * The light flies to a window, and the whole house wakes up. It comes from there, a place on the screen,
+   * if you say where.
+   */
+  visit: (from?: { x: number; y: number }) => void;
+};
+```

@@ -1,0 +1,13 @@
+.pkm-open-sea .pkm-opening > div {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-top: clamp(112px, 15svh, 170px);
+}
+.pkm-open-sea:has(> .pkm-open-sea-front) {
+  padding-bottom: 30vh;
+  padding-bottom: 30svh;
+}
+.pkm-open-sea-front {
+  width: min(920px, 100% - 24px);
+  margin: 0 auto;
+}

@@ -1,0 +1,53 @@
+---
+title: "Carousel"
+description: "Things next to each other to swipe through, with the scrolling of the browser. The thread below runs with your finger: it reaches for the next dot before it lets go of the last."
+---
+
+[See it move](https://piktly.site/components/carousel)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/carousel.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/carousel.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/carousel.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/carousel.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { Carousel } from '@/components/piktly/carousel';
+
+export function Example() {
+  return (
+    <Carousel label="Rooms" slide="85%">
+      <div>The yellow room</div>
+      <div>The garden room</div>
+      <div>The attic</div>
+    </Carousel>
+  );
+}
+```
+
+## Carousel
+
+Swipe, and the thread below runs along with your finger: it reaches for the next dot before it lets go of the last.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `label` (needed) | `string` |  | What it is called. Read out by screen readers. |
+| `children` (needed) | `ReactNode` |  | What is inside it. |
+| `slide` | `string` | `'100%'` | How wide one of them is: "100%", "280px" or "80%". |
+| `gap` | `number` | `12` | The room between two of them, in pixels. |
+| `onChange` | `(index: number) => void` |  | Called with the new value. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |

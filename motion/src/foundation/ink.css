@@ -1,0 +1,170 @@
+/* What each icon does once the thread has landed. */
+.pkm-ink {
+  overflow: visible;
+}
+.pkm-ink g {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+}
+.pkm-ink[data-act='search'] g {
+  animation: pkm-look 2.6s ease-in-out infinite;
+}
+.pkm-ink[data-act='pencil'] g {
+  transform-origin: 20% 80%;
+  animation: pkm-scribble 0.9s linear infinite;
+}
+.pkm-ink[data-act='cross'] g {
+  animation: pkm-no calc(0.4s / var(--pk-pace, 1)) ease-out;
+}
+.pkm-ink[data-act='check'] g {
+  animation: pkm-yes calc(0.45s / var(--pk-pace, 1)) cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.pkm-ink-read,
+.pkm-ink-write {
+  opacity: 0;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1;
+}
+.pkm-ink[data-act='page'] .pkm-ink-read {
+  opacity: 1;
+  animation: pkm-line 1.5s cubic-bezier(0.4, 0, 0.3, 1) infinite;
+}
+.pkm-ink[data-act='pencil'] .pkm-ink-write {
+  opacity: 1;
+  animation: pkm-line 1.5s cubic-bezier(0.4, 0, 0.3, 1) infinite;
+}
+.pkm-ink[data-away] :is(g, path) {
+  animation-play-state: paused;
+}
+/* A button that waits to be pressed waits quietly. */
+.pkm-ink-still.pkm-ink :is(g, .pkm-ink-read) {
+  animation: none;
+}
+.pkm-ink-still .pkm-ink-read {
+  stroke-dashoffset: 0;
+}
+.pkm-ink-still.pkm-ink .pkm-ink-write {
+  opacity: 0;
+  animation: none;
+}
+/* Once it is tied, the pen has pressed hard on the tick and lightly on the thread. */
+.pkm-ink-tick,
+.pkm-ink-dot {
+  opacity: 0;
+}
+.pkm-ink:is([data-act='warn'], [data-act='sun'], [data-act='clock'], [data-act='eye']) .pkm-ink-read {
+  opacity: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.2s 0.3s;
+  @starting-style {
+    stroke-dashoffset: 1;
+  }
+}
+.pkm-ink:is([data-act='ask'], [data-act='warn']) .pkm-ink-dot {
+  opacity: 1;
+  transition: opacity 0.12s;
+}
+.pkm-ink[data-act='ask'] g {
+  animation: pkm-ask 2.4s ease-in-out infinite;
+}
+.pkm-ink[data-act='knot'] .pkm-ink-tick {
+  opacity: 1;
+}
+.pkm-ink[data-act='knot'] g path,
+.pkm-ink[data-act='pass'] g path {
+  stroke-linecap: butt;
+}
+.pkm-ink[data-act='knot'] g,
+.pkm-ink[data-act='pass'] g {
+  opacity: 0.26;
+  transition: opacity calc(0.3s / var(--pk-pace, 1));
+}
+@keyframes pkm-ask {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0);
+  }
+  70% {
+    transform: rotate(-9deg);
+  }
+  82% {
+    transform: rotate(7deg);
+  }
+  92% {
+    transform: rotate(-3deg);
+  }
+}
+@keyframes pkm-look {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0);
+  }
+  25% {
+    transform: translate(-2px, -1.4px) rotate(-7deg);
+  }
+  50% {
+    transform: translate(-0.4px, -2.6px) rotate(3deg);
+  }
+  75% {
+    transform: translate(1.8px, -0.6px) rotate(8deg);
+  }
+}
+@keyframes pkm-scribble {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  20% {
+    transform: translate(0.7px, -0.5px) rotate(6deg);
+  }
+  40% {
+    transform: translate(0.9px, 0.2px) rotate(-2deg);
+  }
+  60% {
+    transform: translate(1.8px, -0.6px) rotate(6deg);
+  }
+  80% {
+    transform: translate(1.2px, 0.1px) rotate(-1deg);
+  }
+}
+@keyframes pkm-no {
+  0% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-3px);
+  }
+  45% {
+    transform: translateX(2.4px);
+  }
+  70% {
+    transform: translateX(-1.2px);
+  }
+}
+@keyframes pkm-yes {
+  from {
+    transform: scale(0.82);
+  }
+}
+@keyframes pkm-line {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  55%,
+  72% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-ink g {
+    animation: none !important;
+  }
+  .pkm-ink path {
+    animation: none !important;
+    stroke-dashoffset: 0;
+  }
+}

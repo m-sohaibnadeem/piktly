@@ -1,0 +1,54 @@
+---
+title: "Try again"
+description: "For when something has gone wrong. The plug is out, and the cable has written a word about it. Press, or put the plug in yourself. If it works the light comes on, and if it does not the plug falls out and says why."
+---
+
+[See it move](https://piktly.site/components/try-again)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/try-again.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/try-again.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/try-again.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/try-again.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { TryAgain } from '@/components/piktly/try-again';
+import { load } from '@/lib/letters'; // yours
+
+export function Example() {
+  return <TryAgain word="oops" onTry={load} />;
+}
+```
+
+## Made of
+
+- [One line](/components/one-line)
+
+## TryAgain
+
+Something has come loose: the plug lies next to its socket. Put it back, or press the button.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `onTry` (needed) | `() => unknown` |  | Tries it once more. When it throws, the plug comes out again and says why. |
+| `onDone` | `() => void` |  | It worked, and the light is on. |
+| `word` | `string` | `'oops'` | A short word that the cable writes, from a to z. Nothing, and it only lies there. |
+| `children` | `ReactNode` |  | Other ways out of here, next to the button. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `middle` | `boolean` |  | The button and what it says stand in the middle. |
+| `className` | `string` |  | A class of your own on the outermost element. |

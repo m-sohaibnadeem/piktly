@@ -1,0 +1,64 @@
+---
+title: "Moon"
+description: "A background: a moon made of one kind of dot. Each is there or it is not. The point is its light, and your hand carries it around, so that the moon waxes and wanes. Press it, and it has one more crater."
+---
+
+[See it move](https://piktly.site/backgrounds/moon)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/moon.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/moon.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/moon.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/moon.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { Moon } from '@/components/piktly/moon';
+
+export function Example() {
+  return (
+    <Moon at={{ x: 0.7, y: 0.6 }} size={1}>
+      <div style={{ height: '100vh' }} />
+    </Moon>
+  );
+}
+```
+
+## Moon
+
+A moon in dots that are there or not, with nothing between. The point is its light: take it with your hand, and it waxes and wanes. Press, and it has one crater more.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` |  | What stands in front of it. |
+| `at` | `{ x: number; y: number }` | `{ x: 0.5, y: 0.78 }` | Where its middle is, from 0 to 1. Change it, and it goes there. |
+| `size` | `number` | `1.3` | How wide it is, as a part of the height of the scene: 1.3. |
+| `gap` | `number` | `4` | From one dot to the next, in pixels: 4. |
+| `around` | `RefObject<HTMLElement \| null>[]` |  | The dots leave room here, so that words can be read. What is marked with `data-stone` inside it is found by itself. |
+| `from` | `RefObject<HTMLElement \| null>` |  | All dots come out of this, such as the full stop of a title, and then it is the light that goes around it. It gets `data-gone` then. |
+| `one` | `boolean` | `true` | False: the light is not drawn, because that one point is on your page. |
+| `fade` | `number` | `0.12` | How much of it fades at the foot: 0.12. |
+| `part` | `number` | `0.2` | Wait until this much of it is in view. |
+| `ref` | `Ref<MoonHandle>` |  | Lets you tell it to do something from your code. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type MoonHandle = {
+  /** Something falls down there, at a place on the screen. */
+  wave: (at: { x: number; y: number }) => void;
+};
+```

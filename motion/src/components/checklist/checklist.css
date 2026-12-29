@@ -1,0 +1,209 @@
+.pkm-todo ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pkm-todo li {
+  position: relative;
+}
+.pkm-todo-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 40px;
+}
+.pkm-todo-head .pkm-todo-text,
+.pkm-todo-title {
+  font-weight: 600;
+}
+.pkm-todo-count {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+  font-size: 14px;
+  color: var(--_soft);
+}
+.pkm-todo-row {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 8px 0;
+  cursor: pointer;
+}
+.pkm-todo li .pkm-todo-row {
+  display: flex;
+}
+.pkm-todo-row:has(:disabled) {
+  opacity: 0.5;
+  cursor: default;
+}
+.pkm-todo-row input {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.pkm-todo-mark {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  color: color-mix(in srgb, var(--_ink) 48%, transparent);
+  transition: color 0.16s;
+}
+.pkm-todo-mark[data-on] {
+  color: var(--_pen);
+}
+.pkm-todo-mark::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: calc(var(--pk-round, 1) * 8px);
+  background: var(--_wash);
+  scale: 0.4;
+  opacity: 0;
+  transition:
+    scale 0.2s cubic-bezier(0.2, 0.9, 0.3, 1),
+    opacity 0.15s;
+}
+.pkm-todo-mark svg {
+  position: relative;
+  overflow: visible;
+}
+.pkm-todo-row input:focus-visible + .pkm-todo-mark {
+  outline: 2px solid var(--_pen);
+  outline-offset: 2px;
+  border-radius: calc(var(--pk-round, 1) * 8px);
+}
+.pkm-todo-row input:active:not(:disabled) + .pkm-todo-mark svg {
+  scale: 0.9;
+}
+@media (hover: hover) {
+  .pkm-todo-row:hover input:not(:disabled) + .pkm-todo-mark::before {
+    scale: 1;
+    opacity: 1;
+  }
+}
+.pkm-todo-text {
+  min-width: 0;
+}
+.pkm-todo-text > * {
+  display: block;
+}
+.pkm-todo-text small {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--_soft);
+  text-wrap: pretty;
+}
+.pkm-todo-text b {
+  font-weight: inherit;
+}
+.pkm-todo-row[data-busy] :is(.pkm-todo-mark, .pkm-todo-spot) {
+  opacity: 0.6;
+}
+/* One line for the box, the tick and the crossing out. */
+.pkm-todo-spot {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+  color: color-mix(in srgb, var(--_ink) 48%, transparent);
+  transition: color 0.16s;
+}
+.pkm-todo-row:is([data-on], [data-ink]) .pkm-todo-spot {
+  color: var(--_pen);
+}
+.pkm-todo-line {
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pkm-todo-row input:focus-visible + .pkm-todo-spot {
+  outline: 2px solid var(--_pen);
+  outline-offset: 2px;
+  border-radius: calc(var(--pk-round, 1) * 8px);
+}
+.pkm-todo li .pkm-todo-row {
+  touch-action: pan-y;
+  user-select: none;
+}
+.pkm-todo-row[data-pull] {
+  cursor: grabbing;
+}
+.pkm-todo-row [data-w] {
+  transition: color 0.25s;
+}
+.pkm-todo-row [data-w='cut'] {
+  display: inline-block;
+  max-width: 100%;
+}
+.pkm-todo-row [data-past] {
+  color: var(--_soft);
+}
+.pkm-todo-count {
+  position: relative;
+}
+.pkm-todo-round {
+  position: absolute;
+  inset: -6px -12px;
+  width: calc(100% + 24px);
+  height: calc(100% + 12px);
+  overflow: visible;
+  fill: none;
+  stroke: var(--_pen);
+}
+.pkm-todo-round path {
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1 1.2;
+  stroke-dashoffset: 1.1;
+  opacity: 0;
+  transition:
+    stroke-dashoffset calc(0.35s / var(--pk-pace, 1)) ease-in,
+    opacity 0s calc(0.35s / var(--pk-pace, 1));
+}
+.pkm-todo-round[data-on] path {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition:
+    stroke-dashoffset calc(0.62s / var(--pk-pace, 1)) cubic-bezier(0.5, 0.05, 0.3, 1)
+      calc(0.45s / var(--pk-pace, 1)),
+    opacity 0s calc(0.45s / var(--pk-pace, 1));
+}
+.pkm-todo-problem {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--_error);
+}
+.pkm-todo-problem:not(:empty) {
+  padding-top: 6px;
+}
+@media (forced-colors: active) {
+  .pkm-todo-row[data-strike][data-on] b {
+    text-decoration: line-through;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-todo-row [data-w],
+  .pkm-todo-round path,
+  .pkm-todo-mark,
+  .pkm-todo-mark::before {
+    transition: none !important;
+  }
+}

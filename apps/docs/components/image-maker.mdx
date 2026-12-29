@@ -1,0 +1,82 @@
+---
+title: "Image being made"
+description: "What people see while an AI draws a picture: one line winds out of a point, shows how far it really is, sketches the preview in ink and turns into the picture. Then ask for a change, look at it large, copy or save it, and go back to an older version."
+---
+
+[See it move](https://piktly.site/components/image-maker)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/image-maker.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/image-maker.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/image-maker.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/image-maker.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { ImageMaker } from '@/components/piktly/image-maker';
+
+export function Example() {
+  return (
+    <ImageMaker
+      prompt="A lighthouse at dusk, its lamp just lit"
+      auto={false}
+      make={async (prompt, { signal, from }) => {
+        // Your own route. If it can tell, also call onProgress(0.4) and onPreview(url).
+        const answer = await fetch('/api/image', { method: 'POST', body: JSON.stringify({ prompt, from: from?.src }), signal });
+        if (!answer.ok) throw new Error('The picture didn’t work out');
+        return (await answer.json()).url;
+      }}
+    />
+  );
+}
+```
+
+## ImageMaker
+
+A picture on its way from an AI: one line winds out of a point, shows what is known so far, and turns into the picture.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `prompt` (needed) | `string` |  | The words that ask for the picture. |
+| `make` (needed) | `(prompt: string, options: MakeOptions) => Promise<Picture \| string>` |  | Makes the picture. Tell it how far you are, or give it a first look, and it shows. |
+| `ratio` | `number` | `4 / 3` | Width divided by height, until the picture itself is there. |
+| `auto` | `boolean` | `true` | Start at once. Without it there is a button to press. |
+| `defaultPictures` | `Picture[]` |  | Pictures that are there already, the newest last. |
+| `onPictures` | `(all: Picture[]) => void` |  | Called with all pictures so far. |
+| `startLabel` | `string` | `'Draw it'` | What the first button says. |
+| `busyLabel` | `string` | `'Drawing'` | What it says while it is being made. |
+| `changeLabel` | `string \| null` | `'Say what to change'` | In the field for changes. `null` for no field. |
+| `fileName` | `string` | `'picture'` | Name of the saved file, without an ending. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type Picture = {
+  src: string;
+  /** What can be seen in it. The words that asked for it, if you leave it out. */
+  alt?: string;
+};
+
+type MakeOptions = {
+  signal: AbortSignal;
+  /** The picture to change, when the words ask for a change. */
+  from?: Picture;
+  /** From 0 to 1. Only call it with a number that your service really gave you. */
+  onProgress: (done: number) => void;
+  /** An unfinished picture. It is drawn in ink, and gets its colours when the real one is there. */
+  onPreview: (src: string) => void;
+};
+```

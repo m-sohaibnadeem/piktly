@@ -1,0 +1,11 @@
+/* The conversation is as tall as the screen, and begins under the navigation. */
+.pkm-land-first > .pkm-talk {
+  --_top: 92px;
+  height: 100vh;
+  height: 100svh;
+  min-height: 620px;
+}
+/* The page goes on when the conversation has reached its end. */
+.pkm-land-first > .pkm-talk .pkm-talk-scroll {
+  overscroll-behavior: auto;
+}

@@ -1,0 +1,106 @@
+---
+title: "Onboarding"
+description: "The first questions, one at a time. Each answer becomes a picture on one line, and at the end that line is a small story about whoever answered. Go back to any picture and choose again."
+---
+
+[See it move](https://piktly.site/sections/onboarding)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/onboarding.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/onboarding.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/onboarding.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/onboarding.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { Onboarding } from '@/components/piktly/onboarding';
+import { save } from '@/lib/people'; // yours
+
+export function Example() {
+  return (
+    <Onboarding
+      questions={[
+        { id: 'name', kind: 'text', title: 'What shall we call you' },
+        {
+          id: 'work',
+          kind: 'one',
+          title: 'What do you do all day',
+          options: [
+            { value: 'write', label: 'I write', picture: 'pencil' },
+            { value: 'build', label: 'I build things', picture: 'laptop' },
+          ],
+        },
+      ]}
+      onDone={save}
+      done={{ title: 'So this is you', text: 'We have put a desk by the window.' }}
+    />
+  );
+}
+```
+
+## Made of
+
+- [One line](/components/one-line)
+
+## Onboarding
+
+The first questions of an app, and your answers are drawn into one line: your name in handwriting, what you do, who you are with.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `questions` (needed) | `OnboardingQuestion[]` |  | One after the other. Each has something to write, one thing to choose, or as many as people like. |
+| `onDone` | `(answers: OnboardingAnswers) => unknown` |  | Everything has been answered. The pen waits for this, and what goes wrong is said under the button. |
+| `onAnswer` | `(answers: OnboardingAnswers) => void` |  | After each answer, to keep it. |
+| `defaultAnswers` | `OnboardingAnswers` | `{}` | Answers from another day. It goes on where they end. |
+| `done` (needed) | `{ title: string; text?: ReactNode; children?: ReactNode }` |  | What is said at the end, under the picture. |
+| `heading` | `1 \| 2` | `1` | Which heading the title is, so that the outline of your page is right. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type OnboardingOption = {
+  value: string;
+  label: string;
+  note?: string;
+  /** What is drawn when it is chosen. */
+  picture: Picture;
+};
+
+type OnboardingQuestion = {
+  id: string;
+  /** The question itself. */
+  title: string;
+  text?: ReactNode;
+  /** It can be left out. */
+  optional?: boolean;
+} & (
+  | {
+      /** Something to type. It is written into the line while you type. */
+      kind: 'text';
+      placeholder?: string;
+      autoComplete?: string;
+      type?: 'text' | 'email' | 'url';
+      /** What is wrong with it, or nothing. */
+      check?: (value: string) => string | undefined;
+    }
+  | { kind: 'one' | 'many'; options: OnboardingOption[] }
+);
+
+type OnboardingAnswers = Record<string, string | string[]>;
+```

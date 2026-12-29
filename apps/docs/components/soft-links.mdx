@@ -1,0 +1,47 @@
+---
+title: "Soft links"
+description: "Links that change the page without loading it anew. Put it once into your layout: every plain link goes through your router, and its page is on the way as soon as you point at it."
+---
+
+[See it move](https://piktly.site/components/soft-links)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/soft-links.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/soft-links.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/soft-links.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/soft-links.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { useRouter } from 'next/navigation';
+import { SoftLinks } from '@/components/piktly/soft-links';
+
+/** Put <Links /> into your layout, next to the children. */
+export function Links() {
+  const router = useRouter();
+  return <SoftLinks go={router.push} ready={router.prefetch} />;
+}
+```
+
+## SoftLinks
+
+Sends every link of your website through your router. Put it once into your layout, and write plain links.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `go` (needed) | `(href: string) => void` |  | Opens an address without loading the page anew: `router.push` in Next.js, `navigate` in React Router. |
+| `ready` | `(href: string) => void` |  | Called when somebody points at a link, so that its page can come already: `router.prefetch` in Next.js. |

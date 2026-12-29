@@ -1,0 +1,68 @@
+---
+title: "Show tiles"
+description: "Large tiles, each with one thing that works in it. A wide one has a row for itself, with its words above or beside. Any colour, any picture."
+---
+
+[See it move](https://piktly.site/sections/show-tile)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/show-tile.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/show-tile.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/show-tile.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/show-tile.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { ShowTile, ShowTiles } from '@/components/piktly/show-tile';
+import { SpeechBubble } from '@/components/piktly/speech-bubble';
+
+export function Example() {
+  return (
+    <ShowTiles>
+      <ShowTile color="#6b4bea" ink="#fff" title="Every language" text="It answers in theirs, and shows you yours.">
+        <SpeechBubble text="Où est mon colis ?" back="Where is my parcel?" lang="fr" backLang="en" />
+      </ShowTile>
+      <ShowTile title="Your own words" text="It writes the way you do.">
+        <p>Something that can be pressed.</p>
+      </ShowTile>
+    </ShowTiles>
+  );
+}
+```
+
+## ShowTile
+
+One thing that your product does: what it is, one or two sentences, and a piece of it that works.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `title` (needed) | `string` |  | The title. |
+| `text` (needed) | `ReactNode` |  | The words under the title. |
+| `children` (needed) | `ReactNode` |  | The thing itself, that can be tried here. |
+| `wide` | `'beside' \| 'above'` |  | The whole width: the words stand beside it or above it. |
+| `color` | `string` |  | The colour of the tile, and of the words on it. |
+| `ink` | `string` |  | The colour of the words on it. |
+| `full` | `boolean` |  | What is shown goes to the edges, like a picture. |
+| `under` | `ReactNode` |  | A picture under the words, down to the edge. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## ShowTiles
+
+Tiles beside each other. The wide ones have a row for themselves.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `children` (needed) | `ReactNode` |  | What is inside it. |
+| `className` | `string` |  | A class of your own on the outermost element. |

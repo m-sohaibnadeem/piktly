@@ -1,0 +1,26 @@
+/* Your own colour: --pk-marked. */
+.pkm-marked mark {
+  margin: 0 -2px;
+  padding: 1px 2px;
+  border-radius: calc(var(--pk-round, 1) * 4px);
+  background: linear-gradient(
+      var(--pk-marked, light-dark(#ffdc7a, #7a5a00)),
+      var(--pk-marked, light-dark(#ffdc7a, #7a5a00))
+    )
+    0 50% / 100% 100% no-repeat;
+  color: inherit;
+  animation: pkm-marked-on calc(0.32s / var(--pk-pace, 1)) cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+@keyframes pkm-marked-on {
+  from {
+    background-size: 0 100%;
+  }
+}
+.pkm-marked:dir(rtl) mark {
+  background-position-x: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-marked mark {
+    animation: none;
+  }
+}

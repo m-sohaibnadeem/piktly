@@ -1,0 +1,54 @@
+---
+title: "Closing with a start"
+description: "The last thing on a page: what to do now, and the form for it. Put it on any background."
+---
+
+[See it move](https://piktly.site/sections/closing-start)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/closing-start.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/closing-start.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/closing-start.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/closing-start.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { ClosingStart } from '@/components/piktly/closing-start';
+import { EmailSignUp } from '@/components/piktly/email-sign-up';
+import { join } from '@/lib/people'; // yours
+
+export function Example() {
+  return (
+    <ClosingStart title="Let it answer the next one" text="Nothing goes out without you until you say so.">
+      <EmailSignUp title="Start free" text="For 100 conversations a month." button="Start" onJoin={join} />
+    </ClosingStart>
+  );
+}
+```
+
+## ClosingStart
+
+The last thing on a page: what to do now, and the form for it.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `id` | `string` |  | So that a link can lead here. |
+| `title` (needed) | `string` |  | The title. |
+| `text` | `ReactNode` |  | The words under the title. |
+| `children` (needed) | `ReactNode` |  | What there is to do: a form, or buttons. |
+| `on` | `(part: ReactNode) => ReactNode` |  | Puts it on a background: `(part) => <Folds>{part}</Folds>`. The words are marked, so it makes room for them. |
+| `className` | `string` |  | A class of your own on the outermost element. |

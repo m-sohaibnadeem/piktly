@@ -1,0 +1,86 @@
+---
+title: "Plan fit"
+description: "Say how much you need, and every plan says what it would cost you. The one that costs least is marked, whichever that is."
+---
+
+[See it move](https://piktly.site/sections/plan-fit)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/plan-fit.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/plan-fit.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/plan-fit.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/plan-fit.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { PlanFit } from '@/components/piktly/plan-fit';
+
+export function Example() {
+  return (
+    <PlanFit
+      amounts={[100, 500, 1000, 5000]}
+      defaultAmount={500}
+      plans={[
+        { id: 'free', name: 'Free', text: 'To try it', price: 0, included: 100, features: ['One place'] },
+        { id: 'team', name: 'Team', text: 'For most', price: 48, included: 1000, extra: 0.05, features: ['Every place'] },
+      ]}
+      action={(plan, { best }) => (
+        <a className="pkm-pill" data-strong={best || undefined} href={`/sign-up?plan=${plan.id}`}>
+          Start with {plan.name}
+        </a>
+      )}
+    />
+  );
+}
+```
+
+## Made of
+
+- [Amount picker](/components/amount-picker)
+- [Switch](/components/switch)
+
+## PlanFit
+
+Say how much you need, and every plan says what it would cost you. The one that costs least is marked.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `plans` (needed) | `FitPlan[]` |  | From the smallest to the largest. |
+| `amounts` (needed) | `number[]` |  | What people can choose from. |
+| `defaultAmount` | `number` | `amounts[0]` | The amount at the beginning. |
+| `freeMonths` | `number` | `2` | Months that are free when somebody pays for the year. |
+| `sign` | `'$' \| '€' \| '£'` | `'$'` | The sign of the currency. |
+| `action` (needed) | `(plan: FitPlan, choice: { amount: number; yearly: boolean; best: boolean }) => ReactNode` |  | The button under each plan. |
+| `above` | `(plan: FitPlan, best: boolean) => ReactNode` |  | Something that looks over the top of a plan. A picture, so nothing is read out. |
+| `locale` | `string` | `'en-US'` | The language and place to write numbers and dates for, such as `de-DE`. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type FitPlan = {
+  id: string;
+  name: string;
+  text: string;
+  /** For a month. */
+  price: number;
+  /** How many are in it. */
+  included: number;
+  /** What each one more costs. Without it, there are no more. */
+  extra?: number;
+  features: string[];
+};
+```

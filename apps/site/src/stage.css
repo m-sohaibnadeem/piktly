@@ -1,0 +1,58 @@
+/* The lab has a bar at the top. Here nothing is above a part. */
+body {
+  overflow-x: clip;
+}
+:root {
+  scrollbar-width: thin;
+  scrollbar-color: light-dark(rgb(20 24 21 / 0.25), rgb(255 255 255 / 0.25)) transparent;
+}
+.block.block {
+  padding-top: 48px;
+}
+.block.full.full {
+  padding-top: 0;
+}
+.landing.landing {
+  padding-top: 0;
+}
+.landing .pkm-land-first > .pkm-talk {
+  height: 100svh;
+}
+html {
+  scroll-padding-top: 0;
+}
+.show.show {
+  min-height: 0;
+  padding-block: 56px;
+}
+.show.wide {
+  padding-top: 56px !important;
+}
+.pricing {
+  padding-top: 48px;
+}
+.block.chat.chat {
+  padding: 0;
+}
+.block.chat .pkm-talk {
+  --_top: 16px;
+}
+.block .pkm-board {
+  padding-top: 48px;
+}
+:where(#root) > main:not(.full, .chat) {
+  min-height: 0;
+}
+.day {
+  padding-top: 16px !important;
+}
+.day-nav {
+  top: 12px;
+}
+.fine[style*='92px'] {
+  inset: auto 20px 20px !important;
+}
+.block .pkm-till,
+.block .pkm-log {
+  --pk-top: 16px;
+}

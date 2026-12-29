@@ -1,0 +1,94 @@
+---
+title: "Dashboard"
+description: "All your numbers at one moment, one of them large. Press another and they change places, and the point goes from line to line. Move along the line, and everything goes to that day, even the stars behind it. Put tables and anything else underneath."
+---
+
+[See it move](https://piktly.site/sections/dashboard)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/dashboard.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/dashboard.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/dashboard.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/dashboard.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { Dashboard } from '@/components/piktly/dashboard';
+
+const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const week = (values: number[]) => [{ id: 'week', label: 'Week', points: days.map((label, i) => ({ label, value: values[i] })) }];
+
+export function Example() {
+  return (
+    <Dashboard
+      title="Good morning"
+      text="Everything is where you left it."
+      numbers={[
+        { id: 'sales', label: 'Sales', sign: '$', ranges: week([520, 610, 480, 700, 640, 720, 540]) },
+        { id: 'wait', label: 'Time to answer', unit: 'min', less: true, mean: true, ranges: week([7, 6, 6, 5, 4, 5, 4]) },
+      ]}
+    />
+  );
+}
+```
+
+## Made of
+
+- [Line chart](/components/line-chart)
+- [Night sky](/backgrounds/night-sky)
+- [Tabs](/components/tabs)
+
+## Dashboard
+
+All your numbers at one moment. One of them is large. Press another and they change places, and the point goes from line to line.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `title` | `string` |  | Without a full stop: that one is drawn, and the sky turns around it. |
+| `text` | `ReactNode` |  | The words under the title. |
+| `end` | `ReactNode` |  | At the end of the first line: notifications, a menu. |
+| `numbers` (needed) | `DashboardNumber[]` |  | The numbers to show. |
+| `defaultNumber` | `string` | `numbers[0]?.id` | The number that is large at the beginning. |
+| `children` | `ReactNode` |  | Everything below, such as a table or your usage. |
+| `night` | `boolean` | `true` | The sky behind it. It turns with the time that you look at. |
+| `origin` | `RefObject<HTMLElement \| null>` |  | The point comes out of this, instead of out of the title. |
+| `onTurn` | `(degrees: number) => void` |  | How far the sky is turned, in degrees, if you draw it yourself. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type DashboardNumber = {
+  id: string;
+  label: string;
+  /** For the first range. Leave it out, and it is added up from the points, as in all other ranges. */
+  value?: number;
+  /** What it was before. */
+  before?: number;
+  /** Not the sum of the points but their average, such as for a share or a time. */
+  mean?: boolean;
+  sign?: '$' | '€' | '£';
+  decimals?: number;
+  unit?: string;
+  /** Less is better, such as for the time to answer. */
+  less?: boolean;
+  /** The same ranges for every number, with the same moments in them. */
+  ranges: ChartRange[];
+  format?: (n: number) => string;
+  /** The axis starts here. "fit" starts near the lowest number. */
+  from?: number | 'fit';
+};
+```

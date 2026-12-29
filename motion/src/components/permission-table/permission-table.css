@@ -1,0 +1,196 @@
+.pkm-may {
+  --_turn: var(--pk-turn, light-dark(#d4490c, #ff9257));
+  --_col: 88px;
+  container-type: inline-size;
+  font-size: 15px;
+  line-height: 20px;
+}
+.pkm-may-head,
+.pkm-may-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(3, var(--_col));
+  align-items: center;
+}
+.pkm-may-head {
+  padding-bottom: 6px;
+  font-size: 14px;
+  color: var(--_soft);
+}
+.pkm-base .pkm-may-head button {
+  appearance: none;
+  margin: 0;
+  padding: 8px 0;
+  border: 0;
+  border-radius: calc(var(--pk-round, 1) * 8px);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  outline: none;
+  transition:
+    color 0.15s,
+    background-color 0.15s;
+}
+.pkm-may-head button:focus-visible {
+  box-shadow: 0 0 0 2px var(--_pen);
+}
+@media (hover: hover) {
+  .pkm-base .pkm-may-head button:hover {
+    background: var(--_wash);
+    color: var(--_ink);
+  }
+}
+.pkm-may-row {
+  min-height: 68px;
+  border-top: 1px solid var(--_hair);
+}
+.pkm-may-what {
+  display: flex;
+  gap: 12px;
+  padding: 12px 12px 12px 0;
+  min-width: 0;
+}
+.pkm-may-what > span {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: calc(var(--pk-round, 1) * 9px);
+  background: var(--_wash);
+}
+.pkm-may-what b {
+  display: block;
+  font-weight: 550;
+}
+.pkm-may-what small {
+  display: block;
+  font-size: 14px;
+  color: var(--_soft);
+  text-wrap: pretty;
+}
+.pkm-may-limit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 7px;
+  font-size: 14px;
+  color: var(--_soft);
+}
+.pkm-may-stop {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  cursor: pointer;
+}
+.pkm-base .pkm-may-stop input {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  cursor: pointer;
+}
+.pkm-may-stop i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px light-dark(rgb(24 34 28 / 0.3), rgb(255 255 255 / 0.34));
+  transition:
+    scale 0.15s,
+    box-shadow 0.15s;
+}
+@media (hover: hover) {
+  .pkm-may-stop:hover i {
+    scale: 1.5;
+    box-shadow: inset 0 0 0 1.5px var(--_ink);
+  }
+}
+.pkm-may-string {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--_ink);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+.pkm-may-knob {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid var(--_ink);
+  background: var(--_ink);
+  pointer-events: none;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+.pkm-may-knob::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 10px;
+  height: 1.5px;
+  border-radius: 1px;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.pkm-may-knob[data-may='ask'] {
+  background: var(--_turn);
+  border-color: var(--_turn);
+}
+.pkm-may-knob[data-may='never'] {
+  background: var(--_surface);
+  color: var(--_ink);
+}
+.pkm-may-knob[data-may='never']::after {
+  opacity: 1;
+}
+.pkm-may-row:has(input:focus-visible) {
+  outline: 2px solid var(--_pen);
+  outline-offset: -2px;
+  border-radius: calc(var(--pk-round, 1) * 10px);
+}
+@container (max-width: 560px) {
+  .pkm-may-head,
+  .pkm-may-row {
+    --_col: 62px;
+  }
+  .pkm-may-head {
+    font-size: 13px;
+  }
+  .pkm-may-what > span {
+    display: none;
+  }
+}
+@container (max-width: 320px) {
+  .pkm-may-head,
+  .pkm-may-row {
+    --_col: 53px;
+  }
+  .pkm-may-head button {
+    letter-spacing: -0.01em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-may * {
+    transition: none;
+  }
+}

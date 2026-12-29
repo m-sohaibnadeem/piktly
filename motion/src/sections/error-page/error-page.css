@@ -1,0 +1,49 @@
+/* Something broke. Your own colours: see try-again. */
+.pkm-broke {
+  width: min(760px, 100%);
+  margin-inline: auto;
+}
+.pkm-broke :is(h1, h2) {
+  margin: 0;
+  font-size: 34px;
+  font-size: clamp(32px, 6vw, 42px);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.pkm-broke-text {
+  max-width: 52ch;
+  margin: 12px 0 0;
+  font-size: 17px;
+  line-height: 26px;
+  color: var(--_soft);
+  text-wrap: pretty;
+}
+.pkm-broke .pkm-plug {
+  margin-top: 12px;
+}
+.pkm-broke-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin-top: 40px;
+  padding-top: 14px;
+  border-top: 1px solid var(--_hair);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--_soft);
+}
+.pkm-broke-more code {
+  font:
+    13px/20px ui-monospace,
+    'SF Mono',
+    Menlo,
+    monospace;
+  color: var(--_ink);
+  overflow-wrap: anywhere;
+}
+.pkm-broke-more > button:last-child {
+  margin-inline-start: auto;
+}

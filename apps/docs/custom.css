@@ -1,0 +1,42 @@
+/* The colours and the movement of Piktly, for the documentation site. */
+@view-transition {
+  navigation: auto;
+}
+.rl-root {
+  --rl-bg: #f7f8f6;
+  --rl-frame: #fff;
+  --rl-ink: #141815;
+  --rl-ink-body: #2c332e;
+  --rl-muted: #5d655f;
+  --rl-border: rgb(24 34 28 / 0.1);
+  --rl-h1-size: 48px;
+  --spring: linear(0, 0.3 10%, 1.05 40%, 1);
+}
+.rl-root[data-rl-mode='dark'] {
+  --rl-bg: #0c0f0d;
+  --rl-frame: #1b201d;
+  --rl-ink: #f1f4f1;
+  --rl-ink-body: #d3dad5;
+  --rl-muted: #a3aca6;
+  --rl-border: rgb(255 255 255 / 0.1);
+}
+[data-rl-part='page-title'] {
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+  text-wrap: balance;
+  view-transition-name: page-title;
+}
+[data-rl-part='sidebar-item'][data-rl-state='active'] {
+  view-transition-name: here;
+}
+[data-rl-part='card'] {
+  background: var(--rl-frame);
+  box-shadow:
+    0 0 0 0.5px rgb(24 34 28 / 0.18),
+    0 12px 24px -8px rgb(24 44 32 / 0.1);
+}
+[data-rl-part='card']:has(a:hover) {
+  translate: 0 -2px;
+  transition: translate 0.4s var(--spring);
+}

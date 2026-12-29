@@ -1,0 +1,52 @@
+---
+title: "Otter"
+description: "A landing page that begins with a sunrise. With features and prices."
+---
+
+[See it move](https://piktly.site/templates/landing-sunrise)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/landing-sunrise.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/landing-sunrise.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/landing-sunrise.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/landing-sunrise.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { LandingSunrise } from '@/components/piktly/landing-sunrise';
+import { subscribe } from '@/lib/billing'; // yours
+
+export default function Page() {
+  return <LandingSunrise onChoose={subscribe} />;
+}
+```
+
+## Made of
+
+- [Closing](/sections/closing)
+- [Feature grid](/sections/feature-grid)
+- [Hero](/sections/hero)
+- [Page frame](/sections/landing-page)
+- [Pricing](/sections/pricing)
+
+## LandingSunrise
+
+A page that begins with a sunrise.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `onChoose` (needed) | `PricingProps['onChoose']` |  | Somebody chose a plan. Resolve when it worked, throw when it didn’t. |

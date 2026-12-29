@@ -1,0 +1,16 @@
+.pkm-open-clouds {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+.pkm-open-clouds > .pkm-opening {
+  display: grid;
+  align-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+.pkm-open-clouds .pkm-opening p {
+  color: color-mix(in srgb, var(--_ink) 80%, transparent);
+}
+.pkm-open-clouds > .pkm-opening > div {
+  padding-block: 110px 90px;
+}

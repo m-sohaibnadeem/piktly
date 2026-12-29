@@ -1,0 +1,22 @@
+---
+title: Your agent
+description: It finds icons by meaning and never makes up a name.
+---
+
+<Note>The command comes out together with the icon packages.</Note>
+
+```bash
+npx @piktly/mcp install
+```
+
+It sets up Claude Code, Cursor, Codex and VS Code. By hand it is this:
+
+```json
+{
+  "mcpServers": {
+    "piktly": { "command": "npx", "args": ["-y", "@piktly/mcp"] }
+  }
+}
+```
+
+Everything is also there as [plain text](https://piktly.site/llms.txt), and every motion component is a file your agent can add with the shadcn command.

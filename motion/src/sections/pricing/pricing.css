@@ -1,0 +1,262 @@
+/* The same material as the prompt box. Follows the page's color-scheme. */
+.pkm-pricing {
+  --_surface: var(--pk-surface, light-dark(#fff, #1b201d));
+  --_ink: var(--pk-ink, light-dark(#141815, #f1f4f1));
+  --_soft: var(--pk-soft, light-dark(#5d655f, #a3aca6));
+  --_tint: var(--pk-tint, light-dark(rgb(20 24 21 / 0.045), rgb(255 255 255 / 0.06)));
+  --_edge: light-dark(rgb(24 34 28 / 0.18), rgb(255 255 255 / 0.14));
+  --_near: light-dark(rgb(24 44 32 / 0.06), rgb(0 0 0 / 0.3));
+  --_far: light-dark(rgb(24 44 32 / 0.1), rgb(0 0 0 / 0.45));
+  --_done: light-dark(#15803d, #4ade80);
+  width: 100%;
+  padding: 10px;
+  border-radius: calc(var(--pk-round, 1) * 34px);
+  color: var(--_ink);
+  background: linear-gradient(light-dark(rgb(255 255 255 / 0), rgb(255 255 255 / 0.035)), transparent 120px)
+    var(--_surface);
+  font-size: 16px;
+  line-height: 24px;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow:
+    0 0 0 0.5px var(--_edge),
+    inset 0 1px 0 light-dark(#fff, rgb(255 255 255 / 0.1)),
+    0 1px 1px var(--_near),
+    0 5px 10px -2px var(--_near),
+    0 18px 32px -8px var(--_far),
+    0 48px 80px -20px var(--_far);
+}
+.pkm-pricing,
+.pkm-pricing *,
+.pkm-pricing *::before {
+  box-sizing: border-box;
+  min-width: 0;
+}
+:where(.pkm-pricing) :where(button) {
+  appearance: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  outline: none;
+  touch-action: manipulation;
+}
+.pkm-pricing .pkm-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.pkm-billing {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 4px 20px 14px 4px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.pkm-billing [role='radiogroup'] {
+  position: relative;
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 188px;
+  height: 40px;
+  padding: 3px;
+  border-radius: calc(var(--pk-round, 1) * 20px);
+  background: var(--_tint);
+}
+.pkm-billing i {
+  position: absolute;
+  inset: 3px auto 3px 3px;
+  width: calc(50% - 3px);
+  border-radius: calc(var(--pk-round, 1) * 17px);
+  background: light-dark(#fff, #333a35);
+  box-shadow:
+    0 0 0 0.5px var(--_edge),
+    0 1px 2px var(--_near),
+    0 3px 6px -2px var(--_far);
+}
+.pkm-billing button {
+  position: relative;
+  font-weight: 500;
+  color: var(--_soft);
+  transition: color 0.2s;
+}
+.pkm-billing button[aria-checked='true'] {
+  color: var(--_ink);
+}
+.pkm-billing > .pkm-written {
+  flex: 1;
+  height: 20px;
+  color: var(--_soft);
+  text-align: end;
+}
+
+.pkm-plans {
+  position: relative;
+}
+.pkm-panel {
+  position: absolute;
+  inset: 0 0 auto;
+  border-radius: calc(var(--pk-round, 1) * 24px);
+  background: var(--_tint);
+}
+.pkm-plans section {
+  position: relative;
+  overflow: hidden;
+}
+.pkm-plans section > button {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  height: 68px;
+  padding: 12px 20px;
+  border-radius: calc(var(--pk-round, 1) * 24px);
+  text-align: start;
+}
+.pkm-plans section[data-on] > button {
+  cursor: default;
+}
+.pkm-plans section > button b {
+  display: block;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+}
+.pkm-plans small {
+  display: block;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--_soft);
+}
+.pkm-amount {
+  position: absolute;
+  top: 0;
+  right: 20px;
+  transform-origin: 100% 0;
+  pointer-events: none;
+}
+.pkm-inside {
+  position: absolute;
+  inset: 68px 0 auto;
+  padding: 0 20px 20px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.pkm-inside p {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding-top: 2px;
+  color: var(--_soft);
+}
+.pkm-inside p > span:first-child {
+  flex: none;
+}
+.pkm-inside p b {
+  color: var(--_ink);
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+.pkm-inside p .pkm-written {
+  flex: 1;
+  height: 20px;
+  text-align: end;
+}
+.pkm-inside .pkm-few {
+  margin: 0 2px;
+  vertical-align: -1.6px;
+  color: var(--_ink);
+}
+.pkm-inside .pkm-sum {
+  margin-inline-end: 1px;
+  vertical-align: -1.6px;
+}
+.pkm-inside .pkm-slide {
+  margin: 6px 0 2px;
+}
+.pkm-inside ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 16px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pkm-inside li {
+  display: flex;
+  gap: 9px;
+}
+.pkm-inside li .pkm-ink {
+  flex: none;
+  margin-top: 2px;
+  color: var(--_done);
+}
+@media (max-width: 420px) {
+  .pkm-inside ul {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pkm-buy {
+  position: relative;
+  display: block !important;
+  height: 52px;
+  margin: 10px auto 0 !important;
+  border-radius: calc(var(--pk-round, 1) * 26px);
+  color: light-dark(#fff, #101411) !important;
+  font-weight: 550 !important;
+  background: linear-gradient(light-dark(#39413c, #fff), light-dark(#101411, #d9dfda)) !important;
+  box-shadow:
+    inset 0 1px 0 light-dark(rgb(255 255 255 / 0.28), #fff),
+    0 1px 2px light-dark(rgb(16 24 19 / 0.3), rgb(0 0 0 / 0.5)),
+    0 8px 16px -6px light-dark(rgb(16 24 19 / 0.45), rgb(0 0 0 / 0.6));
+  overflow: hidden;
+}
+.pkm-buy > span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  white-space: nowrap;
+}
+.pkm-pricing button:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: inset 0 0 0 2px var(--pk-pen, light-dark(#2b50c8, #8ca8ff));
+}
+.pkm-buy.pkm-buy:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow:
+    0 0 0 2px var(--_surface),
+    0 0 0 4px var(--pk-pen, light-dark(#2b50c8, #8ca8ff));
+}
+@media (max-width: 420px) {
+  .pkm-billing {
+    gap: 10px;
+    padding-right: 12px;
+  }
+  .pkm-billing [role='radiogroup'] {
+    width: 168px;
+  }
+  .pkm-billing > .pkm-written {
+    font-size: 13px;
+  }
+}
+@media (max-width: 350px) {
+  .pkm-billing {
+    display: grid;
+    gap: 6px;
+    padding: 4px 4px 10px;
+  }
+  .pkm-billing [role='radiogroup'] {
+    width: 100%;
+  }
+  .pkm-billing > .pkm-written {
+    text-align: center;
+  }
+}

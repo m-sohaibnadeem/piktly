@@ -1,0 +1,67 @@
+---
+title: "Cut strip"
+description: "One number before and now, as a strip of paper. It is as long as it was, and then the rest is cut off. Hold on to it, and the pieces go together again."
+---
+
+[See it move](https://piktly.site/components/cut-strip)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/cut-strip.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/cut-strip.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/cut-strip.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/cut-strip.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { CutStrip } from '@/components/piktly/cut-strip';
+
+export function Example() {
+  return (
+    <CutStrip
+      label="Until the first reply"
+      before={{ value: 540, text: '9 hours' }}
+      now={{ value: 20, text: '20 minutes' }}
+      piece="8 hours 40 minutes less to wait"
+      rule={9}
+    />
+  );
+}
+```
+
+## CutStrip
+
+One number before and now, as a strip of paper. It is as long as it was, and then the rest is cut off. Hold on to it, and the pieces go together again.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `label` (needed) | `string` |  | What was counted. |
+| `before` (needed) | `CutStripValue` |  | What it was, as a number and in words. |
+| `now` (needed) | `CutStripValue` |  | What it is now, as a number and in words. |
+| `piece` (needed) | `string` |  | Written on the piece that was cut off, or put on: "4 hours for bikes". |
+| `rule` | `number` | `1` | Into how many parts the longer one is ruled, such as one for each hour. |
+| `color` | `string` | `'#ffc83a'` | The colour of the paper. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type CutStripValue = {
+  /** How much it is. Only used for how long the paper is. */
+  value: number;
+  /** The same in words: "9 hours". */
+  text: string;
+};
+```

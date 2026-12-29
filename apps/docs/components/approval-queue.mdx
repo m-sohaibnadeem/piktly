@@ -1,0 +1,71 @@
+---
+title: "Approval queue"
+description: "All questions of your agents, one after the other, each with what would be sent. Y and N answer them."
+---
+
+[See it move](https://piktly.site/components/approval-queue)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/approval-queue.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/approval-queue.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/approval-queue.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/approval-queue.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { ApprovalQueue } from '@/components/piktly/approval-queue';
+
+export function Example() {
+  return <ApprovalQueue
+    items={[{ id: '1', question: 'Send it to the customer?', from: 'Invoices', when: '09:12', facts: [{ label: 'Amount', value: '$7,400' }] }]}
+    onAnswer={(id, yes) => console.log(id, yes)}
+  />;
+}
+```
+
+## Made of
+
+- [Ask card](/components/ask-card)
+
+## ApprovalQueue
+
+Everything that waits for your yes, one after the other. The answered one closes, and the next one opens in the same place, so a row of them is quick work.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `items` (needed) | `Approval[]` |  | What is in it, in order. |
+| `onAnswer` (needed) | `(id: string, yes: boolean) => void` |  | Called with the question, and with true for a yes. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type Approval = {
+  id: string;
+  question: string;
+  /** Which workflow asks. */
+  from: string;
+  when: string;
+  facts?: AskFact[];
+  why?: ReactNode;
+  yes?: string;
+  no?: string;
+  /** What exactly will be sent, or done. */
+  children?: ReactNode;
+};
+```

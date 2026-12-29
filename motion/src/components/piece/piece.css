@@ -1,0 +1,54 @@
+.pkm-slice {
+  width: 100%;
+  font-size: 14px;
+  line-height: 20px;
+  --_card:
+    0 0 0 1px var(--_hair), 0 1px 2px light-dark(rgb(20 28 46 / 0.05), rgb(0 0 0 / 0.3)),
+    0 8px 20px -8px light-dark(rgb(20 28 46 / 0.1), rgb(0 0 0 / 0.5));
+  --_hair: light-dark(rgb(20 28 46 / 0.09), rgb(255 255 255 / 0.11));
+}
+.pkm-slice-in {
+  position: relative;
+  border-radius: calc(var(--pk-round, 1) * 14px);
+  background: var(--_surface);
+  box-shadow: var(--_card);
+}
+/* The edges of the ones behind it. */
+.pkm-slice[data-stack] {
+  padding-top: 14px;
+}
+.pkm-slice[data-stack]::before,
+.pkm-slice[data-stack]::after {
+  content: '';
+  position: absolute;
+  inset: 7px 12px auto;
+  height: 40px;
+  border-radius: calc(var(--pk-round, 1) * 13px);
+  background: var(--_surface);
+  box-shadow: 0 0 0 1px var(--_hair);
+}
+.pkm-slice[data-stack]::after {
+  z-index: -1;
+  inset: 0 24px auto;
+  opacity: 0.7;
+}
+.pkm-slice[data-stack] {
+  isolation: isolate;
+}
+.pkm-slice[data-fade] {
+  mask-image: linear-gradient(#000 45%, transparent 97%);
+}
+.pkm-slice[data-fade] {
+  margin: -10px -20px 0;
+  padding: 10px 20px 0;
+  width: auto;
+}
+.pkm-slice[data-fade][data-stack] {
+  padding-top: 24px;
+}
+.pkm-slice[data-fade][data-stack]::before {
+  inset: 17px 32px auto;
+}
+.pkm-slice[data-fade][data-stack]::after {
+  inset: 10px 44px auto;
+}

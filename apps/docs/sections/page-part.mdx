@@ -1,0 +1,50 @@
+---
+title: "Page part"
+description: "One part of a page: what it is called, one sentence about it, and the thing itself, with the same room around every one of them."
+---
+
+[See it move](https://piktly.site/sections/page-part)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/page-part.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/page-part.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/page-part.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/page-part.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { PagePart } from '@/components/piktly/page-part';
+
+export function Example() {
+  return (
+    <PagePart id="pricing" title="Pay for what it solves" text="Change or cancel at any time.">
+      <p>The thing itself.</p>
+    </PagePart>
+  );
+}
+```
+
+## PagePart
+
+One part of a page: what it is called, one sentence about it, and the thing itself.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `id` | `string` |  | For links to it: #prices |
+| `title` (needed) | `string` |  | The title. |
+| `text` | `ReactNode` |  | The words under the title. |
+| `quiet` | `boolean` |  | The name is only for those who can’t see the page: what is in it speaks for itself. |
+| `children` | `ReactNode` |  | What is inside it. |
+| `className` | `string` |  | A class of your own on the outermost element. |

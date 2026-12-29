@@ -1,0 +1,45 @@
+.pkm-cntc {
+  --_done: var(--pk-done, light-dark(#0b8a5b, #4fd6a0));
+}
+.pkm-cntc-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+}
+.pkm-cntc-top b,
+.pkm-cntc-top div > span {
+  display: block;
+}
+.pkm-cntc-top b {
+  font-size: 15px;
+  font-weight: 600;
+}
+.pkm-cntc-top div > span,
+.pkm-cntc dt {
+  color: var(--_soft);
+}
+.pkm-cntc dl {
+  margin: 0;
+  padding: 0 18px 8px;
+}
+.pkm-cntc dl div {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  padding: 8px 0;
+  border-top: 1px solid var(--_hair);
+}
+.pkm-cntc dd {
+  margin: 0;
+}
+.pkm-cntc p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 18px;
+  border-radius: 0 0 calc(var(--pk-round, 1) * 14px) calc(var(--pk-round, 1) * 14px);
+  background: color-mix(in srgb, var(--_done) 9%, var(--_surface));
+  color: var(--_done);
+  font-weight: 500;
+}

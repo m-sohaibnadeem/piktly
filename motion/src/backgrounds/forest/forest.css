@@ -1,0 +1,33 @@
+/* Your own colours: --pk-pen for the lines, --pk-glow for the fireflies. */
+.pkm-wood {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  overflow: clip;
+}
+.pkm-wood > canvas {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: var(--_pen);
+  border: 0 solid var(--pk-glow, light-dark(#ee5a36, #ffe2b0));
+  pointer-events: none;
+  transition:
+    color 1ms,
+    border-color 1ms;
+}
+.pkm-wood[data-plain] > canvas {
+  display: none;
+}
+/* It stays where it is while the page goes by in front of it. */
+.pkm-wood[data-stay] > canvas {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  margin-bottom: -100vh;
+  margin-bottom: -100svh;
+}

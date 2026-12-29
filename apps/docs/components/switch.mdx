@@ -1,0 +1,53 @@
+---
+title: "Switch"
+description: "A switch whose knob is a drop. It leans to where it would go, can be pressed or pulled over, and lets its colour out over the track. When saving takes a moment, the colour waits until it is true, and when it fails it goes back and says why."
+---
+
+[See it move](https://piktly.site/components/switch)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/switch.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/switch.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/switch.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/switch.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { Switch } from '@/components/piktly/switch';
+
+export function Example() {
+  return <Switch label="Weekly summary" text={{ on: 'You get an email every Monday', off: 'You get no email' }} />;
+}
+
+// checked and onChange={setOn} when you keep the state yourself
+// onChange={async (on) => { await save(on); }} waits; throw an Error to take it back and show its message
+// icons={{ on: 'moon', off: 'sun' }} side="start" size={40} name="weekly" disabled
+```
+
+## Switch
+
+A switch whose knob is a drop. It leans to where it would go, is thrown over, and lets its colour out once it is really on.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `label` | `string` |  | What it switches. Without it, give an `aria-label`. |
+| `text` | `string \| { on: string; off: string }` |  | A line under it. With two, the one that is true now is written there, so not before it is saved. |
+| `checked` | `boolean` |  | Keep it on or off yourself, together with `onChange`. |
+| `defaultChecked` | `boolean` | `false` | On or off at the beginning. |
+| `onChange` | `(on: boolean, signal: AbortSignal) => Answer \| Promise<Answer>` |  | Return a promise and it waits for it: the colour comes only when it is true. `false` or an error takes it back. When it is switched again meanwhile, the signal is aborted. |
+| `icons` | `{ on: InkShape; off: InkShape }` |  | Drawn on the knob in place of the dash and the tick. |
+| `side` | `'start' \| 'end'` | `'end'` | On which side of the words it is. |
+| `size` | `number` | `32` | Its height in pixels. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |

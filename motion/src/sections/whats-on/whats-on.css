@@ -1,0 +1,124 @@
+.pkm-on {
+  width: 100%;
+  container-type: inline-size;
+}
+.pkm-on-room {
+  display: grid;
+  grid-template-columns: 304px minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(40px, 8cqi, 104px);
+  margin-top: clamp(32px, 5cqi, 56px);
+}
+.pkm-on ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--_hair);
+}
+.pkm-on li {
+  border-bottom: 1px solid var(--_hair);
+}
+.pkm-on li h3,
+.pkm-on li h4 {
+  margin: 0;
+  font: inherit;
+}
+.pkm-base .pkm-on-room li button {
+  appearance: none;
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  padding: 17px 0;
+  border: 0;
+  background: none;
+  color: var(--_ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.pkm-on time,
+.pkm-on li button > span {
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--_soft);
+  font-variant-numeric: tabular-nums;
+}
+.pkm-on li b {
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 550;
+  letter-spacing: -0.015em;
+  transition:
+    color 0.2s,
+    translate 0.35s cubic-bezier(0.3, 0.9, 0.3, 1);
+  text-wrap: balance;
+}
+.pkm-on li[data-gone] b {
+  color: var(--_soft);
+}
+.pkm-on li button:focus-visible {
+  box-shadow: 0 0 0 2px var(--_pen);
+  border-radius: calc(var(--pk-round, 1) * 6px);
+}
+.pkm-on-more {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  padding: 0 0 24px 90px;
+}
+[dir='rtl'] .pkm-on-more {
+  padding: 0 90px 24px 0;
+}
+.pkm-on-more p {
+  margin: 0;
+  max-width: 34em;
+  color: var(--_soft);
+  text-wrap: pretty;
+}
+.pkm-on-more > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+@media (hover: hover) {
+  .pkm-on li:not([data-on]) button:hover b {
+    translate: 5px 0;
+    color: var(--_ink);
+  }
+  [dir='rtl'] .pkm-on li:not([data-on]) button:hover b {
+    translate: -5px 0;
+  }
+}
+@container (max-width: 760px) {
+  .pkm-on-room {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+  .pkm-on ol {
+    width: 100%;
+  }
+}
+@container (max-width: 460px) {
+  .pkm-base .pkm-on-room li button {
+    grid-template-columns: 62px minmax(0, 1fr);
+  }
+  .pkm-on li button > span {
+    display: none;
+  }
+  .pkm-on-more {
+    padding-inline-start: 74px;
+  }
+  [dir='rtl'] .pkm-on-more {
+    padding: 0 74px 24px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-on li b {
+    transition: none;
+  }
+}

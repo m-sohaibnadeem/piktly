@@ -1,0 +1,71 @@
+---
+title: "Logo row"
+description: "The logos of your customers on one line. A point rolls along it. Where it stops, the logo goes into it and the next one comes out, so there is room for all of them and nothing slides past. Point at one, and the line says something about them. The point is also the button that stops it."
+---
+
+[See it move](https://piktly.site/sections/logo-row)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/logo-row.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/logo-row.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/logo-row.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/logo-row.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { LogoRow } from '@/components/piktly/logo-row';
+
+export function Example() {
+  return (
+    <LogoRow
+      title="They build on it"
+      items={[
+        { name: 'Halden', mark: <b>Halden</b>, text: 'Halden moved in one afternoon.' },
+        { name: 'Oru', mark: <b>oru</b>, text: 'Oru uses it for every call.' },
+        { name: 'Tessel', mark: <b>TESSEL</b> },
+      ]}
+    />
+  );
+}
+
+// mark takes anything: <img src="/halden.svg" alt="" />, or a drawing in currentColor
+// href makes it a link, show={5} is how many stand there at most, every={1900} how long the point stays
+```
+
+## LogoRow
+
+Logos on one line. A point rolls along it from one to the next. Where it stops, the logo goes into it, and the next one comes out, so there is always room for one more customer.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `items` (needed) | `Logo[]` |  | What is in it, in order. |
+| `title` (needed) | `string` |  | The sentence under the line while nobody points at a logo. |
+| `show` | `number` | `5` | How many stand there at most. |
+| `every` | `number` | `1900` | How long the point stays with each of them, in milliseconds. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type Logo = {
+  name: string;
+  /** The logo: a picture, or a drawing in `currentColor`. Its name is read out, so it needs no words of its own. */
+  mark: ReactNode;
+  href?: string;
+  /** One sentence. It is under the line while somebody points at the logo. */
+  text?: string;
+};
+```

@@ -1,0 +1,26 @@
+.pkm-eyes-own {
+  display: block;
+  height: auto;
+  overflow: visible;
+}
+.pkm-eyes-look {
+  transform: translate(calc(var(--_x) * 4.4px), calc(var(--_y) * 6px));
+  transition: transform 0.14s ease-out;
+}
+/* Laughing eyes are closed: the lids go over the pupils. */
+.pkm-eyes[data-mood='happy'] .pkm-eyes-look {
+  transform: translate(calc(var(--_x) * 4.4px), 14px);
+  transition-duration: 0.3s;
+}
+.pkm-eyes-mouth {
+  fill: #1b1712;
+  stroke: #1b1712;
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-eyes-look {
+    transition: none;
+  }
+}

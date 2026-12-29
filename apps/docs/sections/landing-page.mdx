@@ -1,0 +1,77 @@
+---
+title: "Page frame"
+description: "The frame of a landing page: navigation, a first screen, your sections, and the last word. You hand it the parts that you want, and nothing else is loaded."
+---
+
+[See it move](https://piktly.site/sections/landing-page)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/landing-page.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/landing-page.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/landing-page.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/landing-page.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { Closing } from '@/components/piktly/closing';
+import { LandingPage, LandingSection } from '@/components/piktly/landing-page';
+import { OpeningMap } from '@/components/piktly/opening-map';
+import { Questions } from '@/components/piktly/questions';
+
+export default function Page() {
+  return (
+    <LandingPage
+      nav={{ logo: <a href="/">Otter</a>, items: [{ label: 'Questions', href: '#ask' }] }}
+      opening={<OpeningMap title="The calm way to run a small shop" text="Bookings, orders and people in one place." />}
+      closing={<Closing title="Your first booking could be today" name="Otter" />}
+    >
+      <LandingSection id="ask" title="Good to know" layout="slim">
+        <Questions items={[{ q: 'Who owns the data?', a: 'You do. Take it with you whenever you like.' }]} />
+      </LandingSection>
+    </LandingPage>
+  );
+}
+```
+
+## Made of
+
+- [Navigation bar](/sections/navigation-bar)
+- [Section title](/components/section-title)
+
+## LandingPage
+
+The frame of a page. You hand it an opening and the sections you want, so nothing else is loaded.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `nav` (needed) | `NavigationBarProps` |  | The navigation, floating over the page. |
+| `opening` (needed) | `ReactNode` |  | The first screen. Any opening, a hero, or your product itself. |
+| `children` | `ReactNode` |  | The sections, in the order they are read. |
+| `closing` | `ReactNode` |  | The last word, with the links at the foot of the page. |
+| `navRef` | `RefObject<HTMLDivElement \| null>` |  | The element around the navigation, for an opening that has to stay clear of it. |
+| `ground` | `(page: ReactNode) => ReactNode` |  | Puts something under the whole page, such as one bed of sand. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## LandingSection
+
+One part of the page: a title, and what it is about.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `id` | `string` |  | What links in the navigation point to. |
+| `title` | `string` |  | Leave it out when what is inside has a title of its own. |
+| `text` | `ReactNode` |  | The words under the title. |
+| `layout` | `'slim' \| 'beside' \| 'sheet'` |  | `slim` for text that is read, `beside` for the title next to what it is about, `sheet` for a white sheet. |
+| `children` (needed) | `ReactNode` |  | What is inside it. |

@@ -1,0 +1,129 @@
+/* A plug that has come out. Your own colours: --pk-ink for the cable, --pk-pen for the current, --pk-glow for the light. */
+.pkm-plug {
+  position: relative;
+}
+.pkm-plug-wire {
+  position: relative;
+  height: 176px;
+  touch-action: pan-y;
+}
+.pkm-plug-wire svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--_ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.pkm-plug-body {
+  fill: var(--_ink);
+}
+.pkm-plug-hold {
+  cursor: grab;
+  touch-action: none;
+}
+.pkm-plug-hold:active {
+  cursor: grabbing;
+}
+.pkm-plug-hold > circle {
+  fill: transparent;
+  stroke: none;
+}
+.pkm-plug-holes {
+  stroke: var(--_surface);
+  stroke-width: 1.5;
+}
+/* The current: it runs as far as it gets. */
+.pkm-plug .pkm-plug-current {
+  stroke: var(--_pen);
+  stroke-width: 2.5;
+  stroke-dasharray: 0 2;
+}
+.pkm-plug[data-state='works'] .pkm-plug-current {
+  stroke: var(--_good, var(--pk-good, light-dark(#1c8a45, #6fd592)));
+}
+.pkm-plug-light {
+  fill: none;
+  stroke: none;
+}
+.pkm-plug-light circle {
+  fill: var(--pk-glow, light-dark(#ee5a36, #ffb27a));
+  scale: 0.5;
+  opacity: 0.35;
+  transition:
+    scale calc(0.5s / var(--pk-pace, 1)) cubic-bezier(0.3, 1.5, 0.5, 1),
+    opacity 0.3s;
+}
+.pkm-plug-light circle:first-child {
+  opacity: 0;
+}
+.pkm-plug[data-state='trying'] .pkm-plug-light circle:last-child {
+  animation: pkm-plug-flicker 1.1s steps(1) infinite;
+}
+.pkm-plug[data-state='works'] .pkm-plug-light circle {
+  scale: 1;
+  opacity: 1;
+}
+.pkm-plug[data-state='works'] .pkm-plug-light circle:first-child {
+  opacity: 0.2;
+}
+@keyframes pkm-plug-flicker {
+  0% {
+    opacity: 0.35;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  17% {
+    opacity: 0.35;
+  }
+  44% {
+    opacity: 0.8;
+  }
+  47% {
+    opacity: 0.35;
+  }
+  52% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 0.35;
+  }
+}
+.pkm-plug-go {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 20px;
+}
+.pkm-plug[data-middle] .pkm-plug-go {
+  justify-content: center;
+}
+.pkm-plug-go p {
+  flex: 1 1 200px;
+  min-height: 20px;
+  margin: 0;
+  color: var(--_soft);
+}
+.pkm-plug[data-middle] .pkm-plug-go p {
+  flex-basis: 100%;
+  text-align: center;
+}
+.pkm-base .pkm-plug-go .pkm-pill {
+  height: 44px;
+  padding: 0 22px;
+  border-radius: calc(var(--pk-round, 1) * 22px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-plug * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

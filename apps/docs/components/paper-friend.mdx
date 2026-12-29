@@ -1,0 +1,59 @@
+---
+title: "Paper friend"
+description: "Somebody made of folded paper, in seven shapes and any colour. They look at what you do, hold things, and you see how they feel."
+---
+
+[See it move](https://piktly.site/components/paper-friend)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/paper-friend.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/paper-friend.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/paper-friend.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/paper-friend.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { PaperFriend } from '@/components/piktly/paper-friend';
+
+export function Example({ sent }: { sent: boolean }) {
+  return <PaperFriend shape="cat" color="#ff6a4d" mood={sent ? 'happy' : 'waits'} size={140} />;
+}
+```
+
+## Made of
+
+- [Paper eyes](/components/paper-eyes)
+
+## PaperFriend
+
+Somebody made of folded paper. They look at what you do, and you see how they feel. A picture, so nothing is read out.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `shape` | `FriendShape` | `'hill'` | Which of the seven shapes. |
+| `color` (needed) | `string` |  | The colour of the paper. |
+| `mood` | `Mood` | `'waits'` | How they feel. |
+| `look` | `Look` | `'pointer'` | Where the eyes go: after the pointer, or always in one direction, from -1 to 1. |
+| `holds` | `ReactNode` |  | Something in the hand, drawn around 0 0, about 60 wide. |
+| `size` | `number \| string` | `120` | In pixels, or any other width. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type Mood = 'waits' | 'asks' | 'happy' | 'rests';
+
+type FriendShape = 'hill' | 'cloud' | 'cat' | 'drop' | 'sheet' | 'block' | 'bubble';
+```

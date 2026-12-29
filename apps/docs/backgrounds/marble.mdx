@@ -1,0 +1,78 @@
+---
+title: "Marble"
+description: "A background: ink on water, as marbled paper is made. Drops fall and push each other aside, and combs go through them. It gives way under your hand, and a press is a drop. In four patterns, with inks of your own."
+---
+
+[See it move](https://piktly.site/backgrounds/marble)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/marble.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/marble.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/marble.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/marble.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { Marble } from '@/components/piktly/marble';
+
+export function Example() {
+  return (
+    <Marble pattern="waves">
+      <div style={{ height: '100vh' }} />
+    </Marble>
+  );
+}
+```
+
+## Marble
+
+Ink on water, as marbled paper is made. One drop falls in, the next one pushes it aside, and when it is full a comb goes through. The newest drop is always the bright one.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` |  | What lies on it. |
+| `pattern` | `Pattern` | `'combed'` | `stones` are drops as they fell. The others are combed: straight, in waves, or into curls. |
+| `size` | `number` | `30` | How large a drop is, in pixels: 30. |
+| `inks` | `string[]` |  | Your own inks, as many as you like. Without them there are four. |
+| `seed` | `string` | `'quire'` | Another word is another sheet. The same word is always the same one. |
+| `hand` | `boolean` | `true` | It gives way under the hand, and a press is a drop: true. |
+| `empty` | `boolean` | `false` | It begins as clear water. |
+| `ink` | `number` |  | Which of the inks a press lets fall. Without it, one after the other. |
+| `onDrops` | `(count: number) => void` |  | How many drops there are now. |
+| `from` | `RefObject<HTMLElement \| null>` |  | The first drop comes out of this, such as the full stop of a title. It gets `data-gone` then. |
+| `around` | `RefObject<HTMLElement \| null>[]` |  | What lies on it. The first drop falls beside it. |
+| `one` | `boolean` | `true` | False: no drop has the colour of the point, because that one is on your page. |
+| `part` | `number` | `0.2` | Wait until this much of it is in view. |
+| `ref` | `Ref<MarbleHandle>` |  | Lets you tell it to do something from your code. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type Pattern = 'stones' | 'combed' | 'waves' | 'curls';
+
+type MarbleHandle = {
+  /** A drop, at a place on the screen. `ink` is which of the inks it is. */
+  drop: (at: { x: number; y: number }, ink?: number) => void;
+  /** A needle goes through it, from one place on the screen to another. */
+  draw: (from: { x: number; y: number }, to: { x: number; y: number }) => void;
+  /** A comb goes over all of it. */
+  comb: (pattern: Pattern) => void;
+  /** Clear water. */
+  clear: () => void;
+  /** Paints what is on the water onto another canvas, as large as that is on the page. */
+  print: (canvas: HTMLCanvasElement) => void;
+};
+```

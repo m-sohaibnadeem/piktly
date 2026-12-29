@@ -1,0 +1,63 @@
+---
+title: "Knit"
+description: "A background: a jumper, knitted from a chart, stitch by stitch and out of one point. It stretches under your hand. Press it and it gets a hole, and the point mends it in a colour that you can see. With patterns, or a chart of your own."
+---
+
+[See it move](https://piktly.site/backgrounds/knit)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/knit.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/knit.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/knit.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/knit.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { Knit } from '@/components/piktly/knit';
+
+export function Example() {
+  return (
+    <Knit chart="teeth">
+      <div style={{ height: '100vh' }} />
+    </Knit>
+  );
+}
+```
+
+## Knit
+
+Wool, knitted from one point: first there is only the chart, and then every stitch of it. It gives way under the hand.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` |  | What is on it. |
+| `chart` | `keyof typeof CHARTS \| string[]` | `'specks'` | One of the patterns, or a chart of your own: rows of signs that are repeated, where every sign that is not a dot is a stitch in the second colour. |
+| `size` | `number` | `21` | How wide a stitch is, in pixels: 21. |
+| `around` | `RefObject<HTMLElement \| null>[]` |  | It is smoother here, so that words can be read, and never gets a hole. What is marked with `data-stone` inside it is found by itself. |
+| `from` | `RefObject<HTMLElement \| null>` |  | The point comes out of this, such as the full stop of a title. It gets `data-gone` then. |
+| `one` | `boolean` | `true` | False: the point has no colour of its own, because that one is on your page. |
+| `fade` | `number` | `0.12` | How much of it fades at the foot: 0.12. |
+| `part` | `number` | `0.2` | Wait until this much of it is in view. |
+| `ref` | `Ref<KnitHandle>` |  | Lets you tell it to do something from your code. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type KnitHandle = {
+  /** A hole, at a place on the screen. The point comes and mends it. */
+  tear: (at: { x: number; y: number }) => void;
+};
+```

@@ -1,0 +1,55 @@
+---
+title: "Closing behind glass"
+description: "The end of a page, at night: one more thing to do, the footer, and your name in the light behind ribbed glass. A hand wipes the glass clear in front of it."
+---
+
+[See it move](https://piktly.site/sections/closing-glass)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/closing-glass.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/closing-glass.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/closing-glass.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/closing-glass.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { ClosingGlass } from '@/components/piktly/closing-glass';
+
+export function Example() {
+  return <ClosingGlass name="Plainrun" title="What would you like to never do by hand again?" text="Write it down." foot={<p>Your footer</p>}>
+      <a className="pkm-pill" data-strong href="/start">Start free</a>
+    </ClosingGlass>;
+}
+```
+
+## Made of
+
+- [Glass](/backgrounds/glass)
+
+## ClosingGlass
+
+The end of a page, at night: one more thing to do, the footer, and your name in the light behind ribbed glass.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `id` | `string` |  | An address on the page, for links to it. |
+| `title` (needed) | `string` |  | The title. |
+| `text` | `ReactNode` |  | The words under the title. |
+| `children` (needed) | `ReactNode` |  | What there is to do now: a form, or buttons. |
+| `foot` | `ReactNode` |  | The footer. It stands in the same picture. |
+| `name` (needed) | `string` |  | Your name. It stands behind the glass, large, and a hand wipes the glass clear in front of it. |
+| `className` | `string` |  | A class of your own on the outermost element. |

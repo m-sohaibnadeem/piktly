@@ -1,0 +1,54 @@
+---
+title: "Draft letter"
+description: "A letter that somebody else wrote for you. Its edge is dashed while it is a draft and you can change it. When it is sent, the edge closes."
+---
+
+[See it move](https://piktly.site/components/draft-letter)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/draft-letter.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/draft-letter.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/draft-letter.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/draft-letter.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { useState } from 'react';
+import { DraftLetter } from '@/components/piktly/draft-letter';
+
+export function Example({ sent }: { sent: boolean }) {
+  const [text, setText] = useState('Hi Maya, I’ve sent $48.00 back to your card.');
+  return <DraftLetter title={sent ? 'Sent' : 'Draft'} text={text} sent={sent} onSave={sent ? undefined : setText} />;
+}
+```
+
+## Made of
+
+- [Edit in place](/components/edit-in-place)
+
+## DraftLetter
+
+A letter that somebody else wrote for you. It has a dashed edge while it is a draft; when it is sent, the edge closes.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `title` (needed) | `string` |  | Who wrote it, and whether it is sent. |
+| `text` (needed) | `string` |  | The words under the title. |
+| `sent` | `boolean` |  | It has been sent. The edge closes, and it cannot be changed any more. |
+| `label` | `string` | `title` | What is edited, for everybody who can’t see it. |
+| `onSave` | `(text: string) => void` |  | With it, the text can be changed. |
+| `className` | `string` |  | A class of your own on the outermost element. |

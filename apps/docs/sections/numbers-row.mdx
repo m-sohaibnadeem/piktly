@@ -1,0 +1,71 @@
+---
+title: "Numbers"
+description: "All the numbers of a row are one wire, bent into figures. Press a number, and the wire lets go and runs through every value it has had; slide along it to read them. It never counts up: a number that was never true is never shown."
+---
+
+[See it move](https://piktly.site/sections/numbers-row)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/numbers-row.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/numbers-row.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/numbers-row.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/numbers-row.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { NumbersRow } from '@/components/piktly/numbers-row';
+
+export function Example() {
+  return (
+    <NumbersRow
+      items={[
+        // With a history, a number can be pressed. The oldest value comes first.
+        { value: 412, suffix: 'k', label: 'letters carried this year', history: [80, 151, 268, 412], times: ['March', 'June', 'September', 'December'] },
+        { value: 99.9, decimals: 1, suffix: '%', label: 'of the time online' },
+      ]}
+    />
+  );
+}
+```
+
+## NumbersRow
+
+All the numbers of a row are one wire, bent into figures. Press one, and the wire lets go and runs through every value that number has had.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `items` (needed) | `NumberItem[]` |  | What is in it, in order. |
+| `size` | `number` | `64` | How tall the figures are. Smaller on narrow screens. |
+| `locale` | `string` | `'en-US'` | The language and place to write numbers and dates for, such as `de-DE`. |
+| `open` | `number` |  | Which one is let go, counted from 0. None: -1. |
+| `onOpen` | `(index: number) => void` |  | Called when something is opened. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type NumberItem = {
+  value: number;
+  label: string;
+  prefix?: string;
+  suffix?: string;
+  decimals?: number;
+  /** All the values it has had, the oldest first. With them, the number can be pressed. */
+  history?: number[];
+  /** When each of them was true: 'March', '2024'. */
+  times?: string[];
+};
+```

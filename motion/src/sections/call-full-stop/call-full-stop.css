@@ -1,0 +1,198 @@
+/* Your own colours: --pk-glow for the full stop. */
+.pkm-cstop {
+  display: grid;
+  justify-items: center;
+  padding: clamp(56px, 10vh, 112px) 20px;
+  text-align: center;
+  container-type: inline-size;
+}
+.pkm-cstop :is(h2, h3) {
+  max-width: 15ch;
+  margin: 0;
+  font-size: 42px;
+  font-size: clamp(42px, 8.6cqi, 96px);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  white-space: pre-line;
+  text-wrap: balance;
+}
+.pkm-cstop :is(h2, h3) > span {
+  white-space: nowrap;
+}
+.pkm-cstop i {
+  display: inline-block;
+  width: 0.15em;
+  height: 0.15em;
+  margin-block: 0 -0.01em;
+  margin-inline: 0.07em -0.22em;
+  vertical-align: baseline;
+  border-radius: 50%;
+  background: transparent;
+  transition: background-color 0.2s;
+}
+.pkm-cstop i[data-gone] {
+  background: var(--_pen);
+}
+.pkm-cstop-text {
+  display: grid;
+  width: 100%;
+  max-width: 44ch;
+  min-height: 28px;
+  margin-top: 22px;
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--_soft);
+  outline: none;
+}
+.pkm-cstop-text[data-wrong] {
+  color: var(--_error);
+}
+.pkm-cstop-text > :not(.pkm-sr) {
+  grid-area: 1 / 1;
+}
+.pkm-cstop-room {
+  visibility: hidden;
+  text-wrap: balance;
+}
+.pkm-cstop-text > .pkm-written > span {
+  white-space: normal;
+  text-wrap: balance;
+}
+.pkm-cstop-place {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 60px;
+  margin-top: 30px;
+}
+.pkm-cstop-box {
+  position: relative;
+  grid-area: 1 / 1;
+  overflow: clip;
+  background: var(--_ink);
+  color: var(--_surface);
+  transition:
+    background-color 0.18s,
+    box-shadow 0.25s;
+}
+.pkm-cstop-box:has(:focus-visible):not([data-step='form']) {
+  box-shadow:
+    0 0 0 2px var(--_surface),
+    0 0 0 4px var(--_pen);
+}
+.pkm-cstop-box:is([data-step='stop'], [data-step='done'], [data-step='busy']) {
+  background: var(--pk-glow, light-dark(#ee5a36, #ffe2b0));
+}
+.pkm-cstop-box[data-step='done'] {
+  transition-delay: 0.06s;
+}
+.pkm-cstop-box[data-step='form'] {
+  background: var(--_surface);
+  color: var(--_ink);
+  box-shadow: var(--_high);
+}
+.pkm-cstop-box[data-step='busy'] {
+  animation: pkm-cstop-breath calc(1.1s / var(--pk-pace, 1)) ease-in-out 0.25s infinite;
+}
+@keyframes pkm-cstop-breath {
+  50% {
+    scale: 0.62;
+  }
+}
+.pkm-cstop-face {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  translate: -50% -50%;
+  align-items: center;
+  height: 60px;
+}
+.pkm-cstop-go {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  height: 60px;
+  padding: 0 32px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  outline: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.pkm-cstop input {
+  flex: 1;
+  min-width: 0;
+  height: 60px;
+  padding: 0 8px 0 26px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 18px;
+  outline: none;
+}
+.pkm-cstop input::placeholder {
+  color: var(--_soft);
+  opacity: 1;
+}
+.pkm-cstop form > button {
+  appearance: none;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-inline-end: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--pk-round, 1) * 23px);
+  background: var(--_ink);
+  color: var(--_surface);
+  outline: none;
+  cursor: pointer;
+  transition: scale 0.15s;
+}
+.pkm-cstop form > button:active {
+  scale: 0.94;
+}
+.pkm-cstop form > button:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--_surface),
+    0 0 0 4px var(--_pen);
+}
+.pkm-cstop svg {
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pkm-cstop form > button:dir(rtl) svg {
+  scale: -1 1;
+}
+.pkm-cstop small {
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--_soft);
+  transition: opacity 0.2s;
+}
+.pkm-cstop small[data-off] {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-cstop-box,
+  .pkm-cstop-box[data-step='busy'],
+  .pkm-cstop i,
+  .pkm-cstop small {
+    animation: none;
+    transition: none;
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "name": "@piktly/svelte",
+  "version": "1.0.0",
+  "type": "module",
+  "sideEffects": false,
+  "license": "MIT",
+  "dependencies": {
+    "@piktly/core": "workspace:^"
+  },
+  "description": "Piktly for Svelte 5 — runes-native, typed, animated.",
+  "svelte": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "svelte": "./index.js",
+      "default": "./index.js"
+    },
+    "./icons/*": {
+      "svelte": "./icons/*",
+      "default": "./icons/*"
+    }
+  },
+  "files": [
+    "*.js",
+    "*.d.ts",
+    "*.svelte",
+    "icons"
+  ],
+  "peerDependencies": {
+    "svelte": ">=5"
+  },
+  "keywords": [
+    "icons",
+    "svg",
+    "svg-icons",
+    "icon-library",
+    "piktly",
+    "svelte"
+  ],
+  "homepage": "https://piktly.site",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/m-sohaibnadeem/piktly.git",
+    "directory": "packages/svelte"
+  },
+  "bugs": "https://github.com/m-sohaibnadeem/piktly/issues",
+  "publishConfig": {
+    "access": "public"
+  }
+}

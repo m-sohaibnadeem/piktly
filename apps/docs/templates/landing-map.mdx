@@ -1,0 +1,59 @@
+---
+title: "Hillock"
+description: "A landing page that begins with a map that stands up. With a comparison, and everybody on the team."
+---
+
+[See it move](https://piktly.site/templates/landing-map)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/landing-map.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/landing-map.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/landing-map.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/landing-map.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { LandingMap } from '@/components/piktly/landing-map';
+import { invite, members, remove, setRole } from '@/lib/team'; // yours
+
+export default function Page() {
+  return <LandingMap members={members} onInvite={invite} onRole={setRole} onRemove={remove} />;
+}
+```
+
+## Made of
+
+- [Before and after](/sections/before-after)
+- [Closing](/sections/closing)
+- [Feature grid](/sections/feature-grid)
+- [Page frame](/sections/landing-page)
+- [Notifications](/components/notifications)
+- [Opening over a map](/sections/opening-map)
+- [Team](/sections/team-page)
+
+## LandingMap
+
+A page that begins with a map that stands up.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `members` (needed) | `Member[]` |  | Who works with you, and as what. |
+| `onInvite` (needed) | `(emails: string[], role: string) => unknown` |  | Send the mails. |
+| `onRole` (needed) | `(id: string, role: string) => unknown` |  | Called when somebody gets another role. |
+| `onRemove` (needed) | `(ids: string[]) => unknown` |  | Called with what was taken out. |
+| `onUndo` | `(members: Member[]) => unknown` |  | Brings them back. Without it there is no "Undo". |
+| `onAgain` | `(member: Member) => unknown` |  | Send the mail once more. Without it there is no button for it. |

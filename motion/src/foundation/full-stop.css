@@ -1,0 +1,45 @@
+/* Your own colour: --pk-glow for the point. Everywhere it is not, the full stop has the colour of the words. */
+.pkm-stop {
+  display: inline-block;
+  white-space: nowrap;
+  transform-origin: 0 78%;
+}
+.pkm-stop:dir(rtl) {
+  transform-origin: 100% 78%;
+}
+.pkm-stop i {
+  position: relative;
+  display: inline-block;
+  width: 0.16em;
+  height: 0.16em;
+  margin-inline: 0.06em -0.22em;
+  margin-bottom: -0.01em;
+  border-radius: 50%;
+  background: currentColor;
+}
+.pkm-stop i[data-lit]::after {
+  content: '';
+  position: absolute;
+  inset: -0.5px;
+  border-radius: 50%;
+  background: var(--pk-glow, light-dark(#ee5a36, #ffe2b0));
+  transform: var(--_at, none);
+}
+.pkm-stop i[data-fly] {
+  z-index: 5;
+}
+.pkm-stop i[data-fly]::after {
+  will-change: transform;
+}
+.pkm-stop-asks {
+  display: inline-grid;
+  align-items: baseline;
+  justify-items: center;
+}
+.pkm-stop-asks > * {
+  grid-area: 1 / 1;
+}
+.pkm-stop-asks > i {
+  margin-inline: 0;
+  background: transparent;
+}

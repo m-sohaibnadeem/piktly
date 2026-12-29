@@ -1,0 +1,74 @@
+---
+title: "Tree rings"
+description: "A tree, cut through and drawn with one pen. Every ring is as wide as there is in it, the large ones have a knot, and the bark is where the tree ended then: go back through the years, and it gets younger. One line can go from the ring to the words that belong to it."
+---
+
+[See it move](https://piktly.site/components/tree-rings)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/tree-rings.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/tree-rings.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/tree-rings.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/tree-rings.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { useState } from 'react';
+import { TreeRings } from '@/components/piktly/tree-rings';
+
+const years = [3, 4, 2, 5, 7, 6, 3, 1, 2, 4];
+
+export function Example() {
+  const [year, setYear] = useState(years.length - 1);
+  return (
+    <TreeRings
+      label="Year"
+      rings={years.map((size, i) => ({ id: String(i), size, big: i === 4 }))}
+      value={year}
+      onChange={setYear}
+      name={(i) => String(2016 + i)}
+    />
+  );
+}
+```
+
+## TreeRings
+
+A tree, cut through and drawn with one pen. Go through the years, and it grows and gets younger again.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `rings` (needed) | `Ring[]` |  | The oldest first. `size` says how wide a ring is next to the others, `big` gives it a knot. |
+| `value` | `number` |  | How old the tree is: the ring where the bark is. |
+| `defaultValue` | `number` | `rings.length - 1` | The value it begins with, when it keeps its own. |
+| `onChange` | `(index: number) => void` |  | Called with the new value. |
+| `label` | `string` |  | What it is, for the slider that goes with it. Without a label it is only a picture. |
+| `name` | `(index: number) => string` |  | What a ring is called: at the pointer, and for people who hear the page. |
+| `words` | `() => Element \| null` |  | The words that belong to the ring. One line goes from it to them. |
+| `strip` | `boolean` | `false` | Only the top of the tree, as a strip. |
+| `children` | `ReactNode` |  | Stands on the wood. |
+| `ref` | `Ref<TreeRingsHandle>` |  | Lets you tell it to do something from your code. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type Ring = { id: string; size: number; big: boolean };
+
+type TreeRingsHandle = {
+  /** Say that the words have moved, and the line follows them. */
+  moved: () => void;
+};
+```

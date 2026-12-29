@@ -1,0 +1,73 @@
+---
+title: "Night sky"
+description: "A background: the sky of an old star atlas, in pen lines. It turns around one point of your page, and when it turns every star draws its arc. A wandering star joins others into pictures, by itself and under the hand. Press for a shooting star."
+---
+
+[See it move](https://piktly.site/backgrounds/night-sky)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/night-sky.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/night-sky.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/night-sky.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/night-sky.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { useRef } from 'react';
+import { NightSky, type NightSkyHandle } from '@/components/piktly/night-sky';
+
+export function Example() {
+  const title = useRef<HTMLHeadingElement>(null);
+  const sky = useRef<NightSkyHandle>(null);
+  return (
+    <NightSky ref={sky} around={[title]} pole={{ x: 0.5, y: 0.6 }}>
+      <section style={{ minHeight: '90svh', display: 'grid', placeItems: 'center', alignContent: 'center' }}>
+        <h1 ref={title}>Look up</h1>
+        <button onClick={() => sky.current?.turn(40)}>Three hours later</button>
+      </section>
+    </NightSky>
+  );
+}
+```
+
+## NightSky
+
+The sky of an old star atlas, in one colour. It turns around one point, and a wandering star draws pictures from star to star.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` |  | What stands in front of it. |
+| `pole` | `{ x: number; y: number } \| RefObject<HTMLElement \| null>` |  | What everything turns around: a place from 0 to 1, or something on your page, such as the full stop of a title. |
+| `turn` | `number` | `0` | How far it is turned, in degrees. Change it, and it glides there. |
+| `chart` | `boolean` | `true` | The thin circles and lines of a star atlas. |
+| `pictures` | `boolean` | `true` | One line joins stars into pictures: by itself, and under the hand. |
+| `one` | `boolean` | `true` | False: the star that draws them has no colour of its own, because that one is a point on your page. |
+| `fade` | `number` | `0.16` | How much of it fades at the foot: 0.16. |
+| `around` | `RefObject<HTMLElement \| null>[]` |  | It is not drawn over these, so that words can be read. |
+| `behind` | `RefObject<HTMLElement \| null>[]` |  | These hide it: no picture is drawn behind them. |
+| `part` | `number` | `0.2` | Wait until this much of it is in view. |
+| `ref` | `Ref<NightSkyHandle>` |  | Lets you tell it to do something from your code. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type NightSkyHandle = {
+  /** Turns the whole sky by so many degrees, and every star draws its arc. */
+  turn: (degrees: number) => void;
+  /** A shooting star, from a place on the screen. */
+  shoot: (from?: { x: number; y: number }) => void;
+};
+```

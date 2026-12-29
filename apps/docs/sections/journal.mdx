@@ -1,0 +1,68 @@
+---
+title: "Journal"
+description: "What there is to read, on a shelf: articles, books, papers or chapters. The longest one is the thickest. Press a spine, and it comes out and says what it is about."
+---
+
+[See it move](https://piktly.site/sections/journal)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/journal.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/journal.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/journal.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/journal.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { Journal } from '@/components/piktly/journal';
+
+export function Example() {
+  return (
+    <Journal
+      title="What we wrote"
+      text="The thick ones take an evening."
+      books={[
+        { title: 'Why we wait', by: 'March', long: 12, text: 'And what happens in the meantime.', action: <a href="/why-we-wait">Read it</a> },
+        { title: 'On glue', by: 'May', long: 4, text: 'It holds.', action: <a href="/on-glue">Read it</a> },
+        { title: 'Ten years', by: 'June', long: 25, text: 'All of them.', action: <a href="/ten-years">Read it</a> },
+      ]}
+    >
+      <a className="pkm-pill" href="/journal">
+        All of them
+      </a>
+    </Journal>
+  );
+}
+```
+
+## Made of
+
+- [Bookshelf](/components/bookshelf)
+- [Section title](/components/section-title)
+
+## Journal
+
+What there is to read, on a shelf: articles, books, papers or chapters.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `onOpen` | `(open: number \| null) => void` |  | Called when something is opened. |
+| `open` | `number \| null` |  | Which one has been taken out. Null: none. |
+| `books` (needed) | `ShelfBook[]` |  | What stands on the shelf, from left to right. |
+| `defaultOpen` | `number \| null` |  | What is open at the beginning. |
+| `title` (needed) | `string` |  | Its full stop is drawn, so you can leave it out. |
+| `text` | `ReactNode` |  | The words under the title. |
+| `children` | `ReactNode` |  | What stands beside the title, such as a link to all of them. |
+| `heading` | `2 \| 3` | `2` | Which heading the title is, so that the outline of your page is right. |
+| `className` | `string` |  | A class of your own on the outermost element. |

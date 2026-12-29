@@ -1,0 +1,50 @@
+---
+title: "Section title"
+description: "What a part of a page is called, and one line about it. All the titles of a page share one point. It is the full stop of the one you are reading, and when you read on, it jumps off the last word and lands at the end of the next."
+---
+
+[See it move](https://piktly.site/components/section-title)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/section-title.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/section-title.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/section-title.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/section-title.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { SectionTitle } from '@/components/piktly/section-title';
+
+export function Example() {
+  return (
+    <>
+      <SectionTitle title="What happens while you sleep" text="Four things, always in this order." />
+      {/* what you show about it, and then the next part of the page */}
+      <SectionTitle title="What you find in the morning" text="Bread, and a clean kitchen." />
+    </>
+  );
+}
+```
+
+## SectionTitle
+
+What a part of a page is called, and one line about it. All the titles of a page share one point: it is the full stop of the one you are reading, and it jumps to the next when you read on.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `title` (needed) | `string` |  | Its full stop is drawn, so you can leave it out. |
+| `text` | `ReactNode` |  | The words under the title. |
+| `heading` | `1 \| 2 \| 3` | `2` | Which heading the title is, so that the outline of your page is right. |
+| `className` | `string` |  | A class of your own on the outermost element. |

@@ -1,0 +1,134 @@
+/* Your own colours: --pk-glow for the full stop, --pk-pen for what it leaves behind. */
+.pkm-opening {
+  container-type: inline-size;
+  width: 100%;
+}
+.pkm-opening > div {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  padding: 0 20px;
+  text-align: center;
+}
+.pkm-opening :is(h1, h2) {
+  max-width: 17ch;
+  margin: 0;
+  font-size: 42px;
+  font-size: clamp(42px, min(8.2cqi, 11svh), 92px);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  white-space: pre-line;
+  text-wrap: balance;
+}
+.pkm-opening :is(h1, h2) > span {
+  white-space: nowrap;
+}
+.pkm-opening i {
+  display: inline-block;
+  width: 0.15em;
+  height: 0.15em;
+  margin-block: 0 -0.01em;
+  margin-inline: 0.07em -0.22em;
+  vertical-align: baseline;
+  border-radius: 50%;
+  background: var(--pk-glow, light-dark(#ee5a36, #ffe2b0));
+}
+.pkm-opening i[data-gone] {
+  background: var(--_pen);
+}
+.pkm-opening p {
+  max-width: 42ch;
+  margin: 22px auto 0;
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--_soft);
+  text-wrap: balance;
+}
+.pkm-opening-do {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 28px;
+}
+.pkm-base .pkm-opening-do > .pkm-pill {
+  height: 48px;
+  padding: 0 24px;
+  border-radius: calc(var(--pk-round, 1) * 24px);
+  font-size: 16px;
+}
+.pkm-base .pkm-opening-do > .pkm-pill:not([data-strong]) {
+  background: var(--_surface);
+  box-shadow: var(--_low);
+}
+/* Beside what it is about, instead of over the middle of it. */
+.pkm-opening[data-lay='side'] > div {
+  justify-items: start;
+  padding-inline: max(20px, 50cqi - 540px);
+  text-align: start;
+}
+.pkm-opening[data-lay='side'] :is(h1, h2) {
+  max-width: 10ch;
+  text-wrap: initial;
+}
+.pkm-opening[data-lay='side'] p {
+  max-width: 34ch;
+  margin-inline: 0;
+}
+.pkm-opening[data-lay='side'] .pkm-opening-do {
+  justify-content: start;
+}
+/* It stands on the ground, and everything happens above it. */
+.pkm-opening[data-lay='foot'] > div {
+  justify-items: stretch;
+  align-content: end;
+  padding-inline: max(20px, 3cqi);
+  text-align: start;
+}
+.pkm-opening[data-lay='foot'] :is(h1, h2) {
+  max-width: none;
+  font-size: clamp(42px, min(14.2cqi, 24svh), 208px);
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+  text-wrap: initial;
+}
+.pkm-opening[data-lay='foot'] > div > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px 32px;
+  margin-top: 28px;
+}
+.pkm-opening[data-lay='foot'] p {
+  max-width: 40ch;
+  margin: 0;
+}
+.pkm-opening[data-lay='foot'] .pkm-opening-do {
+  margin-top: 0;
+}
+/* The title in one corner, and what comes after it in the other. */
+.pkm-opening[data-lay='corners'] > div {
+  justify-items: start;
+  align-content: space-between;
+  gap: 40px;
+  padding-inline: max(20px, 4cqi);
+  text-align: start;
+}
+.pkm-opening[data-lay='corners'] :is(h1, h2) {
+  max-width: 12ch;
+  text-wrap: initial;
+}
+.pkm-opening[data-lay='corners'] > div > div {
+  justify-self: end;
+  max-width: 36ch;
+}
+.pkm-opening[data-lay='corners'] p {
+  margin: 0;
+}
+.pkm-opening[data-lay='corners'] .pkm-opening-do {
+  justify-content: start;
+  margin-top: 22px;
+}

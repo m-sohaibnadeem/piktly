@@ -1,0 +1,65 @@
+---
+title: "Two texts"
+description: "Terms, privacy and everything else that has to be exact. Beside every part stands what it means in plain words, and that alone is enough to read."
+---
+
+[See it move](https://piktly.site/sections/two-texts)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/two-texts.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/two-texts.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/two-texts.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/two-texts.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { TwoTexts } from '@/components/piktly/two-texts';
+
+export function Example() {
+  return <TwoTexts
+      title="What we promise each other"
+      parts={[{ id: 'end', title: 'The end', short: 'You can leave at any time.', text: ['You can close your account in the settings.'] }]}
+    />;
+}
+```
+
+## TwoTexts
+
+A text that has to be exact, such as terms. Beside every part stands what it means, and that alone is enough to read.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `title` (needed) | `string` |  | The title. |
+| `text` | `ReactNode` |  | One or two sentences under the title. |
+| `date` | `string` |  | When it was changed the last time. |
+| `parts` (needed) | `TwoTextsPart[]` |  | The parts, each in exact words and in plain ones. |
+| `heading` | `1 \| 2` | `1` | Which heading the title is, so that the outline of your page is right. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type TwoTextsPart = {
+  /** For links to it. */
+  id: string;
+  title: string;
+  /** What it means, in words that everybody uses. */
+  short: string;
+  /** What counts, one paragraph after the other. */
+  text: ReactNode[];
+};
+```

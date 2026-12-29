@@ -1,0 +1,63 @@
+---
+title: "Marker"
+description: "A pen for marking what matters in a text. Choose some words, and it goes over them line by line, as a hand does. Press a mark to write a note to it, or to rub it out: then the pen goes back."
+---
+
+[See it move](https://piktly.site/components/marker)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/marker.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/marker.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/marker.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/marker.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { Marker, type Mark } from '@/components/piktly/marker';
+
+export function Example({ marks, save }: { marks: Mark[]; save: (marks: Mark[]) => void }) {
+  return (
+    <Marker value={marks} onChange={save}>
+      <p>The ink falls from a brush, and it does not mix. Choose some words here, and mark them.</p>
+    </Marker>
+  );
+}
+```
+
+## Marker
+
+A pen for marking what matters. Choose some words, and the pen goes over them line by line, as a hand does. Press a mark to write something to it, or to rub it out: then the pen goes back.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `children` (needed) | `ReactNode` |  | The text. Anything can be in it. |
+| `value` | `Mark[]` |  | Keep the value yourself, together with `onChange`. |
+| `defaultValue` | `Mark[]` | `[]` | The value it begins with, when it keeps its own. |
+| `onChange` | `(marks: Mark[]) => void` |  | Called with the new value. |
+| `notes` | `boolean` | `true` | People can write something to a mark: true. |
+| `labels` | `Partial<typeof LABELS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type Mark = {
+  id: string;
+  /** Where it begins and ends, counted in letters from the beginning of the text. */
+  start: number;
+  end: number;
+  note?: string;
+};
+```

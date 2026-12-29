@@ -1,0 +1,52 @@
+---
+title: "Tag input"
+description: "Type a word and press Enter: a line is drawn round it and it is a tag, right where it was. Takes a pasted list, suggests words, and turns the last tag back into a word."
+---
+
+[See it move](https://piktly.site/components/tag-input)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/tag-input.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/tag-input.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/tag-input.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/tag-input.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { TagInput } from '@/components/piktly/tag-input';
+
+export function Example() {
+  return <TagInput label="Topics" defaultValue={['Design']} placeholder="Add a topic" suggestions={['Motion', 'Colour', 'Print']} max={8} />;
+}
+```
+
+## TagInput
+
+Type a word and press Enter: a line is drawn round it, and it has become a tag, right where it was. Take the line away and it is a word again.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `value` | `string[]` |  | Keep the value yourself, together with `onChange`. |
+| `defaultValue` | `string[]` | `[]` | The value it begins with, when it keeps its own. |
+| `onChange` | `(tags: string[]) => void` |  | Called with the new value. |
+| `label` (needed) | `string` |  | What it is called. Read out by screen readers. |
+| `placeholder` | `string` |  | What the empty field says. |
+| `suggestions` | `string[]` | `[]` | Words that are offered while you type. |
+| `max` | `number` | `Infinity` | The largest value. |
+| `check` | `(tag: string) => boolean \| string` |  | Say `false`, or in words why it can't be used. |
+| `name` | `string` |  | Its name when a form is sent. |
+| `disabled` | `boolean` |  | Can be seen, but not used. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |

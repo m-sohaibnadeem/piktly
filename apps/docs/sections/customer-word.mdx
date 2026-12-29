@@ -1,0 +1,52 @@
+---
+title: "A customer’s word"
+description: "One customer, in their own words and large enough to be read, and beside it what they mean."
+---
+
+[See it move](https://piktly.site/sections/customer-word)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/customer-word.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/customer-word.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/customer-word.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/customer-word.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { CustomerWord } from '@/components/piktly/customer-word';
+
+export function Example() {
+  return <CustomerWord label="What a customer says" name="Ruth Fenn" role="Bookkeeper, Fenn & Daughters">
+      I used to lose Friday afternoon to invoices. Now they’re all out before lunch.
+    </CustomerWord>;
+}
+```
+
+## CustomerWord
+
+One customer, large, and beside it what they mean.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `id` | `string` |  | An address on the page, for links to it. |
+| `label` (needed) | `string` |  | What this part is, for those who can’t see it. |
+| `children` (needed) | `ReactNode` |  | What they said, in their words. |
+| `name` (needed) | `string` |  | Its name when a form is sent. |
+| `role` (needed) | `string` |  | What they do, and where. |
+| `src` | `string` |  | A photo of them. Without one there is only the name: letters in a circle say nothing. |
+| `proof` | `ReactNode` |  | What it did for them, as something that can be looked at. |
+| `className` | `string` |  | A class of your own on the outermost element. |

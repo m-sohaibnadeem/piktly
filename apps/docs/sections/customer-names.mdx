@@ -1,0 +1,61 @@
+---
+title: "Customer names"
+description: "Who uses it, in one quiet row. It does not move. A name can have its sign, be a logo, or lead to a story."
+---
+
+[See it move](https://piktly.site/sections/customer-names)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/customer-names.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/customer-names.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/customer-names.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/customer-names.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { CustomerNames } from '@/components/piktly/customer-names';
+
+export function Example() {
+  return (
+    <CustomerNames
+      title="Teams that let it answer"
+      items={[{ name: 'Paper Harbour' }, { name: 'Halfmoon Bikes', href: '/customers/halfmoon' }, { name: 'Oatwell' }]}
+    />
+  );
+}
+```
+
+## CustomerNames
+
+Who uses it, in one quiet row. It does not move.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `title` (needed) | `string` |  | The title. |
+| `items` (needed) | `Customer[]` |  | What is in it, in order. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type Customer = {
+  name: string;
+  /** A sign in `currentColor`, or their whole logo with `logo`. */
+  mark?: ReactNode;
+  /** The mark has their name in it already. */
+  logo?: boolean;
+  href?: string;
+};
+```

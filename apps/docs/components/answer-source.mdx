@@ -1,0 +1,72 @@
+---
+title: "Answer and source"
+description: "An answer, and the page it is from beside it. Point at a sentence, and you see the line that it was made of."
+---
+
+[See it move](https://piktly.site/components/answer-source)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/answer-source.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/answer-source.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/answer-source.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/answer-source.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { AnswerSource } from '@/components/piktly/answer-source';
+
+export function Example() {
+  return (
+    <AnswerSource
+      question="Do I get my money back?"
+      parts={[
+        { text: 'Yes, if you paid less than 30 days ago.', page: 0, line: 0 },
+        { text: 'It takes three to five days.', page: 0, line: 1 },
+      ]}
+      pages={[
+        {
+          title: 'Refund policy',
+          lines: ['We refund every payment within 30 days.', 'It goes back to your card in three to five days.'],
+        },
+      ]}
+    />
+  );
+}
+```
+
+## AnswerSource
+
+An answer, and the page it is from beside it. Point at a sentence, and you see the line that it was made of.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `question` (needed) | `string` |  | What was asked. |
+| `parts` (needed) | `AnswerPart[]` |  | The answer, sentence by sentence. Each names its page and its line. |
+| `pages` (needed) | `SourcePage[]` |  | The pages it was made from. |
+| `hint` | `string` |  | What to do with it, said once under the answer. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type SourcePage = { title: string; lines: string[] };
+
+type AnswerPart = {
+  text: string;
+  /** Which page it is from, and which line of it, counted from 0. */
+  page: number;
+  line: number;
+};
+```

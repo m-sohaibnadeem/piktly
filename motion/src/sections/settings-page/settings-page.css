@@ -1,0 +1,310 @@
+.pkm-pref {
+  width: 100%;
+  min-width: 0;
+}
+.pkm-pref > div {
+  display: flow-root;
+}
+.pkm-pref-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+.pkm-pref-say {
+  position: relative;
+  min-width: 0;
+}
+.pkm-pref-head :is(h1, h2, h3) {
+  margin: 0;
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.pkm-pref-head p {
+  max-width: 46ch;
+  margin: 4px 0 0;
+  line-height: 24px;
+  color: var(--_soft);
+  transition: opacity 0.2s 0.1s;
+}
+.pkm-pref-as {
+  flex: none;
+}
+/* What happened is written over that line, so nothing below it moves. */
+.pkm-pref-told {
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  height: 24px;
+  color: var(--_ink);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.pkm-pref-say[data-told] > p {
+  opacity: 0;
+  transition: opacity 0.1s;
+}
+.pkm-pref-say[data-told] > .pkm-pref-told {
+  opacity: 1;
+  transition: opacity 0.2s 0.08s;
+}
+.pkm-pref-page {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+}
+.pkm-pref-page > section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px 24px;
+}
+.pkm-pref-page[data-side] > section {
+  grid-template-columns: 104px minmax(0, 1fr);
+}
+.pkm-pref-page :is(h2, h3, h4) {
+  margin: 0;
+  font-size: 14px;
+  line-height: 24px;
+  font-weight: 500;
+  color: var(--_soft);
+}
+.pkm-pref-page[data-side] :is(h2, h3, h4) {
+  padding-top: calc(var(--_f) * 0.8 - 12px);
+}
+.pkm-pref-page :is(h2, h3, h4) > span {
+  display: inline-block;
+}
+.pkm-pref-page > section > p {
+  margin: 0;
+  font-size: var(--_f);
+  line-height: 1.62;
+  letter-spacing: -0.018em;
+  color: var(--_soft);
+}
+/* A word can go anywhere, so it is a box of its own. */
+.pkm-pref-word {
+  display: inline-block;
+  white-space: pre;
+  transform-origin: 0 0;
+}
+.pkm-pref-value {
+  border-radius: calc(var(--pk-round, 1) * 6px);
+  outline: none;
+  color: var(--_ink);
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.pkm-pref-value [data-under] {
+  position: relative;
+  display: inline-block;
+}
+.pkm-pref-value [data-under]::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0.12em;
+  height: 1.5px;
+  border-radius: 1px;
+  background: var(--_pen);
+  opacity: 0.55;
+  transition:
+    opacity 0.15s,
+    scale 0.15s;
+}
+.pkm-pref-value [data-join]::after {
+  right: -0.3em;
+}
+[dir='rtl'] .pkm-pref-value [data-join]::after {
+  right: 0;
+  left: -0.3em;
+}
+.pkm-pref-value:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: 0 0 0 2px var(--_pen);
+}
+.pkm-pref-value[data-open] [data-under]::after {
+  opacity: 0;
+}
+.pkm-pref-value:is([data-danger], [data-bad]) [data-under]::after {
+  background: var(--_error);
+}
+@media (hover: hover) {
+  .pkm-pref-value:hover [data-under]::after {
+    opacity: 1;
+    scale: 1 1.5;
+  }
+  .pkm-pref-value:hover {
+    color: var(--_pen);
+  }
+  .pkm-pref-value[data-danger]:hover {
+    color: var(--_error);
+  }
+}
+.pkm-pref-value[data-busy] [data-under]::after {
+  background: linear-gradient(90deg, var(--_pen) 50%, transparent 0) 0 0 / 10px 100%;
+  animation: pkm-pref-run 0.5s linear infinite;
+}
+@keyframes pkm-pref-run {
+  to {
+    background-position: 10px 0;
+  }
+}
+.pkm-pref-type {
+  position: relative;
+  min-width: 1.2em;
+  color: var(--_ink);
+  font-weight: 500;
+}
+.pkm-pref-type > span {
+  visibility: hidden;
+}
+.pkm-pref-type > input {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  width: calc(100% + 0.3em);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  background: linear-gradient(var(--_pen), var(--_pen)) 0 calc(100% - 0.1em) / 100% 2px no-repeat;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  caret-color: var(--_pen);
+}
+.pkm-pref-value[data-kind='amount'] {
+  white-space: nowrap;
+}
+.pkm-pref-gap {
+  display: block;
+}
+.pkm-pref-tab {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--_pen);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pkm-pref-tab [data-bad] {
+  stroke: var(--_error);
+}
+.pkm-pref-panel {
+  position: absolute;
+  padding: 28px 0 18px;
+}
+.pkm-pref-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  margin: 0 -14px;
+}
+.pkm-pref-choices > button {
+  appearance: none;
+  margin: 0;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: calc(var(--pk-round, 1) * 14px);
+  outline: none;
+  background: none;
+  color: var(--_ink);
+  font: inherit;
+  font-size: 20px;
+  line-height: 32px;
+  letter-spacing: -0.012em;
+  text-align: start;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.pkm-pref-choices > button:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: inset 0 0 0 2px var(--_pen);
+}
+@media (hover: hover) {
+  .pkm-pref-choices > button:hover {
+    background: var(--_wash);
+  }
+}
+/* The one that stands in the sentence has left its place here. */
+.pkm-pref-choices [data-hole] {
+  display: inline-block;
+  color: color-mix(in srgb, var(--_ink) 34%, transparent);
+  background: linear-gradient(90deg, var(--_hair) 60%, transparent 0) 0 calc(100% - 3px) / 7px 1.5px repeat-x;
+}
+.pkm-pref-pull {
+  padding: 4px 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.pkm-pref-pull > div:last-child {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--_soft);
+}
+.pkm-pref-own {
+  max-width: 440px;
+}
+.pkm-pref-wrong {
+  margin: 0;
+  color: var(--_error);
+}
+.pkm-pref-gone {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.pkm-pref-page[data-as='letter'] > .pkm-pref-gone {
+  font-size: var(--_f);
+  line-height: 1.62;
+  letter-spacing: -0.018em;
+  color: var(--_soft);
+}
+.pkm-pref-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 56px;
+  padding: 8px 0;
+  border-top: 1px solid var(--_hair);
+}
+.pkm-pref-row > span:first-child {
+  flex: none;
+}
+.pkm-pref-row > :last-child {
+  min-width: 0;
+  text-align: end;
+  font-size: 16px;
+}
+.pkm-pref-row:first-child {
+  border-top: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-pref-value[data-busy] [data-under]::after {
+    animation: none;
+  }
+  .pkm-pref-told,
+  .pkm-pref-head p {
+    transition: none !important;
+  }
+}

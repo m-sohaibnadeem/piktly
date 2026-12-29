@@ -1,0 +1,104 @@
+.pkm-when > p {
+  margin: 0;
+  font-size: 20px;
+  line-height: 34px;
+  letter-spacing: -0.012em;
+}
+.pkm-when > p small {
+  font-size: 15px;
+  color: var(--_soft);
+  letter-spacing: 0;
+}
+.pkm-when-word {
+  position: relative;
+  display: inline-block;
+  font-weight: 550;
+  background: linear-gradient(currentColor, currentColor) 0 88% / 100% 1.5px no-repeat;
+  transition: background-color 0.15s;
+  border-radius: calc(var(--pk-round, 1) * 4px);
+}
+.pkm-base .pkm-when-word select {
+  appearance: none;
+  position: absolute;
+  inset: -5px 0;
+  width: 100%;
+  height: calc(100% + 10px);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+.pkm-when-word:has(select:focus-visible) {
+  box-shadow:
+    0 0 0 2px var(--_surface),
+    0 0 0 4px var(--_pen);
+}
+@media (hover: hover) {
+  .pkm-when-word:hover {
+    background-color: var(--_wash);
+  }
+}
+.pkm-when-week {
+  position: relative;
+  height: 168px;
+  margin: 18px 0 0 52px;
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--_soft);
+}
+[dir='rtl'] .pkm-when-week {
+  margin: 18px 52px 0 0;
+}
+.pkm-when-week > i {
+  position: absolute;
+  inset-inline: 0;
+  height: 0;
+  margin-top: 4px;
+  border-top: 1px solid var(--_hair);
+  font-style: normal;
+}
+.pkm-when-week > i {
+  text-indent: -52px;
+  line-height: 0;
+}
+.pkm-when-week > div {
+  position: absolute;
+  inset: 4px 0 0;
+}
+.pkm-when-week > div b {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin: -5px;
+  border-radius: 50%;
+  background: var(--_ink);
+  box-shadow: 0 0 0 2px var(--pk-ground, var(--_surface));
+}
+.pkm-when-week > span {
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 24px;
+  animation: pkm-when-in 0.25s;
+}
+@keyframes pkm-when-in {
+  from {
+    opacity: 0;
+  }
+}
+.pkm-when-week em {
+  position: absolute;
+  top: 8px;
+  translate: -50% 0;
+  font-style: normal;
+}
+.pkm-when {
+  padding-bottom: 28px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-when-week > span {
+    animation: none;
+  }
+}

@@ -1,0 +1,110 @@
+/* How far your navigation reaches down: --pk-under. */
+.pkm-beside {
+  container-type: inline-size;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.pkm-beside-room {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+  gap: 0 72px;
+}
+.pkm-beside-step {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 78vh;
+  padding: 40px 0;
+}
+.pkm-beside-when {
+  margin: 0 0 8px;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--_soft);
+}
+.pkm-beside h2,
+.pkm-beside h3 {
+  margin: 0;
+  font-size: clamp(28px, 3.2cqi, 42px);
+  line-height: 1.08;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.pkm-beside-step p:not(.pkm-beside-when) {
+  max-width: 34em;
+  margin: 16px 0 0;
+  font-size: 18px;
+  line-height: 29px;
+  color: color-mix(in srgb, var(--_ink) 88%, var(--_surface));
+  text-wrap: pretty;
+}
+.pkm-beside-step blockquote {
+  margin: 24px 0 0;
+  padding-inline-start: 20px;
+  border-inline-start: 5px solid var(--pk-said, var(--_ink));
+  font-size: 22px;
+  line-height: 30px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+.pkm-beside-picture > div {
+  position: sticky;
+  top: var(--pk-under, 96px);
+  height: calc(100vh - var(--pk-under, 96px) - 24px);
+  max-height: 680px;
+  margin-top: 24px;
+  border-radius: calc(var(--pk-round, 1) * 28px);
+  overflow: hidden;
+  overflow: clip;
+}
+.pkm-beside-picture > div > * {
+  height: 100%;
+}
+/* On a phone the picture stays at the top, and the text goes by under it. */
+@container (max-width: 860px) {
+  .pkm-beside-room {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .pkm-beside-picture {
+    position: sticky;
+    z-index: 2;
+    top: 0;
+    padding-top: var(--pk-under, 88px);
+    margin: 0 -24px;
+    padding-inline: 12px;
+    background: linear-gradient(var(--_surface) calc(100% - 20px), transparent);
+    padding-bottom: 14px;
+  }
+  .pkm-beside-picture > div {
+    position: relative;
+    top: 0;
+    height: clamp(190px, 32vh, 320px);
+    margin-top: 0;
+    border-radius: calc(var(--pk-round, 1) * 20px);
+  }
+  .pkm-beside-step {
+    min-height: 0;
+    padding: 28px 0 60px;
+  }
+  .pkm-beside-step p:not(.pkm-beside-when) {
+    font-size: 17px;
+    line-height: 27px;
+  }
+  .pkm-beside-step blockquote {
+    font-size: 20px;
+    line-height: 28px;
+  }
+}
+@media (max-height: 520px) {
+  .pkm-beside-picture,
+  .pkm-beside-picture > div {
+    position: relative;
+    top: 0;
+  }
+}

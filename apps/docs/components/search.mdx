@@ -1,0 +1,84 @@
+---
+title: "Search"
+description: "A search field with a real magnifying glass. It leaves the field, slides over the results and lies on the word it found, which is larger under it. It looks around while your server is busy, and shakes its head when there is nothing."
+---
+
+[See it move](https://piktly.site/components/search)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/search.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/search.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/search.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/search.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { Search } from '@/components/piktly/search';
+
+const pages = [
+  { id: 'start', title: 'Getting started', text: 'Install the package and add your first icon.', kind: 'Guide', href: '/docs/start' },
+  { id: 'sizes', title: 'Sizes', text: 'Which size to use next to which text.', kind: 'Guide', href: '/docs/sizes' },
+];
+
+export function Example() {
+  return <Search items={pages} />;
+}
+
+// find={async (query, signal) => (await fetch('/api/search?q=' + encodeURIComponent(query), { signal })).json()} asks your server
+// compact shows only the glass until it is pressed, onSelect={(item) => ...} opens it your way
+// suggest={['icons', 'sizes']} remember="my-site" all={(query) => '/search?q=' + query}
+```
+
+## Made of
+
+- [Tabs](/components/tabs)
+
+## Search
+
+A search field with a real magnifying glass. It leaves the field, goes to the word it found, and shows it larger.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `items` | `Found[]` |  | What can be found, if it is all here already. |
+| `find` | `(query: string, signal: AbortSignal) => Promise<Answer>` |  | Or ask your server. Its order is kept. Throw an Error if it fails. |
+| `onSelect` | `(item: Found) => void` |  | Opened with `href`, or here. |
+| `all` | `(query: string) => string \| void` |  | A page with all results: gives its address, or goes there itself. |
+| `suggest` | `string[]` |  | Words to try before anything is typed, and when nothing is found. |
+| `remember` | `string` |  | Remembers what was opened, in this browser, under this name. |
+| `compact` | `boolean` |  | Only the glass, until it is pressed. |
+| `hotkey` | `string \| null` | `'/'` | The key that goes to it. `null` for none. |
+| `limit` | `number` | `20` | The most results to show. |
+| `width` | `number` | `520` | How wide it opens, at most. |
+| `words` | `SearchWords` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type Found = {
+  id: string;
+  title: string;
+  /** What it says inside. It is searched too, and the line with the word is shown. */
+  text?: string;
+  /** What kind of thing it is: "Guide", "Person". More than one kind can be told apart above the results. */
+  kind?: string;
+  href?: string;
+  /** Other words people may type for it. They are not shown. */
+  words?: string;
+  icon?: ReactNode;
+};
+
+type SearchWords = Partial<typeof WORDS>;
+```

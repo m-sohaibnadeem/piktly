@@ -1,0 +1,51 @@
+---
+title: "Invoice sheet"
+description: "An invoice as it is sent: from whom, for what, how much, and what has become of it."
+---
+
+[See it move](https://piktly.site/components/invoice-sheet)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/invoice-sheet.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/invoice-sheet.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/invoice-sheet.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/invoice-sheet.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { InvoiceSheet } from '@/components/piktly/invoice-sheet';
+
+export function Example() {
+  return <InvoiceSheet from="Plainrun" number="1043" to="Halden Print" due="In 14 days" total="$7,400" state="Sent" lines={[{ text: 'Design', amount: '$2,400' }, { text: 'Printing', amount: '$5,000' }]} />;
+}
+```
+
+## InvoiceSheet
+
+An invoice as it is sent: from whom, for what, and how much.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `from` (needed) | `ReactNode` |  | What it comes out of. |
+| `number` (needed) | `string` |  | The number of the invoice. |
+| `to` (needed) | `string` |  | Who gets it. |
+| `due` (needed) | `string` |  | When it has to be paid. |
+| `lines` (needed) | `{ text: string; amount: string }[]` |  | What it is for, each with an amount. |
+| `total` (needed) | `string` |  | All of it together. |
+| `state` | `string` |  | What has become of it, like “Sent”. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |

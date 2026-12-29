@@ -1,0 +1,21 @@
+.pkm-title {
+  container-type: inline-size;
+}
+.pkm-title :is(h1, h2, h3) {
+  max-width: 20ch;
+  margin: 0;
+  font-size: 28px;
+  font-size: clamp(28px, 4.4cqi, 42px);
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.pkm-title p {
+  max-width: 52ch;
+  margin: 12px 0 0;
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--_soft);
+  text-wrap: pretty;
+}

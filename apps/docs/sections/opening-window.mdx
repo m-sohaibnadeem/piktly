@@ -1,0 +1,49 @@
+---
+title: "Opening with a window"
+description: "A first screen: what it is, what to do, and the product itself under it, going on below the edge."
+---
+
+[See it move](https://piktly.site/sections/opening-window)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/opening-window.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/opening-window.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/opening-window.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/opening-window.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { OpeningWindow } from '@/components/piktly/opening-window';
+
+export function Example() {
+  return <OpeningWindow title="Write it down once. It runs from then on." text="It stops where you want to decide." actions={<a className="pkm-pill" data-strong href="/start">Start free</a>}>
+      <img src="/app.png" alt="" />
+    </OpeningWindow>;
+}
+```
+
+## OpeningWindow
+
+A first screen: what it is, what to do, and the product itself.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `title` (needed) | `string` |  | The title. |
+| `text` (needed) | `ReactNode` |  | The words under the title. |
+| `actions` | `ReactNode` |  | Buttons at the end. |
+| `children` (needed) | `ReactNode` |  | Your product. It stands under the words, and goes on below the edge. |
+| `className` | `string` |  | A class of your own on the outermost element. |

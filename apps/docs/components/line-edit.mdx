@@ -1,0 +1,57 @@
+---
+title: "Line edit"
+description: "A change to a text: what went, what came, and who is writing. Under it, what it was before."
+---
+
+[See it move](https://piktly.site/components/line-edit)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/line-edit.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/line-edit.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/line-edit.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/line-edit.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { LineEdit } from '@/components/piktly/line-edit';
+
+export function Example() {
+  return <LineEdit title="Invoices" when="Tuesday" text={['Ask me ', { in: 'if it’s over $5,000', by: 'Mara' }, ', then send it.']} before={[{ id: 'a', title: 'First version', when: '2 June' }]} />;
+}
+```
+
+## Made of
+
+- [Piece](/components/piece)
+
+## LineEdit
+
+A change to a text: what went, what came, and who is writing. Under it, everything that it was before.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `title` (needed) | `string` |  | The title. |
+| `when` | `string` |  | When the change was made. |
+| `text` (needed) | `EditPiece[]` |  | The words under the title. |
+| `before` | `{ id: string; title: string; when: string }[]` |  | What it was before, the last one first. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type EditPiece = string | { out: string } | { in: string; by?: string };
+```

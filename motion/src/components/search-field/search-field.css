@@ -1,0 +1,66 @@
+.pkm-sfield {
+  position: relative;
+}
+.pkm-sfield input {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 64px;
+  margin: 0;
+  padding: 0 64px 0 24px;
+  border: 0;
+  border-radius: calc(var(--pk-round, 1) * 32px);
+  outline: none;
+  background: var(--_surface);
+  box-shadow: var(--_low);
+  color: var(--_ink);
+  font: inherit;
+  font-size: 18px;
+  line-height: 28px;
+  transition: box-shadow 0.15s;
+}
+.pkm-sfield:dir(rtl) input {
+  padding: 0 24px 0 64px;
+}
+.pkm-sfield input::placeholder {
+  color: var(--_soft);
+  opacity: 1;
+  text-overflow: ellipsis;
+}
+.pkm-sfield input:focus-visible {
+  box-shadow:
+    var(--_low),
+    0 0 0 2.5px var(--_pen);
+}
+.pkm-base.pkm-sfield .pkm-tap {
+  position: absolute;
+  top: 12px;
+  inset-inline-end: 12px;
+  width: 40px;
+  height: 40px;
+  border-radius: calc(var(--pk-round, 1) * 20px);
+}
+.pkm-sfield[data-small] input {
+  height: 40px;
+  padding: 0 44px 0 16px;
+  font-size: 16px;
+  line-height: 24px;
+  box-shadow: inset 0 0 0 1px var(--_hair);
+}
+.pkm-sfield[data-small]:dir(rtl) input {
+  padding: 0 16px 0 44px;
+}
+.pkm-sfield[data-small] input:focus-visible {
+  box-shadow: 0 0 0 2px var(--_pen);
+}
+.pkm-base.pkm-sfield[data-small] .pkm-tap {
+  top: 4px;
+  inset-inline-end: 5px;
+  width: 32px;
+  height: 32px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-sfield input {
+    transition: none;
+  }
+}

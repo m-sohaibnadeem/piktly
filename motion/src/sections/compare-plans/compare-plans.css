@@ -1,0 +1,263 @@
+/* Plans as threads. Your own colours: --pk-ink, --pk-pen for what you ask for, --pk-glow for the point. */
+.pkm-cmp {
+  container-type: inline-size;
+}
+.pkm-cmp-all {
+  margin: 28px 0 0;
+  color: var(--_soft);
+}
+.pkm-cmp-all ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--_ink);
+}
+.pkm-cmp-all li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pkm-cmp-loom {
+  position: relative;
+  margin-top: 28px;
+  padding-bottom: 92px;
+}
+.pkm-cmp-loom > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pkm-cmp-loom > svg path {
+  stroke: var(--_ink);
+}
+.pkm-cmp-loom > svg path[data-base] {
+  stroke: light-dark(rgb(24 34 28 / 0.17), rgb(255 255 255 / 0.18));
+}
+.pkm-cmp-loom > svg path[data-tick] {
+  stroke-width: 2.6;
+}
+.pkm-cmp-loom > svg path[data-need] {
+  stroke: var(--_pen);
+}
+.pkm-cmp table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.pkm-cmp :is(th, td) {
+  padding: 0;
+  font-weight: 400;
+}
+.pkm-cmp col:first-child {
+  width: 34%;
+}
+.pkm-cmp td {
+  height: 52px;
+  text-align: center;
+  font-size: 15px;
+}
+.pkm-cmp tbody tr[data-group] th {
+  padding: 22px 0 6px;
+  text-align: start;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--_soft);
+}
+/* Before the threads are there, and without a script, a tick is a tick. */
+.pkm-cmp td > svg {
+  margin: 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pkm-cmp-loom[data-alive] td > svg {
+  visibility: hidden;
+}
+.pkm-cmp button {
+  appearance: none;
+  margin: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  outline: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+/* The plans. */
+.pkm-cmp thead th {
+  vertical-align: bottom;
+  text-align: center;
+}
+.pkm-cmp thead th > button {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 12px 4px 14px;
+  border-radius: calc(var(--pk-round, 1) * 16px);
+  color: var(--_soft);
+  transition: color calc(0.3s / var(--pk-pace, 1));
+}
+.pkm-cmp thead th[data-here] > button {
+  color: var(--_ink);
+}
+.pkm-cmp thead b {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.pkm-cmp thead small {
+  min-height: 20px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--_soft);
+}
+/* What it is about. Press what you need. */
+.pkm-cmp tbody th {
+  text-align: start;
+}
+.pkm-cmp tbody th > button {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 12px 12px 0;
+  text-align: start;
+  line-height: 22px;
+}
+.pkm-cmp tbody th > button:dir(rtl) {
+  padding: 12px 0 12px 12px;
+}
+.pkm-cmp tbody th > button > span,
+.pkm-cmp td > button > span {
+  background: linear-gradient(var(--_pen), var(--_pen)) 0 100% / 0 2px no-repeat;
+  padding-bottom: 2px;
+  transition: background-size calc(0.4s / var(--pk-pace, 1)) cubic-bezier(0.4, 0, 0.1, 1);
+}
+.pkm-cmp :is(th, td) > button > span:dir(rtl) {
+  background-position-x: 100%;
+}
+.pkm-cmp :is(th, td) > button[aria-pressed='true'] > span {
+  background-size: 100% 2px;
+}
+.pkm-cmp tbody th small {
+  display: block;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--_soft);
+}
+.pkm-cmp td > button {
+  min-width: 40px;
+  max-width: 100%;
+  min-height: 28px;
+  padding: 2px 4px;
+  border-radius: calc(var(--pk-round, 1) * 8px);
+  transition: color 0.2s;
+}
+.pkm-cmp td[data-off] {
+  color: var(--_soft);
+}
+.pkm-cmp :is(thead, tbody) button:focus-visible {
+  box-shadow: 0 0 0 2px var(--_pen);
+  border-radius: calc(var(--pk-round, 1) * 10px);
+}
+@media (hover: hover) {
+  .pkm-cmp tbody th > button:hover > span,
+  .pkm-cmp td > button:hover > span {
+    background-size: 100% 2px;
+  }
+  .pkm-cmp tbody :is(th, td) > button:not([aria-pressed='true']):hover > span {
+    background-image: linear-gradient(var(--_hair), var(--_hair));
+  }
+  .pkm-cmp thead th > button:hover {
+    color: var(--_ink);
+  }
+}
+/* One weight hangs on the thread of the plan that is enough. */
+.pkm-cmp-foot {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  justify-items: center;
+  width: max-content;
+  transform-origin: 50% 0;
+}
+.pkm-cmp-foot > i {
+  width: 11px;
+  height: 11px;
+  margin-bottom: -5px;
+  z-index: 1;
+  border-radius: 50%;
+  background: var(--pk-glow, light-dark(#ee5a36, #ffb27a));
+}
+.pkm-base .pkm-cmp-foot .pkm-pill {
+  height: 48px;
+  padding: 0 22px;
+  border-radius: calc(var(--pk-round, 1) * 24px);
+}
+.pkm-cmp-loom:not([data-alive]) .pkm-cmp-foot {
+  position: static;
+  margin: 24px 0 -92px auto;
+}
+.pkm-cmp-says {
+  position: absolute;
+  top: 12px;
+  inset-inline-start: 0;
+  width: 30%;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--_soft);
+  text-wrap: pretty;
+}
+.pkm-cmp-says .pkm-written {
+  height: 60px;
+}
+.pkm-cmp-says .pkm-written > span {
+  white-space: normal;
+}
+@container (max-width: 640px) {
+  .pkm-cmp col:first-child {
+    width: 37%;
+  }
+  .pkm-cmp td {
+    font-size: 13px;
+  }
+  .pkm-cmp thead b {
+    font-size: 15px;
+  }
+  .pkm-cmp tbody th {
+    font-size: 14px;
+  }
+  .pkm-cmp tbody th > button {
+    line-height: 20px;
+  }
+  .pkm-cmp-loom {
+    padding-bottom: 156px;
+  }
+  .pkm-cmp-foot {
+    bottom: 72px;
+  }
+  .pkm-cmp-says {
+    inset: auto 0 0;
+    width: 100%;
+    text-align: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-cmp * {
+    transition: none !important;
+  }
+}

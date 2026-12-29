@@ -1,0 +1,48 @@
+---
+title: "Night button"
+description: "Day and night in one small button. The sun becomes the moon with the same line."
+---
+
+[See it move](https://piktly.site/components/night-button)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/night-button.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/night-button.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/night-button.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/night-button.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { NightButton } from '@/components/piktly/night-button';
+
+export function Example() {
+  return <NightButton onChange={(night) => document.documentElement.classList.toggle('dark', night)} />;
+}
+```
+
+## NightButton
+
+Day and night in one small button. The sun becomes the moon with the same line.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `night` | `boolean` |  | Whether it is night. Without it, the button keeps that by itself. |
+| `defaultNight` | `boolean` | `false` | Whether it begins at night. |
+| `onChange` | `(night: boolean) => void` |  | Called with the new value. |
+| `label` | `string` | `'Dark mode'` | What it does, for everybody who can’t see it. |
+| `size` | `number` | `20` | How large it is. |
+| `className` | `string` |  | A class of your own on the outermost element. |

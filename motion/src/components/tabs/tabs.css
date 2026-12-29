@@ -1,0 +1,201 @@
+/* Follows the page's color-scheme. The row scrolls by itself when there are more tabs than room. */
+.pkm-tabs {
+  --_ink: var(--pk-ink, light-dark(#141815, #f1f4f1));
+  --_soft: var(--pk-soft, light-dark(#5d655f, #a3aca6));
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-flow: row nowrap;
+  justify-content: flex-start;
+  gap: 26px;
+  width: 100%;
+  padding: 0 2px 6px;
+  overflow: auto hidden;
+  scrollbar-width: none;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--_ink);
+  -webkit-tap-highlight-color: transparent;
+}
+.pkm-tabs::-webkit-scrollbar {
+  display: none;
+}
+.pkm-tabs > :is(a, button) {
+  appearance: none;
+  flex: none;
+  margin: 0;
+  padding: 10px 0;
+  border: 0;
+  border-radius: calc(var(--pk-round, 1) * 6px);
+  background: none;
+  color: var(--_soft);
+  font: inherit;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  outline: none;
+  transition: color 0.2s;
+  touch-action: manipulation;
+}
+.pkm-tabs > :is([aria-selected='true'], [aria-current], :hover) {
+  color: var(--_ink);
+}
+.pkm-tabs > :is(:disabled, [aria-disabled]) {
+  color: var(--_soft);
+  opacity: 0.5;
+  cursor: default;
+}
+.pkm-tabs > :focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: inset 0 0 0 2px var(--pk-pen, light-dark(#2b50c8, #8ca8ff));
+}
+.pkm-tabs > svg {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 18px;
+  overflow: visible;
+  pointer-events: none;
+}
+/* With something to show: one sheet, and its edge goes around the tab you chose. */
+.pkm-sheet-tabs {
+  --_ink: var(--pk-ink, light-dark(#141815, #f1f4f1));
+  --_soft: var(--pk-soft, light-dark(#5d655f, #a3aca6));
+  --_surface: var(--pk-surface, light-dark(#fff, #1b201d));
+  --_edge-line: light-dark(rgb(24 34 28 / 0.2), rgb(255 255 255 / 0.17));
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--_ink);
+  -webkit-tap-highlight-color: transparent;
+}
+.pkm-sheet-tabs :is(*, ::before) {
+  box-sizing: border-box;
+}
+.pkm-sheet-tabs > svg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.pkm-sheet-tabs > svg path {
+  fill: none;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+.pkm-sheet-tabs > svg [data-sheet] {
+  fill: var(--_surface);
+  stroke: var(--_edge-line);
+  stroke-width: 1;
+}
+.pkm-sheet-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  padding: 0 6px;
+  overflow: auto hidden;
+  scrollbar-width: none;
+}
+.pkm-sheet-row::-webkit-scrollbar {
+  display: none;
+}
+.pkm-sheet-row > button {
+  appearance: none;
+  position: relative;
+  flex: none;
+  margin: 0;
+  padding: 15px 18px 11px;
+  border: 0;
+  background: none;
+  color: var(--_soft);
+  font: inherit;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  touch-action: manipulation;
+  transition: color 0.2s;
+}
+.pkm-sheet-row > button > span {
+  display: block;
+  transform: translateY(5px);
+}
+.pkm-sheet-row > button:is([aria-selected='true'], :hover) {
+  color: var(--_ink);
+}
+.pkm-sheet-row > [aria-selected='true'] {
+  cursor: grab;
+  touch-action: pan-y;
+}
+.pkm-sheet-row > [aria-selected='true']:active {
+  cursor: grabbing;
+}
+.pkm-sheet-row > [aria-selected='true'] > span {
+  transform: none;
+}
+.pkm-sheet-row > :disabled {
+  color: var(--_soft);
+  opacity: 0.5;
+  cursor: default;
+}
+.pkm-sheet-row > button::after {
+  content: '';
+  position: absolute;
+  inset: 10px 8px 5px;
+  border-radius: calc(var(--pk-round, 1) * 10px);
+}
+.pkm-sheet-row > :focus-visible::after,
+.pkm-sheet-page > :focus-visible::after {
+  outline: 2px solid transparent;
+  box-shadow: inset 0 0 0 2px var(--pk-pen, light-dark(#2b50c8, #8ca8ff));
+}
+.pkm-sheet-page {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  border-radius: calc(var(--pk-round, 1) * 22px);
+  overflow: clip;
+}
+.pkm-sheet-tabs::before {
+  content: '';
+  position: absolute;
+  inset: 60px 0 0;
+  border-radius: calc(var(--pk-round, 1) * 22px);
+  box-shadow:
+    0 2px 4px -1px light-dark(rgb(24 34 28 / 0.06), rgb(0 0 0 / 0.3)),
+    0 12px 24px -6px light-dark(rgb(24 44 32 / 0.1), rgb(0 0 0 / 0.45));
+}
+.pkm-sheet-page > div {
+  position: relative;
+  grid-area: 1 / 1;
+  align-self: start;
+  min-width: 0;
+  padding: 22px 24px 26px;
+  outline: none;
+}
+.pkm-sheet-page > div > :first-child {
+  margin-top: 0;
+}
+.pkm-sheet-page > div > :last-child {
+  margin-bottom: 0;
+}
+.pkm-sheet-page > div:not([data-now]) {
+  position: absolute;
+  inset: 0 0 auto;
+}
+.pkm-sheet-page > :focus-visible::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: calc(var(--pk-round, 1) * 16px);
+  pointer-events: none;
+}

@@ -1,0 +1,75 @@
+---
+title: "Checklist"
+description: "Cross things out, as on paper. Pull the line out of the box and through the words, and it stays the way you drew it. Or press, and it draws itself. When nothing is left, the pen goes once around the number. With a single checkbox too."
+---
+
+[See it move](https://piktly.site/components/checklist)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/checklist.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/checklist.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/checklist.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/checklist.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { useState } from 'react';
+import { Checkbox, Checklist, type ChecklistItem } from '@/components/piktly/checklist';
+
+export function Example() {
+  const [items, setItems] = useState<ChecklistItem[]>([{ id: 'a', label: 'Water the plants' }, { id: 'b', label: 'Unlock the door', done: true }]);
+  return (
+    <div>
+      <Checklist title="Before we open" sink items={items} onChange={(id, done, next) => setItems(next)} />
+      <Checkbox label="Tell me when a guest arrives" name="tell" />
+    </div>
+  );
+}
+```
+
+## Checkbox
+
+The box is one line. Press it, and that line is pulled into a tick.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `label` | `string` |  | What it is called. Read out by screen readers. |
+| `note` | `string` |  | A smaller line under it. |
+| `checked` | `CheckState` |  | Keep it on or off yourself, together with `onChange`. |
+| `defaultChecked` | `boolean` | `false` | On or off at the beginning. |
+| `onChange` | `(on: boolean) => void` |  | Called with the new value. |
+
+## Checklist
+
+Cross it out: pull the line out of the box and through the words, or press. When nothing is left, the pen goes once around the number.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `items` (needed) | `ChecklistItem[]` |  | What is in it, in order. |
+| `onChange` | `(id: string, done: boolean, items: ChecklistItem[]) => unknown` |  | Return a promise to save it: if it fails, the tick is taken back. |
+| `title` | `string` |  | The title. |
+| `sink` | `boolean` |  | Lets go of the ones that are done: they sink below the others. |
+| `strike` | `boolean` | `true` | Crosses out what is done. |
+| `all` | `(done: boolean) => unknown` |  | A box in front of the title, for all of them at once. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type CheckState = boolean | 'some';
+
+type ChecklistItem = { id: string; label: string; note?: string; done?: boolean; disabled?: boolean };
+```

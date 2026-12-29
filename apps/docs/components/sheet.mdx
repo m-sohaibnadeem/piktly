@@ -1,0 +1,55 @@
+---
+title: "Sheet"
+description: "A button that grows into a sheet at the bottom of the screen. It follows the finger, stands at the heights you choose, and its line bends to the way it will go when you let go."
+---
+
+[See it move](https://piktly.site/components/sheet)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/sheet.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/sheet.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/sheet.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/sheet.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { Sheet } from '@/components/piktly/sheet';
+
+export function Example() {
+  return (
+    <Sheet label="Filters" title="What are you looking for?" snaps={[0.5, 0.9]} foot={(close) => <button className="pkm-pill" data-strong onClick={close}>Show rooms</button>}>
+      <p>Anything can be in here.</p>
+    </Sheet>
+  );
+}
+```
+
+## Sheet
+
+A button that grows into a sheet at the bottom. Pull it by its line: the line bends to the way it will go when you let go.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `label` | `string` |  | The button that becomes the sheet. Leave it out to open it yourself with `open`. |
+| `icon` | `InkShape` |  | The icon before the words. Its line is redrawn when it changes. |
+| `title` (needed) | `string` |  | The title. |
+| `children` (needed) | `ReactNode \| ((close: () => void) => ReactNode)` |  | What is inside it. |
+| `foot` | `ReactNode \| ((close: () => void) => ReactNode)` |  | Stays at the bottom while the rest scrolls. |
+| `snaps` | `(number \| 'fit')[]` | `['fit']` | Where it can stand: parts of the screen from 0 to 1, or "fit", as tall as what is in it. It opens at the first. |
+| `open` | `boolean` |  | Open or close it yourself, together with `onOpenChange`. |
+| `onOpenChange` | `(open: boolean) => void` |  | Called when it opens and when it closes. |
+| `width` | `number` | `480` | How wide it is when it is open, in pixels. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |

@@ -1,0 +1,37 @@
+# Piktly
+
+> Piktly is an open-source (MIT) icon library: 2601 icons in 49 categories, each in ten styles (Thin, Light, Line, Bold, Sharp, Two-tone, Duotone, Solid, Sharp Solid, Bulk) from one drawing on a 24px grid, for React, Vue, Svelte, the web, Flutter and SwiftUI (six styles). Names are predictable, 2455 aliases cover the names other icon sets use, and an MCP server lets agents search and check icons before writing code.
+
+Agents: search before you write an icon name. Add the MCP server, or run `npx @piktly/mcp search <words>`.
+
+## Docs
+
+- [Full reference for agents](https://piktly.site/llms-full.txt): usage for every platform, rules, and every icon with its aliases and tags
+- [README](https://raw.githubusercontent.com/m-sohaibnadeem/piktly/main/README.md): packages and repository layout
+- [Design language](https://raw.githubusercontent.com/m-sohaibnadeem/piktly/main/docs/DESIGN.md): grid, keylines, strokes and styles
+- [Agent rules](https://raw.githubusercontent.com/m-sohaibnadeem/piktly/main/AGENTS.md): conventions to follow when adding icons to a UI
+
+## Packages
+
+- [@piktly/react](https://github.com/m-sohaibnadeem/piktly/tree/main/packages/react): React 19 components, `import { BellIcon } from '@piktly/react'`
+- [@piktly/vue](https://github.com/m-sohaibnadeem/piktly/tree/main/packages/vue): Vue 3.5 components
+- [@piktly/svelte](https://github.com/m-sohaibnadeem/piktly/tree/main/packages/svelte): Svelte 5 components
+- [@piktly/web](https://github.com/m-sohaibnadeem/piktly/tree/main/packages/web): SVG files, sprites, icon fonts, `<piktly-icon>`
+- [@piktly/core](https://github.com/m-sohaibnadeem/piktly/tree/main/packages/core): data, `toSvg`, `searchIcons`, `resolveIcon`
+- [@piktly/mcp](https://github.com/m-sohaibnadeem/piktly/tree/main/packages/mcp): MCP server and CLI for agents
+- [piktly](https://github.com/m-sohaibnadeem/piktly/tree/main/packages/flutter): Flutter
+- [Piktly](https://github.com/m-sohaibnadeem/piktly/tree/main/packages/swift): SwiftUI
+
+## Data
+
+- `@piktly/core/meta.json`: every icon with categories, tags and aliases
+- [aliases.json](https://piktly.site/aliases.json): alias → icon name
+
+## Skills for agents
+
+One command installs them for Claude Code, Cursor, Codex and VS Code: `npx @piktly/mcp install`
+
+- [piktly](https://raw.githubusercontent.com/m-sohaibnadeem/piktly/main/packages/mcp/skills/piktly/SKILL.md): find the right icon and write the code
+- [icon-style](https://raw.githubusercontent.com/m-sohaibnadeem/piktly/main/packages/mcp/skills/icon-style/SKILL.md): choose one style for a project and save it
+- [icon-check](https://raw.githubusercontent.com/m-sohaibnadeem/piktly/main/packages/mcp/skills/icon-check/SKILL.md): find and fix icon and image problems after building a screen
+- [icon-migrate](https://raw.githubusercontent.com/m-sohaibnadeem/piktly/main/packages/mcp/skills/icon-migrate/SKILL.md): move from another icon library

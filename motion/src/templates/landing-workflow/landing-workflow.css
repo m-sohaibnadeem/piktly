@@ -1,0 +1,745 @@
+/* What only this template has: its colours, and where its parts stand. */
+/* One width for the page, --pk-wide, and one edge, --pk-edge. Everything on it begins and ends on the same two lines. */
+.pkm-lwork {
+  --pk-wide: 1200px;
+  --pk-edge: 24px;
+  --pk-inset: clamp(20px, 4vw, 56px);
+  --pk-corner: calc(var(--pk-round, 1) * 24px);
+  --pk-turn: light-dark(#d4490c, #ff9257);
+  --pk-ink: light-dark(#11231d, #eff5f2);
+  --pk-soft: light-dark(#55665f, #a0b0a9);
+  --pk-surface: light-dark(#fff, #151e1b);
+  --pk-pen: light-dark(#11231d, #eff5f2);
+  --pk-work: light-dark(#0f7d59, #63d9ae);
+  --pk-done: light-dark(#0f7d59, #63d9ae);
+  --pk-switch: light-dark(#0f7d59, #63a48d);
+  --pk-fit: light-dark(#eef5f1, #182621);
+  --pk-marker: light-dark(#d5e8de, #2a4239);
+  --pk-dots: light-dark(#eef4f0, #0f1815);
+  --pk-ask: var(--pk-soft);
+  --pk-on-stage: var(--pk-ink);
+  --pk-good: var(--pk-ink);
+  color: var(--pk-ink);
+  background: light-dark(#fbfcfa, #0a110e);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+.pkm-lwork ::selection {
+  background: color-mix(in srgb, var(--pk-turn) 24%, transparent);
+}
+.pkm-lwork .pkm-pill[data-strong] {
+  background: light-dark(#0f3d30, #eff5f2);
+  color: light-dark(#fff, #10211b);
+}
+@media (hover: hover) {
+  .pkm-lwork .pkm-pill[data-strong]:hover:not(:disabled) {
+    background: light-dark(#175442, #d3e3dc);
+  }
+}
+.pkm-lwork-logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+.pkm-lwork-bar {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  padding: 12px max(var(--pk-edge), calc(50% - var(--pk-wide) / 2)) 0;
+  background: light-dark(#f4f6f5, #0c0e0d);
+  background: none;
+  margin-bottom: -76px;
+}
+.pkm-lwork .pkm-names {
+  margin-top: 0;
+}
+.pkm-lwork-beside {
+  display: grid;
+  gap: 14px;
+  padding: 16px 22px 0;
+}
+.pkm-lwork-beside > p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--pk-soft);
+  text-wrap: pretty;
+}
+.pkm-lwork-beside > section {
+  margin: 14px -8px 0;
+}
+.pkm-lwork-beside h2 {
+  margin: 0 0 8px;
+  padding: 0 10px;
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 600;
+}
+.pkm-lwork-beside .pkm-when {
+  padding-inline: 10px;
+}
+.pkm-lwork-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  justify-self: start;
+  color: var(--pk-ink);
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 550;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+.pkm-lwork .pkm-pill[aria-pressed='true'] {
+  background: var(--_wash);
+}
+
+.pkm-lwork-panel {
+  --pk-limit-top: clamp(18px, 2.4vw, 32px);
+  min-width: 0;
+  padding: clamp(18px, 2.4vw, 32px);
+  border-radius: calc(var(--pk-round, 1) * 22px);
+  --pk-ground: light-dark(#eef4f0, #131c18);
+  background: var(--pk-ground);
+}
+.pkm-lwork-panel > h3 {
+  margin: 0 0 18px;
+  padding: 0 10px;
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+.pkm-lwork-panel .pkm-when {
+  padding-inline: 10px;
+}
+.pkm-lwork .pkm-vers-more p {
+  margin: 0;
+}
+.pkm-lwork-foot {
+  container-type: inline-size;
+  position: relative;
+  max-width: calc(var(--pk-wide) + 2 * var(--pk-edge));
+  margin: clamp(80px, 9vw, 128px) auto 0;
+  padding: 0 var(--pk-edge) 56px;
+}
+.pkm-lwork-foot > .pkm-plain {
+  width: 100%;
+  max-width: none;
+  padding-inline: 0;
+}
+.pkm-lwork-foot > :last-child {
+  position: absolute;
+  bottom: 40px;
+  inset-inline-end: calc(var(--pk-edge) - 8px);
+}
+.pkm-lwork .pkm-face {
+  background: light-dark(#e3e8e5, #343a37);
+  color: var(--pk-ink);
+}
+.pkm-lwork-in {
+  display: none !important;
+}
+@media (min-width: 820px) {
+  .pkm-lwork-in {
+    display: inline-flex !important;
+  }
+}
+
+/* The app. */
+.pkm-lwork .pkm-app {
+  --pk-size: 18px;
+}
+.pkm-lwork-me {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 6px 0 10px;
+  font-size: 14px;
+}
+.pkm-lwork-me > a {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  border-radius: calc(var(--pk-round, 1) * 15px);
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+}
+.pkm-lwork-me > a:focus-visible {
+  box-shadow: 0 0 0 2px var(--pk-ink);
+}
+.pkm-lwork-me > a > span:last-child {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pkm-lwork-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px 24px;
+  min-height: 36px;
+  margin-bottom: 22px;
+}
+.pkm-lwork-head > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.pkm-lwork-head > div:first-child {
+  display: block;
+  flex: 1 1 260px;
+}
+.pkm-lwork-head h1 {
+  margin: 0;
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 600;
+  letter-spacing: -0.032em;
+  text-wrap: balance;
+}
+.pkm-lwork-head > div > a:first-child:not(.pkm-pill) {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 6px -3px;
+  color: var(--pk-soft);
+  font-size: 14px;
+  text-decoration: none;
+}
+.pkm-lwork-head > div > a:hover {
+  color: var(--pk-ink);
+}
+.pkm-lwork-head .pkm-sw {
+  margin-inline-end: 8px;
+}
+.pkm-lwork-words {
+  max-width: 46em;
+  margin: 0 0 26px;
+  font-size: 16px;
+  line-height: 25px;
+  color: var(--pk-soft);
+  text-wrap: pretty;
+}
+.pkm-lwork-flows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pkm-lwork-flows li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px 28px;
+  padding: 18px 10px;
+  border-top: 1px solid var(--_hair);
+}
+.pkm-lwork-flows a {
+  color: inherit;
+  text-decoration: none;
+  min-width: 0;
+  border-radius: calc(var(--pk-round, 1) * 8px);
+}
+.pkm-lwork-flows b {
+  display: block;
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 550;
+  letter-spacing: -0.012em;
+}
+.pkm-lwork-flows a > span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin-top: 2px;
+  color: var(--pk-soft);
+  line-height: 21px;
+}
+.pkm-lwork-flows a:hover b {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+.pkm-lwork-flows .pkm-marks > span + span {
+  margin-inline-start: 8px;
+}
+.pkm-lwork-flows .pkm-marks > span + span::before {
+  width: 8px;
+}
+.pkm-lwork .pkm-lwork-desk {
+  margin: 0 -26px -46px;
+  min-height: calc(100dvh - 148px);
+  padding: 26px 26px 60px;
+  border-radius: calc(var(--pk-round, 1) * 14px);
+  overflow: clip;
+}
+.pkm-lwork-step p {
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--pk-soft);
+}
+.pkm-lwork .pkm-lwork-step input {
+  appearance: none;
+  width: 100%;
+  height: 40px;
+  margin: 0 0 10px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: calc(var(--pk-round, 1) * 10px);
+  background: var(--_wash);
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  outline: none;
+}
+.pkm-lwork-step input:focus-visible {
+  box-shadow: 0 0 0 2px var(--pk-ink);
+}
+.pkm-lwork-step .pkm-pill + .pkm-pill {
+  margin-inline-start: 6px;
+}
+.pkm-lwork-rules {
+  display: grid;
+  gap: 40px 56px;
+}
+@media (min-width: 1160px) {
+  .pkm-lwork-rules {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  }
+}
+.pkm-lwork-record {
+  margin-top: 48px;
+}
+.pkm-lwork-record > h2 {
+  margin: 0 0 14px;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+@media (max-width: 860px) {
+  .pkm-lwork-flows li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-inline: 0;
+  }
+  .pkm-lwork-flows .pkm-marks {
+    grid-row: 2;
+    grid-column: 1 / 3;
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+  .pkm-lwork .pkm-lwork-desk {
+    margin-inline: -16px;
+    padding-inline: 16px;
+  }
+  .pkm-lwork-head h1 {
+    font-size: 28px;
+    line-height: 34px;
+  }
+}
+@media (max-width: 899px) {
+  .pkm-lwork-beside {
+    padding: 0 6px;
+  }
+}
+@media (max-width: 560px) {
+  .pkm-lwork {
+    --pk-edge: 16px;
+  }
+  .pkm-lwork-panel {
+    margin-inline: -6px;
+    padding: 14px;
+  }
+  .pkm-lwork-panel > h3,
+  .pkm-lwork-panel .pkm-when {
+    padding-inline: 4px;
+  }
+}
+.pkm-lwork .pkm-lwork-wrong {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--_error);
+}
+
+/* The website: narrower than the app, and quieter. */
+.pkm-lwork :is(.pkm-part, .pkm-names, .pkm-opw, .pkm-bye > footer) {
+  max-width: calc(var(--pk-wide) + 2 * var(--pk-edge));
+  padding-inline: var(--pk-edge);
+}
+.pkm-lwork :is(.pkm-ftile, .pkm-lwork-stage, .pkm-lwork-scene) {
+  border-radius: var(--pk-corner);
+}
+.pkm-lwork main > .pkm-part {
+  margin-top: clamp(80px, 9vw, 128px);
+}
+.pkm-lwork .pkm-names {
+  padding-top: 40px;
+}
+.pkm-lwork .pkm-names p {
+  text-align: center;
+}
+.pkm-lwork .pkm-names li > * {
+  font-size: 17px;
+  color: var(--pk-soft);
+}
+@media (max-width: 560px) {
+  .pkm-lwork .pkm-names li > * {
+    justify-content: center;
+    font-size: 16px;
+  }
+}
+.pkm-lwork .pkm-part > header {
+  display: block;
+  padding-bottom: 32px;
+}
+.pkm-lwork .pkm-part h2 {
+  max-width: 17em;
+  font-size: clamp(28px, 3.4cqi, 40px);
+  line-height: 1.12;
+  letter-spacing: -0.034em;
+}
+.pkm-lwork .pkm-part > header p {
+  margin-top: 12px;
+  text-wrap: balance;
+  font-size: 17px;
+  line-height: 26px;
+}
+.pkm-lwork .pkm-qa button[aria-expanded] {
+  padding: 17px 0;
+  font-size: 18px;
+  line-height: 26px;
+  letter-spacing: -0.014em;
+}
+.pkm-lwork .pkm-qa-text {
+  padding-bottom: 20px;
+  font-size: 16px;
+  line-height: 25px;
+}
+.pkm-lwork-ask {
+  padding: 12px 0 6px;
+}
+.pkm-lwork-ask p {
+  margin: 0 0 12px;
+  color: var(--pk-soft);
+  text-wrap: pretty;
+}
+.pkm-lwork-ask .pkm-pill + .pkm-pill {
+  margin-inline-start: 6px;
+}
+.pkm-lwork-paper {
+  transition: opacity 0.5s;
+}
+.pkm-lwork-paper[data-soon] {
+  opacity: 0.35;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-lwork-paper {
+    transition: none;
+  }
+}
+/* The prices are as heavy as the words around them. */
+.pkm-lwork .pkm-fits-price svg :is(path, line, circle, ellipse, polyline) {
+  stroke-width: 2.6px;
+}
+.pkm-lwork .pkm-fits-price > span:first-child {
+  scale: 0.8;
+  transform-origin: 0 100%;
+}
+/* The window stands behind a pane of ribbed glass, with leaves and one light. */
+.pkm-lwork-scene {
+  --pk-leaf: light-dark(#1f8a6f, #9ff0d4);
+  --pk-glow: light-dark(#ff9a62, #ffb98a);
+  padding: var(--pk-inset) var(--pk-inset) 0;
+  background: light-dark(#e4eee9, #0f1a18);
+  box-shadow: inset 0 0 0 1px light-dark(rgb(20 28 46 / 0.07), rgb(255 255 255 / 0.07));
+}
+.pkm-lwork-scene .pkm-win {
+  --_fade: 0px;
+  mask-image: none;
+  background: light-dark(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.09));
+  box-shadow:
+    0 0 0 1px light-dark(rgb(20 28 46 / 0.06), rgb(255 255 255 / 0.1)),
+    0 34px 80px -24px light-dark(rgb(12 40 34 / 0.42), rgb(0 0 0 / 0.8));
+}
+@media (max-width: 560px) {
+  .pkm-lwork-scene {
+    padding: 24px 10px 0;
+  }
+}
+/* Write, and see it: the words are on the left, and what they become lies on the ground beside them. */
+.pkm-lwork-stage {
+  padding: var(--pk-inset);
+}
+.pkm-lwork-stage .pkm-writer {
+  --pk-size: clamp(18px, 2vw, 22px);
+  align-content: start;
+}
+.pkm-lwork-stage .pkm-flow {
+  min-height: 640px;
+}
+@media (min-width: 900px) {
+  .pkm-lwork-stage .pkm-writer {
+    min-height: 684px;
+    align-content: center;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+  .pkm-lwork-stage .pkm-writer > div:first-child {
+    position: static;
+  }
+}
+.pkm-lwork-ideas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.pkm-lwork .pkm-lwork-ideas .pkm-pill[aria-pressed='true'] {
+  background: var(--pk-surface);
+  box-shadow:
+    0 0 0 1px light-dark(rgb(17 35 29 / 0.1), rgb(255 255 255 / 0.12)),
+    0 2px 6px light-dark(rgb(17 35 29 / 0.08), transparent);
+}
+.pkm-lwork .pkm-cword {
+  margin: clamp(80px, 9vw, 128px) max(var(--pk-edge), calc(50% - var(--pk-wide) / 2)) 0;
+}
+.pkm-lwork .pkm-ftile[data-ground='night'] {
+  --pk-surface: #16241f;
+  --_surface: #16241f;
+  --pk-work: #63d9ae;
+  --pk-done: #63d9ae;
+  --pk-soft: #9fb2aa;
+  --_soft: #9fb2aa;
+  background: #0c1a15;
+}
+@media (min-width: 960px) {
+  .pkm-lwork .pkm-lwork-side {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: 72px;
+    container-type: normal;
+  }
+  .pkm-lwork-side > header {
+    position: sticky;
+    top: 104px;
+    align-self: start;
+  }
+  .pkm-lwork .pkm-lwork-side h2 {
+    font-size: clamp(28px, 3.4vw, 40px);
+  }
+}
+/* The end of the page. Its form is a sheet of paper in the dark. */
+.pkm-lwork .pkm-bye {
+  --pk-say: calc(min(var(--pk-wide), 100vw - 2 * var(--pk-edge)) / 3.72);
+  margin-top: clamp(80px, 9vw, 128px);
+}
+.pkm-lwork .pkm-bye .pkm-pill[data-strong] {
+  background: #eff5f2;
+  color: #10211b;
+}
+.pkm-lwork .pkm-bye .pkm-job {
+  max-width: 620px;
+  margin: 0 auto;
+  background: rgb(20 33 29 / 0.92);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.16),
+    0 30px 70px -20px rgb(0 0 0 / 0.8);
+}
+.pkm-lwork .pkm-bye .pkm-lwork-ideas {
+  justify-content: center;
+  margin: 16px 0 0;
+}
+.pkm-lwork .pkm-bye .pkm-plain {
+  max-width: none;
+  padding: 0;
+}
+.pkm-lwork .pkm-bye > footer > :last-child {
+  position: absolute;
+  inset-inline-end: calc(var(--pk-edge) - 8px);
+  bottom: 68px;
+}
+
+/* The pages in front of the app: the sheet grows until it is the page of the app. */
+.pkm-lwork {
+  --pk-into: 10px 10px 10px 232px;
+  --pk-into-round: 18px;
+}
+@media (max-width: 860px) {
+  .pkm-lwork {
+    --pk-into: 62px 8px 84px;
+  }
+}
+.pkm-lwork-waits {
+  display: grid;
+  gap: 6px;
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: calc(var(--pk-round, 1) * 16px);
+  background: var(--pk-dots);
+  font-size: 16px;
+  line-height: 24px;
+}
+.pkm-lwork-waits > small {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--pk-soft);
+}
+.pkm-lwork-waits > p {
+  margin: 0;
+  text-wrap: pretty;
+}
+.pkm-lwork-waits > dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+.pkm-lwork-waits dl > div {
+  display: flex;
+  gap: 6px;
+}
+.pkm-lwork-waits dt {
+  color: var(--pk-soft);
+}
+.pkm-lwork-waits dd {
+  margin: 0;
+}
+/* What somebody uses, and what is ready for it. */
+.pkm-lwork-welcome {
+  display: grid;
+  gap: 28px 56px;
+  justify-items: center;
+}
+.pkm-lwork-welcome .pkm-tring {
+  max-width: 660px;
+}
+.pkm-lwork-ready {
+  width: 100%;
+}
+.pkm-lwork-ready h2 {
+  margin: 0 0 12px;
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+.pkm-lwork-ready ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pkm-lwork-ready li {
+  border-top: 1px solid var(--_hair);
+}
+.pkm-lwork-ready li > div {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  padding: 16px 0;
+}
+.pkm-lwork-ready p {
+  margin: 0;
+  text-wrap: pretty;
+}
+@media (min-width: 1300px) {
+  .pkm-lwork-welcome {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 40px;
+  }
+  .pkm-lwork-ready {
+    padding-top: 60px;
+  }
+}
+.pkm-lwork-ready > p {
+  color: var(--pk-soft);
+}
+/* Settings: what it is on the left, and the thing itself on the right. */
+.pkm-lwork-set {
+  max-width: 860px;
+  margin-top: 30px;
+}
+.pkm-lwork-set > .pkm-lwork-words {
+  margin-bottom: 22px;
+}
+.pkm-lwork-row {
+  display: grid;
+  gap: 10px 48px;
+  padding: 22px 0;
+  border-top: 1px solid var(--_hair);
+}
+.pkm-lwork-row:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.pkm-lwork-row h2 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 550;
+}
+.pkm-lwork-row > header p {
+  margin: 2px 0 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--pk-soft);
+  text-wrap: pretty;
+}
+.pkm-lwork-row > div {
+  min-width: 0;
+  justify-self: start;
+  width: 100%;
+}
+@media (min-width: 760px) {
+  .pkm-lwork-row {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+}
+.pkm-lwork .pkm-ssi {
+  --pk-leaf: light-dark(#1f8a6f, #9ff0d4);
+  --pk-glow: light-dark(#ff9a62, #ffb98a);
+}
+.pkm-lwork-plan {
+  display: grid;
+  gap: 44px;
+}
+.pkm-lwork-plan h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.pkm-lwork-plan section > p {
+  margin: 0 0 18px;
+  color: var(--pk-soft);
+  text-wrap: pretty;
+}
+/* The texts, and a page that is not there. */
+.pkm-lwork-text {
+  max-width: calc(var(--pk-wide) + 2 * var(--pk-edge));
+  margin: 0 auto;
+  padding: clamp(136px, 14vw, 184px) var(--pk-edge) 0;
+}
+.pkm-lwork-ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 0 6px;
+}

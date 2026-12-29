@@ -1,0 +1,88 @@
+/* Nothing here yet. Your own colours: --pk-ink for the cat, --pk-surface for its eyes, --pk-glow for the point. */
+.pkm-empty {
+  position: relative;
+}
+.pkm-empty-nothing {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  padding: 0 16px 24px;
+  text-align: center;
+}
+.pkm-empty-cat {
+  width: min(320px, 100%);
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke: var(--_ink);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  user-select: none;
+  -webkit-user-select: none;
+  mask-image: linear-gradient(transparent, #000 44px);
+  mask-clip: no-clip;
+}
+.pkm-empty-cat [data-cat='thread'] {
+  stroke: light-dark(rgb(24 34 28 / 0.4), rgb(255 255 255 / 0.42));
+  stroke-width: 1;
+}
+.pkm-empty-fur {
+  fill: var(--_ink);
+}
+.pkm-empty-cat :is([data-cat='tail'], [data-cat^='paw']) {
+  stroke-width: 13;
+}
+.pkm-empty-cat [data-cat^='paw'] {
+  stroke-width: 14;
+}
+.pkm-empty-eyes {
+  fill: var(--_surface);
+  stroke: none;
+}
+.pkm-empty-eyes ellipse:nth-child(n + 3) {
+  fill: var(--_ink);
+}
+.pkm-empty-face {
+  stroke: var(--_surface);
+  stroke-width: 1.5;
+}
+.pkm-empty-box {
+  fill: var(--pk-empty-box, light-dark(#fff, #1b201d));
+}
+.pkm-empty-point {
+  cursor: grab;
+  touch-action: none;
+  stroke: none;
+}
+.pkm-empty-point:active {
+  cursor: grabbing;
+}
+.pkm-empty-point circle:first-child {
+  fill: transparent;
+}
+.pkm-empty-point circle:last-child {
+  fill: var(--pk-glow, light-dark(#ee5a36, #ffb27a));
+}
+.pkm-empty h2,
+.pkm-empty h3 {
+  margin: 16px 0 0;
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.pkm-empty-nothing p {
+  max-width: 42ch;
+  margin: 6px 0 0;
+  color: var(--_soft);
+  text-wrap: pretty;
+}
+.pkm-empty-go {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+}

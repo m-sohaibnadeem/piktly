@@ -1,0 +1,78 @@
+---
+title: "A week, before and now"
+description: "A real week in a calendar, and what became of one thing in it: it moves and shrinks to the minutes that it takes now, to scale, and the rest of the day is free."
+---
+
+[See it move](https://piktly.site/components/week-piece)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/week-piece.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/week-piece.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/week-piece.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/week-piece.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { WeekPiece } from '@/components/piktly/week-piece';
+
+export function Example() {
+  return <WeekPiece
+      title="Ruth’s week"
+      days={['Wed', 'Thu', 'Fri']}
+      before="Before"
+      after="Now"
+      events={[
+        { id: 'visit', day: 1, from: '9:30', to: '12:30', title: 'At Halden Print' },
+        { id: 'invoices', day: 2, from: '13:00', to: '16:40', title: '18 invoices', now: { day: 2, from: '11:05', to: '11:09', note: '4 minutes' } },
+      ]}
+    />;
+}
+```
+
+## WeekPiece
+
+A week in a calendar, and what became of one thing in it. All times are to scale. It moves once, and then it is yours to move.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `title` (needed) | `string` |  | Whose week it is. |
+| `days` (needed) | `string[]` |  | The names of the days. |
+| `events` (needed) | `WeekEvent[]` |  | What is in the week. With `now`, a thing moves to where it is today. |
+| `hours` | `[number, number]` | `[9, 17]` | The first and the last hour that are shown. |
+| `before` (needed) | `string` |  | What the two weeks are called. |
+| `after` (needed) | `string` |  | What follows it. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type WeekTime = {
+  /** Which day, from 0. */
+  day: number;
+  /** As on a clock: “13:00”. */
+  from: string;
+  to: string;
+  note?: string;
+};
+
+type WeekEvent = WeekTime & {
+  id: string;
+  title: string;
+  /** Where it is now, and how long it takes there. It moves, and everything else stays. */
+  now?: WeekTime;
+};
+```

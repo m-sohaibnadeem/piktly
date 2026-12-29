@@ -1,0 +1,23 @@
+/* Your own colours: --pk-water for the paper, --pk-ink-1 to --pk-ink-4 for the inks. */
+.pkm-marbled {
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: var(--pk-water, light-dark(#f3ecdf, #10151c));
+  transition: color 1ms;
+}
+.pkm-marbled-pots > i:nth-child(1) {
+  color: var(--pk-water, light-dark(#f3ecdf, #10151c));
+}
+.pkm-marbled-pots > i:nth-child(2) {
+  color: var(--pk-ink-1, light-dark(#22344f, #2d4a73));
+}
+.pkm-marbled-pots > i:nth-child(3) {
+  color: var(--pk-ink-2, light-dark(#7f9bb0, #7c9cb5));
+}
+.pkm-marbled-pots > i:nth-child(4) {
+  color: var(--pk-ink-3, light-dark(#d8b46a, #b08a46));
+}
+.pkm-marbled-pots > i:nth-child(5) {
+  color: var(--pk-ink-4, light-dark(#f3ecdf, #18222e));
+}

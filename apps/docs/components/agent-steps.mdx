@@ -1,0 +1,79 @@
+---
+title: "Agent steps"
+description: "Shows what an AI agent is doing, step by step, on one thread. Can read the steps straight from the parts of an AI SDK message."
+---
+
+[See it move](https://piktly.site/components/agent-steps)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/agent-steps.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/agent-steps.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/agent-steps.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/agent-steps.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { AgentSteps, useSteps, type Part } from '@/components/piktly/agent-steps';
+
+export function Example({ parts, running }: { parts: Part[]; running: boolean }) {
+  const { steps, writing } = useSteps(parts, { running }); // message.parts from the AI SDK
+  return <AgentSteps steps={steps} title="Fixing the checkout" result="Fixed the checkout" running={running} writing={writing} />;
+}
+```
+
+## AgentSteps
+
+Makes a component look at the clock, only while there is something to time.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `steps` (needed) | `Step[]` |  | What the agent does, in order. Each step has a status, and its icon is redrawn when that changes. |
+| `title` (needed) | `string` |  | The whole job, while it runs. |
+| `result` | `string` |  | What to say when it is over. |
+| `running` (needed) | `boolean` |  | Is the agent still working? |
+| `stopped` | `boolean` | `false` | It was cut short: a lost connection, or stopped somewhere else. Pressing stop here is remembered by itself. Without this, ticked steps would read as a finished job. |
+| `writing` | `boolean` | `false` | All steps are done and it is writing the answer. |
+| `foldWhenDone` | `boolean` | `true` | Fold the steps away when it is over, unless the person has been looking at them. |
+| `show` | `number` | `8` | How many steps to show. Older finished ones are wound up into one. |
+| `onStop` | `() => void` |  | Called when somebody presses stop. Without it there is no stop button. |
+| `onRetry` | `(step: Step) => void` |  | Called when somebody wants to try again. |
+
+## Types
+
+```ts
+type Step = {
+  id: string;
+  /** While it happens: "Searching the code". */
+  label: string;
+  /** Afterwards: "Found it in 3 files". */
+  done?: string;
+  /**
+   * `asking` waits for the person: put the question in `children`. `skipped` was not needed, `stopped` was
+   * cut short: the job then never counts as finished.
+   */
+  status: 'waiting' | 'active' | 'asking' | 'done' | 'failed' | 'skipped' | 'stopped';
+  /** Quiet words after the label: which file, which place. */
+  detail?: string;
+  /** Something it said along the way. The thread runs past it. */
+  note?: boolean;
+  /** What it looks like at work. Without one it is thinking. */
+  shape?: Extract<InkShape, 'loop' | 'search' | 'page' | 'pencil' | 'wave'>;
+  /** Milliseconds, as from Date.now(). */
+  started?: number;
+  ended?: number;
+  /** What it found or did. Open while it happens, folded afterwards. */
+  children?: ReactNode;
+};
+```

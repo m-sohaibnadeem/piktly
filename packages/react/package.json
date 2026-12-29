@@ -1,0 +1,53 @@
+{
+  "name": "@piktly/react",
+  "version": "1.0.0",
+  "type": "module",
+  "sideEffects": false,
+  "license": "MIT",
+  "dependencies": {
+    "@piktly/core": "workspace:^"
+  },
+  "description": "Piktly for React 19 — tree-shakable, typed, animated.",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./dynamic": {
+      "types": "./dynamic.d.ts",
+      "default": "./dynamic.js"
+    },
+    "./icons/*": {
+      "types": "./icons/*.d.ts",
+      "default": "./icons/*.js"
+    }
+  },
+  "files": [
+    "*.js",
+    "*.d.ts",
+    "icons"
+  ],
+  "peerDependencies": {
+    "react": ">=19"
+  },
+  "keywords": [
+    "icons",
+    "svg",
+    "svg-icons",
+    "icon-library",
+    "piktly",
+    "react"
+  ],
+  "homepage": "https://piktly.site",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/m-sohaibnadeem/piktly.git",
+    "directory": "packages/react"
+  },
+  "bugs": "https://github.com/m-sohaibnadeem/piktly/issues",
+  "publishConfig": {
+    "access": "public"
+  }
+}

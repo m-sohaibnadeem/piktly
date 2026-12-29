@@ -1,0 +1,89 @@
+.pkm-vers {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  line-height: 20px;
+}
+.pkm-vers li {
+  position: relative;
+}
+.pkm-vers li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 22px;
+  bottom: -22px;
+  inset-inline-start: 15.25px;
+  width: 1.5px;
+  background: light-dark(rgb(24 34 28 / 0.2), rgb(255 255 255 / 0.2));
+}
+.pkm-base .pkm-vers-row {
+  appearance: none;
+  position: relative;
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  margin: 0;
+  padding: 10px;
+  border: 0;
+  border-radius: calc(var(--pk-round, 1) * 12px);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  outline: none;
+  transition: background-color 0.15s;
+}
+.pkm-vers-row:focus-visible {
+  box-shadow: 0 0 0 2px var(--_pen);
+}
+@media (hover: hover) {
+  .pkm-base .pkm-vers-row:hover {
+    background: var(--_wash);
+  }
+}
+.pkm-vers-row > i {
+  z-index: 1;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid light-dark(rgb(24 34 28 / 0.4), rgb(255 255 255 / 0.4));
+  background: var(--_surface);
+  transition:
+    background-color 0.3s,
+    border-color 0.3s;
+}
+.pkm-vers li[data-now] .pkm-vers-row > i {
+  background: var(--_ink);
+  border-color: var(--_ink);
+}
+.pkm-vers b {
+  display: block;
+  font-weight: 550;
+  text-wrap: pretty;
+}
+.pkm-vers small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 3px;
+  font-size: 14px;
+  color: var(--_soft);
+}
+.pkm-vers em {
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 550;
+}
+.pkm-vers-more {
+  padding: 4px 10px 16px 36px;
+  color: var(--_soft);
+  line-height: 22px;
+}
+.pkm-vers-more > .pkm-pill {
+  margin-top: 12px;
+  color: var(--_ink);
+}

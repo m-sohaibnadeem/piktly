@@ -1,0 +1,185 @@
+/* Your own colours: --pk-glow for the point. The logos have the colour of the words around them. */
+.pkm-logos {
+  --slot: calc(100% / var(--n));
+  min-width: 0;
+}
+.pkm-logos ul {
+  position: relative;
+  height: 72px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pkm-logos li {
+  position: absolute;
+  bottom: 0;
+  inset-inline-start: calc(var(--i) * var(--slot));
+  display: grid;
+  place-items: end center;
+  width: var(--slot);
+  height: 72px;
+  visibility: hidden;
+  opacity: 0;
+  scale: 0.02;
+  transform-origin: 50% 100%;
+  transition:
+    scale calc(0.26s / var(--pk-pace, 1)) cubic-bezier(0.6, 0, 0.9, 0.4),
+    opacity calc(0.08s / var(--pk-pace, 1)) calc(0.18s / var(--pk-pace, 1)),
+    visibility 0s calc(0.26s / var(--pk-pace, 1));
+}
+.pkm-logos li[data-here],
+.pkm-logos li:focus-within {
+  visibility: visible;
+  opacity: 1;
+  scale: 1;
+  transition:
+    scale calc(0.55s / var(--pk-pace, 1)) cubic-bezier(0.22, 1.36, 0.42, 1),
+    opacity calc(0.08s / var(--pk-pace, 1));
+}
+.pkm-logos li > * {
+  display: grid;
+  place-items: center;
+  max-width: 100%;
+  padding: 14px 12px 20px;
+  border-radius: calc(var(--pk-round, 1) * 14px);
+  color: var(--_ink);
+  text-decoration: none;
+  outline: none;
+}
+.pkm-logos li > *:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--_pen);
+}
+.pkm-logos li > * > span:first-child {
+  display: block;
+  max-width: 100%;
+  transition:
+    translate calc(0.35s / var(--pk-pace, 1)) cubic-bezier(0.3, 1.5, 0.5, 1),
+    opacity 0.25s;
+}
+.pkm-logos li :is(svg, img) {
+  max-width: 100%;
+  max-height: 36px;
+}
+/* The others step back while one of them is meant. */
+.pkm-logos:has([data-over]) li:not([data-over]) > * > span:first-child {
+  opacity: 0.38;
+}
+.pkm-logos li[data-over] > * > span:first-child {
+  translate: 0 -5px;
+}
+.pkm-logos-line {
+  position: relative;
+  height: 1.75px;
+  border-radius: 1px;
+  background: var(--_ink);
+}
+.pkm-logos-line::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 5.5px);
+  inset-inline-start: calc((var(--at) + 0.5) * var(--slot) - 5.5px);
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--pk-glow, light-dark(#ee5a36, #ffb27a));
+  pointer-events: none;
+  transition:
+    inset-inline-start calc(0.62s / var(--pk-pace, 1)) cubic-bezier(0.5, 0.05, 0.2, 1),
+    scale calc(0.3s / var(--pk-pace, 1)) cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.pkm-logos-line button {
+  appearance: none;
+  position: absolute;
+  z-index: 1;
+  top: calc(50% - 20px);
+  inset-inline-start: calc((var(--at) + 0.5) * var(--slot) - 20px);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  outline: none;
+  cursor: pointer;
+  transition: inset-inline-start calc(0.62s / var(--pk-pace, 1)) cubic-bezier(0.5, 0.05, 0.2, 1);
+}
+.pkm-logos-line button:focus-visible {
+  box-shadow: 0 0 0 2px var(--_pen);
+}
+.pkm-logos-line:has(button:is(:focus-visible, [data-held]))::after {
+  scale: 2.2;
+}
+.pkm-logos-line svg {
+  fill: none;
+  stroke: light-dark(#fff, #1b201d);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  scale: 0;
+  transition: scale calc(0.3s / var(--pk-pace, 1)) cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.pkm-logos-line svg path {
+  transition: d calc(0.3s / var(--pk-pace, 1));
+}
+.pkm-logos-line button:is(:focus-visible, [data-held]) svg {
+  scale: 1;
+}
+@media (hover: hover) {
+  .pkm-logos-line:has(button:hover)::after {
+    scale: 2.2;
+  }
+  .pkm-logos-line button:hover svg {
+    scale: 1;
+  }
+}
+/* Two sentences on one roll. What is said about somebody comes out of the line. */
+.pkm-logos p {
+  display: grid;
+  height: 48px;
+  margin: 18px 0 0;
+  overflow: clip;
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--_soft);
+  text-align: center;
+  text-wrap: balance;
+}
+.pkm-logos p > span {
+  grid-area: 1 / 1;
+  transition: translate calc(0.45s / var(--pk-pace, 1)) cubic-bezier(0.3, 1.1, 0.4, 1);
+}
+.pkm-logos p > span:last-child {
+  color: var(--_ink);
+  translate: 0 -52px;
+}
+.pkm-logos p[data-said] > span:first-child {
+  translate: 0 52px;
+}
+.pkm-logos p[data-said] > span:last-child {
+  translate: 0 0;
+}
+/* Without movement, all of them stand there at once. */
+.pkm-logos[data-all] ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  height: auto;
+}
+.pkm-logos[data-all] li {
+  position: static;
+  visibility: visible;
+  opacity: 1;
+  scale: 1;
+}
+.pkm-logos[data-all] .pkm-logos-line::after {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-logos *,
+  .pkm-logos *::after {
+    transition: none;
+  }
+}

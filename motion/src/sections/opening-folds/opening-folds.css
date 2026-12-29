@@ -1,0 +1,16 @@
+.pkm-open-folds {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+.pkm-open-folds > .pkm-opening {
+  display: grid;
+  align-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+.pkm-open-folds > .pkm-opening > div {
+  padding-block: 110px 90px;
+}
+.pkm-open-folds > .pkm-opening p {
+  color: color-mix(in srgb, var(--_ink) 78%, transparent);
+}

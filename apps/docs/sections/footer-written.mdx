@@ -1,0 +1,51 @@
+---
+title: "Written footer"
+description: "The end of a page, written with one pen. The line writes your name in letters that can be read, turns around, and lies down over the links. Go to one of them, and the end of the line runs there and under it."
+---
+
+[See it move](https://piktly.site/sections/footer-written)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/footer-written.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/footer-written.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/footer-written.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/footer-written.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { FooterWritten } from '@/components/piktly/footer-written';
+
+export function Example() {
+  return (
+    <FooterWritten
+      name="Pigeon"
+      note="Made by the sea."
+      links={[{ title: 'Help', items: [{ label: 'First steps', href: '/help' }, { label: 'Write to us', href: '/contact' }] }]}
+    />
+  );
+}
+```
+
+## FooterWritten
+
+The end of a page, written with one pen. The line writes your name, turns around, and lies down over the links. Go to one of them, and the end of the line runs there and under it.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `name` (needed) | `string` |  | It is written by hand when it has only letters from a to z, and set in your font otherwise. |
+| `links` | `FootColumn[]` | `[]` | Columns of links, each with a title. |
+| `note` | `ReactNode` |  | The last small line. |
+| `top` | `string` |  | The words of the link to the top. Empty, and there is none. |
+| `className` | `string` |  | A class of your own on the outermost element. |

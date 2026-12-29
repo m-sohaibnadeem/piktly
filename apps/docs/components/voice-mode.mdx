@@ -1,0 +1,87 @@
+---
+title: "Voice mode"
+description: "A conversation on one string. It shakes with your real voice, closes into a ring while the answer is found, and the ring speaks."
+---
+
+[See it move](https://piktly.site/components/voice-mode)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/voice-mode.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/voice-mode.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/voice-mode.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/voice-mode.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { useState } from 'react';
+import { VoiceMode, useMicrophone, type VoiceState } from '@/components/piktly/voice-mode';
+
+export function Example() {
+  const [state, setState] = useState<VoiceState>('off');
+  const [error, setError] = useState<string>();
+  const mic = useMicrophone();
+  const start = async () => {
+    setState('connecting');
+    try {
+      await mic.start(); // a MediaStream for your voice service
+      setState('listening');
+    } catch (e) {
+      setError((e as Error).message);
+      setState('failed');
+    }
+  };
+  const end = () => {
+    mic.stop();
+    setState('off');
+  };
+  return <VoiceMode state={state} level={mic.level} onMute={mic.mute} onStart={start} onRetry={start} onEnd={end} error={error} />;
+}
+```
+
+## Made of
+
+- [Dropdown menu](/components/dropdown-menu)
+
+## VoiceMode
+
+A conversation on one string.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `state` (needed) | `VoiceState` |  | What is happening now. The line changes with it. |
+| `level` | `() => number` |  | How loud the person is right now, from 0 to 1. Read on every frame. `useMicrophone` gives you one. |
+| `voice` | `() => number` |  | The same for the voice that answers. `loudnessOf(audio)` gives you one. |
+| `heard` | `string` | `''` | What was heard so far. |
+| `sure` | `number` | `heard.length` | How many of its letters are certain. The rest is written softly. |
+| `said` | `string` | `''` | What it says. |
+| `spoken` | `number` |  | How many letters of it have been spoken. Leave it out if you don't know. |
+| `onStart` (needed) | `() => void` |  | Called when somebody wants to talk. |
+| `onEnd` (needed) | `() => void` |  | Called when it is over. |
+| `onInterrupt` | `() => void` |  | The person wants to talk while it is speaking. |
+| `muted` | `boolean` |  | The microphone is off. |
+| `onMute` | `(muted: boolean) => void` |  | Called when the microphone is switched off or on. |
+| `captions` | `boolean` | `true` | Show the words. |
+| `voices` | `{ id: string; name: string; note?: string }[]` | `[]` | The voices to choose from. |
+| `voiceId` | `string` |  | The voice that is chosen. |
+| `onVoice` | `(id: string) => void` |  | Called with the voice that was chosen. |
+| `error` | `string` | `'The microphone couldn’t be started'` | Why it failed. |
+| `onRetry` | `() => void` |  | Called when somebody wants to try again. |
+| `label` | `string` | `'Talk'` | The words in the button, before. |
+
+## Types
+
+```ts
+type VoiceState = 'off' | 'connecting' | 'listening' | 'thinking' | 'speaking' | 'failed';
+```

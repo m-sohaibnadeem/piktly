@@ -1,0 +1,59 @@
+---
+title: "Quire"
+description: "A landing page on marbled paper, for a press that makes four books a year. There is a shelf to take them from, a book to turn the pages of, a calendar to tear, prints on a line, and a cover that you make yourself."
+---
+
+[See it move](https://piktly.site/templates/landing-marble)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/landing-marble.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/landing-marble.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/landing-marble.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/landing-marble.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { LandingMarble } from '@/components/piktly/landing-marble';
+import { order } from '@/lib/orders'; // yours
+
+export default function Page() {
+  return <LandingMarble onOrder={order} />;
+}
+```
+
+## Made of
+
+- [Book](/components/book)
+- [Make your own cover](/sections/call-cover)
+- [Cookie notice](/components/cookie-notice)
+- [Footer in one line](/sections/footer-line)
+- [Journal](/sections/journal)
+- [Page frame](/sections/landing-page)
+- [Marble](/backgrounds/marble)
+- [Words on marbled paper](/sections/opening-marble)
+- [Pictures on a line](/components/picture-line)
+- [What’s on](/sections/whats-on)
+
+## LandingMarble
+
+A page for people who make books, on paper that they marble themselves.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `cookies` | `CookieNoticeProps['value']` |  | What somebody has said about cookies before. Null: nothing yet. Keep it where you keep such things. |
+| `onCookies` | `CookieNoticeProps['onChange']` |  | Called with what somebody has said yes to. |
+| `onOrder` | `(cover: HTMLCanvasElement) => void` |  | Somebody has made a cover and wants the book in it. |

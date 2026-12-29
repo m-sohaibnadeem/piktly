@@ -1,0 +1,74 @@
+---
+title: "Bill list"
+description: "Everything that was paid, one line for each. Press one, and the invoice itself lies there."
+---
+
+[See it move](https://piktly.site/components/bill-list)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/bill-list.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/bill-list.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/bill-list.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/bill-list.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { BillList } from '@/components/piktly/bill-list';
+
+export function Example() {
+  return <BillList
+      label="Invoices"
+      from="Plainrun"
+      to="Lindqvist Studio"
+      bills={[{ number: '2206', date: '1 June', total: '$39.00', state: 'Paid', due: '1 June', lines: [{ text: 'Team, June', amount: '$39.00' }] }]}
+    />;
+}
+```
+
+## Made of
+
+- [Invoice sheet](/components/invoice-sheet)
+
+## BillList
+
+Everything that was paid. Press one, and the invoice itself lies there.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `label` (needed) | `string` |  | What it is called. Read out by screen readers. |
+| `bills` (needed) | `Bill[]` |  | The newest first. |
+| `from` (needed) | `string` |  | Who sends them, and who gets them. |
+| `to` (needed) | `string` |  | Who pays. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type Bill = {
+  number: string;
+  date: string;
+  total: string;
+  state: string;
+  /** Somebody has to do something about it. */
+  open?: boolean;
+  due: string;
+  lines: { text: string; amount: string }[];
+  /** The file of it. */
+  href?: string;
+};
+```

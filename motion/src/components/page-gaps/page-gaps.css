@@ -1,0 +1,77 @@
+/* Your own colours: --pk-ask for what has no answer, --pk-good for what has one. */
+.pkm-gaps {
+  padding: 20px 20px 8px;
+  border-radius: calc(var(--pk-round, 1) * 18px);
+  background: var(--_surface);
+  box-shadow: var(--_low);
+}
+.pkm-gaps :is(p, ul) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pkm-gaps-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px !important;
+}
+.pkm-gaps li {
+  border-top: 1px solid var(--_hair);
+}
+.pkm-gaps li > button {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 52px;
+  margin: 0;
+  padding: 8px 0;
+  border: 0;
+  border-radius: calc(var(--pk-round, 1) * 8px);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  text-align: start;
+  cursor: pointer;
+}
+.pkm-gaps li > button > span {
+  flex: 1;
+  min-width: 0;
+}
+.pkm-gaps li > button small {
+  flex: none;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--_soft);
+  font-variant-numeric: tabular-nums;
+}
+.pkm-gaps li > button .pkm-ink {
+  color: var(--pk-ask, light-dark(#b84a00, #ffb066));
+  transition: color 0.3s;
+}
+.pkm-gaps li[data-done] > button .pkm-ink {
+  color: var(--pk-good, light-dark(#1c8a45, #6fd592));
+}
+.pkm-gaps li > button:focus-visible {
+  outline: 2px solid var(--_pen);
+  outline-offset: -2px;
+}
+.pkm-gaps-draft {
+  padding: 0 0 16px 29px;
+}
+.pkm-gaps-draft:dir(rtl) {
+  padding: 0 29px 16px 0;
+}
+.pkm-gaps-draft p {
+  color: var(--_soft);
+  text-wrap: pretty;
+}
+.pkm-gaps-draft > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}

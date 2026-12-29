@@ -1,0 +1,54 @@
+---
+title: "Brolly"
+description: "A landing page that begins with your own AI chat, in the rain. With features and voices."
+---
+
+[See it move](https://piktly.site/templates/landing-rain)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/landing-rain.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/landing-rain.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/landing-rain.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/landing-rain.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { LandingRain } from '@/components/piktly/landing-rain';
+import { ask } from '@/lib/assistant'; // yours
+
+export default function Page() {
+  return <LandingRain ask={ask} />;
+}
+```
+
+## Made of
+
+- [AI chat](/sections/ai-chat)
+- [Closing](/sections/closing)
+- [Feature grid](/sections/feature-grid)
+- [Page frame](/sections/landing-page)
+- [Testimonials](/sections/testimonials)
+
+## LandingRain
+
+A page that begins with your own assistant, in the rain.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `ask` (needed) | `(text: string, help: AskHelp) => AsyncIterable<string>` |  | Give back the words as they come, from your server or an AI SDK. Throw an Error to say what went wrong. |
+| `models` | `Model[]` |  | The models to choose from. |
+| `onFeedback` | `(turn: { ask: string; answer: string }, feedback: Feedback) => unknown` |  | Called with the question, the answer and what somebody thought of it. |

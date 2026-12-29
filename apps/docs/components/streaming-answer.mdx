@@ -1,0 +1,62 @@
+---
+title: "Streaming answer"
+description: "Markdown that is written word by word at a calm pace while it streams in, with sources, code, tables and versions."
+---
+
+[See it move](https://piktly.site/components/streaming-answer)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/streaming-answer.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/streaming-answer.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/streaming-answer.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/streaming-answer.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { StreamingAnswer } from '@/components/piktly/streaming-answer';
+
+export function Example({ text, streaming }: { text: string; streaming: boolean }) {
+  return <StreamingAnswer text={text} status={streaming ? 'streaming' : 'done'} />;
+}
+```
+
+## StreamingAnswer
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `text` (needed) | `string` |  | Everything that has arrived so far, as Markdown. |
+| `status` (needed) | `'streaming' \| 'done' \| 'stopped' \| 'failed'` |  | Whether it is still being written, finished, stopped or failed. |
+| `sources` | `Source[]` | `[]` | Pages that the answer names as [1], [2] and so on. |
+| `error` | `string` |  | What went wrong, when it failed. |
+| `extra` | `ReactNode` |  | One more thing in the row under it, once it is written: `AnswerFeedback`. |
+| `onAgain` | `() => void` |  | Write a new version. |
+| `onContinue` | `() => void` |  | Pick up where it was cut off. |
+| `rating` | `'good' \| 'bad' \| null` |  | What the reader thought of it. |
+| `onRate` | `(r: 'good' \| 'bad' \| null) => void` |  | Called with good, bad or null. Without it there are no thumbs. |
+| `version` | `{ at: number; of: number; onGo: (at: number) => void }` |  | Older and newer versions of the same answer. |
+| `onWritten` | `() => void` |  | Every word is on the page now, not only received. |
+
+## Types
+
+```ts
+type Source = {
+  /** The number in the text: "[1]". */
+  id: string;
+  title: string;
+  url: string;
+  /** A line or two from the page. */
+  note?: string;
+};
+```

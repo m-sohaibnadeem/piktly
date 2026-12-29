@@ -1,0 +1,27 @@
+/* Your own colours: --pk-sheet for the paper, --pk-glow for the point. A dark sheet is seen at night. */
+.pkm-folds {
+  --_sheet: var(--pk-sheet, light-dark(#f6f3ec, #2c323a));
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  overflow: clip;
+}
+.pkm-folds > canvas {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--_sheet);
+  border: 0 solid var(--pk-glow, light-dark(#ee5a36, #ffd9a0));
+  pointer-events: none;
+  transition:
+    color 1ms,
+    border-color 1ms;
+}
+.pkm-folds[data-plain] {
+  background: var(--_sheet);
+}
+.pkm-folds[data-plain] > canvas {
+  display: none;
+}

@@ -1,0 +1,67 @@
+---
+title: "Ribbon"
+description: "The ribbon of a book instead of a progress bar. It hangs into the page as far as you have read, swings when you scroll, and says how long is left. Press it, and it unrolls the table of contents."
+---
+
+[See it move](https://piktly.site/components/ribbon)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/ribbon.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/ribbon.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/ribbon.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/ribbon.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { useRef } from 'react';
+import { Ribbon } from '@/components/piktly/ribbon';
+
+export function Example() {
+  const text = useRef<HTMLDivElement>(null);
+  return (
+    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 28px', gap: 40 }}>
+      <div ref={text}>
+        <h2 id="water">First, the water</h2>
+        <p>It has to be thicker than water.</p>
+      </div>
+      <Ribbon of={text} minutes={6} stops={[{ id: 'water', label: 'First, the water' }]} />
+    </div>
+  );
+}
+```
+
+## Ribbon
+
+The ribbon of a book. It hangs into the page as far as you have read, and swings when you scroll or touch it.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `of` (needed) | `RefObject<HTMLElement \| null>` |  | What is read. |
+| `stops` | `RibbonStop[]` | `[]` | The parts of it, for the table of contents. |
+| `minutes` | `number` |  | How many minutes it takes. Then the end of the ribbon says how many are left. |
+| `top` | `number` | `0` | How far it is from the top of the window, in pixels, such as the height of your navigation. |
+| `onRead` | `(part: number) => void` |  | How much has been read, from 0 to 1. It is told when somebody stops scrolling, so that you can keep it. |
+| `labels` | `Partial<typeof LABELS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type RibbonStop = {
+  label: string;
+  /** Its heading has this id. */
+  id: string;
+};
+```

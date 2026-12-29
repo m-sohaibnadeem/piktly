@@ -1,0 +1,44 @@
+.pkm-opw {
+  width: 100%;
+  max-width: 1168px;
+  margin: 0 auto;
+  padding: clamp(120px, 11vw, 152px) 24px 0;
+  text-align: center;
+}
+.pkm-opw h1 {
+  max-width: 13em;
+  margin: 0 auto;
+  font-size: clamp(36px, 5.2vw, 62px);
+  line-height: 1.04;
+  font-weight: 600;
+  letter-spacing: -0.042em;
+  text-wrap: balance;
+}
+.pkm-opw > p {
+  max-width: 29em;
+  margin: 20px auto 0;
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--_soft);
+  text-wrap: balance;
+}
+.pkm-opw-do {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 28px;
+}
+.pkm-opw-in {
+  margin-top: clamp(40px, 4.4vw, 56px);
+  text-align: start;
+}
+@media (max-width: 560px) {
+  .pkm-opw {
+    padding-inline: 16px;
+  }
+  .pkm-opw > p {
+    font-size: 17px;
+    line-height: 26px;
+  }
+}

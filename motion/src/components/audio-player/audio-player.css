@@ -1,0 +1,355 @@
+/* Your own colours: --pk-pen for what has been played, --pk-glow for the point. */
+.pkm-tape {
+  container-type: inline-size;
+  width: 100%;
+  min-width: 0;
+  padding: 20px 22px 14px;
+  border-radius: calc(var(--pk-round, 1) * 28px);
+}
+.pkm-tape > header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.pkm-tape > header > div {
+  min-width: 0;
+}
+.pkm-tape > header b {
+  display: block;
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.pkm-tape > header small {
+  display: block;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--_soft);
+}
+.pkm-base .pkm-tape-time {
+  appearance: none;
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  direction: ltr;
+  height: 26px;
+  margin: 0 -6px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: calc(var(--pk-round, 1) * 9px);
+  background: none;
+  color: var(--_ink);
+  font: inherit;
+  outline: none;
+  cursor: pointer;
+}
+.pkm-tape-time::after {
+  content: '';
+  position: absolute;
+  inset: -9px -4px;
+}
+.pkm-tape-time i {
+  font-style: normal;
+  font-size: 14px;
+  color: var(--_soft);
+}
+.pkm-tape-time > :last-child {
+  color: var(--_soft);
+}
+.pkm-tape-time:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: 0 0 0 2px var(--_pen);
+}
+.pkm-tape-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  direction: ltr;
+  margin-top: 6px;
+}
+.pkm-base .pkm-tape-play {
+  appearance: none;
+  position: relative;
+  top: -6px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--pk-round, 1) * 28px);
+  background: var(--_ink);
+  color: var(--_surface);
+  outline: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: scale 0.18s;
+}
+.pkm-tape-play:active {
+  scale: 0.94;
+}
+.pkm-tape-play:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow:
+    0 0 0 2px var(--_surface),
+    0 0 0 4px var(--_pen);
+}
+.pkm-tape-line {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 92px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.pkm-tape-line:active {
+  cursor: grabbing;
+}
+.pkm-tape-line > input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.pkm-tape-line > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 92px;
+  overflow: visible;
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.pkm-tape-next,
+.pkm-tape-tail {
+  stroke: color-mix(in srgb, var(--_ink) 38%, var(--_surface));
+}
+.pkm-tape-past {
+  stroke: var(--_pen);
+  stroke-width: 1.9;
+}
+.pkm-tape-beads {
+  stroke: var(--_ink);
+  stroke-width: 5;
+}
+.pkm-tape-line > svg[data-torn] .pkm-tape-next {
+  stroke: var(--_error);
+}
+.pkm-tape-point {
+  position: absolute;
+  z-index: 1;
+  top: -6.5px;
+  left: -6.5px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--pk-glow, light-dark(#ee5a36, #ffe2b0));
+  box-shadow: 0 0 0 2.5px var(--_surface);
+  pointer-events: none;
+}
+.pkm-tape-line:not([data-pointer]) > input:focus-visible ~ .pkm-tape-point {
+  box-shadow:
+    0 0 0 2.5px var(--_surface),
+    0 0 0 4.5px var(--_pen);
+}
+.pkm-tape-tag {
+  position: absolute;
+  z-index: 3;
+  top: 91px;
+  left: 0;
+  width: 0;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.14s;
+}
+.pkm-tape-tag[data-on] {
+  opacity: 1;
+}
+.pkm-tape-tag > span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  translate: -50%;
+  padding: 1px 8px;
+  border-radius: calc(var(--pk-round, 1) * 11px);
+  background: var(--_surface);
+}
+.pkm-tape-tag > span[data-side='start'] {
+  translate: -26px;
+}
+.pkm-tape-tag > span[data-side='end'] {
+  left: auto;
+  right: 0;
+  translate: 26px;
+}
+.pkm-tape-tag em {
+  margin-inline-start: 7px;
+  font-style: normal;
+  font-weight: 400;
+  color: var(--_soft);
+}
+.pkm-tape-stop {
+  position: absolute;
+  bottom: 2px;
+  width: 0;
+  display: flex;
+  justify-content: center;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--_soft);
+  pointer-events: none;
+  transition: color 0.15s;
+}
+.pkm-tape-stop[data-now] {
+  color: var(--_ink);
+  font-weight: 600;
+}
+.pkm-tape-stop:last-child {
+  justify-content: flex-end;
+}
+.pkm-tape > footer {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0 -10px 0;
+}
+.pkm-tape > footer .pkm-pill {
+  gap: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.pkm-tape-now {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 0;
+  font-size: 14px;
+}
+.pkm-tape-now > span {
+  min-width: 0;
+  color: var(--_error);
+}
+.pkm-tape-now .pkm-pill {
+  min-width: 0;
+  max-width: 100%;
+}
+.pkm-tape-now .pkm-pill > .pkm-fit {
+  min-width: 0;
+  overflow: clip;
+  overflow-clip-margin: 3px;
+}
+.pkm-tape-rate {
+  min-width: 52px !important;
+}
+.pkm-base .pkm-tape .pkm-pill[aria-pressed='true'],
+.pkm-base .pkm-tape .pkm-tap[aria-pressed='true'] {
+  background: var(--_wash);
+  color: var(--_ink);
+}
+.pkm-tape-list {
+  margin: 0;
+  padding: 8px 0 2px;
+  list-style: none;
+}
+.pkm-tape-list > li {
+  margin: 0;
+}
+.pkm-base .pkm-tape-list button {
+  appearance: none;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  width: calc(100% + 20px);
+  min-height: 48px;
+  margin: 0 -10px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: calc(var(--pk-round, 1) * 14px);
+  background: none;
+  color: var(--_ink);
+  font: inherit;
+  font-size: 15px;
+  line-height: 20px;
+  text-align: start;
+  outline: none;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.pkm-tape-list button:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: inset 0 0 0 2px var(--_pen);
+}
+@media (hover: hover) {
+  .pkm-tape-list button:hover {
+    background: var(--_wash);
+  }
+}
+.pkm-tape-when {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--_soft);
+}
+.pkm-tape-name small {
+  display: block;
+  font-size: 14px;
+  color: var(--_soft);
+}
+.pkm-tape-list [aria-current] .pkm-tape-name {
+  font-weight: 600;
+}
+.pkm-tape-list [aria-current] small {
+  font-weight: 400;
+}
+.pkm-tape-slice {
+  overflow: visible;
+  fill: none;
+  stroke: color-mix(in srgb, var(--_ink) 34%, var(--_surface));
+  stroke-width: 1.3;
+  stroke-linecap: round;
+}
+.pkm-tape-slice [data-past] {
+  stroke: var(--_pen);
+  stroke-width: 1.6;
+}
+@container (max-width: 430px) {
+  .pkm-tape-slice {
+    display: none;
+  }
+  .pkm-tape-row {
+    gap: 12px;
+  }
+  .pkm-tape > footer .pkm-pill {
+    padding: 0 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-tape-play,
+  .pkm-tape-tag,
+  .pkm-tape-stop,
+  .pkm-tape-list button {
+    transition: none;
+  }
+}

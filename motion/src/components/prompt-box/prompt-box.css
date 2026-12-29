@@ -1,0 +1,613 @@
+/* Follows the page's color-scheme. Set the --pk-* values on any parent to make it yours. */
+.pkm-prompt {
+  container-type: inline-size;
+  --_surface: var(--pk-surface, light-dark(#fff, #1b201d));
+  --_ink: var(--pk-ink, light-dark(#141815, #f1f4f1));
+  --_soft: var(--pk-soft, light-dark(#5d655f, #a3aca6));
+  --_tint: var(--pk-tint, light-dark(rgb(20 24 21 / 0.055), rgb(255 255 255 / 0.075)));
+  --_edge: light-dark(rgb(24 34 28 / 0.18), rgb(255 255 255 / 0.14));
+  --_near: light-dark(rgb(24 44 32 / 0.06), rgb(0 0 0 / 0.3));
+  --_far: light-dark(rgb(24 44 32 / 0.1), rgb(0 0 0 / 0.45));
+  --_done: light-dark(#15803d, #4ade80);
+  --_error: light-dark(#c02626, #ff8080);
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  overflow: hidden;
+  border-radius: calc(var(--pk-round, 1) * 30px);
+  cursor: text;
+  color: var(--_ink);
+  background: var(--_surface);
+  font-size: 16px;
+  line-height: 24px;
+  text-align: start;
+  -webkit-tap-highlight-color: transparent;
+  background-image: linear-gradient(
+    light-dark(rgb(255 255 255 / 0), rgb(255 255 255 / 0.035)),
+    transparent 90px
+  );
+  box-shadow:
+    0 0 0 0.5px var(--_edge),
+    inset 0 1px 0 light-dark(#fff, rgb(255 255 255 / 0.1)),
+    0 1px 1px var(--_near),
+    0 3px 6px -1px var(--_near),
+    0 12px 24px -6px var(--_far),
+    0 32px 56px -16px var(--_far);
+  transition: box-shadow calc(0.35s / var(--pk-pace, 1));
+}
+.pkm-prompt:focus-within {
+  --_edge: light-dark(rgb(24 34 28 / 0.3), rgb(255 255 255 / 0.24));
+  box-shadow:
+    0 0 0 0.5px var(--_edge),
+    inset 0 1px 0 light-dark(#fff, rgb(255 255 255 / 0.13)),
+    0 1px 1px var(--_near),
+    0 5px 10px -2px var(--_near),
+    0 18px 32px -8px var(--_far),
+    0 48px 80px -20px var(--_far);
+}
+.pkm-prompt,
+.pkm-prompt *,
+.pkm-prompt *::before {
+  box-sizing: border-box;
+}
+:where(.pkm-prompt) :where(button) {
+  appearance: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  outline: none;
+  touch-action: manipulation;
+}
+.pkm-prompt svg {
+  display: block;
+  flex: none;
+}
+.pkm-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.pkm-shelf {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 46px;
+  padding: 2px 20px 0 22px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+.pkm-strand {
+  position: absolute;
+  inset: auto 22px -8px;
+  width: calc(100% - 44px);
+  height: 18px;
+  overflow: visible;
+}
+.pkm-shelf > svg {
+  transition: color calc(0.3s / var(--pk-pace, 1));
+}
+.pkm-shelf[data-tone='done'] > svg {
+  color: var(--_done);
+}
+.pkm-shelf[data-tone='error'] {
+  color: var(--_error);
+}
+.pkm-label {
+  flex: 1;
+  height: 20px;
+}
+.pkm-time {
+  color: var(--_soft);
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+}
+.pkm-dismiss {
+  padding: 4px 10px;
+  margin-inline-end: -10px;
+  border-radius: 99px;
+  color: var(--_ink);
+}
+.pkm-dismiss:hover,
+.pkm-dismiss:focus-visible {
+  background: var(--_tint);
+}
+
+.pkm-body {
+  position: absolute;
+  inset: 0 0 auto;
+  pointer-events: none;
+}
+.pkm-body > * {
+  pointer-events: auto;
+}
+.pkm-text {
+  position: absolute;
+  top: 18px;
+  left: 0;
+}
+.pkm-text textarea {
+  display: block;
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: 24px;
+  letter-spacing: inherit;
+  resize: none;
+  outline: none;
+  overflow: hidden;
+  caret-color: var(--_done);
+  scrollbar-width: thin;
+  scrollbar-color: var(--_tint) transparent;
+}
+.pkm-text textarea[data-long] {
+  mask: linear-gradient(transparent, #000 14px, #000 calc(100% - 14px), transparent);
+}
+.pkm-hint.pkm-hint {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 24px;
+  color: var(--_soft);
+  pointer-events: none;
+  animation: pkm-hint 0.22s 0.1s backwards;
+}
+@keyframes pkm-hint {
+  from {
+    opacity: 0;
+  }
+}
+
+.pkm-files {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  gap: 8px;
+  padding: 14px 16px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.pkm-files[hidden] {
+  display: flex;
+  pointer-events: none;
+}
+.pkm-file {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 64px;
+  border-radius: calc(var(--pk-round, 1) * 16px);
+  background: var(--_tint);
+}
+.pkm-file:not([data-image]) {
+  width: 208px;
+  padding: 0 30px 0 10px;
+}
+.pkm-file[data-image] {
+  width: 64px;
+}
+.pkm-file img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: calc(var(--pk-round, 1) * 16px);
+  box-shadow: inset 0 0 0 1px var(--_edge);
+}
+.pkm-file i {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 44px;
+  border-radius: calc(var(--pk-round, 1) * 10px);
+  background: var(--_surface);
+  box-shadow:
+    0 0 0 1px var(--_edge),
+    0 1px 2px rgb(0 0 0 / 0.06);
+}
+.pkm-file span {
+  min-width: 0;
+  flex: 1;
+  font-size: 14px;
+  line-height: 18px;
+}
+.pkm-file b,
+.pkm-file small {
+  display: block;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pkm-file small {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--_soft);
+}
+.pkm-file button {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: calc(var(--pk-round, 1) * 50%);
+  color: var(--_surface);
+  background: var(--_ink);
+  opacity: 0;
+  scale: 0.7;
+  transition:
+    opacity 0.15s,
+    scale 0.2s;
+}
+.pkm-file button::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+}
+.pkm-file:hover button,
+.pkm-file button:focus-visible {
+  opacity: 1;
+  scale: 1;
+}
+@media (hover: none) {
+  .pkm-file button {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+.pkm-tray {
+  position: absolute;
+  inset: auto 0 56px;
+  overflow: hidden;
+  cursor: default;
+  mask: linear-gradient(transparent, #000 12px);
+}
+.pkm-tray > div {
+  position: absolute;
+  inset: auto 8px 4px;
+  display: grid;
+}
+.pkm-tray[data-short] {
+  overflow-y: auto;
+}
+.pkm-tray[data-short] > div {
+  position: relative;
+  inset: 0;
+  margin: 10px 8px 4px;
+}
+.pkm-tray button {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  height: 44px;
+  padding: 0 14px 0 13px;
+  border-radius: calc(var(--pk-round, 1) * 22px);
+  position: relative;
+  text-align: start;
+}
+.pkm-tray button > span {
+  flex: 1;
+  min-width: 0;
+}
+.pkm-tray i {
+  left: 0;
+  right: 0;
+  position: absolute;
+  inset: 0 0 auto;
+  height: 44px;
+  border-radius: calc(var(--pk-round, 1) * 22px);
+  background: var(--_tint);
+}
+
+.pkm-bar {
+  position: absolute;
+  inset: auto 8px 8px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  pointer-events: none;
+}
+.pkm-bar > * {
+  pointer-events: auto;
+}
+.pkm-plus,
+.pkm-send {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: calc(var(--pk-round, 1) * 50%);
+}
+.pkm-plus::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: calc(var(--pk-round, 1) * 50%);
+  background: var(--_tint);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.pkm-plus:hover::before,
+.pkm-plus[aria-expanded='true']::before {
+  opacity: 1;
+}
+.pkm-chips {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 44px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.pkm-end {
+  flex: none;
+  display: flex;
+  align-items: center;
+}
+.pkm-model {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 10px 0 12px;
+  margin-inline-end: 2px;
+  border-radius: calc(var(--pk-round, 1) * 18px);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--_soft);
+  transition:
+    color 0.15s,
+    background 0.15s;
+}
+.pkm-model:hover,
+.pkm-model[aria-expanded='true'] {
+  color: var(--_ink);
+  background: var(--_tint);
+}
+.pkm-mic {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 44px;
+  color: var(--_soft);
+  transition:
+    color 0.15s,
+    opacity 0.2s;
+}
+.pkm-mic::before {
+  content: '';
+  position: absolute;
+  inset: 4px 2px;
+  border-radius: calc(var(--pk-round, 1) * 50%);
+  background: var(--_tint);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.pkm-mic:hover,
+.pkm-mic[aria-pressed='true'] {
+  color: var(--_ink);
+}
+.pkm-mic:hover::before {
+  opacity: 1;
+}
+.pkm-mic[aria-pressed='true'] {
+  color: var(--_done);
+}
+.pkm-mic[aria-pressed='true']::before {
+  opacity: 1;
+  background: color-mix(in srgb, var(--_done) 14%, transparent);
+}
+.pkm-mic[aria-disabled='true'] {
+  opacity: 0.35;
+  cursor: default;
+}
+.pkm-mic svg {
+  position: relative;
+}
+.pkm-shelf[data-mic] > svg {
+  color: var(--_done);
+}
+.pkm-next {
+  flex: 0 1 auto;
+  max-width: 200px;
+}
+.pkm-next > span {
+  flex: none;
+  color: var(--_soft);
+}
+.pkm-next b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pkm-chip.pkm-next:hover b {
+  text-decoration: none;
+}
+
+.pkm-choose [role='radiogroup'] {
+  position: relative;
+}
+.pkm-tray.pkm-choose i:not(.pkm-slide i) {
+  height: 56px;
+}
+.pkm-tray.pkm-choose button {
+  width: 100%;
+  height: 56px;
+  padding: 0 16px 0 14px;
+}
+.pkm-choose button b {
+  display: block;
+  font-weight: 500;
+  line-height: 20px;
+}
+.pkm-choose small {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--_soft);
+}
+.pkm-choose button .pkm-ink {
+  color: var(--_done);
+}
+.pkm-tray .pkm-effort {
+  height: 100px;
+  padding: 14px 14px 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+.pkm-effort p {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+}
+.pkm-effort p b {
+  font-weight: 500;
+}
+.pkm-effort p .pkm-written {
+  flex: 1;
+  height: 20px;
+  color: var(--_soft);
+  text-align: end;
+}
+.pkm-effort .pkm-slide {
+  margin-top: 6px;
+}
+.pkm-tray .pkm-slide i {
+  inset: 0 auto auto 0;
+  height: 22px;
+  border-radius: 0;
+  background: none;
+}
+@container (max-width: 479px) {
+  .pkm-bar:not([data-open] *) .pkm-model:has(> svg) .pkm-fit {
+    display: none;
+  }
+  .pkm-model:has(> svg) {
+    padding: 0 10px;
+  }
+}
+
+.pkm-send {
+  color: var(--_soft);
+  transition: color 0.15s;
+}
+.pkm-send[data-on] {
+  color: light-dark(#fff, #101411);
+}
+.pkm-send > i {
+  position: absolute;
+  inset: 4px;
+  border-radius: calc(var(--pk-round, 1) * 50%);
+  background: linear-gradient(light-dark(#39413c, #fff), light-dark(#101411, #d9dfda));
+  box-shadow:
+    inset 0 1px 0 light-dark(rgb(255 255 255 / 0.28), #fff),
+    0 1px 2px light-dark(rgb(16 24 19 / 0.3), rgb(0 0 0 / 0.5)),
+    0 6px 12px -4px light-dark(rgb(16 24 19 / 0.45), rgb(0 0 0 / 0.6));
+}
+.pkm-send > span {
+  position: absolute;
+  inset: 4px;
+  border-radius: calc(var(--pk-round, 1) * 50%);
+  overflow: hidden;
+}
+.pkm-send svg {
+  position: absolute;
+  inset: 9px;
+  width: 18px;
+  height: 18px;
+}
+.pkm-chip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 12px 0 9px;
+  border-radius: calc(var(--pk-round, 1) * 16px);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.pkm-chip em {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--_tint);
+  transform-origin: 0 50%;
+  transition: background 0.15s;
+}
+.pkm-chip b {
+  position: relative;
+  font-weight: 500;
+}
+.pkm-chip svg {
+  width: 16px;
+  height: 16px;
+}
+.pkm-chip > span {
+  position: relative;
+  z-index: 1;
+}
+.pkm-chip:hover b {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+.pkm-prompt button:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: inset 0 0 0 2px var(--pk-pen, light-dark(#2b50c8, #8ca8ff));
+}
+.pkm-prompt .pkm-send:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow:
+    0 0 0 2px var(--_surface),
+    0 0 0 4px var(--pk-pen, light-dark(#2b50c8, #8ca8ff));
+}
+
+.pkm-drop {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--_ink) 4%, var(--_surface));
+  font-weight: 500;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-hint.pkm-hint {
+    animation: none;
+  }
+  .pkm-file button {
+    transition: opacity 0.15s;
+  }
+}

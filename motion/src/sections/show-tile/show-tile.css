@@ -1,0 +1,109 @@
+/* Your own colour: --pk-ground. */
+.pkm-tiles {
+  container-type: inline-size;
+}
+.pkm-tiles > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.pkm-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  min-width: 0;
+  padding: clamp(18px, 2.7cqi, 36px);
+  border-radius: calc(var(--pk-round, 1) * 28px);
+  background: var(--_tile, var(--pk-ground, light-dark(#f1f2ee, #191d1a)));
+  overflow: clip;
+}
+.pkm-tile > div:first-child {
+  color: var(--_on, var(--_ink));
+}
+.pkm-tile[data-wide] {
+  grid-column: 1 / -1;
+}
+.pkm-tile > div {
+  min-width: 0;
+}
+.pkm-tile > div > :is(h3, p) {
+  margin: 0;
+}
+.pkm-tile h3 {
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.pkm-tile > div:first-child > p {
+  max-width: 34em;
+  margin-top: 8px;
+  font-size: 17px;
+  line-height: 26px;
+  color: var(--_on, var(--_soft));
+  text-wrap: pretty;
+}
+.pkm-tile[data-full] {
+  padding: 0;
+  gap: 0;
+}
+.pkm-tile[data-full] > div:first-child {
+  padding: clamp(22px, 2.7cqi, 36px) clamp(20px, 2.7cqi, 36px) 0;
+}
+.pkm-tile[data-full] > div:last-child {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+@container (min-width: 861px) {
+  .pkm-tile[data-wide='beside'] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+    gap: 48px;
+  }
+  .pkm-tile[data-wide='above'] > div:first-child {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px;
+  }
+  .pkm-tile[data-wide='above'] > div:first-child > p {
+    margin-top: 0;
+  }
+}
+@container (max-width: 860px) {
+  .pkm-tiles > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@container (max-width: 560px) {
+  .pkm-tiles .pkm-tile {
+    margin-inline: -12px;
+    padding: 24px 12px 12px;
+    border-radius: calc(var(--pk-round, 1) * 22px);
+  }
+  .pkm-tile > div:first-child {
+    padding: 0 8px;
+  }
+}
+.pkm-tile > div:has(> .pkm-tile-under) {
+  display: flex;
+  flex-direction: column;
+}
+.pkm-tile-under {
+  display: flex;
+  align-items: flex-end;
+  flex: 1;
+  min-height: 0;
+  margin-top: 24px;
+}
+.pkm-tile-under > * {
+  flex: none;
+  margin-bottom: -20px;
+}
+@container (max-width: 860px) {
+  .pkm-tile .pkm-tile-under {
+    display: none;
+  }
+}

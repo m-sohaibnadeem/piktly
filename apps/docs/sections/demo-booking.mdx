@@ -1,0 +1,87 @@
+---
+title: "Demo booking"
+description: "A day, a time and a name. What you choose stays, and the rest folds into it. The sky shows what time of the day it will be, for you and for them."
+---
+
+[See it move](https://piktly.site/sections/demo-booking)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/demo-booking.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/demo-booking.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/demo-booking.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/demo-booking.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { DemoBooking } from '@/components/piktly/demo-booking';
+import { book, freeTimes } from '@/lib/calendar'; // yours
+
+export function Example() {
+  return (
+    <DemoBooking
+      text="30 minutes with Lena, by video"
+      host={{ name: 'Lena', zone: 'Europe/Lisbon' }}
+      free={freeTimes} // (from, to) => dates as ISO strings
+      onBook={book} // give back 'taken' if somebody was faster
+      after={({ email }) => `The invitation is on its way to ${email}.`}
+    />
+  );
+}
+```
+
+## Made of
+
+- [Date picker](/components/date-picker)
+- [Email sign-up](/components/email-sign-up)
+- [Month days](/components/month-days)
+- [Paper eyes](/components/paper-eyes)
+- [Paper sky](/components/paper-sky)
+- [Receipt button](/components/receipt-button)
+- [Select](/components/select)
+- [Text field](/components/text-field)
+- [Time slips](/components/time-slips)
+
+## DemoBooking
+
+A day, a time, a name. What you choose stays, and the rest folds into it. The sky shows what time of the day it will be for you.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `host` (needed) | `{ name: string; /** Where that person is. Then their clock is shown too. */ zone?: string; friend?: (mood: Mood, time: string \| null) => ReactNode; }` |  | Who they will talk to. |
+| `you` | `(mood: Mood) => ReactNode` |  | Who stands for the visitor. |
+| `text` | `string` |  | One line above the days: "30 minutes, by video". |
+| `free` (needed) | `(from: Date, to: Date) => Promise<string[]> \| string[]` |  | All free moments between these two, as "2026-12-29T14:30:00Z". |
+| `months` | `number` | `3` | How many months can be looked at. |
+| `onBook` (needed) | `(booking: Booking) => Promise<'taken' \| void> \| 'taken' \| void` |  | Books it. Give back "taken" if somebody was faster. Throw an Error to say what went wrong. |
+| `after` | `(booking: Booking) => ReactNode` |  | Said when it is booked: where the invitation is. |
+| `weekStart` | `number` |  | 0 is Sunday. Without it, what is usual for the `locale`. |
+| `locale` | `string` | `'en-US'` | The language and place to write numbers and dates for, such as `de-DE`. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type Booking = {
+  /** The moment, as "2026-12-29T14:30:00.000Z". */
+  start: string;
+  name: string;
+  email: string;
+  /** Where they are: "Europe/Lisbon". For the invitation. */
+  zone: string;
+};
+```

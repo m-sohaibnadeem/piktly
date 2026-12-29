@@ -1,0 +1,78 @@
+---
+title: "What’s on"
+description: "What happens, and when. Press an evening in the list, and the calendar beside it tears its leaves off until it is there. Or tear them off yourself."
+---
+
+[See it move](https://piktly.site/sections/whats-on)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/whats-on.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/whats-on.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/whats-on.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/whats-on.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { WhatsOn } from '@/components/piktly/whats-on';
+
+export function Example() {
+  return (
+    <WhatsOn
+      title="Come and sit with us"
+      events={[
+        { date: '2027-01-14', title: 'Ines Duarte reads, slowly', time: '19:30', place: 'in the workshop', text: 'There is soup.', action: <a href="/tickets">Keep a chair</a> },
+        { date: '2027-01-23', title: 'Marble your own paper', time: '10:00', place: 'at the trays' },
+      ]}
+    />
+  );
+}
+```
+
+## Made of
+
+- [Section title](/components/section-title)
+- [Tear-off calendar](/components/tear-off)
+
+## WhatsOn
+
+What happens, and when. Press an evening in the list, and the calendar tears its leaves off until it is there.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `title` (needed) | `string` |  | The title. |
+| `text` | `ReactNode` |  | The words under the title. |
+| `events` (needed) | `Happening[]` |  | What happens, in order. |
+| `at` | `number` |  | Which one is open. |
+| `defaultAt` | `number` | `0` | Which one it begins with, when it keeps that itself. |
+| `onAt` | `(at: number) => void` |  | Called with the new one. |
+| `locale` | `string` | `'en'` | For the names of the days and months, like `en` or `pt-PT`. |
+| `heading` | `2 \| 3` | `2` | Which heading the title is, so that the outline of your page is right. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type Happening = {
+  /** Like `2026-03-14`. */
+  date: string;
+  title: string;
+  /** When it begins. */
+  time?: string;
+  place?: string;
+  text?: ReactNode;
+  /** What to do about it, such as a link to the tickets. */
+  action?: ReactNode;
+};
+```

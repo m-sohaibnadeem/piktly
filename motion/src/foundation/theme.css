@@ -1,0 +1,11 @@
+/* The colours are written with light-dark(), so they follow the color-scheme of the page. */
+:where(:root) {
+  color-scheme: light;
+}
+:where(.light, [data-theme='light'], [data-mode='light']) {
+  color-scheme: light;
+}
+:where(.dark, [data-theme='dark'], [data-mode='dark']) {
+  color-scheme: dark;
+}
+/* Next to the colours: --pk-round for corners, --pk-pace and --pk-bounce for movement. Read in springs.ts. */

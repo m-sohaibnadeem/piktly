@@ -1,0 +1,85 @@
+---
+title: "Audio player"
+description: "A recording as one line on a string. The point runs out of the button and along the wave: pull the line anywhere, and it goes on from there. Speed and volume are on the same line, chapters show their own piece of it, and a file that is lost breaks it. With the lock screen of a phone, the keyboard, and one sound at a time."
+---
+
+[See it move](https://piktly.site/components/audio-player)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/audio-player.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/audio-player.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/audio-player.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/audio-player.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { AudioPlayer } from '@/components/piktly/audio-player';
+
+export function Example() {
+  return (
+    <AudioPlayer
+      src="/two-owls.mp3"
+      title="Two owls, one of them late"
+      by="Episode 12"
+      duration={62}
+      peaks={[0.2, 0.3, 0.8, 0.4, 0.9, 0.3, 0.1, 0.1, 0.5, 0.6]} // or await peaksOf(src)
+      chapters={[{ at: 0, name: 'Walking in' }, { at: 12, name: 'An owl asks' }]}
+    />
+  );
+}
+```
+
+## AudioPlayer
+
+A recording as one line on a string. The point runs out of the button and along it; pull the line anywhere, and it goes on from there.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `src` (needed) | `string` |  | The address of the sound. |
+| `title` (needed) | `string` |  | The title. |
+| `by` | `ReactNode` |  | Whose it is, or when it was made. |
+| `peaks` | `readonly number[]` |  | How loud it is, from 0 to 1, many times a second. `peaksOf(src)` gives you that. Without it the line is straight. |
+| `duration` | `number` | `0` | In seconds. Until the file says it itself. |
+| `chapters` | `Chapter[]` | `[]` | Where each part begins. |
+| `cover` | `string` |  | A small picture of it, for the lock screen of a phone. |
+| `speeds` | `number[]` | `[0.8, 1, 1.2, 1.5, 2]` | How fast it can be played. |
+| `onPlay` | `() => void` |  | Called when it plays. |
+| `onPause` | `() => void` |  | Called when it stops for a while. |
+| `onEnd` | `() => void` |  | Called when it is over. |
+| `onTime` | `(at: number) => void` |  | About four times a second, in seconds. |
+| `words` | `Partial<Words>` |  | Every word it says, so that you can translate it or say it your way. |
+| `ref` | `Ref<AudioPlayerHandle>` |  | Lets you tell it to do something from your code. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type Chapter = {
+  /** Seconds from the start. */
+  at: number;
+  name: string;
+  note?: string;
+};
+
+type AudioPlayerHandle = {
+  play: () => void;
+  pause: () => void;
+  /** In seconds. */
+  seek: (to: number) => void;
+  /** How loud it is right now, from 0 to 1. */
+  level: () => number;
+  readonly audio: HTMLAudioElement | null;
+};
+```

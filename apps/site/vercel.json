@@ -1,0 +1,55 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "cd ../.. && node tools/build.mjs --only=core,react && pnpm --filter @piktly/site build",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "q",
+          "value": "(?<q>.+)"
+        }
+      ],
+      "destination": "/icons?q=:q",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "c",
+          "value": "(?<c>.+)"
+        }
+      ],
+      "destination": "/icons?c=:c",
+      "permanent": true
+    },
+    {
+      "source": "/pages",
+      "destination": "/templates",
+      "permanent": true
+    },
+    {
+      "source": "/pages/:name",
+      "destination": "/templates/:name",
+      "permanent": true
+    }
+  ]
+}

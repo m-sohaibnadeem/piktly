@@ -1,0 +1,68 @@
+---
+title: "Record log"
+description: "Who did what and when, people and agents. Look through it, or take it along as a table."
+---
+
+[See it move](https://piktly.site/components/record-log)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/record-log.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/record-log.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/record-log.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/record-log.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { RecordLog } from '@/components/piktly/record-log';
+
+export function Example() {
+  return <RecordLog label="Record" entries={[{ id: '1', day: 'Today', time: '08:42', did: 'posted in #finance', where: 'Invoices' }]} />;
+}
+```
+
+## Made of
+
+- [Receipt button](/components/receipt-button)
+- [Search field](/components/search-field)
+- [Tabs](/components/tabs)
+
+## RecordLog
+
+Who did what, and when: agents and people in one list. It can be searched, and taken along.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `entries` (needed) | `LogEntry[]` |  | The newest first. |
+| `label` (needed) | `string` |  | What it is called. Read out by screen readers. |
+| `mark` | `ReactNode` |  | What stands for the agent. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type LogEntry = {
+  id: string;
+  day: string;
+  time: string;
+  /** A name, or nothing for the agent. */
+  person?: string;
+  did: string;
+  /** In which workflow. */
+  where?: string;
+};
+```

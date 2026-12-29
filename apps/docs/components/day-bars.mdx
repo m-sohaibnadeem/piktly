@@ -1,0 +1,69 @@
+---
+title: "Day bars"
+description: "How much ran in a day, as bars of small marks. What waits and what stopped has a colour. Move over it, or use the arrow keys."
+---
+
+[See it move](https://piktly.site/components/day-bars)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/day-bars.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/day-bars.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/day-bars.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/day-bars.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { DayBars } from '@/components/piktly/day-bars';
+
+export function Example() {
+  return <DayBars
+      from={8}
+      to={12}
+      runs={[
+        { id: 'a', at: 545, state: 'done' },
+        { id: 'b', at: 550, state: 'done' },
+        { id: 'c', at: 612, state: 'ask' },
+        { id: 'd', at: 660, state: 'fail' },
+      ]}
+    />;
+}
+```
+
+## DayBars
+
+How much ran in a day, as bars of small marks. What waits and what stopped has a colour. Move over it to read it.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `runs` (needed) | `BarRun[]` |  | What ran, with the minute of the day. |
+| `from` | `number` | `8` | From when to when, in hours. |
+| `to` | `number` | `18` | The hour in which it ends. |
+| `every` | `number` | `15` | Minutes in one bar. |
+| `children` | `ReactNode` |  | Under it: the last ones, for example. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type BarRun = {
+  id: string;
+  /** Minutes since midnight. */
+  at: number;
+  state: 'done' | 'ask' | 'fail';
+};
+```

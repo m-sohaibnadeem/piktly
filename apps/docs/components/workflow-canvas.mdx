@@ -1,0 +1,87 @@
+---
+title: "Workflow canvas"
+description: "The steps of a workflow with the lines between them, and what happens in each: it works, it waits for somebody, it is finished, it went wrong. Ways part and come together again."
+---
+
+[See it move](https://piktly.site/components/workflow-canvas)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/workflow-canvas.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/workflow-canvas.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/workflow-canvas.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/workflow-canvas.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { WorkflowCanvas } from '@/components/piktly/workflow-canvas';
+
+export function Example() {
+  return <WorkflowCanvas label="Invoices" steps={[
+  { id: 'a', title: 'When a contract is signed', state: 'done' },
+  { id: 'b', title: 'Create the invoice', state: 'run' },
+  { id: 'c', title: 'Send it to the customer' },
+]} />;
+}
+```
+
+## WorkflowCanvas
+
+A workflow as people read it: from top to bottom, with ways that part and meet again. Every step has its place by itself.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `steps` (needed) | `FlowStep[]` |  | The steps, in order. One of them can part into ways, each with steps of its own. |
+| `label` (needed) | `string` |  | What it is, for those who can’t see it. |
+| `over` | `boolean` | `false` | All of it is finished. |
+| `chosen` | `string \| null` |  | The step that is chosen, or that the pointer is on somewhere else. |
+| `onChoose` | `(id: string) => void` |  | Called with the step that was pressed. |
+| `onPoint` | `(id: string \| null) => void` |  | The pointer is on a step, or has left it. |
+| `onAdd` | `(place: FlowPlace) => void` |  | Steps can be put in. You get the place: `putIn(steps, place, step)`. |
+| `canAdd` | `(place: FlowPlace) => boolean` | `() => true` | Where a step can be put in. Everywhere, if you leave it out. |
+| `born` | `(id: string) => { x: number; y: number } \| null \| undefined` |  | Where a new step comes from: the top left corner of its title, in the window. Otherwise from the step before it. |
+| `stepWidth` | `number` | `272` | How wide a step is, if there is room. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type FlowPath = {
+  /** When it goes this way: "Yes", "Over $5,000". */
+  label: string;
+  /** Without steps, it goes straight on. */
+  steps: FlowStep[];
+  /** It went this way. */
+  taken?: boolean;
+};
+
+type FlowPlace = { inside: string | null; path: number; index: number };
+
+type FlowState = 'idle' | 'run' | 'ask' | 'done' | 'fail' | 'skip';
+
+type FlowStep = {
+  id: string;
+  title: string;
+  note?: ReactNode;
+  mark?: ReactNode;
+  state?: FlowState;
+  /** What is open in it: its settings, or a question. */
+  children?: ReactNode;
+  /** The ways from here. They meet again before the next step. */
+  paths?: FlowPath[];
+};
+```

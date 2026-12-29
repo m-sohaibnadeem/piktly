@@ -1,0 +1,65 @@
+---
+title: "Folds"
+description: "A background: one sheet of paper, folded from one point, all at once, the way maps for space are folded. It lies flat under your words and under the hand. Press, and the folds run through it. A ball rolls along them and hops into the next one."
+---
+
+[See it move](https://piktly.site/backgrounds/folds)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/folds.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/folds.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/folds.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/folds.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { Folds } from '@/components/piktly/folds';
+
+export function Example() {
+  return (
+    <Folds fold={0.62}>
+      <div style={{ display: 'grid', placeItems: 'center', height: '100vh' }}>
+        <h1 data-stone="">Made of one sheet</h1>
+      </div>
+    </Folds>
+  );
+}
+```
+
+## Folds
+
+One sheet of paper, folded from one point. It lies flat under your words and under the hand, and a ball rolls through the folds.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` |  | What is printed on it. |
+| `fold` | `number` | `0.62` | How steep the folds stand: 0 is a flat sheet, 1 is folded tight. Change it, and the whole sheet goes there at once. |
+| `size` | `number` | `78` | How wide one of them is, in pixels: 78. |
+| `around` | `RefObject<HTMLElement \| null>[]` |  | The sheet stays flat here, so that words can be read. What is marked with `data-stone` inside it is found by itself. |
+| `from` | `RefObject<HTMLElement \| null>` |  | The point that rolls through the folds comes out of this, such as the full stop of a title. It gets `data-gone` then. |
+| `one` | `boolean` | `true` | False: the point has no colour of its own, because that one is on your page. |
+| `fade` | `number` | `0.12` | How much of it fades at the foot: 0.12. |
+| `part` | `number` | `0.2` | Wait until this much of it is in view. |
+| `ref` | `Ref<FoldsHandle>` |  | Lets you tell it to do something from your code. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type FoldsHandle = {
+  /** A wave of folding runs through the sheet, from a place on the screen. */
+  wave: (at: { x: number; y: number }) => void;
+};
+```

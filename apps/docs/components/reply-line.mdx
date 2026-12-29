@@ -1,0 +1,52 @@
+---
+title: "Reply line"
+description: "A line to write in that grows with what you write, up to five lines. Enter sends it. While somebody answers, the button is the one that stops them."
+---
+
+[See it move](https://piktly.site/components/reply-line)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/reply-line.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/reply-line.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/reply-line.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/reply-line.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { ReplyLine } from '@/components/piktly/reply-line';
+
+export function Example({ send }: { send: (text: string) => void }) {
+  return <ReplyLine label="Write a message" onSend={send} />;
+}
+```
+
+## ReplyLine
+
+A line to write in. It grows with what you write, up to five lines. Enter sends it.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `label` (needed) | `string` |  | What it is for: "Write to Askerby". |
+| `hint` | `string` |  | What it says while it is empty. |
+| `value` | `string` |  | Keep the value yourself, together with `onChange`. |
+| `onChange` | `(text: string) => void` |  | Called with the new value. |
+| `onSend` (needed) | `(text: string, origin: DOMRect) => void` |  | `origin` is where the words stood, so that they can go from there to the conversation. |
+| `busy` | `boolean` |  | An answer is on its way: the button stops it. |
+| `onStop` | `() => void` |  | Called when somebody presses stop. Without it there is no stop button. |
+| `max` | `number` | `2000` | The largest value. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |

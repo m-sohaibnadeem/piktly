@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "piktly": { "command": "npx", "args": ["-y", "@piktly/mcp"] }
+  }
+}

@@ -1,0 +1,19 @@
+.pkm-journal {
+  width: 100%;
+}
+.pkm-journal > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px 32px;
+  margin-bottom: clamp(12px, 3vw, 32px);
+}
+.pkm-journal > header > div:last-child:not(:first-child) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pkm-journal > header > .pkm-title {
+  flex: 1 1 300px;
+}

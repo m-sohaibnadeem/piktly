@@ -1,0 +1,47 @@
+---
+title: The icons
+description: 2,601 icons in ten styles, all drawn on one 24px grid.
+---
+
+<Note>The packages are not on npm yet. Until then, copy the SVG of [any icon](https://piktly.site/icons).</Note>
+
+<CodeGroup>
+```tsx title="React"
+import { BellIcon } from '@piktly/react';
+
+<BellIcon size={20} variant="duotone" animate="hover" />
+```
+```vue title="Vue"
+<script setup>
+import { BellIcon } from '@piktly/vue';
+</script>
+
+<template><BellIcon :size="20" variant="duotone" animate="hover" /></template>
+```
+```svelte title="Svelte"
+<script>
+  import { BellIcon } from '@piktly/svelte';
+</script>
+
+<BellIcon size={20} variant="duotone" animate="hover" />
+```
+</CodeGroup>
+
+## Icons that know their state
+
+Write one icon with `activeVariant="solid"`. It fills while the control around it is on.
+
+```tsx
+<button aria-pressed={liked} aria-label="Like"><HeartIcon activeVariant="solid" /></button>
+```
+
+## Props
+
+| Prop | Default | |
+| --- | --- | --- |
+| `variant` | `line` | `thin`, `light`, `line`, `bold`, `sharp`, `twotone`, `duotone`, `solid`, `sharp-solid` or `bulk` |
+| `activeVariant` | | The style while the control around it is on |
+| `size` | `1em` | A number is in pixels |
+| `weight` | | How thick the line is |
+| `animate` | | `hover`, `loop`, `mount` or `click` |
+| `title` | | A name for screen readers, when the icon stands alone |

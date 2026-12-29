@@ -1,0 +1,125 @@
+/* Your own colours: --pk-pen for what the agent did alone, --pk-shared for what you approved. */
+.pkm-week {
+  --_shared: var(--pk-shared, light-dark(#d99a00, #c98d12));
+  container-type: inline-size;
+  padding: 24px 24px 14px;
+  border-radius: calc(var(--pk-round, 1) * 18px);
+  background: var(--_surface);
+  box-shadow: var(--_low);
+}
+.pkm-week-when {
+  margin: 0;
+  font-weight: 600;
+}
+.pkm-week-when .pkm-written {
+  height: 24px;
+}
+.pkm-week dl {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  gap: 16px 20px;
+  margin: 14px 0 0;
+}
+.pkm-week dd {
+  display: flex;
+  align-items: flex-end;
+  gap: 7px;
+  height: 36px;
+  margin: 4px 0 0;
+}
+.pkm-week small {
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--_soft);
+}
+.pkm-week dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--_soft);
+}
+.pkm-week dt[data-kind]::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--_pen);
+}
+.pkm-week dt[data-kind='shared']::before {
+  background: var(--_shared);
+}
+.pkm-week-bars {
+  display: flex;
+  margin-top: 24px;
+}
+.pkm-week-bars button {
+  appearance: none;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0 0 6px;
+  border: 0;
+  border-radius: calc(var(--pk-round, 1) * 8px);
+  background: none;
+  color: var(--_soft);
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.pkm-week-bars button:focus-visible {
+  outline: 2px solid var(--_pen);
+  outline-offset: 2px;
+}
+.pkm-week-bars button[aria-pressed='true'] {
+  color: var(--_ink);
+  font-weight: 600;
+}
+.pkm-week-bars button > span {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 2px;
+  width: 100%;
+  height: 168px;
+  padding: 0 22%;
+  border-bottom: 1px solid var(--_hair);
+  transition: opacity 0.2s;
+}
+.pkm-week-bars i {
+  display: block;
+  flex: none;
+  max-width: 56px;
+  width: 100%;
+  margin: 0 auto;
+  background: var(--_pen);
+}
+.pkm-week-bars i[data-kind='shared'] {
+  border-radius: calc(var(--pk-round, 1) * 4px) calc(var(--pk-round, 1) * 4px) 0 0;
+  background: var(--_shared);
+}
+.pkm-week-bars [data-dim] > span {
+  opacity: 0.35;
+}
+@container (max-width: 560px) {
+  .pkm-week {
+    padding: 18px 16px 10px;
+  }
+  .pkm-week dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (max-width: 560px) {
+  .pkm-week-bars button > span {
+    height: 132px;
+    padding: 0 16%;
+  }
+}

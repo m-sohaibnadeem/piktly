@@ -1,0 +1,89 @@
+.pkm-rec {
+  --_turn: var(--pk-turn, light-dark(#d4490c, #ff9257));
+  container-type: inline-size;
+  font-size: 15px;
+  line-height: 21px;
+}
+.pkm-rec-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+.pkm-rec-bar > .pkm-sfield {
+  flex: 0 1 280px;
+  margin-inline-start: auto;
+}
+.pkm-rec h4 {
+  margin: 22px 0 6px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--_soft);
+}
+.pkm-rec ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pkm-rec li {
+  overflow: clip;
+}
+.pkm-rec li > div {
+  display: grid;
+  grid-template-columns: 46px 24px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px solid var(--_hair);
+}
+.pkm-rec li > div > span {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  color: var(--_soft);
+}
+.pkm-rec li p {
+  margin: 0;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.pkm-rec li b {
+  font-weight: 550;
+}
+.pkm-rec li small {
+  font-size: 14px;
+  color: var(--_soft);
+}
+.pkm-rec time {
+  font-size: 14px;
+  color: var(--_soft);
+  font-variant-numeric: tabular-nums;
+}
+.pkm-rec-none {
+  margin: 0;
+  padding: 40px 0;
+  color: var(--_soft);
+  text-align: center;
+}
+@container (max-width: 640px) {
+  .pkm-rec li > div {
+    grid-template-columns: 42px 24px minmax(0, 1fr);
+    gap: 0 10px;
+    align-items: start;
+  }
+  .pkm-rec li small {
+    grid-column: 3;
+  }
+  .pkm-rec-bar > .pkm-sfield {
+    flex: 1 1 100%;
+    order: 3;
+  }
+}
+.pkm-rec-bar > .pkm-tabs {
+  flex: 1 1 260px;
+  width: auto;
+  min-width: 0;
+  font-size: 15px;
+}

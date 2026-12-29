@@ -1,0 +1,63 @@
+---
+title: "Paper footer"
+description: "The end of a page: every link that people come for, and your name in paper, whose letters look at the link you point at."
+---
+
+[See it move](https://piktly.site/sections/footer-paper)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/footer-paper.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/footer-paper.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/footer-paper.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/footer-paper.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { FooterPaper } from '@/components/piktly/footer-paper';
+
+export function Example() {
+  return (
+    <FooterPaper
+      name="Askerby"
+      logo={<strong>Askerby</strong>}
+      text="Support that asks before it acts."
+      colors={['#ffc83a', '#ff6a4d', '#a9d3ff', '#ff9ec4', '#14a06a']}
+      links={[{ title: 'Product', items: [{ label: 'Pricing', href: '/pricing' }] }]}
+      note="© 2027 Askerby"
+    />
+  );
+}
+```
+
+## Made of
+
+- [Paper letters](/components/paper-letters)
+
+## FooterPaper
+
+The end of a page: every link that people come for, and your name in paper, whose letters look at the one you point at.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `name` (needed) | `string` |  | Your name: it stands on the floor of the page. |
+| `logo` (needed) | `ReactNode` |  | Your name or your sign. |
+| `text` | `ReactNode` |  | One sentence about what you do. |
+| `links` (needed) | `FootColumn[]` |  | The links, in groups. |
+| `note` | `ReactNode` |  | The last small line. |
+| `top` | `string` |  | The words of the link to the top. Empty, and there is none. |
+| `colors` (needed) | `string[]` |  | The colours of the letters. |
+| `mood` | `PaperWordProps['mood']` |  | How the letters feel. |
+| `children` | `ReactNode` |  | Something small under the sentence: a language, or day and night. |
+| `className` | `string` |  | A class of your own on the outermost element. |

@@ -1,0 +1,8 @@
+.pkm-open-map {
+  height: 100vh;
+  height: 100svh;
+  min-height: 680px;
+}
+.pkm-open-map .pkm-opening > div {
+  padding-top: clamp(116px, 15svh, 180px);
+}

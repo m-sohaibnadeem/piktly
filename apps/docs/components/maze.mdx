@@ -1,0 +1,67 @@
+---
+title: "Maze"
+description: "A maze whose walls are a number, and a point that you pull through it. The corridors lead to real links, so nobody has to play. The keys work too: an arrow goes on to the next corner."
+---
+
+[See it move](https://piktly.site/components/maze)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/maze.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/maze.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/maze.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/maze.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { Maze } from '@/components/piktly/maze';
+
+export function Example() {
+  return (
+    <Maze
+      text="404"
+      exits={[
+        { label: 'Home', href: '/' },
+        { label: 'Prices', href: '/prices' },
+        { label: 'Contact', href: '/contact' },
+      ]}
+    />
+  );
+}
+```
+
+## Maze
+
+A number that is a maze. The point is in the middle of it: pull it, or use the arrow keys, and it pays out a thread, so that you always see how you came. Every way out is a link.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `text` | `string` | `'404'` | Up to four digits. They stand in the walls. |
+| `seed` | `string` | `''` | The same words make the same maze, on the server too. |
+| `exits` (needed) | `MazeExit[]` |  | Up to four ways out, from the left. Each is a real link, so nobody has to play. |
+| `onOut` | `(exit: MazeExit, i: number) => void` |  | The point has gone out here. Without it, the link is opened. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `ref` | `Ref<MazeHandle>` |  | Lets you tell it to do something from your code. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type MazeExit = { label: string; note?: string; href?: string };
+
+type MazeHandle = {
+  /** Draws the way to one of the exits, and goes out there. */
+  show: (exit: number) => void;
+};
+```

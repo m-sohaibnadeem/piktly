@@ -1,0 +1,77 @@
+---
+title: "Sheet sign-in"
+description: "Signing in, signing up and a new password on one sheet of paper, in front of ribbed glass. When it is right, the sheet grows until it is the page of your app."
+---
+
+[See it move](https://piktly.site/sections/sheet-sign-in)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/sheet-sign-in.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/sheet-sign-in.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/sheet-sign-in.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/sheet-sign-in.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { SheetSignIn } from '@/components/piktly/sheet-sign-in';
+import type { AccountPage } from '@/components/piktly/account-form';
+import { checkCode, sendCode, setPassword, signIn, signUp } from '@/lib/auth'; // yours
+
+export function Example({ page }: { page: AccountPage }) {
+  return (
+    <SheetSignIn
+      page={page}
+      links={{ in: '/sign-in', up: '/sign-up', forgot: '/new-password' }}
+      onSignIn={signIn} // throw an Error to say what is wrong
+      onSignUp={signUp}
+      onForgot={sendCode}
+      onCode={checkCode}
+      onPassword={setPassword}
+      onOpen={() => location.assign('/app')}
+    />
+  );
+}
+```
+
+## Made of
+
+- [Account form](/components/account-form)
+- [Glass](/backgrounds/glass)
+
+## SheetSignIn
+
+Signing in, signing up and a new password, on one sheet of paper in front of the glass. When it is right, the sheet grows until it is the page of your app.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `page` (needed) | `AccountPage` |  | Signing in, signing up or a new password. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+| `before` | `ReactNode` |  | Between the title and the fields. |
+| `least` | `number` |  | How long a new password has to be. |
+| `email` | `string` |  | The address is known, such as from an invitation. It is not asked for. |
+| `onCode` (needed) | `(code: string, email: string, signal: AbortSignal) => unknown` |  | Called with the code and the address. Throw an `Error` when it is wrong. |
+| `links` (needed) | `Record<AccountPage, string>` |  | The addresses of the three pages. |
+| `onSignIn` (needed) | `(who: { email: string; password: string }) => unknown` |  | All of these may return a promise. Throw an Error if it is wrong: its message is shown, and nobody comes in. |
+| `onSignUp` (needed) | `(who: { name: string; email: string; password: string }) => unknown` |  | Called with the name, the address and the password. Throw an `Error` to say what is wrong. |
+| `onForgot` (needed) | `(email: string) => unknown` |  | Sends a code to somebody who lost their password. Say the same whether you know the address or not. |
+| `onPassword` (needed) | `(password: string, email: string) => unknown` |  | Called with the new password and the address. |
+| `others` | `{ label: string; onPress: () => unknown }[]` |  | Other ways in, such as the sign-in of a company. |
+| `heading` | `1 \| 2` |  | 1 when it is the page, and 2 when it stands in one. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `logo` | `ReactNode` |  | Your name or your sign. |
+| `note` | `ReactNode` |  | Under the sheet, such as the terms. |
+| `onOpen` (needed) | `() => void` |  | Opens your app. The sheet covers the place of its page by then: say where that is with `--pk-into`. |

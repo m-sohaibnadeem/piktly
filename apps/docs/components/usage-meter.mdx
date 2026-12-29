@@ -1,0 +1,98 @@
+---
+title: "Usage meter"
+description: "What is left of a limit is the slack in a rope: deep while there is plenty, tight when it is used up. A small button that opens into the whole story: how much, for what, when it starts again and when it will run out at this pace."
+---
+
+[See it move](https://piktly.site/components/usage-meter)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/usage-meter.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/usage-meter.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/usage-meter.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/usage-meter.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { UsageMeter } from '@/components/piktly/usage-meter';
+
+export function Example() {
+  return (
+    <UsageMeter
+      plan="Pro plan"
+      more={{ label: 'Get more', onClick: () => console.log('more') }}
+      limits={[
+        {
+          id: 'month',
+          label: 'This month',
+          used: 1_240_000, // null while you are still asking your server
+          limit: 3_000_000,
+          unit: 'tokens',
+          parts: [
+            { label: 'Chats', used: 720_000 },
+            { label: 'Code', used: 390_000 },
+            { label: 'Pictures', used: 130_000 },
+          ],
+          // startsAt and resetsAt add the time that is left, and a guess of when it runs out
+        },
+      ]}
+    />
+  );
+}
+```
+
+## Made of
+
+- [Tabs](/components/tabs)
+
+## UsageMeter
+
+What is left of a limit is the slack in a rope: deep while there is plenty, tight when it is used up, and it falls back down when it starts again.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `limits` (needed) | `UsageLimit[]` |  | What there is, and how much of it has been used. |
+| `view` | `'button' \| 'panel'` | `'button'` | `button`: a small rope that opens. `panel`: always open, as wide as the place it is in. |
+| `count` | `'used' \| 'left'` | `'used'` | Say what is used or what is left. |
+| `warnAt` | `number` | `0.8` | From this share on it is called almost used up. |
+| `plan` | `string` |  | Your plan, like "Pro plan". |
+| `more` | `{ label: string; onClick?: () => void; href?: string }` |  | A button for more. |
+| `onReset` | `(id: string) => void` |  | The time of a reset has come. Ask your server for the new amounts here. |
+| `closeOutside` | `boolean` | `true` | A press beside it closes it. Turn it off to keep it open next to your work. |
+| `locale` | `string` | `'en-US'` | The language and place to write numbers and dates for, such as `de-DE`. |
+| `words` | `Partial<UsageWords>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type UsageLimit = {
+  id: string;
+  /** The time it counts for: "This week". */
+  label: string;
+  /** `null` while you don't know it yet. */
+  used: number | null;
+  /** `null` if there is none. */
+  limit: number | null;
+  /** Written after the amounts: "tokens". */
+  unit?: string;
+  /** When it started counting. With it, there is a guess of when it runs out. */
+  startsAt?: Moment;
+  resetsAt?: Moment;
+  /** What it was used for. The rest is shown as `other`. */
+  parts?: { label: string; used: number }[];
+};
+
+type UsageWords = typeof WORDS;
+```

@@ -1,0 +1,27 @@
+/* Your own colours: --pk-steel for the pins, --pk-glow for the ball. Dark steel is seen at night. */
+.pkm-pins {
+  --_steel: var(--pk-steel, light-dark(#f3f4f3, #2f363c));
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  overflow: clip;
+}
+.pkm-pins > canvas {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--_steel);
+  border: 0 solid var(--pk-glow, light-dark(#ee5a36, #ffd9a0));
+  pointer-events: none;
+  transition:
+    color 1ms,
+    border-color 1ms;
+}
+.pkm-pins[data-plain] {
+  background: var(--_steel);
+}
+.pkm-pins[data-plain] > canvas {
+  display: none;
+}

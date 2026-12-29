@@ -1,0 +1,78 @@
+---
+title: "Flock"
+description: "A background: hundreds of birds over a few wires, drawn in one colour and computed while you look. They come out of one point, turn in the sky as if they were one, part before a hand and come down to rest, and a wire swings when somebody lands on it. They can sit on the edge of your card and fly around your heading."
+---
+
+[See it move](https://piktly.site/backgrounds/flock)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/flock.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/flock.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/flock.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/flock.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { useRef } from 'react';
+import { Flock, type FlockHandle } from '@/components/piktly/flock';
+
+export function Example() {
+  const card = useRef<HTMLDivElement>(null);
+  const sky = useRef<FlockHandle>(null);
+  return (
+    <Flock ref={sky} perch={card}>
+      <section style={{ minHeight: '90svh', display: 'grid', placeItems: 'center' }}>
+        <div ref={card} style={{ padding: 32, borderRadius: 24, background: 'Canvas' }}>
+          <button onClick={() => sky.current?.startle()}>Clap your hands</button>
+        </div>
+      </section>
+    </Flock>
+  );
+}
+```
+
+## Flock
+
+Birds on a few wires. They fly up, turn in the sky as if they were one, part before a hand and come down again, and every wire swings when somebody lands on it.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` |  | What stands in front of it. |
+| `level` | `number` | `0.72` | Where the wires hang, from the top: 0.72. |
+| `wires` | `number` | `4` | How many wires. With 0 nobody comes down. |
+| `birds` | `number` | `1` | How many birds. |
+| `size` | `number` | `1` | How large it is. |
+| `rest` | `number` | `0.42` | How many of them sit: 0.42. |
+| `one` | `boolean` | `true` | False: none has another colour, because that one is a point on your page, for `send` and `call`. |
+| `perch` | `RefObject<HTMLElement \| null>` |  | They sit on the upper edge of this. |
+| `around` | `RefObject<HTMLElement \| null>[]` |  | They fly around these, so that words can be read. |
+| `part` | `number` | `0.25` | Wait until this much of it is in view. |
+| `ref` | `Ref<FlockHandle>` |  | Lets you tell it to do something from your code. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type FlockHandle = {
+  /** They fly up: those near a place on the screen, or all of them. */
+  startle: (at?: { x: number; y: number }, wide?: number) => void;
+  /** Plucks the wires at a place on the screen. */
+  pluck: (x: number, by?: number) => void;
+  /** A point on the screen opens its wings and flies away. False when this browser cannot draw it. */
+  send: (from: { x: number; y: number; r: number }, gone?: () => void) => boolean;
+  /** It comes back and is a point again. */
+  call: (to: () => { x: number; y: number; r: number }, there: () => void) => boolean;
+};
+```

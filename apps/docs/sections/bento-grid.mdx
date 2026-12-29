@@ -1,0 +1,70 @@
+---
+title: "Bento grid"
+description: "Four tiles that meet in one point. Take the point and pull it: the tile that you pull it away from gets the room, and the others make it. Or press a tile. What you put into it can read how much room it has, and grow with it."
+---
+
+[See it move](https://piktly.site/sections/bento-grid)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/bento-grid.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/bento-grid.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/bento-grid.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/bento-grid.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { BentoGrid } from '@/components/piktly/bento-grid';
+
+export function Example() {
+  return (
+    <BentoGrid
+      items={[
+        { title: 'It grows', text: 'The more room it has, the more it shows.' },
+        { title: 'It turns', text: 'Press a tile, and the point goes there.' },
+        { title: 'It fills', text: 'Or take the point yourself.' },
+        { title: 'It fits', text: 'On a phone they stand on top of each other.' },
+      ]}
+    />
+  );
+}
+
+// children is what a tile shows. In its CSS, var(--open) goes from 0 to 1 with the room it has:
+// .plant { scale: calc(0.4 + var(--open) * 0.6); }
+```
+
+## BentoGrid
+
+Four tiles that meet in one point. Take the point and pull it: whatever you pull it away from gets the room, and the others make it. Or press a tile, and the point goes there by itself.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `items` (needed) | `[BentoItem, BentoItem, BentoItem, BentoItem]` |  | Four of them. They meet in one point. |
+| `open` | `number` |  | Which one has the most room, counted from 0. None: -1. |
+| `defaultOpen` | `number` | `0` | What is open at the beginning. |
+| `onOpen` | `(index: number) => void` |  | Called when something is opened. |
+| `height` | `number` | `620` | How high it is on a wide screen, in pixels: 620. |
+| `level` | `2 \| 3 \| 4` | `3` | Where the ground lies, from 0 at the top to 1 at the foot. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type BentoItem = {
+  title: string;
+  text: ReactNode;
+  /** What is shown in it. It can read how much room it has, from 0 to 1, in the CSS variable `--open`. */
+  children?: ReactNode;
+};
+```

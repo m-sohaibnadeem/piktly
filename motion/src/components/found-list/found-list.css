@@ -1,0 +1,34 @@
+.pkm-found :where(p, ul) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pkm-found {
+  --_good: var(--pk-good, light-dark(#1c8a45, #6fd592));
+  font-size: 15px;
+  line-height: 22px;
+}
+.pkm-found > p {
+  font-size: 14px;
+  color: var(--_soft);
+}
+.pkm-base.pkm-found > ul {
+  margin-top: 6px;
+}
+.pkm-found li {
+  display: flex;
+  gap: 9px;
+  padding: 3px 0;
+}
+.pkm-found .pkm-ink {
+  margin-top: 3px;
+  color: var(--_good);
+}
+.pkm-found [data-missing] .pkm-ink {
+  color: var(--_soft);
+}
+.pkm-found small {
+  margin-inline-start: 4px;
+  font-size: 14px;
+  color: var(--_soft);
+}

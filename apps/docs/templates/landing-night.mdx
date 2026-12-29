@@ -1,0 +1,53 @@
+---
+title: "Nightjar"
+description: "A landing page that begins with your dashboard under the stars. Move along its line, and the sky turns. With features and questions."
+---
+
+[See it move](https://piktly.site/templates/landing-night)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/landing-night.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/landing-night.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/landing-night.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/landing-night.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { LandingNight } from '@/components/piktly/landing-night';
+import { numbers } from '@/lib/numbers'; // yours
+
+export default function Page() {
+  return <LandingNight numbers={numbers} />;
+}
+```
+
+## Made of
+
+- [Closing](/sections/closing)
+- [Dashboard](/sections/dashboard)
+- [Feature grid](/sections/feature-grid)
+- [Page frame](/sections/landing-page)
+- [Opening under stars](/sections/opening-night)
+- [Questions](/sections/questions)
+
+## LandingNight
+
+A page that begins with your dashboard, under the stars. Move along its line, and the sky turns.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `numbers` (needed) | `DashboardNumber[]` |  | What the dashboard shows. |

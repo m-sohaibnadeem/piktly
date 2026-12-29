@@ -1,0 +1,6 @@
+* text=auto eol=lf
+apps/site/public/r/** linguist-generated
+apps/site/src/content/*.json linguist-generated
+packages/flutter/** linguist-generated
+packages/swift/** linguist-generated
+llms*.txt linguist-generated

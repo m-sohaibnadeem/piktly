@@ -1,0 +1,52 @@
+---
+title: "Signature"
+description: "A name, signed with one pen. The line that you sign on is the ink: it is pulled through the pen and becomes the name, and when the name changes, it goes into the new one."
+---
+
+[See it move](https://piktly.site/components/signature)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/signature.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/signature.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/signature.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/signature.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { useState } from 'react';
+import { Signature } from '@/components/piktly/signature';
+
+export function Example() {
+  const [signed, setSigned] = useState(false);
+  return (
+    <button type="button" aria-pressed={signed} onClick={() => setSigned(!signed)} style={{ width: 280 }}>
+      <Signature name="Mara Lindt" signed={signed} label="Signed by {name}" />
+    </button>
+  );
+}
+```
+
+## Signature
+
+A name, signed with one pen. The line that you sign on is the ink: it is pulled through the pen and becomes the name, and when the name changes, it is pulled into the new one.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `name` (needed) | `string` |  | The name it is made of. |
+| `signed` | `boolean` | `true` | Before that it is only the line to sign on. |
+| `onSigned` | `() => void` |  | Called when the pen has finished. |
+| `label` | `string` | `'{name}'` | What people hear, such as "Signed by &#123;name&#125;". |
+| `height` | `number` | `72` | How tall it is, in pixels. |
+| `className` | `string` |  | A class of your own on the outermost element. |

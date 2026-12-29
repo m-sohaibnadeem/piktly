@@ -1,0 +1,98 @@
+---
+title: "Team"
+description: "Everybody who works with you, drawn with a pen and standing on a line. Each role has its own: carry somebody to another line, and that is what they can do. Press them for the rest, find them, invite others, and take somebody out with a way back."
+---
+
+[See it move](https://piktly.site/sections/team-page)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/team-page.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/team-page.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/team-page.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/team-page.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { useState } from 'react';
+import { Notifications } from '@/components/piktly/notifications';
+import { TeamPage, type Member } from '@/components/piktly/team-page';
+
+export function Example() {
+  const [members, set] = useState<Member[]>([{ id: 'a', name: 'Mara Lind', email: 'mara@example.com', role: 'Owner', me: true, since: 'May 2024' }, { id: 'b', name: 'Aldo Ferri', email: 'aldo@example.com', role: 'Can edit', since: 'Jan 2025' }]);
+  return (
+    <>
+      <Notifications />
+      <TeamPage
+        members={members}
+        roles={['Owner', 'Can edit', 'Can view']}
+        onInvite={async (emails, role) => set([...members, ...emails.map((email) => ({ id: email, name: email, email, role, waiting: true }))])}
+        onRole={async (id, role) => set(members.map((m) => (m.id === id ? { ...m, role } : m)))}
+        onRemove={async (ids) => set(members.filter((m) => !ids.includes(m.id)))}
+        onUndo={(gone) => set((now) => [...now, ...gone])}
+      />
+    </>
+  );
+}
+```
+
+## Made of
+
+- [Portrait](/components/portrait)
+- [Dialog](/components/dialog)
+- [Notifications](/components/notifications)
+- [Select](/components/select)
+- [Tag input](/components/tag-input)
+
+## TeamPage
+
+Everybody who works here, standing on a line. Each role has its own: carry somebody to another line, and that is what they can do. Put `Notifications` somewhere on the page.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `members` (needed) | `Member[]` |  | Who works with you, and as what. |
+| `roles` (needed) | `string[]` |  | From the most to the least that somebody can do. Each one is a line. |
+| `onInvite` (needed) | `(emails: string[], role: string) => unknown` |  | Send the mails. |
+| `onRole` (needed) | `(id: string, role: string) => unknown` |  | Called when somebody gets another role. |
+| `onRemove` (needed) | `(ids: string[]) => unknown` |  | Called with what was taken out. |
+| `onUndo` | `(members: Member[]) => unknown` |  | Brings them back. Without it there is no "Undo". |
+| `onAgain` | `(member: Member) => unknown` |  | Send the mail once more. Without it there is no button for it. |
+| `heading` | `'h1' \| 'h2' \| 'h3'` | `'h1'` | On a page that has a title already. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type Member = {
+  id: string;
+  name: string;
+  email: string;
+  role: string;
+  /** A photo, in place of the drawing. */
+  src?: string;
+  /**
+   * What they look like in the drawing. Without it their hair and clothes come from the name, and that says
+   * nothing about the person.
+   */
+  look?: Person;
+  here?: boolean;
+  /** They have not said yes yet. */
+  waiting?: boolean;
+  /** This is you: can't be moved or removed. */
+  me?: boolean;
+  /** As it should be read: "May 2024". */
+  since?: string;
+};
+```

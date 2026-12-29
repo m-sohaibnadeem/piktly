@@ -1,0 +1,104 @@
+---
+title: "File upload"
+description: "Files fall on a line that gives way under their weight and throws them into a list. Each one stands on its own line, coloured as far as it has really been sent. Drop, choose or paste, stop, try again, limits, folders, and plain forms."
+---
+
+[See it move](https://piktly.site/components/file-upload)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/file-upload.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/file-upload.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/file-upload.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/file-upload.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { FileUpload, sendTo } from '@/components/piktly/file-upload';
+
+export function Example() {
+  return (
+    <FileUpload
+      accept="image/*,.pdf"
+      maxSize={10_000_000}
+      hint="Up to 10 MB each"
+      upload={sendTo('/api/upload')} // your own route, or any (file, { signal, onProgress }) => promise
+      onChange={(files) => console.log(files.map((f) => f.status))}
+    />
+  );
+}
+```
+
+## FileUpload
+
+Hands over files on a line: it gives way under them, throws them into a list, and is coloured as far as they are really sent.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `upload` | `(file: File, options: SendOptions) => unknown` |  | Sends one file. Leave it out to only collect files for a form, together with `name`. |
+| `accept` | `string` |  | Like the attribute: "image/*,.pdf". |
+| `maxSize` | `number` |  | In bytes. |
+| `maxFiles` | `number` |  | How many files at most. |
+| `multiple` | `boolean` | `true` | More than one file. |
+| `atOnce` | `number` | `3` | How many are sent at the same time. |
+| `label` | `string` | `'Add files'` | What it is called. Read out by screen readers. |
+| `hint` | `string` |  | What fits, in a few words: "Pictures and PDFs, up to 10 MB". |
+| `anywhere` | `boolean` |  | Files dropped anywhere on the page count. |
+| `paste` | `boolean` |  | Files that are pasted count, unless someone is writing in a field. |
+| `defaultFiles` | `{ id?: string; name: string; size: number; image?: string; result?: unknown }[]` |  | Files that are there already. |
+| `onChange` | `(items: UploadItem[]) => void` |  | Called with the new value. |
+| `onRemove` | `(item: UploadItem) => void` |  | Taken out by hand. Delete it on your side too, if it was sent. |
+| `name` | `string` |  | Puts the files into the form around it. |
+| `disabled` | `boolean` |  | Can be seen, but not used. |
+| `locale` | `string` | `'en-US'` | The language and place to write numbers and dates for, such as `de-DE`. |
+| `words` | `Partial<UploadWords>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+| `ref` | `Ref<FileUploadHandle>` |  | Lets you tell it to do something from your code. |
+
+## Types
+
+```ts
+type UploadStatus = 'waiting' | 'sending' | 'done' | 'failed' | 'refused' | 'added';
+
+type UploadItem = {
+  id: string;
+  name: string;
+  size: number;
+  /** Not there for files that came with `defaultFiles`. */
+  file?: File;
+  status: UploadStatus;
+  /** From 0 to 1, and `null` as long as nobody can say. */
+  progress: number | null;
+  /** What your `upload` gave back. */
+  result?: unknown;
+  error?: string;
+  /** A small picture of it. */
+  image?: string;
+};
+
+type UploadWords = typeof WORDS;
+
+type FileUploadHandle = {
+  /** Adds files from anywhere. `from`: where they come from on the screen. */
+  add: (files: File[], from?: { clientX: number; clientY: number }) => void;
+  /** Opens the computer's own window for files. */
+  choose: () => void;
+};
+
+type SendOptions = {
+  signal: AbortSignal;
+  /** From 0 to 1, or nothing if your service can't tell. */
+  onProgress: (sent: number) => void;
+};
+```

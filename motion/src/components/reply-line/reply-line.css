@@ -1,0 +1,67 @@
+.pkm-reply {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 5px;
+  border-radius: calc(var(--pk-round, 1) * 25px);
+  background: var(--_wash);
+  transition: box-shadow 0.15s;
+}
+.pkm-reply:has(textarea:focus-visible) {
+  box-shadow: 0 0 0 2px var(--_pen);
+}
+.pkm-reply textarea {
+  appearance: none;
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  max-height: 136px;
+  margin: 0;
+  padding: 8px 4px 8px 14px;
+  padding-inline: 14px 4px;
+  border: 0;
+  outline: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  line-height: 24px;
+  resize: none;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.pkm-reply textarea::placeholder {
+  color: var(--_soft);
+  opacity: 1;
+}
+.pkm-reply button {
+  appearance: none;
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--pk-round, 1) * 20px);
+  outline: none;
+  background: var(--_ink);
+  color: var(--_surface);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.pkm-reply button[aria-disabled] {
+  background: color-mix(in srgb, var(--_ink) 9%, transparent);
+  color: var(--_soft);
+  cursor: default;
+}
+.pkm-reply button:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--_surface),
+    0 0 0 4px var(--_pen);
+}

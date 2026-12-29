@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "soft-links",
+  "type": "registry:component",
+  "title": "Soft links",
+  "description": "Links that change the page without loading it anew. Put it once into your layout: every plain link goes through your router, and its page is on the way as soon as you point at it.",
+  "author": "Piktly (MIT)",
+  "categories": [
+    "component"
+  ],
+  "files": [
+    {
+      "path": "registry/piktly/soft-links/soft-links.tsx",
+      "type": "registry:component",
+      "target": "components/piktly/soft-links/soft-links.tsx",
+      "content": "'use client';\n\nimport { useEffect, useRef } from 'react';\n\nexport type SoftLinksProps = {\n  /** Opens an address without loading the page anew: `router.push` in Next.js, `navigate` in React Router. */\n  go: (href: string) => void;\n  /** Called when somebody points at a link, so that its page can come already: `router.prefetch` in Next.js. */\n  ready?: (href: string) => void;\n};\n\n/** The address of a link to another page of this website, and nothing for every other link. */\nfunction pageOf(event: Event) {\n  const link = event.target instanceof Element ? event.target.closest('a') : null;\n  const href = link?.getAttribute('href');\n  if (!link || !href || link.hasAttribute('download')) return null;\n  if (link.target && link.target !== '_self') return null;\n  const to = new URL(href, location.href);\n  /* Files are not pages, and a place on this page needs no router. */\n  if (to.origin !== location.origin || /\\.\\w+$/.test(to.pathname)) return null;\n  if (to.pathname === location.pathname && to.search === location.search) return null;\n  return to.pathname + to.search + to.hash;\n}\n\n/** Sends every link of your website through your router. Put it once into your layout, and write plain links. */\nexport function SoftLinks({ go, ready }: SoftLinksProps) {\n  const latest = useRef({ go, ready });\n  useEffect(() => {\n    latest.current = { go, ready };\n  });\n\n  useEffect(() => {\n    let last = '';\n    const press = (event: MouseEvent) => {\n      if (event.defaultPrevented || event.button) return;\n      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;\n      const href = pageOf(event);\n      if (!href) return;\n      event.preventDefault();\n      latest.current.go(href);\n    };\n    const point = (event: Event) => {\n      const href = latest.current.ready ? pageOf(event) : null;\n      if (href && href !== last) latest.current.ready?.(href);\n      last = href ?? last;\n    };\n    document.addEventListener('click', press);\n    document.addEventListener('pointerover', point, { passive: true });\n    document.addEventListener('focusin', point);\n    return () => {\n      document.removeEventListener('click', press);\n      document.removeEventListener('pointerover', point);\n      document.removeEventListener('focusin', point);\n    };\n  }, []);\n\n  return null;\n}\n"
+    },
+    {
+      "path": "registry/piktly/soft-links/index.ts",
+      "type": "registry:component",
+      "target": "components/piktly/soft-links/index.ts",
+      "content": "export * from './soft-links';\n"
+    }
+  ],
+  "docs": "Soft links is in components/piktly/soft-links. For example:\n\n'use client';\n\nimport { useRouter } from 'next/navigation';\nimport { SoftLinks } from '@/components/piktly/soft-links';\n\n/** Put <Links /> into your layout, next to the children. */\nexport function Links() {\n  const router = useRouter();\n  return <SoftLinks go={router.push} ready={router.prefetch} />;\n}\n\nLight and dark follow a .dark class or data-theme on <html>, or your own color-scheme."
+}

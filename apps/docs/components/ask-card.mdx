@@ -1,0 +1,56 @@
+---
+title: "Ask card"
+description: "What an agent wants to do, with which data, and why it asks. Your answer stays where the question was."
+---
+
+[See it move](https://piktly.site/components/ask-card)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/ask-card.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/ask-card.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/ask-card.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/ask-card.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { AskCard } from '@/components/piktly/ask-card';
+
+export function Example() {
+  return <AskCard question="Send it to the customer?" facts={[{ label: 'Amount', value: '$7,400' }]} onAnswer={(yes) => console.log(yes)} />;
+}
+```
+
+## AskCard
+
+A question from an agent before it does something: what, how much, to whom, and why it asks.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `question` (needed) | `string` |  | What it wants to do, as a question. |
+| `facts` | `AskFact[]` | `[]` | What you need to know to say yes. |
+| `why` | `ReactNode` |  | Why it asks. |
+| `yes` | `string` | `'Yes, go on'` | The word for yes. |
+| `no` | `string` | `'No'` | The word for no. |
+| `onAnswer` (needed) | `(yes: boolean) => unknown` |  | Return a promise, and the button waits for it. |
+| `quiet` | `boolean` |  | The title is somewhere else already. It is still read out. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type AskFact = { label: string; value: ReactNode };
+```

@@ -1,0 +1,70 @@
+---
+title: "Stopped run"
+description: "For a page that is not there, or one that broke. It says what was done, where it stopped, and what you can do now."
+---
+
+[See it move](https://piktly.site/sections/stopped-run)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/stopped-run.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/stopped-run.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/stopped-run.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/stopped-run.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { StoppedRun } from '@/components/piktly/stopped-run';
+
+export function Example() {
+  return <StoppedRun
+      title="This run stopped at step two"
+      label="What happened"
+      steps={[
+        { id: 'a', title: 'Somebody opened a page', state: 'done' },
+        { id: 'b', title: 'Find the page', state: 'fail', text: 'There is nothing at this address.' },
+        { id: 'c', title: 'Ask where to go', state: 'ask', children: <a href="/help">Help</a> },
+      ]}
+    />;
+}
+```
+
+## StoppedRun
+
+Something did not work, such as a page that is not there. It is told as what it is: what was done, where it stopped, and what you can do now.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `title` (needed) | `string` |  | The title. |
+| `label` (needed) | `string` |  | What it is called. Read out by screen readers. |
+| `steps` (needed) | `StoppedStep[]` |  | What happened, and what can be done now. |
+| `heading` | `1 \| 2` | `1` | Which heading the title is, so that the outline of your page is right. |
+| `words` | `Partial<typeof WORDS>` |  | Said to those who can’t see the signs. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type StoppedStep = {
+  id: string;
+  title: string;
+  /** `done` went well, `fail` is where it stopped, `run` is being tried again, and `ask` waits for whoever is reading. */
+  state: 'done' | 'fail' | 'run' | 'ask';
+  text?: ReactNode;
+  /** What can be done about it. */
+  children?: ReactNode;
+};
+```

@@ -1,0 +1,221 @@
+/* Your own colours: --pk-pen for the wire, --pk-glow for the point. */
+.pkm-nums {
+  --z: calc(var(--big) * 0.72);
+  --row: 44px;
+  container-type: inline-size;
+  min-width: 0;
+}
+.pkm-nums ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--z) * var(--wide) / 24 + 24px)), 1fr));
+  gap: 44px 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pkm-nums li {
+  min-width: 0;
+}
+.pkm-nums li > :is(button, div) {
+  appearance: none;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  outline: none;
+}
+.pkm-nums button {
+  cursor: pointer;
+  border-radius: calc(var(--pk-round, 1) * 6px);
+}
+.pkm-nums button:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow:
+    0 0 0 6px var(--_surface),
+    0 0 0 8px var(--_pen);
+}
+.pkm-nums-run {
+  position: relative;
+  display: block;
+  width: calc(var(--z) * var(--w) / 24);
+  height: var(--z);
+  direction: ltr;
+}
+.pkm-nums-run svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--_pen);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pkm-nums[data-ready] .pkm-nums-run svg {
+  visibility: hidden;
+}
+.pkm-nums-run small {
+  position: absolute;
+  left: calc(100% + 8px);
+  top: 4%;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 500;
+  color: var(--_ink);
+  white-space: nowrap;
+  transition: opacity calc(0.3s / var(--pk-pace, 1));
+}
+.pkm-nums-run small[data-lead] {
+  left: auto;
+  right: calc(100% + 8px);
+} /* The unit stands after the digits, also where the page runs the other way. */
+[dir='rtl'] .pkm-nums-run:has(small:not([data-lead])) {
+  margin-right: 36px;
+}
+.pkm-nums:not([data-ready]) li {
+  position: relative;
+}
+.pkm-nums:not([data-ready]) li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--z) * 22 / 24 - 1px);
+  height: 2px;
+  background: var(--_pen);
+}
+.pkm-nums-label {
+  display: block;
+  max-width: 24ch;
+  padding: 10px 16px 0 0;
+  text-wrap: balance;
+  color: var(--_soft);
+  transition: color 0.2s;
+}
+.pkm-base .pkm-nums-label svg {
+  display: inline-block;
+  margin-inline-start: 7px;
+  vertical-align: -3px;
+  color: var(--_soft);
+}
+.pkm-nums [data-on] .pkm-nums-label {
+  color: var(--_ink);
+  font-weight: 500;
+}
+.pkm-nums[data-open] small:not(.pkm-nums-read small) {
+  opacity: 0;
+}
+@media (hover: hover) {
+  .pkm-nums button:hover .pkm-nums-label {
+    color: var(--_ink);
+  }
+  .pkm-nums button:hover .pkm-nums-label.pkm-nums-label svg {
+    color: var(--_pen);
+  }
+}
+.pkm-base > .pkm-nums-wire {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--_pen);
+  stroke-width: calc(var(--z) / 24 * 0.92);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.pkm-nums-dot {
+  position: absolute;
+  z-index: 2;
+  left: -1px;
+  top: -1px;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: var(--pk-glow, light-dark(#ee5a36, #ffe2b0));
+  transform: scale(0);
+  pointer-events: none;
+}
+.pkm-nums-past {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  width: 100%;
+  touch-action: pan-y;
+}
+.pkm-nums:not([data-open]) .pkm-nums-past {
+  display: none;
+}
+.pkm-base .pkm-nums-past input {
+  position: absolute;
+  inset: auto 0 -6px;
+  width: 100%;
+  height: 4px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.pkm-nums-past:has(:focus-visible) {
+  border-radius: calc(var(--pk-round, 1) * 6px);
+  box-shadow:
+    0 0 0 6px var(--_surface),
+    0 0 0 8px var(--_pen);
+}
+.pkm-nums-read {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  top: 0;
+  display: grid;
+  justify-items: center;
+  width: max-content;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+  direction: ltr;
+}
+.pkm-nums[data-open] .pkm-nums-read {
+  opacity: 1;
+  transition: opacity calc(0.3s / var(--pk-pace, 1)) 0.35s;
+}
+.pkm-nums-read > span {
+  display: flex;
+  align-items: center;
+  height: 30px;
+}
+.pkm-nums-read b {
+  margin-inline-start: 4px;
+  font-size: 20px;
+  font-weight: 500;
+}
+.pkm-nums-read small {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--_soft);
+}
+@container (min-width: 640px) {
+  .pkm-nums ul {
+    --z: var(--big);
+    gap: 56px 0;
+  }
+  .pkm-nums-wire {
+    --z: var(--big);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-nums-read,
+  .pkm-nums[data-open] .pkm-nums-read,
+  .pkm-nums-label,
+  .pkm-nums-run small {
+    transition: none;
+  }
+}

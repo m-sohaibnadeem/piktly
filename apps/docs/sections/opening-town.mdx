@@ -1,0 +1,61 @@
+---
+title: "Opening over a town"
+description: "The first screen of a page: words over a town in the evening. The full stop of the title goes from window to window, and each new customer can be one more light."
+---
+
+[See it move](https://piktly.site/sections/opening-town)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/opening-town.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/opening-town.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/opening-town.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/opening-town.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { OpeningTown } from '@/components/piktly/opening-town';
+
+export function Example() {
+  return (
+    <OpeningTown title="Somebody is still up" text="The full stop looks for a window." lights={0.4}>
+      <a className="pkm-pill" data-strong href="#more">
+        Begin
+      </a>
+    </OpeningTown>
+  );
+}
+```
+
+## Made of
+
+- [Opening words](/components/opening)
+- [Rooftops](/backgrounds/rooftops)
+
+## OpeningTown
+
+Words over a town in the evening. The full stop of the title goes from window to window.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `title` (needed) | `string` |  | One line, or two with a line break. Its full stop is drawn. |
+| `text` | `ReactNode` |  | The words under the title. |
+| `children` | `ReactNode` |  | Buttons. |
+| `heading` | `1 \| 2` |  | Which heading the title is, so that the outline of your page is right. |
+| `lights` | `number` | `0.34` | How many are at home, from 0 to 1. |
+| `cat` | `boolean` |  | A cat that walks over the roofs. |
+| `front` | `ReactNode` |  | What comes after the words, in front of the town. |
+| `behind` | `RefObject<HTMLElement \| null>[]` | `[]` | What else hides the town, such as your navigation. |
+| `ref` | `Ref<RooftopsHandle>` |  | Sends the light to another window. |
+| `className` | `string` |  | A class of your own on the outermost element. |

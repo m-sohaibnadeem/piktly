@@ -1,0 +1,87 @@
+---
+title: "Prompt box"
+description: "An AI prompt box with files, tools, models, effort and voice. The line under it moves the way the work does."
+---
+
+[See it move](https://piktly.site/components/prompt-box)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/prompt-box.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/prompt-box.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/prompt-box.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/prompt-box.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { PromptBox } from '@/components/piktly/prompt-box';
+
+export function Example() {
+  return (
+    <PromptBox
+      placeholder="Ask anything"
+      models={[{ id: 'fast', name: 'Fast', note: 'For quick questions' }, { id: 'deep', name: 'Deep', note: 'For hard ones' }]}
+      onSend={(message) => console.log(message.text, message.files, message.model)}
+    />
+  );
+}
+```
+
+## PromptBox
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `placeholder` | `string \| string[]` | `'Ask anything'` | Give several and they take turns while the box is empty. |
+| `tools` | `Tool[]` | `[]` | Tools that can be switched on for one message. |
+| `models` | `Model[]` | `[]` | The models to choose from. |
+| `defaultModel` | `string` |  | The model that is chosen at the beginning. |
+| `efforts` | `Effort[]` | `[]` | From least to most. |
+| `defaultEffort` | `string` |  | How hard it thinks at the beginning. |
+| `voice` | `{ icon: ReactNode; listen: Listen }` |  | Puts a microphone in the box. What it hears is written into the field. |
+| `activity` | `{ shape: InkShape; label: string } \| null` |  | What is happening right now. Leave empty when nothing is. |
+| `error` | `string \| null` |  | Something went wrong: the message is shown and the words come back. |
+| `onSend` (needed) | `(message: Sent) => void` |  | Called with the text, the files, the tools, the model and where the words stood on the screen, so that they can fly into your conversation. |
+| `onStop` | `() => void` |  | Called when somebody presses stop. Without it there is no stop button. |
+| `onDismiss` | `() => void` |  | The person closed the error. |
+| `accept` | `string` |  | Which files can be added, such as `image/*,.pdf`. |
+| `attachIcon` | `ReactNode` |  | The icon for adding files. |
+| `autoFocus` | `boolean` |  | Ready to type in as soon as it is there. |
+
+## Types
+
+```ts
+type Tool = { id: string; label: string; short: string; icon: ReactNode };
+
+type Model = {
+  id: string;
+  name: string;
+  note: string;
+  /** This model always thinks the same amount. */
+  fixed?: boolean;
+};
+
+type Effort = { id: string; name: string; note: string };
+
+type Listen = (heard: (text: string) => void) => { level: () => number; stop: () => void };
+
+type Sent = {
+  text: string;
+  files: File[];
+  tools: string[];
+  model?: string;
+  effort?: string;
+  /** Where the words were on screen, to move them from. */
+  origin: DOMRect;
+};
+```

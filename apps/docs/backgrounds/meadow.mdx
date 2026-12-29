@@ -1,0 +1,66 @@
+---
+title: "Meadow"
+description: "A background: a hill of grass and flowers, drawn blade by blade and computed while you look at it. It grows out of one seed, the wind goes through it, the grass leans away from the hand, and at night the flowers close and let their lights fly. Rests when nobody sees it."
+---
+
+[See it move](https://piktly.site/backgrounds/meadow)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/meadow.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/meadow.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/meadow.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/meadow.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { Meadow } from '@/components/piktly/meadow';
+
+export function Example() {
+  return (
+    <Meadow level={0.5}>
+      <div style={{ height: 480, padding: 40 }}>Your words stand in the air.</div>
+    </Meadow>
+  );
+}
+```
+
+## Meadow
+
+A meadow of thousands of pen strokes, grown from one seed. The wind goes through it, a hand parts it, and at night the flowers close and their light flies.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` |  | What stands in front of it. |
+| `level` | `number` | `0.6` | Where it begins, from the top: 0.6. |
+| `size` | `number` | `1` | How tall it is. |
+| `flowers` | `number` | `1` | How many flowers. |
+| `wind` | `number` | `1` | How strong the wind is. |
+| `star` | `number` |  | Where one flower stands that can let go of its light, from left to right. |
+| `wait` | `boolean` | `false` | Wait for `grow()`. |
+| `ref` | `Ref<MeadowHandle>` |  | Lets you tell it to do something from your code. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type MeadowHandle = {
+  /**
+   * Lets it grow again, from a place on the screen if you give one. False when this browser cannot draw it.
+   */
+  grow: (from?: { x: number; y: number }) => boolean;
+  /** The one flower lets go of its light, and it flies to this place on the screen. */
+  send: (to: { x: number; y: number; r: number }, there: () => void) => boolean;
+};
+```

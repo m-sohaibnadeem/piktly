@@ -1,0 +1,181 @@
+/* Your own colours: --pk-pen for the lines, --pk-glow for the point, --pk-paper for what is inside of the lines. */
+.pkm-say {
+  --_paper: var(--pk-paper, var(--_surface));
+  --_faint: color-mix(in srgb, var(--_pen) 46%, var(--_paper));
+  position: relative;
+  min-width: 0;
+  container-type: inline-size;
+  isolation: isolate;
+}
+.pkm-say-bubble {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.pkm-say-bubble path {
+  fill: var(--_paper);
+  stroke: var(--_pen);
+  stroke-width: 1.75;
+  stroke-linejoin: round;
+}
+.pkm-say-said {
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  padding-bottom: 46px;
+}
+.pkm-say figure {
+  grid-area: 1 / 1;
+  margin: 0;
+  min-width: 0;
+  max-width: 100%;
+}
+.pkm-say blockquote {
+  width: fit-content;
+  max-width: 640px;
+  margin: 0;
+  padding: 26px 34px 28px;
+  font-size: 28px;
+  line-height: 38px;
+  font-weight: 500;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+  visibility: hidden;
+}
+.pkm-say:not([data-ready]) blockquote[data-first] {
+  visibility: visible;
+}
+.pkm-say [data-word] {
+  display: inline-block;
+}
+.pkm-say-last {
+  white-space: nowrap;
+}
+.pkm-say [data-stop] {
+  display: inline-block;
+  width: 0.2em;
+  height: 0.2em;
+  margin-inline-start: 0.07em;
+  border-radius: 50%;
+  background: var(--pk-glow, light-dark(#ee5a36, #ffe2b0));
+  vertical-align: baseline;
+  visibility: hidden;
+}
+.pkm-say blockquote:not([style*='hidden']) [data-stop][data-here='1'] {
+  visibility: inherit;
+}
+.pkm-say-dot {
+  position: absolute;
+  z-index: 2;
+  left: -1px;
+  top: -1px;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: var(--pk-glow, light-dark(#ee5a36, #ffe2b0));
+  pointer-events: none;
+  will-change: transform;
+}
+.pkm-say-row {
+  display: flex;
+  justify-content: center;
+  align-items: end;
+}
+.pkm-say-row button {
+  appearance: none;
+  flex: 0 1 132px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--pk-round, 1) * 12px) calc(var(--pk-round, 1) * 12px) 0 0;
+  outline: none;
+  background: none;
+  font: inherit;
+  color: var(--_faint);
+  cursor: pointer;
+  clip-path: inset(-60px -30px 0);
+  transition: color calc(0.25s / var(--pk-pace, 1));
+  -webkit-tap-highlight-color: transparent;
+}
+.pkm-say-row button + button {
+  margin-inline-start: max(-12px, -2cqi);
+}
+.pkm-say-row button[data-on='1'] {
+  color: var(--_pen);
+  position: relative;
+  z-index: 1;
+  cursor: default;
+}
+.pkm-say-row button:is(:hover, :focus-visible) {
+  color: var(--_pen);
+}
+.pkm-say-row button:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: inset 0 0 0 2px var(--_pen);
+}
+.pkm-say-stand {
+  display: block;
+  will-change: transform;
+}
+.pkm-say-photo {
+  display: grid;
+  place-items: center;
+  padding: 26px 8px 2px;
+}
+.pkm-say-photo .pkm-face {
+  box-shadow: 0 0 0 1.75px currentColor;
+}
+.pkm-say-line {
+  display: block;
+  height: 1.75px;
+  border-radius: 1px;
+  background: var(--_pen);
+}
+.pkm-say-foot {
+  position: relative;
+  height: 60px;
+  padding-top: 14px;
+}
+.pkm-say[data-ready] .pkm-say-name {
+  position: absolute;
+  left: 0;
+}
+.pkm-say-name {
+  display: grid;
+  justify-items: center;
+  width: max-content;
+  max-width: 100%;
+  font-size: 16px;
+  line-height: 22px;
+}
+.pkm-say:not([data-ready]) .pkm-say-name {
+  margin-inline: auto;
+}
+.pkm-say-name b {
+  font-weight: 600;
+}
+.pkm-say-name small {
+  font-size: 15px;
+  color: var(--_soft);
+}
+@container (max-width: 600px) {
+  .pkm-say blockquote {
+    padding: 18px 22px 20px;
+    font-size: 20px;
+    line-height: 28px;
+    letter-spacing: -0.012em;
+  }
+  .pkm-say-said {
+    padding-bottom: 36px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-say-row button {
+    transition: none;
+  }
+}

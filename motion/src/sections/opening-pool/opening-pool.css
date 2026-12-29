@@ -1,0 +1,16 @@
+.pkm-open-pool {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+.pkm-open-pool .pkm-opening,
+.pkm-open-pool .pkm-opening > div {
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+.pkm-open-pool .pkm-opening p {
+  color: color-mix(in srgb, var(--_ink) 84%, transparent);
+}
+.pkm-open-pool .pkm-opening > div {
+  padding-block: 104px 36px;
+}

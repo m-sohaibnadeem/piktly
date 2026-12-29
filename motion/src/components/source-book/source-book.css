@@ -1,0 +1,131 @@
+/* Your own colours: --pk-cover for the book, --pk-string and --pk-marker. Paper is paper in the dark too. */
+.pkm-sbook {
+  container-type: inline-size;
+  --_paper: light-dark(#fffdf6, #f4eddd);
+  --_print: #1d1a14;
+  --_string: var(--pk-string, #ffc83a);
+  isolation: isolate;
+}
+.pkm-sbook {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+  align-items: center;
+  gap: 72px;
+  padding: 128px 56px 0 36px;
+}
+.pkm-sbook-talk {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 48px;
+}
+.pkm-sbook-talk > p {
+  margin: 0;
+  border-radius: calc(var(--pk-round, 1) * 22px);
+  text-wrap: pretty;
+}
+.pkm-sbook-talk > p:first-child {
+  align-self: flex-end;
+  max-width: 88%;
+  padding: 12px 18px;
+  border-end-end-radius: calc(var(--pk-round, 1) * 6px);
+  background: rgb(255 255 255 / 0.2);
+  color: #fff;
+  font-size: 16px;
+  line-height: 24px;
+}
+.pkm-sbook-said {
+  padding: 18px 22px;
+  border-end-start-radius: calc(var(--pk-round, 1) * 6px) !important;
+  background: var(--_paper);
+  color: var(--_print);
+  font-size: 18px;
+  line-height: 30px;
+  box-shadow: 0 18px 40px -14px rgb(6 14 60 / 0.5);
+}
+.pkm-sbook-said span[role='button'] {
+  border-radius: calc(var(--pk-round, 1) * 5px);
+  padding: 2px 0;
+  background: linear-gradient(var(--_string), var(--_string)) 0 100% / 100% 1.5px no-repeat;
+  cursor: pointer;
+  transition: background-size 0.2s;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.pkm-sbook-said span[aria-pressed='true'] {
+  background-size: 100% 100%;
+}
+.pkm-sbook-said span[role='button']:focus-visible {
+  outline: 2px solid #2b50c8;
+  outline-offset: 1px;
+}
+.pkm-sbook-string {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.pkm-sbook-string[data-under] {
+  z-index: 1;
+}
+.pkm-sbook-string path {
+  fill: none;
+  stroke: var(--_string);
+  stroke-width: 3;
+  stroke-linecap: round;
+  filter: drop-shadow(0 2px 1px rgb(20 10 0 / 0.28));
+}
+@container (max-width: 960px) {
+  .pkm-sbook-talk > p:first-child {
+    font-size: 15px;
+  }
+}
+@media (max-width: 900px) {
+  .pkm-sbook {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 116px;
+    padding: 28px 16px 0;
+  }
+  .pkm-sbook-talk {
+    padding: 0;
+    max-width: 520px;
+  }
+}
+@media (max-width: 640px) {
+  .pkm-sbook {
+    padding: 24px 6px 0;
+  }
+  .pkm-sbook-said {
+    font-size: 17px;
+    line-height: 28px;
+    padding: 16px 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-sbook-said span[role='button'] {
+    transition: none;
+  }
+}
+/* The string goes under a page of the book, so both are on one surface. */
+.pkm-sbook > .pkm-open-book {
+  container-type: normal;
+  isolation: auto;
+  align-self: end;
+  margin: -10px -16px 0;
+  --pk-reader: clamp(96px, 11cqi, 136px);
+}
+@container (max-width: 960px) {
+  .pkm-sbook .pkm-open-book-pages article {
+    padding: 22px 20px 44px;
+  }
+}
+@media (max-width: 640px) {
+  .pkm-sbook .pkm-open-book-pages article {
+    padding-inline-start: 34px;
+  }
+}

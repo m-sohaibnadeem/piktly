@@ -1,0 +1,221 @@
+.pkm-tag {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  max-width: 420px;
+}
+.pkm-tag[data-off] {
+  opacity: 0.5;
+}
+.pkm-tag > label {
+  font-weight: 600;
+  justify-self: start;
+}
+.pkm-tag-box {
+  min-width: 0;
+  cursor: text;
+}
+.pkm-tag-box ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 10px;
+  list-style: none;
+}
+.pkm-tag-box li {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+}
+.pkm-tag-one > span {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 6px 0 12px;
+  cursor: default;
+}
+[dir='rtl'] .pkm-tag-one > span {
+  padding: 0 12px 0 6px;
+}
+.pkm-tag-one > span > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pkm-tag-one > span > svg {
+  position: absolute;
+  left: 1px;
+  top: 1px;
+  width: calc(100% - 2px);
+  height: 30px;
+  overflow: visible;
+}
+.pkm-tag-one rect {
+  rx: calc(var(--pk-round, 1) * 15px);
+  fill: color-mix(in srgb, var(--_ink) 4%, transparent);
+  stroke: light-dark(#b9beba, #59605b);
+  stroke-width: 1.3;
+  transition:
+    stroke 0.15s,
+    fill 0.15s;
+  stroke-dasharray: 1.02;
+}
+.pkm-tag-one[data-new] rect {
+  animation:
+    pkm-tag-draw calc(0.46s / var(--pk-pace, 1)) cubic-bezier(0.4, 0.1, 0.2, 1) backwards,
+    pkm-tag-pen calc(0.9s / var(--pk-pace, 1)) ease-out;
+}
+.pkm-tag-one[data-armed] rect {
+  stroke: var(--_error);
+  fill: color-mix(in srgb, var(--_error) 9%, transparent);
+}
+@keyframes pkm-tag-draw {
+  from {
+    stroke-dashoffset: 1.02;
+    fill: transparent;
+  }
+}
+@keyframes pkm-tag-pen {
+  0%,
+  55% {
+    stroke: var(--_pen);
+  }
+}
+.pkm-tag-one button {
+  appearance: none;
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--pk-round, 1) * 12px);
+  background: none;
+  color: var(--_soft);
+  cursor: pointer;
+}
+.pkm-tag-one[data-new] button {
+  animation: pkm-tag-x calc(0.3s / var(--pk-pace, 1)) 0.16s backwards;
+}
+@keyframes pkm-tag-x {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+.pkm-tag-one button svg {
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.pkm-tag-one[data-armed] button {
+  color: var(--_error);
+}
+@media (hover: hover) {
+  .pkm-tag-one button:hover {
+    color: var(--_ink);
+    background: var(--_wash);
+  }
+}
+.pkm-tag-one > span[data-no] {
+  animation: pkm-tag-no calc(0.4s / var(--pk-pace, 1)) ease-out;
+}
+.pkm-tag-one > span[data-no] rect {
+  animation: pkm-tag-pen calc(0.8s / var(--pk-pace, 1)) ease-out;
+}
+@keyframes pkm-tag-no {
+  20% {
+    transform: translateX(-4px);
+  }
+  45% {
+    transform: translateX(3px);
+  }
+  70% {
+    transform: translateX(-2px);
+  }
+}
+.pkm-tag-type {
+  flex: 1 1 60px;
+  display: grid;
+  height: 32px;
+}
+.pkm-tag-type > span {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  padding: 4px 12px;
+  white-space: pre;
+  overflow: hidden;
+}
+.pkm-base .pkm-tag-type input {
+  appearance: none;
+  grid-area: 1 / 1;
+  width: 100%;
+  min-width: 0;
+  height: 32px;
+  margin: 0;
+  padding: 0 0 0 12px;
+  border: 0;
+  outline: none;
+  box-shadow: none;
+  background: none;
+  color: var(--_ink);
+  caret-color: var(--_pen);
+  font: inherit;
+}
+[dir='rtl'] .pkm-base .pkm-tag-type input {
+  padding: 0 12px 0 0;
+}
+.pkm-tag-type input::placeholder {
+  color: var(--_soft);
+  opacity: 1;
+}
+.pkm-tag-box:has(input:focus-visible) {
+  box-shadow:
+    var(--_low),
+    0 0 0 1.5px var(--_pen);
+}
+.pkm-tag-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 0 10px 10px;
+}
+.pkm-base .pkm-tag-more .pkm-pill {
+  max-width: 100%;
+  font-weight: 400;
+  color: var(--_soft);
+  white-space: pre;
+}
+.pkm-tag-more b {
+  font-weight: 500;
+  color: var(--_pen);
+}
+.pkm-tag-more .pkm-pill {
+  gap: 0;
+}
+.pkm-tag-problem {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--_error);
+}
+.pkm-tag-problem .pkm-fit,
+.pkm-tag-problem .pkm-written > span {
+  white-space: normal;
+}
+.pkm-tag-problem .pkm-fit > .pkm-written {
+  inset-inline-end: 0;
+}
+.pkm-tag-problem:not(:has(.pkm-fit)) {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-tag-one *,
+  .pkm-tag-one {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,59 @@
+---
+title: "Speech bubble"
+description: "A bubble with two sides. Point at it or press it, and the other side grows from where you touched it."
+---
+
+[See it move](https://piktly.site/components/speech-bubble)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/speech-bubble.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/speech-bubble.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/speech-bubble.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/speech-bubble.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { SpeechBubble } from '@/components/piktly/speech-bubble';
+
+export function Example() {
+  return (
+    <SpeechBubble
+      text="Bonjour, où est mon colis ?"
+      lang="fr"
+      back="Hi, where is my parcel?"
+      backLang="en"
+      label="French"
+    />
+  );
+}
+```
+
+## SpeechBubble
+
+A bubble with two sides. Point at it or press it, and the other side grows from where you touched it.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `text` (needed) | `string` |  | The words under the title. |
+| `lang` | `string` |  | The language of the front, such as `fr`. |
+| `back` (needed) | `string` |  | What is on the back of it: the same in your language, or the answer. |
+| `backLang` | `string` |  | The language of the back. |
+| `label` | `string` |  | Said before the text to everybody who can’t see it: the name of the language, or who says it. |
+| `color` | `string` | `'#ffc83a'` | The colour of the paper. |
+| `tail` | `'start' \| 'middle' \| 'end'` | `'middle'` | Under which part the one who says it stands. |
+| `held` | `boolean` |  | Whether it stays on its back. Without it, the bubble keeps that by itself. |
+| `onHeld` | `(held: boolean) => void` |  | Called when somebody turns to the other side, and back. |
+| `onTurn` | `(on: boolean) => void` |  | Whether the back is seen, held or only for as long as the pointer is there. |
+| `className` | `string` |  | A class of your own on the outermost element. |

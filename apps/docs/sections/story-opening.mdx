@@ -1,0 +1,59 @@
+---
+title: "Story opening"
+description: "How a customer’s story begins: whose it is, what happened in one line, the facts beside it, and a picture they can walk into."
+---
+
+[See it move](https://piktly.site/sections/story-opening)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/story-opening.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/story-opening.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/story-opening.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/story-opening.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { PaperTag } from '@/components/piktly/paper-tag';
+import { StoryOpening } from '@/components/piktly/story-opening';
+
+export function Example() {
+  return (
+    <StoryOpening
+      back={{ label: 'All stories', href: '/customers' }}
+      whose="Halfmoon Bikes"
+      title="One person, 9,000 customers, and home by five"
+      text="Owen Farrell answers every customer, and for a year that left him no time to build a bike."
+    >
+      <PaperTag title="Halfmoon Bikes" items={[{ label: 'Team', text: '6 people, 1 in support' }]} />
+    </StoryOpening>
+  );
+}
+```
+
+## StoryOpening
+
+How a story begins: whose it is, what happened in one line, the facts beside it, and a picture they can walk into.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `back` | `{ label: string; href: string }` |  | The way back to all of them. |
+| `whose` | `ReactNode` |  | Whose story it is: their logo, or a sign and their name. |
+| `title` (needed) | `string` |  | The title. |
+| `text` | `ReactNode` |  | The words under the title. |
+| `children` | `ReactNode` |  | What stands beside it: the facts. |
+| `under` | `ReactNode` |  | The picture along the bottom. |
+| `on` | `(part: ReactNode) => ReactNode` |  | Puts it on a background: `(part) => <Folds>{part}</Folds>`. The words are marked, so it makes room for them. |
+| `id` | `string` |  | So that a link can lead here. |
+| `className` | `string` |  | A class of your own on the outermost element. |

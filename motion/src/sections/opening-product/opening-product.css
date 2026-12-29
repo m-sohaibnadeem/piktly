@@ -1,0 +1,92 @@
+/* Your own colours: --pk-stage behind the product, --pk-on-stage for the words on a background. */
+.pkm-showfirst {
+  container-type: inline-size;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 12px 24px 24px;
+}
+.pkm-showfirst header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(320px, 1fr);
+  align-items: end;
+  gap: 24px 64px;
+  padding: 52px 0 40px;
+}
+.pkm-showfirst h1 {
+  margin: 0;
+  font-size: clamp(42px, 6cqi, 78px);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.pkm-showfirst header p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--_soft);
+  text-wrap: pretty;
+}
+.pkm-showfirst-do {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+.pkm-base .pkm-showfirst-do .pkm-pill {
+  height: 48px;
+  padding: 0 24px;
+  border-radius: calc(var(--pk-round, 1) * 24px);
+  font-size: 16px;
+}
+.pkm-showfirst header .pkm-showfirst-note {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.pkm-showfirst-stage {
+  padding: clamp(10px, 3cqi, 40px);
+  border-radius: calc(var(--pk-round, 1) * 28px);
+  background: var(--pk-stage, light-dark(#ffc93d, #dba328));
+}
+@container (max-width: 860px) {
+  .pkm-showfirst header {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 36px 4px 28px;
+  }
+}
+@container (max-width: 560px) {
+  .pkm-showfirst header p {
+    font-size: 17px;
+    line-height: 26px;
+  }
+  .pkm-showfirst-stage {
+    margin-inline: -12px;
+    border-radius: calc(var(--pk-round, 1) * 22px);
+  }
+}
+.pkm-showfirst[data-on] {
+  padding-bottom: clamp(28px, 5cqi, 64px);
+}
+.pkm-showfirst[data-on] header {
+  --_ink: var(--pk-on-stage, var(--pk-ink, light-dark(#141815, #f1f4f1)));
+  --_soft: color-mix(in srgb, var(--_ink) 84%, transparent);
+  color: var(--_ink);
+}
+.pkm-showfirst[data-on] > .pkm-showfirst-stage {
+  margin-inline: 0;
+  padding: 0;
+  border-radius: calc(var(--pk-round, 1) * 18px);
+  background: none;
+}
+.pkm-showfirst[data-on] > .pkm-showfirst-stage {
+  --pk-lift: 0 2px 6px rgb(40 26 0 / 0.12), 0 28px 60px -18px rgb(40 26 0 / 0.38);
+}
+.pkm-showfirst[data-on] > .pkm-showfirst-stage > :not([data-clear]) {
+  border-radius: calc(var(--pk-round, 1) * 18px);
+  box-shadow: var(--pk-lift);
+}
+.pkm-showfirst[data-on] header .pkm-pill[data-strong] {
+  color: color-mix(in srgb, var(--pk-stage, #fff) 18%, #fff);
+}

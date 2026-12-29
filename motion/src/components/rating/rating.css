@@ -1,0 +1,67 @@
+.pkm-star {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+.pkm-star[data-off] {
+  opacity: 0.5;
+}
+.pkm-star-row {
+  position: relative;
+  display: block;
+  flex: none;
+}
+.pkm-star-row svg {
+  overflow: visible;
+}
+[dir='rtl'] .pkm-star-row svg {
+  transform: scaleX(-1);
+}
+.pkm-star-row path {
+  stroke-linejoin: round;
+}
+.pkm-star-lines path {
+  fill: var(--_wash);
+}
+.pkm-star-ink {
+  fill: var(--pk-star, light-dark(#f0a814, #ffc53d));
+}
+.pkm-star-rim path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--_ink) 34%, transparent);
+  stroke-width: 1.2;
+  transition: stroke 0.2s;
+}
+.pkm-star-rim path[data-on] {
+  stroke: var(--pk-star-line, light-dark(#b87a00, #ffd56e));
+}
+.pkm-star-row input {
+  appearance: none;
+  position: absolute;
+  inset: -6px 0;
+  width: 100%;
+  height: calc(100% + 12px);
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.pkm-star-row input:disabled {
+  cursor: default;
+}
+.pkm-star-row:not([data-mouse]):has(input:focus-visible) {
+  outline: 2px solid var(--_pen);
+  outline-offset: 4px;
+  border-radius: calc(var(--pk-round, 1) * 6px);
+}
+.pkm-star-word {
+  font-weight: 500;
+}
+.pkm-star-no {
+  font-weight: 600;
+}
+.pkm-star-count {
+  font-size: 14px;
+  color: var(--_soft);
+}

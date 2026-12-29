@@ -1,0 +1,54 @@
+---
+title: "Under a lamp"
+description: "A call to action under a lamp that hangs on one line. It goes on when you come to it. Pull its cord, or give it a push: it swings like a real one, and the light goes over the words as it does. They can be read in the dark, too."
+---
+
+[See it move](https://piktly.site/sections/call-lamp)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/call-lamp.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/call-lamp.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/call-lamp.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/call-lamp.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { CallLamp } from '@/components/piktly/call-lamp';
+
+export function Example() {
+  return (
+    <CallLamp title="We leave the light on" text="Somebody is here until late.">
+      <a className="pkm-pill" data-strong href="/visit">
+        Come in
+      </a>
+    </CallLamp>
+  );
+}
+```
+
+## CallLamp
+
+The last word under a lamp that hangs on one line. Pull its cord for light, or give the lamp a push: it swings, and the light goes over the words as it does.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `title` (needed) | `string` |  | The title. |
+| `text` | `ReactNode` |  | The words under the title. |
+| `children` | `ReactNode` |  | Buttons. They can be pressed in the dark, too. |
+| `heading` | `2 \| 3` | `2` | Which heading the title is, so that the outline of your page is right. |
+| `label` | `string` | `'Light'` | What the switch is called, for those who can't see the lamp. |
+| `dark` | `boolean` |  | It hangs there in the dark until somebody pulls the cord. Otherwise it goes on when you come to it. |
+| `onLight` | `(on: boolean) => void` |  | When somebody pulls the cord: true if it is on now. |
+| `className` | `string` |  | A class of your own on the outermost element. |

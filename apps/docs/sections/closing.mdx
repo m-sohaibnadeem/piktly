@@ -1,0 +1,56 @@
+---
+title: "Closing"
+description: "The end of a page: the last sentence, a button, a meadow, and the links under the ground. The grass grows when you get there, one flower lets go of its light, and that light becomes the full stop."
+---
+
+[See it move](https://piktly.site/sections/closing)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/closing.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/closing.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/closing.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/closing.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { Closing } from '@/components/piktly/closing';
+
+export function Example() {
+  return (
+    <Closing title="Your first booking could be today" text="Set it up in an afternoon." name="Otter" note="Made by the sea." links={[{ title: 'Help', items: [{ label: 'First steps', href: '/help' }, { label: 'Write to us', href: '/contact' }] }]}>
+      <a className="pkm-pill" data-strong href="/start">Start free</a>
+    </Closing>
+  );
+}
+```
+
+## Made of
+
+- [Meadow](/backgrounds/meadow)
+
+## Closing
+
+The end of a page. A meadow grows, one flower lets go of its light, and that light flies up and becomes the full stop of the last sentence.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `title` (needed) | `string` |  | Without a full stop. That one comes by itself. |
+| `text` | `ReactNode` |  | The words under the title. |
+| `children` | `ReactNode` |  | Buttons. |
+| `name` | `ReactNode` |  | Your name or your sign. |
+| `links` | `{ title: string; items: { label: string; href: string }[] }[]` | `[]` | The links under the ground, in groups. |
+| `note` | `ReactNode` |  | The last small line. |
+| `bare` | `boolean` |  | Without the meadow, when your page has something of its own behind it. |
+| `className` | `string` |  | A class of your own on the outermost element. |

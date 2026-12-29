@@ -1,0 +1,15 @@
+node_modules
+dist
+.DS_Store
+*.log
+
+# Written by `pnpm build`. Flutter and Swift are fetched from git, so theirs stay.
+/packages/core/*
+/packages/react/*
+/packages/vue/*
+/packages/svelte/*
+/packages/web/*
+!/packages/*/package.json
+!/packages/*/README.md
+!/packages/*/LICENSE
+!/packages/core/src/

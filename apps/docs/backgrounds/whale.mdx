@@ -1,0 +1,64 @@
+---
+title: "Whale"
+description: "A background: a page of your own words, and a whale swims through them. The letters stay where they are and can be read. Only how bold they are moves. It goes after a light, and your hand has the light."
+---
+
+[See it move](https://piktly.site/backgrounds/whale)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/whale.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/whale.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/whale.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/whale.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { Whale } from '@/components/piktly/whale';
+
+export function Example() {
+  return (
+    <Whale text="Somewhere below all this there is an animal as long as a street.">
+      <div style={{ height: '100vh' }} />
+    </Whale>
+  );
+}
+```
+
+## Whale
+
+A whale that swims through your words. The letters stay where they are and can be read; only how bold they are moves through them. The point is a light, and it goes after it.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` |  | What stands in front of it. |
+| `text` | `string` | `TEXT` | What is written there, again and again. It is made of your words, so they can be read. |
+| `size` | `number` | `0.74` | How long it is, as a part of the width of the scene: 0.74. |
+| `line` | `number` | `12` | From one line to the next, in pixels: 12. |
+| `around` | `RefObject<HTMLElement \| null>[]` |  | The letters leave room here, so that words can be read. What is marked with `data-stone` inside it is found by itself. |
+| `from` | `RefObject<HTMLElement \| null>` |  | All letters come out of this, such as the full stop of a title, and then it is the light that the whale follows. It gets `data-gone` then. |
+| `one` | `boolean` | `true` | False: the light is not drawn, because that one point is on your page. |
+| `fade` | `number` | `0.12` | How much of it fades at the foot: 0.12. |
+| `part` | `number` | `0.2` | Wait until this much of it is in view. |
+| `ref` | `Ref<WhaleHandle>` |  | Lets you tell it to do something from your code. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type WhaleHandle = {
+  /** A wave runs through the letters, from a place on the screen. */
+  wave: (at: { x: number; y: number }) => void;
+};
+```

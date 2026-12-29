@@ -1,0 +1,72 @@
+---
+title: "Page gaps"
+description: "What people ask that your pages don’t say, the most asked first, with a draft for each. Add one, and it is a page; press again, and it is not."
+---
+
+[See it move](https://piktly.site/components/page-gaps)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/page-gaps.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/page-gaps.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/page-gaps.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/page-gaps.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { PageGaps } from '@/components/piktly/page-gaps';
+
+export function Example({ add }: { add: (title: string, draft: string) => void }) {
+  return (
+    <PageGaps
+      gaps={[
+        { id: 'schools', question: 'Is there a price for schools?', people: 12, draft: 'Schools pay half. Write to us.' },
+        { id: 'invoice', question: 'Can we pay by invoice?', people: 9, draft: 'Yes, on the yearly plan.' },
+      ]}
+      onAdd={(gap) => add(gap.question, gap.draft)}
+    />
+  );
+}
+```
+
+## Made of
+
+- [Receipt button](/components/receipt-button)
+
+## PageGaps
+
+What people ask that your pages don’t say, the most asked first, with a draft for each.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `gaps` (needed) | `Gap[]` |  | What people ask that no page says, with how many and a draft. |
+| `onAdd` | `(gap: Gap) => void` |  | Called with the one that was added. |
+| `onUndo` | `(gap: Gap) => void` |  | Called with the one that was taken back. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type Gap = {
+  id: string;
+  question: string;
+  /** How many people asked it. */
+  people: number;
+  /** What the agent would write. */
+  draft: string;
+};
+```

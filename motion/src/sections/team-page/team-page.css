@@ -1,0 +1,389 @@
+/* Your own colours: --pk-paper behind the drawings, --pk-glow for the point under whoever is open. */
+.pkm-staff {
+  --_paper: var(--pk-paper, light-dark(#f7f7f5, #0d100f));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  width: 100%;
+  min-width: 0;
+}
+.pkm-staff > header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px 12px;
+  z-index: 4;
+}
+.pkm-staff[data-side] > header {
+  grid-template-columns: minmax(0, 1fr) 248px auto;
+}
+.pkm-staff-title :is(h1, h2, h3) {
+  margin: 0;
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.pkm-staff-title p {
+  margin: 0;
+  color: var(--_soft);
+}
+.pkm-staff:not([data-side]) .pkm-staff-find {
+  grid-area: 2 / 1 / 3 / 3;
+}
+.pkm-staff-form {
+  display: grid;
+  gap: 16px;
+}
+.pkm-staff-find {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  min-width: 0;
+  padding-inline: 14px 4px;
+  border-radius: calc(var(--pk-round, 1) * 20px);
+  background: var(--_wash);
+  color: var(--_soft);
+  cursor: text;
+  transition: box-shadow 0.2s;
+}
+.pkm-staff-find:focus-within {
+  box-shadow: inset 0 0 0 1.5px var(--_pen);
+}
+.pkm-staff-find > :first-child {
+  flex: none;
+}
+.pkm-base .pkm-staff-find input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  box-shadow: none;
+  background: none;
+  color: var(--_ink);
+  caret-color: var(--_pen);
+  font: inherit;
+}
+.pkm-staff-find input:focus-visible {
+  outline: none;
+}
+.pkm-staff-find input::placeholder {
+  color: var(--_soft);
+  opacity: 1;
+}
+.pkm-staff-stage {
+  position: relative;
+  min-width: 0;
+}
+.pkm-staff-stage > * {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+}
+.pkm-staff-line {
+  width: 100%;
+  pointer-events: none;
+  color: var(--_ink);
+}
+.pkm-staff-line svg {
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  transition: stroke 0.2s;
+}
+[dir='rtl'] .pkm-staff-line svg {
+  scale: -1 1;
+}
+.pkm-staff-line[data-over] svg {
+  stroke: var(--_pen);
+  stroke-width: 2;
+}
+.pkm-staff-role {
+  line-height: 20px;
+  transition: color 0.2s;
+}
+.pkm-staff-role > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pkm-staff-role b {
+  font-weight: 500;
+  font-size: 15px;
+}
+.pkm-staff-role i {
+  color: var(--_soft);
+  font-style: normal;
+  font-size: 14px;
+}
+.pkm-staff-role small {
+  color: var(--_soft);
+  font-size: 14px;
+}
+.pkm-staff-role[data-side] {
+  width: 140px;
+}
+.pkm-staff-role[data-side] > span {
+  position: absolute;
+  bottom: 9px;
+}
+.pkm-staff-role[data-side] small {
+  position: absolute;
+  bottom: 9px;
+  inset-inline-start: 148px;
+  width: max-content;
+}
+.pkm-staff-role:not([data-side]) {
+  display: flex;
+  gap: 12px;
+}
+.pkm-staff-role[data-over] {
+  color: var(--_pen);
+}
+.pkm-base .pkm-staff-one {
+  appearance: none;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  height: 128px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--_ink);
+  font: inherit;
+  text-align: center;
+  outline: none;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.pkm-base .pkm-staff-one[data-stays] {
+  cursor: pointer;
+}
+.pkm-staff-one .pkm-staff-hang {
+  display: block;
+  transform-origin: 50% 84px !important;
+}
+.pkm-staff-one[data-hang] .pkm-staff-hang {
+  transform-origin: 50% 0 !important;
+}
+.pkm-staff-hole {
+  position: relative;
+  display: block;
+  width: 75px;
+  height: 84px;
+  clip-path: inset(-24px -24px 0);
+  transition: scale 0.22s cubic-bezier(0.3, 1.4, 0.5, 1);
+  transform-origin: 50% 40%;
+}
+.pkm-staff-body {
+  display: grid;
+  justify-items: center;
+  align-items: end;
+  height: 100%;
+}
+.pkm-staff-body svg {
+  width: 75px;
+}
+.pkm-staff-hole::after {
+  content: '';
+  position: absolute;
+  inset: auto 6px 0;
+  height: 1.5px;
+  background: currentColor;
+  opacity: 0;
+}
+.pkm-staff-photo {
+  margin-bottom: 6px;
+  box-shadow: 0 0 0 1.5px var(--_ink);
+}
+.pkm-staff-one [data-face] {
+  translate: var(--lx, 0) var(--ly, 0);
+  transition: translate 0.22s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+.pkm-staff-one [data-brows] {
+  transition: translate 0.2s;
+}
+.pkm-staff-one[data-held] [data-brows] {
+  translate: 0 -3.4px;
+}
+.pkm-staff-one[data-held] {
+  z-index: 6;
+  cursor: grabbing;
+}
+.pkm-staff-one[data-held] .pkm-staff-hole {
+  scale: 1.1;
+}
+.pkm-staff-one[data-held] .pkm-staff-hole::after {
+  opacity: 1;
+}
+.pkm-staff-one[data-held] .pkm-staff-name {
+  visibility: hidden;
+}
+.pkm-staff-one[data-waiting] .pkm-say-man {
+  stroke-dasharray: 3.2 3.6;
+  color: var(--_soft);
+}
+.pkm-staff-one[data-waiting] .pkm-say-man :is(path, ellipse) {
+  fill: var(--_paper);
+}
+.pkm-staff-one[data-waiting] :is([data-face], [data-front][stroke]) {
+  opacity: 0;
+}
+.pkm-staff-name {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 0 3px;
+  line-height: 18px;
+}
+.pkm-staff-name b {
+  display: block;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pkm-staff-name small {
+  display: block;
+  overflow: hidden;
+  font-size: 13px;
+  color: var(--_soft);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pkm-staff-here::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-inline-end: 5px;
+  border-radius: 50%;
+  background: var(--pk-good, light-dark(#1c8a45, #6fd592));
+  vertical-align: 1px;
+}
+.pkm-staff-one:focus-visible .pkm-staff-name b {
+  border-radius: calc(var(--pk-round, 1) * 6px);
+  box-shadow: 0 0 0 2px var(--_pen);
+  overflow: visible;
+}
+@media (hover: hover) {
+  .pkm-staff-one:hover:not([data-held]) .pkm-staff-hole {
+    scale: 1.04;
+  }
+}
+.pkm-staff-one:hover .pkm-staff-hole {
+  transform-origin: 50% 100%;
+}
+.pkm-staff-stage[data-carry] .pkm-staff-one:not([data-held]) .pkm-staff-hole {
+  scale: 1;
+}
+.pkm-staff-dot {
+  z-index: 2;
+  width: 11px;
+  height: 11px;
+  margin: -5.5px 0 0;
+  margin-inline-start: -5.5px;
+  border-radius: 50%;
+  background: var(--pk-glow, light-dark(#ee5a36, #ffe2b0));
+  pointer-events: none;
+}
+.pkm-staff-panel {
+  z-index: 3;
+  width: 100%;
+  border-radius: calc(var(--pk-round, 1) * 18px);
+  background: var(--_wash);
+}
+.pkm-staff-tip {
+  position: absolute;
+  top: -7px;
+  inset-inline-start: -8px;
+  width: 16px;
+  height: 7px;
+  background: var(--_wash);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.pkm-staff-panel {
+  overflow: visible;
+}
+.pkm-staff-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  padding: 13px 14px 13px 18px;
+}
+[dir='rtl'] .pkm-staff-card {
+  padding: 13px 18px 13px 14px;
+}
+.pkm-staff-about {
+  min-width: 0;
+  line-height: 21px;
+}
+.pkm-staff-about b {
+  font-weight: 600;
+}
+.pkm-staff-about span {
+  margin-inline-start: 10px;
+}
+.pkm-staff-about a {
+  color: var(--_soft);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.pkm-staff-about a:hover {
+  color: var(--_ink);
+  text-decoration: underline;
+}
+.pkm-staff-about small {
+  display: block;
+  font-size: 14px;
+  color: var(--_soft);
+}
+.pkm-staff-do {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-inline-start: auto;
+}
+.pkm-staff-mine {
+  color: var(--_soft);
+}
+.pkm-staff:not([data-side]) .pkm-staff-about span {
+  display: block;
+  margin: 0;
+}
+.pkm-staff:not([data-side]) .pkm-staff-do {
+  width: 100%;
+  justify-content: flex-end;
+  gap: 8px 4px;
+}
+.pkm-staff:not([data-side]) .pkm-staff-card {
+  padding-inline: 16px 16px;
+}
+.pkm-staff-nobody {
+  margin: 0;
+  padding: 20px 0;
+  color: var(--_soft);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-staff-hole,
+  .pkm-staff-one [data-face],
+  .pkm-staff-one [data-brows],
+  .pkm-staff-line svg,
+  .pkm-staff-find,
+  .pkm-staff-role {
+    transition: none;
+  }
+}

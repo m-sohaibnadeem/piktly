@@ -1,0 +1,84 @@
+{
+  "name": "@piktly/core",
+  "version": "1.0.0",
+  "description": "Piktly — icon data and framework-agnostic renderer.",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./runtime": {
+      "types": "./runtime.d.ts",
+      "default": "./runtime.js"
+    },
+    "./all": {
+      "types": "./all.d.ts",
+      "default": "./all.js"
+    },
+    "./search": {
+      "types": "./search.d.ts",
+      "default": "./search.js"
+    },
+    "./aliases": {
+      "types": "./aliases.d.ts",
+      "default": "./aliases.js"
+    },
+    "./icons/*": {
+      "types": "./icons/*.d.ts",
+      "default": "./icons/*.js"
+    },
+    "./meta.json": "./meta.json",
+    "./aliases.json": "./aliases.json",
+    "./llms.txt": "./llms.txt"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "runtime.js",
+    "runtime.d.ts",
+    "all.js",
+    "all.d.ts",
+    "search.js",
+    "search.d.ts",
+    "search-index.js",
+    "aliases.js",
+    "aliases.d.ts",
+    "icons",
+    "meta.json",
+    "aliases.json",
+    "llms.txt",
+    "README.md"
+  ],
+  "license": "MIT",
+  "keywords": [
+    "icons",
+    "icon-library",
+    "svg-icons",
+    "svg",
+    "icon-set",
+    "duotone",
+    "animated-icons",
+    "react-icons",
+    "vue-icons",
+    "svelte-icons",
+    "tree-shakable",
+    "typescript",
+    "mcp",
+    "ai-agents",
+    "llms-txt"
+  ],
+  "homepage": "https://piktly.site",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/m-sohaibnadeem/piktly.git",
+    "directory": "packages/core"
+  },
+  "bugs": "https://github.com/m-sohaibnadeem/piktly/issues",
+  "publishConfig": {
+    "access": "public"
+  }
+}

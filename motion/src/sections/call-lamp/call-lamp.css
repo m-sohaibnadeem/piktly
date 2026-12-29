@@ -1,0 +1,216 @@
+/* It is always dark in there. Your own colours: --pk-room for the wall, --pk-lamp for the light. */
+.pkm-clamp {
+  --_lamp: var(--pk-lamp, #ffd9a0);
+  --_room: var(--pk-room, #12171b);
+  --_x: 0;
+  color-scheme: dark;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  min-height: 580px;
+  padding: 268px 24px 72px;
+  overflow: clip;
+  border-radius: calc(var(--pk-round, 1) * 32px);
+  background: var(--_room);
+  text-align: center;
+  container-type: inline-size;
+}
+.pkm-clamp::before {
+  content: '';
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  opacity: 0;
+  background:
+    radial-gradient(
+      ellipse 480px 330px at calc(50% + var(--_x) * 250px) 74%,
+      color-mix(in srgb, var(--_lamp) 26%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      circle 260px at calc(50% + var(--_x) * 118px) 118px,
+      color-mix(in srgb, var(--_lamp) 14%, transparent),
+      transparent
+    );
+  transition: opacity 0.16s;
+}
+.pkm-clamp[data-on]::before {
+  opacity: 1;
+}
+.pkm-clamp-lamp {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 50%;
+  width: 0;
+  height: 0;
+}
+.pkm-clamp-lamp > svg {
+  position: absolute;
+  top: 0;
+  left: -75px;
+  overflow: visible;
+}
+.pkm-clamp-line {
+  fill: none;
+  stroke: color-mix(in srgb, var(--_ink) 55%, var(--_room));
+  stroke-width: 1.75;
+}
+.pkm-clamp-shade {
+  fill: color-mix(in srgb, var(--_ink) 15%, var(--_room));
+  stroke: color-mix(in srgb, var(--_ink) 55%, var(--_room));
+  stroke-width: 1.75;
+  stroke-linejoin: round;
+}
+.pkm-clamp-bulb {
+  fill: color-mix(in srgb, var(--_ink) 34%, var(--_room));
+  transition: fill 0.12s;
+}
+.pkm-clamp[data-on] .pkm-clamp-bulb {
+  fill: var(--_lamp);
+}
+.pkm-clamp-beam {
+  position: absolute;
+  top: 132px;
+  left: -330px;
+  width: 660px;
+  height: 640px;
+  opacity: 0;
+  background: linear-gradient(
+    color-mix(in srgb, var(--_lamp) 30%, transparent),
+    color-mix(in srgb, var(--_lamp) 5%, transparent) 62%,
+    transparent
+  );
+  clip-path: polygon(268px 0, 392px 0, 100% 100%, 0 100%);
+  mask: linear-gradient(90deg, transparent, #000 34% 66%, transparent);
+  transition: opacity 0.16s;
+  pointer-events: none;
+}
+.pkm-clamp[data-on] .pkm-clamp-beam {
+  opacity: 1;
+}
+.pkm-clamp-touch {
+  position: absolute;
+  top: 40px;
+  left: -75px;
+  width: 150px;
+  height: 116px;
+}
+.pkm-clamp-cord {
+  appearance: none;
+  position: absolute;
+  top: 128px;
+  left: 20px;
+  width: 44px;
+  height: 84px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: color-mix(in srgb, var(--_ink) 62%, var(--_room));
+  outline: none;
+  cursor: grab;
+  touch-action: none;
+}
+.pkm-clamp-cord:active {
+  cursor: grabbing;
+}
+.pkm-clamp-cord svg {
+  margin: 0 auto;
+  overflow: visible;
+}
+.pkm-clamp-cord path {
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+.pkm-clamp-cord circle {
+  fill: var(--_lamp);
+  transition: r 0.15s;
+}
+@media (hover: hover) {
+  .pkm-clamp-cord:hover circle {
+    r: 6.5px;
+  }
+}
+.pkm-clamp-cord:focus-visible circle {
+  stroke: var(--_pen);
+  stroke-width: 3;
+  r: 7px;
+}
+/* In the dark the words can still be read. In the light they are bright, where it falls. */
+.pkm-clamp :is(h2, h3),
+.pkm-clamp p {
+  --_lit: #0000;
+  color: transparent;
+  background:
+    radial-gradient(ellipse 380px 300px at calc(50% + var(--_x) * 270px) 60%, var(--_lit), #0000) center /
+      100cqi 100% no-repeat,
+    linear-gradient(var(--_dim), var(--_dim));
+  background-clip: text;
+  transition: --_lit 0.16s;
+}
+.pkm-clamp[data-on] :is(h2, h3, p) {
+  --_lit: #fff8ec;
+}
+.pkm-clamp :is(h2, h3) {
+  --_dim: #8d959a;
+  max-width: 14ch;
+  margin: 0;
+  padding-bottom: 0.1em;
+  font-size: 42px;
+  font-size: clamp(42px, 7.6cqi, 76px);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.pkm-clamp p {
+  --_dim: #8d959a;
+  max-width: 44ch;
+  margin: 14px 0 0;
+  font-size: 18px;
+  line-height: 28px;
+  text-wrap: balance;
+}
+.pkm-clamp-do {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 28px;
+}
+.pkm-base .pkm-clamp-do > .pkm-pill {
+  height: 48px;
+  padding: 0 24px;
+  border-radius: calc(var(--pk-round, 1) * 24px);
+  font-size: 16px;
+}
+.pkm-clamp .pkm-clamp-do > .pkm-pill[data-strong] {
+  background: color-mix(in srgb, var(--_lamp) 30%, #aeb4b8);
+  color: #12171b;
+  transition:
+    background-color 0.16s,
+    scale 0.15s;
+}
+.pkm-clamp[data-on] .pkm-clamp-do > .pkm-pill[data-strong] {
+  background: #fff8ec;
+}
+@property --_lit {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: #0000;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-clamp *,
+  .pkm-clamp::before {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .pkm-clamp :is(h2, h3),
+  .pkm-clamp p {
+    color: CanvasText;
+    background: none;
+  }
+}

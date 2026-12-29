@@ -1,0 +1,105 @@
+---
+title: "Mentions"
+description: "A text field in which the @ itself opens into everyone you can mean: people, agents, files. The one you choose travels into the text, and Backspace folds them back into the @."
+---
+
+[See it move](https://piktly.site/components/mentions)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/mentions.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/mentions.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/mentions.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/mentions.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { MentionField, type Mention } from '@/components/piktly/mentions';
+
+const items: Mention[] = [
+  { id: 'mia', name: 'Mia Chen', note: 'Design', group: 'People' },
+  { id: 'leo', name: 'Leo Park', note: 'Engineering', group: 'People' },
+  { id: 'scout', name: 'Scout', note: 'Looks things up', group: 'Agents', kind: 'agent', icon: 'search' },
+  { id: 'brief', name: 'Logo brief', group: 'Files', icon: 'page' },
+];
+
+export function Example() {
+  return (
+    <MentionField
+      items={items}
+      onSend={async ({ text, mentions }) => {
+        await new Promise((r) => setTimeout(r, 600)); // your request goes here
+        console.log(text, mentions.map((m) => m.id));
+      }}
+    />
+  );
+}
+```
+
+## MentionField
+
+A text field in which @ opens into everyone you can mean, and folds up into the one you choose.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `items` (needed) | `Mention[]` |  | Everyone and everything that can be meant, in the order you want them. |
+| `search` | `(text: string, o: { signal: AbortSignal }) => Promise<Mention[]>` |  | Looks further than `items`, for example on your server. Called when the typing pauses. |
+| `value` | `MentionValue` |  | Keep the value yourself, together with `onChange`. |
+| `defaultValue` | `MentionValue` |  | The value it begins with, when it keeps its own. |
+| `onChange` | `(value: MentionValue) => void` |  | Called with the new value. |
+| `onSend` | `(value: MentionValue) => unknown` |  | Shows the send button. Return a promise: the field is only emptied when it has resolved. Throw an Error to say what went wrong. |
+| `enter` | `'send' \| 'line'` | `'send'` | What the Enter key does. With `line`, ⌘ Enter or Ctrl Enter sends. On touch screens Enter is always a new line. |
+| `label` | `string` | `'Message'` | What it is called. Read out by screen readers. |
+| `placeholder` | `string` | `'Write something, @ to mention'` | What the empty field says. |
+| `sendLabel` | `string` | `'Send'` | What the send button is called. |
+| `mentionLabel` | `string` | `'Mention someone'` | What the button that adds a name is called. |
+| `none` | `(text: string) => string` | `(text) => 'No one called “${text}”'` | Said when no one fits. |
+| `rows` | `number` | `8` | Rows before it scrolls. |
+| `disabled` | `boolean` |  | Can be seen, but not used. |
+| `autoFocus` | `boolean` |  | Ready to type in as soon as it is there. |
+| `name` | `string` |  | For a plain form: sends the text under this name. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## MentionText
+
+What was written, with the same mentions in it.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `value` (needed) | `MentionValue` |  | Keep the value yourself, together with `onChange`. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type Mention = {
+  id: string;
+  name: string;
+  /** A few quiet words: "Design", "Checks spelling". */
+  note?: string;
+  /** Other words to find it by. */
+  words?: string;
+  /** Items with the same group stand together. */
+  group?: string;
+  /** An agent is written in the pen's blue. */
+  kind?: 'agent';
+  /** Address of a picture. */
+  photo?: string;
+  /** In place of a picture: one of the pen's shapes. */
+  icon?: string;
+  disabled?: boolean;
+};
+
+type MentionValue = { text: string; mentions: (Mention & { at: number })[] };
+```

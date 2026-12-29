@@ -1,0 +1,68 @@
+---
+title: "Forest"
+description: "A background: a wood in pen lines that grows around one firefly. Wind goes through it from tree to tree, fireflies fall into step by themselves and come to your hand, and an owl looks after you. They can also sit around something that plays, and shine with its sound. The first firefly can be the full stop of your title."
+---
+
+[See it move](https://piktly.site/backgrounds/forest)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/forest.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/forest.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/forest.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/forest.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { Forest } from '@/components/piktly/forest';
+
+export function Example() {
+  return (
+    <Forest wind={0.5} fireflies={0.8}>
+      <div style={{ height: '100vh' }} />
+    </Forest>
+  );
+}
+```
+
+## Forest
+
+A wood in pen lines that grows around one firefly. Wind goes through it from tree to tree, and the fireflies fall into step by themselves.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` |  | What stands in front of it. |
+| `level` | `number` | `0.42` | Where the wood begins, from 0 at the top to 1 at the foot. |
+| `wind` | `number` | `0.4` | From 0 to 1. Change it when you like. |
+| `fireflies` | `number` | `0.6` | How many fireflies, from 0 to 1. |
+| `owl` | `boolean` | `true` | An owl that looks after you. |
+| `gather` | `RefObject<HTMLElement \| null> \| null` |  | While you give this, the fireflies sit around it. |
+| `sound` | `() => number` |  | How loud it is right now, from 0 to 1. Those who sit there shine with it. Read on every frame. |
+| `from` | `RefObject<HTMLElement \| null>` |  | The first firefly comes out of this, such as the full stop of a title. It gets `data-gone` then. |
+| `fade` | `number` | `0.14` | How much of it fades at the foot: 0.14. |
+| `stay` | `boolean` |  | It stays on the screen while the page goes by in front of it. |
+| `around` | `RefObject<HTMLElement \| null>[]` |  | The wood opens where these are, so that words can be read. |
+| `behind` | `RefObject<HTMLElement \| null>[]` |  | These hide it, so fireflies keep clear of them. |
+| `part` | `number` | `0.2` | Wait until this much of it is in view. |
+| `ref` | `Ref<ForestHandle>` |  | Lets you tell it to do something from your code. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type ForestHandle = {
+  /** Wind goes through the wood. It starts there, a place on the screen, if you say where. */
+  gust: (from?: { x: number; y: number }) => void;
+};
+```

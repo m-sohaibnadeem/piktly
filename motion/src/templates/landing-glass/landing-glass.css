@@ -1,0 +1,69 @@
+.pkm-fern-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: inherit;
+  font-size: 20px;
+  line-height: 28px;
+  white-space: nowrap;
+}
+/* The pictures in the tiles. */
+.pkm-fern {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--_ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pkm-fern-pot {
+  fill: var(--_surface);
+}
+.pkm-fern-stem {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(0.72 - var(--open, 1) * 0.72);
+}
+.pkm-fern-leaf {
+  fill: light-dark(#d5eadd, #1f4a35);
+  stroke: light-dark(#1f8a5f, #7fd0a5);
+  scale: clamp(0, calc((var(--open, 1) - var(--after)) * 5), 1);
+}
+.pkm-fern-far {
+  stroke: var(--_hair);
+  stroke-dasharray: 1 9;
+  stroke-width: 3;
+}
+.pkm-fern-sun {
+  fill: var(--pk-glow, light-dark(#ee5a36, #ffb27a));
+  stroke: none;
+  transform-origin: 160px 160px;
+  rotate: calc(18deg + var(--open, 1) * 46deg);
+}
+.pkm-fern-shade {
+  fill: var(--_wash);
+  stroke: none;
+  transform-origin: 160px 160px;
+  transform: scaleY(-0.24) skewX(calc(72deg - var(--open, 1) * 34deg));
+}
+.pkm-fern-water {
+  fill: light-dark(#bfe3ec, #1d4e5c);
+  stroke: light-dark(#0f8fa8, #7fdcec);
+  translate: calc(var(--open, 1) * -30px) calc(112px - var(--open, 1) * 90px);
+}
+.pkm-fern-people {
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  margin-inline: calc(var(--pad, 0px) * -1);
+  overflow: clip;
+}
+.pkm-fern-people > * {
+  flex: none;
+  margin-inline: -10px;
+  translate: 0 calc((1 - var(--open, 1)) * 30px);
+}
+.pkm-fern-people > :nth-child(2) {
+  translate: 0 calc((1 - var(--open, 1)) * 14px);
+}

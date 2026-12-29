@@ -1,0 +1,405 @@
+/* Follows the page's color-scheme. */
+.pkm-seek {
+  --_ink: var(--pk-ink, light-dark(#141815, #f1f4f1));
+  --_soft: var(--pk-soft, light-dark(#5d655f, #a3aca6));
+  --_surface: var(--pk-surface, light-dark(#fff, #1b201d));
+  --_pen: var(--pk-pen, light-dark(#2b50c8, #8ca8ff));
+  --_error: light-dark(#c02626, #ff8080);
+  --_tint: color-mix(in srgb, var(--_ink) 6%, transparent);
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 44px;
+  color: var(--_ink);
+  font-size: 16px;
+  line-height: 24px;
+  text-align: start;
+  -webkit-tap-highlight-color: transparent;
+}
+.pkm-seek[data-compact] {
+  display: inline-block;
+  width: 44px;
+  vertical-align: middle;
+}
+.pkm-seek *,
+.pkm-seek *::before,
+.pkm-seek *::after {
+  box-sizing: border-box;
+}
+.pkm-seek .pkm-seek-card {
+  z-index: 1;
+  display: block;
+  inset: auto;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--pk-round, 1) * var(--_c, 22) * 1px);
+  overflow: clip;
+  color: inherit;
+  background: linear-gradient(light-dark(rgb(255 255 255 / 0), rgb(255 255 255 / 0.03)), transparent 44px)
+    var(--_surface);
+  box-shadow:
+    0 0 0 0.5px light-dark(rgb(24 34 28 / 0.18), rgb(255 255 255 / 0.14)),
+    inset 0 1px 0 light-dark(#fff, rgb(255 255 255 / 0.08)),
+    0 2px 4px -1px light-dark(rgb(24 34 28 / 0.06), rgb(0 0 0 / 0.3)),
+    0 12px 24px -6px light-dark(rgb(24 44 32 / 0.1), rgb(0 0 0 / 0.45));
+  transition: box-shadow calc(0.25s / var(--pk-pace, 1));
+}
+.pkm-seek .pkm-seek-card[data-open] {
+  z-index: 2147483000;
+  box-shadow:
+    0 0 0 0.5px light-dark(rgb(24 34 28 / 0.2), rgb(255 255 255 / 0.16)),
+    inset 0 1px 0 light-dark(#fff, rgb(255 255 255 / 0.08)),
+    0 4px 10px -2px light-dark(rgb(24 34 28 / 0.08), rgb(0 0 0 / 0.4)),
+    0 30px 60px -16px light-dark(rgb(24 44 32 / 0.28), rgb(0 0 0 / 0.7));
+}
+.pkm-seek .pkm-seek-card:not([data-open]):has(input:focus-visible, .pkm-seek-open:focus-visible) {
+  box-shadow: 0 0 0 2px var(--_pen);
+}
+.pkm-seek-all {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.pkm-seek-all > :is(.pkm-seek-list, .pkm-seek-tabs) {
+  pointer-events: auto;
+}
+.pkm-seek button {
+  appearance: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  outline: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.pkm-seek input {
+  appearance: none;
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  padding-inline-start: 44px;
+  border: 0;
+  border-radius: calc(var(--pk-round, 1) * 22px);
+  outline: none;
+  box-shadow: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: inherit;
+  caret-color: var(--_pen);
+  text-overflow: ellipsis;
+}
+.pkm-seek input::placeholder {
+  color: var(--_soft);
+  font-weight: 400;
+  opacity: 1;
+}
+.pkm-seek input::selection {
+  background: color-mix(in srgb, var(--_pen) 22%, transparent);
+}
+.pkm-seek input[inert] {
+  visibility: hidden;
+}
+.pkm-seek .pkm-seek-open {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: calc(var(--pk-round, 1) * 22px);
+}
+.pkm-seek-open:hover {
+  background: var(--_tint);
+}
+.pkm-seek-open[inert] {
+  display: none;
+}
+.pkm-seek .pkm-seek-end {
+  position: absolute;
+  inset-inline-end: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: calc(var(--pk-round, 1) * 22px);
+  color: var(--_soft);
+  transition: color 0.15s;
+}
+.pkm-seek-end:not([data-key-only]):hover {
+  color: var(--_ink);
+}
+.pkm-seek-end:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: inset 0 0 0 2px var(--_pen);
+}
+.pkm-seek-end > * {
+  grid-area: 1 / 1;
+}
+.pkm-seek-end i {
+  width: 24px;
+  height: 24px;
+  border-radius: calc(var(--pk-round, 1) * 7px);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--_ink) 16%, transparent);
+  transition:
+    opacity 0.2s,
+    scale calc(0.3s / var(--pk-pace, 1)) cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+.pkm-seek-end i[data-off] {
+  opacity: 0;
+  scale: 0.3;
+}
+@media (hover: none) {
+  .pkm-seek-end[data-key-only] {
+    visibility: hidden;
+  }
+}
+.pkm-seek-count {
+  position: absolute;
+  inset-inline-end: 46px;
+  top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  font-size: 14px;
+  color: var(--_soft);
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.pkm-seek-count[data-old] {
+  opacity: 0.4 !important;
+}
+.pkm-seek-tabs {
+  position: absolute;
+  inset-inline: 44px 16px;
+  top: 44px;
+  height: 44px;
+}
+.pkm-seek-tabs .pkm-tabs {
+  gap: 20px;
+  padding: 0 0 4px;
+  font-size: 14px;
+  line-height: 20px;
+  --pk-soft: var(--_soft);
+}
+.pkm-seek .pkm-seek-tabs button {
+  padding: 10px 0;
+}
+.pkm-seek-list {
+  position: absolute;
+  inset: 0 0 auto;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.pkm-seek-list::-webkit-scrollbar {
+  display: none;
+}
+.pkm-seek-row {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  display: block;
+  padding: 10px 16px 0 44px;
+  padding-inline: 44px 16px;
+  color: inherit;
+  text-decoration: none;
+  cursor: default;
+  background: var(--_surface);
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: transform;
+  transition: color 0.2s;
+}
+.pkm-seek-row::before {
+  content: '';
+  position: absolute;
+  inset: 1px 6px;
+  border-radius: calc(var(--pk-round, 1) * 14px);
+  background: var(--_tint);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.pkm-seek-row[data-on]::before {
+  opacity: 1;
+}
+.pkm-seek-row[role='option'] {
+  cursor: pointer;
+}
+.pkm-seek-row > * {
+  position: relative;
+}
+.pkm-seek-list[data-old] .pkm-seek-row > * {
+  opacity: 0.45;
+}
+.pkm-seek-list .pkm-seek-row > * {
+  transition: opacity 0.2s;
+}
+.pkm-seek-line {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  height: 24px;
+}
+.pkm-seek-line small {
+  flex: none;
+  margin-inline-start: auto;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--_soft);
+}
+.pkm-seek [data-line] {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pkm-seek [data-line='title'] {
+  font-weight: 500;
+}
+.pkm-seek .pkm-seek-text {
+  height: 20px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--_soft);
+}
+.pkm-seek b {
+  font-weight: inherit;
+  color: var(--_pen);
+}
+.pkm-seek-gut {
+  position: absolute !important;
+  inset-inline-start: 16px;
+  top: 13px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  color: var(--_soft);
+}
+.pkm-seek-row:is([data-at='old'], [data-at='try']) {
+  padding-top: 8px;
+}
+.pkm-seek-row:is([data-at='old'], [data-at='try']) .pkm-seek-gut {
+  top: 11px;
+}
+.pkm-seek [data-at='old'] [data-line='title'],
+.pkm-seek [data-at='try'] [data-line='title'] {
+  font-weight: 400;
+}
+.pkm-seek [data-at='note'] [data-line='title'] {
+  font-weight: 400;
+  color: var(--_soft);
+}
+.pkm-seek .pkm-seek-row[data-at='head'] > button {
+  padding-top: 4px;
+}
+.pkm-seek-row[data-at='head'] {
+  padding-top: 8px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--_soft);
+}
+.pkm-seek [data-at='head'] [data-line='title'] {
+  font-weight: 400;
+}
+.pkm-seek .pkm-seek-row > button {
+  position: absolute;
+  inset-inline-end: 6px;
+  top: 0;
+  display: grid;
+  place-items: center;
+  min-width: 40px;
+  height: 100%;
+  padding: 0 10px;
+  border-radius: calc(var(--pk-round, 1) * 14px);
+  color: var(--_soft);
+}
+.pkm-seek .pkm-seek-row > button:hover {
+  color: var(--_ink);
+}
+.pkm-seek .pkm-seek-row > button:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: inset 0 0 0 2px var(--_pen);
+}
+.pkm-seek .pkm-seek-row[data-at='note'] > button {
+  color: var(--_ink);
+  font-weight: 500;
+}
+@media (hover: hover) {
+  .pkm-seek .pkm-seek-row[data-at='old']:not([data-on]) > button {
+    opacity: 0;
+  }
+}
+.pkm-seek-glass {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--_pen) 9%, var(--_surface));
+}
+.pkm-seek-glass > div {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+}
+.pkm-seek .pkm-seek-glass {
+  transition: none;
+}
+.pkm-seek-glass,
+.pkm-seek-lens {
+  height: 100%;
+}
+.pkm-seek-lens {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.pkm-seek-lens path {
+  fill: none;
+  stroke: var(--_pen);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pkm-seek-lens [data-rest] {
+  stroke: var(--_ink);
+  opacity: 0;
+  transition: opacity calc(0.3s / var(--pk-pace, 1));
+}
+.pkm-seek-lens [data-away] {
+  opacity: 0.16;
+}
+.pkm-seek .pkm-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-seek-end i {
+    transition: opacity 0.2s;
+  }
+}

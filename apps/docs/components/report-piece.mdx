@@ -1,0 +1,55 @@
+---
+title: "Report piece"
+description: "The numbers of a week next to the week before, as they are posted."
+---
+
+[See it move](https://piktly.site/components/report-piece)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/report-piece.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/report-piece.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/report-piece.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/report-piece.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { ReportPiece } from '@/components/piktly/report-piece';
+
+export function Example() {
+  return <ReportPiece title="Orders" where="#team" value="1,284" change="+12%" now={[142, 168, 181, 176, 221]} before={[150, 149, 163, 171, 178]} labels={['Mon', 'Tue', 'Wed', 'Thu', 'Fri']} />;
+}
+```
+
+## Made of
+
+- [Piece](/components/piece)
+
+## ReportPiece
+
+The numbers of a week next to the week before, as they are posted.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `title` (needed) | `string` |  | The title. |
+| `where` | `string` |  | Where it was posted. |
+| `value` (needed) | `string` |  | Keep the value yourself, together with `onChange`. |
+| `change` | `string` |  | How much more or less it was. |
+| `now` (needed) | `number[]` |  | This time, and the time before. |
+| `before` (needed) | `number[]` |  | The numbers of the time before. |
+| `labels` (needed) | `string[]` |  | Every word it says, so that you can translate it or say it your way. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |

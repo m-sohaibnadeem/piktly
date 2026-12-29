@@ -1,0 +1,76 @@
+---
+title: "Navigation bar"
+description: "The line under the words is your page: a point rolls along it as you read, and you can pull it to go somewhere else. The bar draws itself in while you read down and opens when you need it. Open a menu, and the same line runs down and under every link. On a phone the point sits on the button and goes along the list."
+---
+
+[See it move](https://piktly.site/sections/navigation-bar)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/navigation-bar.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/navigation-bar.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/navigation-bar.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/navigation-bar.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { NavigationBar } from '@/components/piktly/navigation-bar';
+
+export function Example() {
+  return (
+    <NavigationBar logo={<a href="/">Acme</a>} actions={<a className="pkm-pill" data-strong href="/start">Start</a>}
+      items={[{ label: 'Home', href: '/', here: true }, { label: 'Products', menu: [{ label: 'Paper', href: '/paper', note: 'Matt and gloss', icon: 'page' }, { label: 'Pens', href: '/pens', icon: 'pencil' }] }, { label: 'Prices', href: '/prices' }]} />
+  );
+}
+
+// Links that point to a place on the same page (href="#prices") are followed as you read. For pages of their own, say which one it is with `here`.
+```
+
+## NavigationBar
+
+The line under the words is the page, and the point on it is where you are: it rolls along while you read, and you can take it and pull it.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `logo` (needed) | `ReactNode` |  | Your name or your sign. |
+| `items` (needed) | `NavItem[]` |  | Your links. A link with a menu opens inside the bar. |
+| `actions` | `ReactNode` |  | Buttons at the end. |
+| `shrink` | `boolean` | `true` | While you read on, only the part that you are in is written on the bar. For links to parts of this page. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type NavLink = {
+  label: string;
+  href: string;
+  note?: string;
+  icon?: InkShape;
+  /** The page people are on. */
+  here?: boolean;
+};
+
+type NavItem = {
+  label: string;
+  /** With `#name`, it is a part of this page, and the point knows when you read it. */
+  href?: string;
+  /** The page people are on. */
+  here?: boolean;
+  /** Only on a phone, in the menu. For what is a button beside the bar when there is room. */
+  small?: boolean;
+  /** Opens inside the bar. */
+  menu?: NavLink[];
+};
+```

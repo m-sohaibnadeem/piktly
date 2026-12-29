@@ -1,0 +1,74 @@
+---
+title: "Connection list"
+description: "Which tools are connected, with whose account, and what uses them. It says when one needs you again, and before you cut one off, what will stop."
+---
+
+[See it move](https://piktly.site/components/connection-list)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/connection-list.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/connection-list.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/connection-list.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/connection-list.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { ConnectionList } from '@/components/piktly/connection-list';
+
+export function Example() {
+  return <ConnectionList
+      label="Your tools"
+      tools={[{ id: 'mail', name: 'Email', mark: '@', state: 'on', as: 'mara@example.com', used: ['Invoices'] }, { id: 'chat', name: 'Team chat', mark: '#', state: 'lost', used: [] }]}
+      onConnect={(id) => console.log(id)}
+      onCut={(id) => console.log(id)}
+    />;
+}
+```
+
+## Made of
+
+- [Action button](/components/action-button)
+
+## ConnectionList
+
+What is connected, with whose account, and what uses it. Before you cut one off, it says what will stop.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `label` (needed) | `string` |  | What it is called. Read out by screen readers. |
+| `tools` (needed) | `Connection[]` |  | Tools that can be switched on for one message. |
+| `onConnect` (needed) | `(id: string) => unknown` |  | Return a promise. Throw an Error to say what went wrong. |
+| `onCut` (needed) | `(id: string) => void` |  | Called when a tool is cut off. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type Connection = {
+  id: string;
+  name: string;
+  /** Drawn at 24px. */
+  mark: ReactNode;
+  /** `lost`: it was connected, and somebody has to sign in there again. */
+  state: 'on' | 'off' | 'lost';
+  /** The account that it is connected with. */
+  as?: string;
+  /** What uses it, by name. This is what stops without it. */
+  used: string[];
+};
+```

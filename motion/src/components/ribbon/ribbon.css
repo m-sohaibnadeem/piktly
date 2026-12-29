@@ -1,0 +1,151 @@
+/* Your own colour for the ribbon: --pk-glow. It stands at the end of the line, inside of what is as long as the text. */
+.pkm-ribbon {
+  --_in: 40px;
+  --_ribbon: var(--pk-glow, light-dark(#ee5a36, #ff9a6a));
+  position: sticky;
+  z-index: 5;
+  width: 28px;
+  pointer-events: none;
+}
+.pkm-ribbon > :is(button, nav) {
+  pointer-events: auto;
+}
+[dir='rtl'] .pkm-ribbon {
+  --_in: -40px;
+}
+.pkm-ribbon > button {
+  appearance: none;
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: -8px;
+  width: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0 0 calc(var(--pk-round, 1) * 14px) calc(var(--pk-round, 1) * 14px);
+  background: none;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.pkm-ribbon > button:disabled {
+  cursor: default;
+}
+.pkm-ribbon > button:focus-visible {
+  box-shadow: 0 0 0 2px var(--_pen);
+}
+.pkm-ribbon > svg {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 14px;
+  overflow: visible;
+  pointer-events: none;
+}
+.pkm-ribbon-body {
+  fill: var(--_ribbon);
+}
+.pkm-ribbon-seam {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.45);
+  stroke-width: 0.8;
+  stroke-dasharray: 3 2.4;
+}
+.pkm-ribbon-tail {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 14px;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.pkm-ribbon-tail > span {
+  position: absolute;
+  top: 0;
+  left: -44px;
+  width: 88px;
+  height: 18px;
+  font-size: 13px;
+  line-height: 18px;
+  text-align: center;
+  color: var(--_soft);
+  transition: opacity 0.15s;
+}
+.pkm-ribbon-tail .pkm-written {
+  height: 100%;
+}
+.pkm-ribbon-tail > span[data-off] {
+  opacity: 0;
+}
+.pkm-ribbon > nav {
+  position: absolute;
+  top: 0;
+  inset-inline-end: -10px;
+  width: 264px;
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+  box-shadow: var(--_high);
+}
+.pkm-ribbon ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pkm-ribbon li {
+  position: absolute;
+  inset-inline: 10px 46px;
+}
+.pkm-ribbon li a {
+  display: block;
+  padding: 6px 10px;
+  border-radius: calc(var(--pk-round, 1) * 11px);
+  font-size: 14px;
+  line-height: 18px;
+  text-align: end;
+  color: var(--_soft);
+  text-decoration: none;
+  outline: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pkm-ribbon li a[data-read] {
+  color: color-mix(in srgb, var(--_ink) 78%, var(--_soft));
+}
+.pkm-ribbon li a[aria-current] {
+  color: var(--_ink);
+  font-weight: 550;
+}
+.pkm-ribbon li a:focus-visible {
+  box-shadow: 0 0 0 2px var(--_pen);
+}
+.pkm-ribbon li::after {
+  content: '';
+  position: absolute;
+  top: 14.5px;
+  inset-inline-end: -13px;
+  width: 9px;
+  height: 1px;
+  background: var(--_hair);
+}
+.pkm-ribbon li:has(a[aria-current])::after {
+  background: var(--_ink);
+}
+@media (hover: hover) {
+  .pkm-ribbon li a:hover {
+    background: var(--_wash);
+    color: var(--_ink);
+  }
+}
+@media (max-width: 760px) {
+  .pkm-ribbon > svg,
+  .pkm-ribbon-tail {
+    left: 18px;
+  }
+  .pkm-ribbon-tail > span {
+    left: -72px;
+    text-align: end;
+  }
+}

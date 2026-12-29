@@ -1,0 +1,40 @@
+.pkm-ride {
+  height: 100%;
+  min-height: 200px;
+  overflow: hidden;
+  overflow: clip;
+}
+.pkm-base.pkm-ride > svg {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 86px;
+}
+/* Where lines begin on the right, all of it goes the other way. */
+.pkm-ride-way {
+  position: absolute;
+  inset: 0;
+}
+.pkm-ride-way[data-back] {
+  scale: -1 1;
+}
+.pkm-ride[data-waits] .pkm-ride-way {
+  visibility: hidden;
+}
+.pkm-ride button {
+  appearance: none;
+  position: absolute;
+  bottom: 22px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--pk-round, 1) * 24px);
+  background: none;
+  outline: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.pkm-ride button:focus-visible {
+  outline: 3px solid var(--_pen);
+  outline-offset: 6px;
+}

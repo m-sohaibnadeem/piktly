@@ -1,0 +1,64 @@
+/* --pk-wide: how wide somebody of size 1 is. They stand behind what is in front, so that has to be opaque. */
+.pkm-waitline {
+  container-type: inline-size;
+  display: flow-root;
+}
+.pkm-waitline > div {
+  --_wide: var(--pk-wide, clamp(74px, 11.5cqi, 148px));
+}
+.pkm-waitline-back,
+.pkm-waitline-hands {
+  position: absolute;
+  inset: calc(var(--_wide) * 0.95) 0 0;
+  pointer-events: none;
+}
+.pkm-waitline-back > div {
+  position: absolute;
+  bottom: 100%;
+  left: calc(var(--_at) * 1%);
+  width: calc(var(--_wide) * var(--_size));
+  margin-inline-start: calc(var(--_wide) * var(--_size) / -2);
+  pointer-events: auto;
+  cursor: pointer;
+}
+.pkm-waitline-front {
+  position: relative;
+  z-index: 1;
+  margin-top: calc(var(--_wide) * 0.95);
+  border-radius: calc(var(--pk-round, 1) * 18px);
+  box-shadow: var(--pk-lift, none);
+}
+.pkm-waitline-hands {
+  z-index: 2;
+  bottom: auto;
+  height: 0;
+}
+.pkm-waitline-hands > span {
+  position: absolute;
+  left: calc(var(--_at) * 1%);
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  width: calc(var(--_wide) * var(--_size) * 0.74);
+  margin-inline-start: calc(var(--_wide) * var(--_size) * -0.37);
+}
+.pkm-waitline-hands i {
+  width: calc(var(--_wide) * var(--_size) * 0.2);
+  height: calc(var(--_wide) * var(--_size) * 0.15);
+  margin-top: calc(var(--_wide) * var(--_size) * -0.06);
+  border-radius: calc(var(--pk-round, 1) * 12px);
+  background: color-mix(in srgb, var(--_paper) 92%, #fff);
+  box-shadow: 0 2px 3px rgb(40 20 0 / 0.24);
+  transition:
+    translate 0.2s cubic-bezier(0.3, 0.7, 0.2, 1),
+    opacity 0.1s 0.1s;
+}
+.pkm-waitline-hands > [data-gone] > i {
+  translate: 0 -120%;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-waitline-hands i {
+    transition: none;
+  }
+}

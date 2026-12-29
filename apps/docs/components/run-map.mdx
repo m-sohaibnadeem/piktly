@@ -1,0 +1,63 @@
+---
+title: "Run map"
+description: "Where a run is: its steps on one line, the line as far as it has come, and the way around what it does not need."
+---
+
+[See it move](https://piktly.site/components/run-map)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/run-map.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/run-map.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/run-map.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/run-map.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { RunMap } from '@/components/piktly/run-map';
+
+export function Example() {
+  return <RunMap
+      label="Steps"
+      steps={[
+        { id: 'a', label: 'Signed', state: 'done' },
+        { id: 'b', label: 'Over $5k?', state: 'done' },
+        { id: 'c', label: 'Ask you', state: 'ask' },
+        { id: 'd', label: 'Send', state: 'idle' },
+      ]}
+      around={{ from: 'b', to: 'd', label: 'if it is less' }}
+    />;
+}
+```
+
+## RunMap
+
+Where a run is: its steps on one line, and the line as far as it has come.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `steps` (needed) | `MapStep[]` |  | The steps on the line, each with how far it is. |
+| `label` (needed) | `string` |  | What it is called. Read out by screen readers. |
+| `around` | `{ from: string; to: string; label: string; taken?: boolean }` |  | The way that it takes when it does not need some of the steps. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type MapState = 'idle' | 'run' | 'ask' | 'done' | 'fail' | 'skip';
+
+type MapStep = { id: string; label: string; state: MapState; time?: ReactNode };
+```

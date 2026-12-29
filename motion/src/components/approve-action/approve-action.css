@@ -1,0 +1,508 @@
+/* The same material as the prompt box. Follows the page's color-scheme. */
+.pkm-approve {
+  --_surface: var(--pk-surface, light-dark(#fff, #1b201d));
+  --_ink: var(--pk-ink, light-dark(#141815, #f1f4f1));
+  --_soft: var(--pk-soft, light-dark(#5d655f, #a3aca6));
+  --_tint: var(--pk-tint, light-dark(rgb(20 24 21 / 0.055), rgb(255 255 255 / 0.075)));
+  --_edge: light-dark(rgb(24 34 28 / 0.18), rgb(255 255 255 / 0.14));
+  --_near: light-dark(rgb(24 44 32 / 0.06), rgb(0 0 0 / 0.3));
+  --_far: light-dark(rgb(24 44 32 / 0.1), rgb(0 0 0 / 0.45));
+  --_done: light-dark(#15803d, #4ade80);
+  --_error: light-dark(#c02626, #ff8080);
+  position: relative;
+  width: 100%;
+  border-radius: calc(var(--pk-round, 1) * 30px);
+  overflow: hidden;
+  color: var(--_ink);
+  background: linear-gradient(light-dark(rgb(255 255 255 / 0), rgb(255 255 255 / 0.035)), transparent 90px)
+    var(--_surface);
+  font-size: 15px;
+  line-height: 22px;
+  text-align: start;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow:
+    0 0 0 0.5px var(--_edge),
+    inset 0 1px 0 light-dark(#fff, rgb(255 255 255 / 0.1)),
+    0 1px 1px var(--_near),
+    0 3px 6px -1px var(--_near),
+    0 12px 24px -6px var(--_far),
+    0 32px 56px -16px var(--_far);
+}
+.pkm-approve,
+.pkm-approve *,
+.pkm-approve *::before {
+  box-sizing: border-box;
+  min-width: 0;
+}
+:where(.pkm-approve) :where(button, input, textarea) {
+  appearance: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: start;
+  outline: none;
+  touch-action: manipulation;
+}
+:where(.pkm-approve) :where(button) {
+  cursor: pointer;
+}
+:where(.pkm-approve) :where(p) {
+  margin: 0;
+}
+.pkm-approve svg {
+  flex: none;
+}
+.pkm-approve:focus {
+  outline: none;
+}
+.pkm-approve .pkm-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.pkm-ap-head {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  width: 100%;
+  min-height: 60px;
+  padding: 18px 20px 18px 21px;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+}
+.pkm-ap-head:disabled {
+  cursor: default;
+  color: inherit;
+}
+.pkm-ap-head > svg {
+  margin-top: 3px;
+}
+.pkm-ap-head > svg:last-child {
+  margin-top: 4px;
+  color: var(--_soft);
+}
+.pkm-ap-head .pkm-ink {
+  transition: color calc(0.3s / var(--pk-pace, 1));
+}
+.pkm-ap-head small {
+  flex: none;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--_soft);
+}
+.pkm-ap-ghost {
+  flex: 1;
+  visibility: hidden;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.pkm-ap-title {
+  position: absolute !important;
+  inset: 18px 52px 18px 52px;
+}
+.pkm-ap-title > span {
+  white-space: normal !important;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.pkm-approve:not([data-view='done'], [data-view='denied'], [data-view='expired'], [data-view='waits'])
+  .pkm-ap-title {
+  right: 20px;
+}
+:where(.pkm-approve)[data-view='done'] .pkm-ap-head .pkm-ink,
+:where(.pkm-approve)[data-view='done'] .pkm-ap-to {
+  color: var(--_done);
+}
+.pkm-approve[data-view='failed'] :is(.pkm-ap-head, .pkm-ap-wire svg) {
+  color: var(--_error);
+}
+:where(.pkm-approve)[data-view='waits'] .pkm-ap-head {
+  color: var(--_soft);
+}
+:where(.pkm-approve)[data-view='waits'] .pkm-ap-head > svg {
+  background: radial-gradient(circle, currentColor 2.5px, transparent 3px);
+}
+
+.pkm-ap-fold {
+  overflow: hidden;
+}
+.pkm-ap-part {
+  display: flow-root;
+  clip-path: inset(0 -14px -20px);
+} /* room for shadows and focus rings */
+.pkm-ap-in {
+  padding: 0 20px 20px;
+}
+.pkm-ap-wire {
+  position: relative;
+  height: 66px;
+  margin-top: 2px;
+}
+.pkm-ap-wire .pkm-wire {
+  width: calc(100% - 34px) !important;
+}
+.pkm-ap-to {
+  position: absolute;
+  right: 0;
+  top: 12px;
+  height: 20px;
+  transition: color calc(0.3s / var(--pk-pace, 1));
+}
+.pkm-ap-to svg {
+  display: block;
+}
+.pkm-ap-wire p {
+  display: flex;
+  justify-content: space-between;
+  margin-top: -2px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--_soft);
+}
+.pkm-wire circle {
+  pointer-events: none;
+}
+.pkm-wire[data-pull] circle {
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+}
+.pkm-wire[data-held] circle {
+  cursor: grabbing;
+}
+.pkm-ap-changed {
+  padding-top: 12px;
+  font-weight: 550;
+}
+.pkm-ap-why {
+  padding-top: 12px;
+  color: var(--_soft);
+  text-wrap: pretty;
+}
+.pkm-ap-fields {
+  margin-top: 12px;
+  padding: 6px 16px;
+  border-radius: calc(var(--pk-round, 1) * 18px);
+  background: var(--_tint);
+}
+.pkm-ap-field {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  padding: 7px 0;
+}
+.pkm-ap-field > :first-child {
+  flex: none;
+  width: 64px;
+  color: var(--_soft);
+}
+.pkm-ap-value {
+  position: relative;
+  flex: 1;
+  display: grid;
+  overflow-wrap: anywhere;
+}
+.pkm-ap-value > span,
+.pkm-ap-value > textarea {
+  grid-area: 1 / 1;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.pkm-ap-value > textarea {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  resize: none;
+}
+.pkm-ap-value:has(textarea) > span {
+  visibility: hidden;
+}
+.pkm-ap-field[data-edit] textarea {
+  cursor: text;
+}
+.pkm-ap-value > i {
+  position: absolute;
+  inset: auto 0 -3px;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--_ink) 50%, transparent 50%) 0 0 / 5px 100%;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.pkm-ap-field[data-edit] .pkm-ap-value > i {
+  opacity: 0.2;
+}
+.pkm-ap-field[data-edit]:hover .pkm-ap-value > i {
+  opacity: 0.45;
+}
+.pkm-ap-value > i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 1px;
+  background: var(--_ink);
+  scale: 0 1;
+  transform-origin: 0 50%;
+  transition: scale calc(0.35s / var(--pk-pace, 1)) cubic-bezier(0.3, 0.8, 0.2, 1);
+}
+.pkm-ap-value:focus-within > i {
+  opacity: 1 !important;
+}
+.pkm-ap-value:focus-within > i::after {
+  scale: 1;
+}
+.pkm-ap-mine {
+  flex: none;
+  color: var(--_soft);
+  font-size: 14px;
+}
+.pkm-ap-mine button {
+  position: relative;
+  font-weight: 500;
+  color: var(--_ink);
+}
+.pkm-ap-mine button::before {
+  content: '';
+  position: absolute;
+  inset: -11px -10px;
+}
+.pkm-ap-warn {
+  padding-top: 12px;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+
+.pkm-ap-foot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 16px;
+}
+.pkm-ap-foot > :first-child {
+  margin-inline-end: auto;
+}
+.pkm-ap-scope {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 40px;
+  margin-inline-start: -10px !important;
+  padding: 0 10px !important;
+  border-radius: calc(var(--pk-round, 1) * 20px);
+  font-size: 14px;
+  color: var(--_soft);
+  transition:
+    color 0.15s,
+    background 0.15s;
+}
+.pkm-ap-scope:hover {
+  color: var(--_ink);
+  background: var(--_tint);
+}
+.pkm-ap-scope svg {
+  transition: rotate calc(0.3s / var(--pk-pace, 1)) cubic-bezier(0.3, 1.3, 0.4, 1);
+}
+.pkm-ap-scope svg[data-open] {
+  rotate: 180deg;
+}
+.pkm-ap-left {
+  font-size: 14px;
+  color: var(--_soft);
+  white-space: nowrap;
+}
+.pkm-ap-left > span {
+  vertical-align: -2px;
+  color: var(--_ink);
+}
+.pkm-ap-no,
+.pkm-ap-yes {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 18px !important;
+  font-weight: 500 !important;
+  white-space: nowrap;
+}
+.pkm-ap-no {
+  border-radius: calc(var(--pk-round, 1) * 20px);
+  background: var(--_tint) !important;
+  transition: background 0.15s;
+}
+.pkm-ap-no:hover {
+  background: color-mix(in srgb, var(--_ink) 11%, transparent) !important;
+}
+.pkm-ap-yes {
+  border-radius: calc(var(--pk-round, 1) * 20px);
+  color: light-dark(#fff, #101411) !important;
+  background: linear-gradient(light-dark(#39413c, #fff), light-dark(#101411, #d9dfda)) !important;
+  box-shadow:
+    inset 0 1px 0 light-dark(rgb(255 255 255 / 0.28), #fff),
+    0 1px 2px light-dark(rgb(16 24 19 / 0.3), rgb(0 0 0 / 0.5)),
+    0 6px 12px -4px light-dark(rgb(16 24 19 / 0.4), rgb(0 0 0 / 0.6));
+}
+.pkm-ap-yes > span {
+  display: flex;
+  align-items: center;
+}
+.pkm-ap-yes i {
+  display: flex;
+  overflow: hidden;
+}
+.pkm-ap-yes:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.pkm-ap-empty {
+  padding-top: 10px;
+  font-size: 14px;
+  color: var(--_soft);
+  text-align: end;
+}
+.pkm-ap-scopes {
+  padding-top: 10px;
+}
+.pkm-ap-scopes label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 6px 12px;
+  margin-inline: -12px;
+  border-radius: calc(var(--pk-round, 1) * 16px);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.pkm-ap-scopes label:hover {
+  background: var(--_tint);
+}
+.pkm-ap-scopes input {
+  position: absolute;
+  opacity: 0;
+}
+.pkm-ap-scopes small {
+  display: block;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--_soft);
+}
+.pkm-ap-instead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  margin: 14px 0 0;
+  padding: 0 6px 0 16px;
+  border-radius: calc(var(--pk-round, 1) * 24px);
+  background: var(--_tint);
+}
+.pkm-ap-instead input {
+  flex: 1;
+  height: 48px;
+  font-size: 16px;
+}
+.pkm-ap-instead input::placeholder {
+  color: var(--_soft);
+  opacity: 1;
+}
+.pkm-ap-instead button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: calc(var(--pk-round, 1) * 50%);
+  color: light-dark(#fff, #101411);
+  background: var(--_ink);
+  transition: opacity 0.2s;
+}
+.pkm-ap-instead button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.pkm-approve button:focus-visible,
+.pkm-ap-scopes label:has(:focus-visible) {
+  box-shadow: inset 0 0 0 2px var(--pk-pen, light-dark(#2b50c8, #8ca8ff));
+}
+.pkm-ap-head:focus-visible {
+  outline: 2px solid transparent;
+  border-radius: calc(var(--pk-round, 1) * 30px);
+}
+.pkm-approve .pkm-ap-yes:focus-visible,
+.pkm-ap-instead button:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow:
+    0 0 0 2px var(--_surface),
+    0 0 0 4px var(--pk-pen, light-dark(#2b50c8, #8ca8ff));
+}
+.pkm-ap-instead:has(input:focus-visible) {
+  box-shadow: inset 0 0 0 1.5px var(--pk-pen, light-dark(#2b50c8, #8ca8ff));
+}
+.pkm-ap-mine button:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: 0 1.5px 0 var(--_ink);
+}
+@media (max-width: 420px) {
+  .pkm-ap-in {
+    padding-inline: 16px;
+  }
+  .pkm-ap-field {
+    flex-wrap: wrap;
+    gap: 0 14px;
+  }
+  .pkm-ap-field > :first-child {
+    flex: 1 0 100%;
+    font-size: 13px;
+    line-height: 18px;
+  }
+  .pkm-ap-no,
+  .pkm-ap-yes {
+    padding: 0 15px !important;
+  }
+  .pkm-ap-foot {
+    gap: 6px;
+  }
+}
+@media (max-width: 359px) {
+  .pkm-ap-foot:has(.pkm-ap-scope) {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    row-gap: 6px;
+  }
+  .pkm-ap-scope {
+    flex: 0 0 auto;
+  }
+  .pkm-ap-foot:has(.pkm-ap-scope)::before {
+    content: '';
+    order: 1;
+    flex: 1 0 100%;
+    height: 0;
+    margin: 0;
+  }
+  .pkm-ap-foot:has(.pkm-ap-scope) :is(.pkm-ap-no, .pkm-ap-yes) {
+    order: 2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-ap-value > i::after,
+  .pkm-ap-scope svg {
+    transition: none;
+  }
+}
+/* The line it draws itself is its ring: a page with a ring of its own must not put a second one around it. */
+.pkm-approve :is(button, textarea, input):focus-visible {
+  outline: 2px solid transparent;
+}

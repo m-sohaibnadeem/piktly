@@ -1,0 +1,27 @@
+/* Your own colours: --pk-wool for the wool, --pk-glow for the point and what it mends. Dark wool is seen at night. */
+.pkm-knit {
+  --_wool: var(--pk-wool, light-dark(#efe9dc, #27303a));
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  overflow: clip;
+}
+.pkm-knit > canvas {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--_wool);
+  border: 0 solid var(--pk-glow, light-dark(#ee5a36, #ffb27a));
+  pointer-events: none;
+  transition:
+    color 1ms,
+    border-color 1ms;
+}
+.pkm-knit[data-plain] {
+  background: var(--_wool);
+}
+.pkm-knit[data-plain] > canvas {
+  display: none;
+}

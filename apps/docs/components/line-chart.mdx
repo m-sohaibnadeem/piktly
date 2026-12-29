@@ -1,0 +1,73 @@
+---
+title: "Line chart"
+description: "One line that bends into the next week, month or year, with a bead that never leaves it. Move over it, use the arrow keys, or open the same numbers as a table."
+---
+
+[See it move](https://piktly.site/components/line-chart)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/line-chart.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/line-chart.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/line-chart.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/line-chart.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { LineChart } from '@/components/piktly/line-chart';
+
+export function Example() {
+  const week = [['Mon', 820], ['Tue', 932], ['Wed', 901], ['Thu', 1290]] as const; const last = [700, 810, 890, 940];
+  return <LineChart label="Sales" sign="$" ranges={[{ id: 'week', label: 'Week', points: week.map(([label, value], i) => ({ label, value, before: last[i] })) }]} />;
+}
+
+// before is optional: the same moment one period earlier, drawn quietly behind
+```
+
+## Made of
+
+- [Tabs](/components/tabs)
+
+## LineChart
+
+One line for all of it. Another week or another year, and the same line bends into it, and the bead stays on it.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `label` (needed) | `string` |  | What it is called. Read out by screen readers. |
+| `ranges` (needed) | `ChartRange[]` |  | The lines, each with a name. The line bends from one to the next. |
+| `range` | `string` |  | The range that is shown, if you keep it yourself. |
+| `defaultRange` | `string` | `ranges[0]?.id` | The range at the beginning. |
+| `onRange` | `(id: string) => void` |  | Called with the range that was chosen. |
+| `format` | `(n: number) => string` |  | How a number is written on the axis and in the table. |
+| `sign` | `'$' \| '€' \| '£'` |  | For the large number. |
+| `decimals` | `number` | `0` | How many digits after the point. |
+| `unit` | `string` |  | What the number counts. |
+| `from` | `number \| 'fit'` | `0` | The axis starts here. Leave it out and it starts at 0, or lower. "fit" starts near the lowest number: only for things where the change matters and not the size. |
+| `height` | `number` | `200` | How tall it is, in pixels. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type ChartPoint = {
+  label: string;
+  value: number;
+  /** The same moment one period earlier. Drawn quietly behind. */
+  before?: number;
+};
+
+type ChartRange = { id: string; label: string; points: ChartPoint[] };
+```

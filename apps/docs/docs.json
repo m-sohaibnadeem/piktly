@@ -1,0 +1,363 @@
+{
+  "name": "Piktly",
+  "description": "Icons and motion components, drawn with one pen.",
+  "theme": "serene",
+  "colors": {
+    "primary": "#2b50c8",
+    "light": "#8ca8ff",
+    "dark": "#2b50c8"
+  },
+  "background": {
+    "color": {
+      "light": "#f7f8f6",
+      "dark": "#0c0f0d"
+    }
+  },
+  "fonts": {
+    "family": "Hanken Grotesk"
+  },
+  "styling": {
+    "tokens": {
+      "radius": 22,
+      "density": "spacious",
+      "textSize": "large",
+      "header": "floating",
+      "sidebarActive": "bar",
+      "toc": "line",
+      "contentWidth": "default"
+    }
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Components",
+        "href": "https://piktly.site/components"
+      },
+      {
+        "label": "Icons",
+        "href": "https://piktly.site/icons"
+      }
+    ]
+  },
+  "navigation": {
+    "groups": [
+      {
+        "group": "Start",
+        "pages": [
+          "index",
+          "icons",
+          "agents"
+        ]
+      },
+      {
+        "group": "Motion",
+        "pages": [
+          "motion/foundation",
+          "motion/colours"
+        ]
+      },
+      {
+        "group": "For AI",
+        "pages": [
+          "components/prompt-box",
+          "components/agent-steps",
+          "components/streaming-answer",
+          "components/approve-action",
+          "components/voice-mode",
+          "components/suggested-edit",
+          "components/sources",
+          "components/mentions",
+          "components/image-maker",
+          "components/answer-feedback",
+          "components/usage-meter",
+          "components/chat-button",
+          "components/chat-line",
+          "components/reply-line",
+          "components/agent-rule",
+          "components/draft-letter",
+          "components/found-list",
+          "components/answer-source",
+          "components/page-gaps",
+          "components/week-report"
+        ]
+      },
+      {
+        "group": "For workflows",
+        "pages": [
+          "components/workflow-writer",
+          "components/workflow-canvas",
+          "components/tool-mark",
+          "components/job-text",
+          "components/step-marks",
+          "components/schedule-picker",
+          "components/version-list",
+          "components/run-map",
+          "components/run-timeline",
+          "components/run-list",
+          "components/day-bars",
+          "components/approval-queue",
+          "components/permission-table",
+          "components/ask-card",
+          "components/spend-limit",
+          "components/spend-bar",
+          "components/record-log",
+          "components/tool-ring",
+          "components/ring-picker",
+          "components/connection-list",
+          "components/tries-line",
+          "components/member-list",
+          "components/bill-list",
+          "components/ask-stack"
+        ]
+      },
+      {
+        "group": "Pieces of a product",
+        "pages": [
+          "components/week-piece",
+          "components/invoice-sheet",
+          "components/reply-piece",
+          "components/report-piece",
+          "components/contact-piece",
+          "components/line-edit",
+          "components/piece"
+        ]
+      },
+      {
+        "group": "For forms",
+        "pages": [
+          "components/one-time-code",
+          "components/password",
+          "components/select",
+          "components/search",
+          "components/date-picker",
+          "components/choice",
+          "components/checklist",
+          "components/switch",
+          "components/string-slider",
+          "components/number-stepper",
+          "components/tag-input",
+          "components/rating",
+          "components/edit-in-place",
+          "components/file-upload",
+          "components/email-sign-up",
+          "components/text-field",
+          "components/search-field",
+          "components/secret-field",
+          "components/account-form",
+          "components/amount-picker",
+          "components/month-days",
+          "components/time-slips"
+        ]
+      },
+      {
+        "group": "For every day",
+        "pages": [
+          "components/soft-links",
+          "components/action-button",
+          "components/hold-to-delete",
+          "components/dropdown-menu",
+          "components/command-menu",
+          "components/dialog",
+          "components/sheet",
+          "components/tooltip",
+          "components/notifications",
+          "components/tabs",
+          "components/table",
+          "components/reorder-list",
+          "components/carousel",
+          "components/code-block",
+          "components/people",
+          "components/empty-state",
+          "components/try-again",
+          "components/cookie-notice",
+          "components/receipt-button",
+          "components/day-switch",
+          "components/night-button"
+        ]
+      },
+      {
+        "group": "For reading",
+        "pages": [
+          "components/book",
+          "components/bookshelf",
+          "components/ribbon",
+          "components/marker",
+          "components/tear-off",
+          "components/picture-line",
+          "components/open-book",
+          "components/book-spine",
+          "components/source-book",
+          "components/page-shelf",
+          "components/marked-text"
+        ]
+      },
+      {
+        "group": "Folded paper",
+        "pages": [
+          "components/paper-friend",
+          "components/waiting-line",
+          "components/paper-eyes",
+          "components/paper-mouth",
+          "components/paper-letters",
+          "components/paper-things",
+          "components/speech-bubble",
+          "components/language-bubbles",
+          "components/paper-pile",
+          "components/week-stacks",
+          "components/cut-strip",
+          "components/plug-cord",
+          "components/paper-tag",
+          "components/paper-sky",
+          "components/paper-bike",
+          "components/bike-road",
+          "components/work-day",
+          "components/paper-door"
+        ]
+      },
+      {
+        "group": "Drawn",
+        "pages": [
+          "components/one-line",
+          "components/paper-plane",
+          "components/maze",
+          "components/flowing-number",
+          "components/line-chart",
+          "components/audio-player",
+          "components/tree-rings",
+          "components/portrait",
+          "components/signature",
+          "components/opening",
+          "components/section-title"
+        ]
+      },
+      {
+        "group": "Sections",
+        "pages": [
+          "sections/opening-window",
+          "sections/hero",
+          "sections/opening-product",
+          "sections/opening-marble",
+          "sections/opening-knit",
+          "sections/opening-mist",
+          "sections/opening-glass",
+          "sections/opening-pool",
+          "sections/opening-clouds",
+          "sections/opening-moon",
+          "sections/opening-whale",
+          "sections/opening-map",
+          "sections/opening-night",
+          "sections/opening-sea",
+          "sections/opening-town",
+          "sections/opening-wood",
+          "sections/opening-sand",
+          "sections/opening-folds",
+          "sections/opening-pins",
+          "sections/feature-tiles",
+          "sections/run-window",
+          "sections/customer-word",
+          "sections/how-it-works",
+          "sections/logo-row",
+          "sections/bento-grid",
+          "sections/feature-grid",
+          "sections/numbers-row",
+          "sections/before-after",
+          "sections/testimonials",
+          "sections/changelog",
+          "sections/customer-names",
+          "sections/agent-start",
+          "sections/works-with",
+          "sections/show-tile",
+          "sections/quote-picker",
+          "sections/journal",
+          "sections/article",
+          "sections/whats-on",
+          "sections/story-opening",
+          "sections/story-steps",
+          "sections/help-shelf",
+          "sections/help-book",
+          "sections/pricing",
+          "sections/compare-plans",
+          "sections/checkout",
+          "sections/questions",
+          "sections/contact",
+          "sections/plan-fit",
+          "sections/demo-booking",
+          "sections/call-cover",
+          "sections/call-full-stop",
+          "sections/call-lamp",
+          "sections/call-ticket",
+          "sections/closing",
+          "sections/closing-start",
+          "sections/closing-glass",
+          "sections/footer-dots",
+          "sections/footer-written",
+          "sections/footer-line",
+          "sections/footer-paper",
+          "sections/app-frame",
+          "sections/sheet-sign-in",
+          "sections/stopped-run",
+          "sections/two-texts",
+          "sections/onboarding",
+          "sections/ai-chat",
+          "sections/agent-inbox",
+          "sections/sign-in",
+          "sections/door-sign-in",
+          "sections/dashboard",
+          "sections/settings-page",
+          "sections/team-page",
+          "sections/not-found",
+          "sections/error-page",
+          "sections/navigation-bar",
+          "sections/page-part",
+          "sections/landing-page"
+        ]
+      },
+      {
+        "group": "Backgrounds",
+        "pages": [
+          "backgrounds/horizon",
+          "backgrounds/meadow",
+          "backgrounds/flock",
+          "backgrounds/contours",
+          "backgrounds/rooftops",
+          "backgrounds/open-sea",
+          "backgrounds/night-sky",
+          "backgrounds/rain",
+          "backgrounds/forest",
+          "backgrounds/sand",
+          "backgrounds/folds",
+          "backgrounds/pins",
+          "backgrounds/clouds",
+          "backgrounds/moon",
+          "backgrounds/whale",
+          "backgrounds/glass",
+          "backgrounds/marble",
+          "backgrounds/knit",
+          "backgrounds/mist",
+          "backgrounds/pool",
+          "backgrounds/dot-ground"
+        ]
+      },
+      {
+        "group": "Templates",
+        "pages": [
+          "templates/landing-sunrise",
+          "templates/landing-birds",
+          "templates/landing-rain",
+          "templates/landing-night",
+          "templates/landing-map",
+          "templates/landing-sea",
+          "templates/landing-town",
+          "templates/landing-wood",
+          "templates/landing-sand",
+          "templates/landing-clouds",
+          "templates/landing-glass",
+          "templates/landing-knit",
+          "templates/landing-marble",
+          "templates/landing-paper",
+          "templates/landing-workflow"
+        ]
+      }
+    ]
+  }
+}

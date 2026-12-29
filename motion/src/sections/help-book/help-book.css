@@ -1,0 +1,213 @@
+/* Paper is paper in the dark too. */
+.pkm-hbook {
+  --_paper: light-dark(#fffdf6, #f4eddd);
+  --_print: #1d1a14;
+  --_faint: #5a5346;
+  container-type: inline-size;
+}
+.pkm-hbook-cover {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  margin-top: 20px;
+  padding: 14px;
+  border-radius: calc(var(--pk-round, 1) * 22px);
+  background: var(--_cover);
+  box-shadow: 0 30px 60px -20px rgb(20 14 40 / 0.4);
+  color: var(--_print);
+}
+.pkm-hbook nav {
+  padding: 40px 30px;
+  border-radius: calc(var(--pk-round, 1) * 10px) 0 0 calc(var(--pk-round, 1) * 10px);
+  background: linear-gradient(90deg, transparent 84%, rgb(70 40 0 / 0.16)) var(--_paper);
+}
+.pkm-hbook nav:dir(rtl) {
+  border-radius: 0 calc(var(--pk-round, 1) * 10px) calc(var(--pk-round, 1) * 10px) 0;
+  background: linear-gradient(270deg, transparent 84%, rgb(70 40 0 / 0.16)) var(--_paper);
+}
+.pkm-hbook nav p {
+  margin: 0 0 14px;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.pkm-hbook nav ol {
+  margin: 0 -12px;
+  padding: 0;
+  list-style: none;
+}
+.pkm-hbook nav a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: calc(var(--pk-round, 1) * 12px);
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--_faint);
+  text-decoration: none;
+  outline: none;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.pkm-hbook nav a[aria-current] {
+  background: color-mix(in srgb, var(--_cover) 38%, var(--_paper));
+  color: var(--_print);
+  font-weight: 600;
+}
+.pkm-hbook :is(nav a, .pkm-hbook-next):focus-visible {
+  outline: 2.5px solid #2b50c8;
+  outline-offset: 1px;
+}
+@media (hover: hover) {
+  .pkm-hbook nav a:not([aria-current]):hover {
+    color: var(--_print);
+    background: rgb(70 40 0 / 0.07);
+  }
+}
+.pkm-hbook-turn {
+  position: relative;
+  perspective: 2200px;
+  perspective-origin: 0 40%;
+  min-width: 0;
+}
+.pkm-hbook article {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 560px;
+  display: flex;
+  flex-direction: column;
+  padding: 56px clamp(24px, 6cqi, 88px) 40px;
+  border-radius: 0 calc(var(--pk-round, 1) * 10px) calc(var(--pk-round, 1) * 10px) 0;
+  background: linear-gradient(90deg, rgb(70 40 0 / 0.16), transparent 7%) var(--_paper);
+  transform-origin: 0 50%;
+  backface-visibility: hidden;
+}
+.pkm-hbook article:dir(rtl) {
+  border-radius: calc(var(--pk-round, 1) * 10px) 0 0 calc(var(--pk-round, 1) * 10px);
+  background: linear-gradient(270deg, rgb(70 40 0 / 0.16), transparent 7%) var(--_paper);
+  transform-origin: 100% 50%;
+}
+.pkm-base.pkm-hbook h1 {
+  max-width: 14em;
+  margin: 0 0 24px;
+  font-size: clamp(32px, 4.6cqi, 48px);
+  line-height: 1.06;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  outline: none;
+}
+.pkm-hbook h1:focus-visible {
+  outline: 3px solid #2b50c8;
+  outline-offset: 6px;
+  border-radius: calc(var(--pk-round, 1) * 6px);
+}
+.pkm-hbook article > p {
+  max-width: 35em;
+  margin: 0 0 18px;
+  font-size: 18px;
+  line-height: 29px;
+  text-wrap: pretty;
+}
+.pkm-hbook {
+  --pk-marked: #ffd95e;
+}
+.pkm-hbook article > ol {
+  display: grid;
+  gap: 14px;
+  max-width: 35em;
+  margin: 6px 0 24px;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.pkm-hbook article > ol li {
+  position: relative;
+  min-height: 32px;
+  padding-inline-start: 48px;
+  font-size: 18px;
+  line-height: 28px;
+  counter-increment: step;
+}
+.pkm-hbook article > ol li::before {
+  content: counter(step);
+  position: absolute;
+  inset-inline-start: 0;
+  top: -2px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--_cover);
+  font-size: 16px;
+  line-height: 32px;
+  font-weight: 650;
+  text-align: center;
+}
+.pkm-hbook footer {
+  color-scheme: light;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  margin-top: auto;
+  padding-top: 26px;
+}
+.pkm-hbook-next {
+  margin-inline-start: auto;
+  padding: 6px 10px;
+  border-radius: calc(var(--pk-round, 1) * 12px);
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 600;
+  text-align: end;
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+}
+.pkm-hbook-next small {
+  display: block;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--_faint);
+}
+@media (hover: hover) {
+  .pkm-hbook-next:hover {
+    background: rgb(70 40 0 / 0.07);
+  }
+}
+.pkm-hbook:dir(rtl) > .pkm-pill svg {
+  scale: -1 1;
+}
+/* On a phone there is one page: what else is in the book stands under it. */
+@media (max-width: 860px) {
+  .pkm-hbook-cover {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 10px;
+  }
+  .pkm-hbook nav.pkm-hbook nav,
+  .pkm-hbook nav {
+    order: 2;
+    padding: 26px 24px;
+    border-radius: 0 0 calc(var(--pk-round, 1) * 14px) calc(var(--pk-round, 1) * 14px);
+    background: linear-gradient(rgb(70 40 0 / 0.12), transparent 22px) var(--_paper);
+  }
+  .pkm-hbook article {
+    min-height: 460px;
+    padding: 34px 24px 26px;
+    border-radius: calc(var(--pk-round, 1) * 14px) calc(var(--pk-round, 1) * 14px) 0 0;
+  }
+  .pkm-hbook :is(nav, article):dir(rtl) {
+    border-radius: calc(var(--pk-round, 1) * 14px);
+  }
+  .pkm-hbook article > :is(p, ol) {
+    font-size: 17px;
+    line-height: 27px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-hbook nav a {
+    transition: none;
+  }
+}

@@ -1,0 +1,64 @@
+---
+title: "One-time code"
+description: "Every place is a line lying down, and a digit is that same line, pulled up. A wrong code lies down again. When it is right, all the lines run together into one tick. A whole message can be pasted, and phones fill it in by themselves."
+---
+
+[See it move](https://piktly.site/components/one-time-code)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/one-time-code.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/one-time-code.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/one-time-code.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/one-time-code.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { OneTimeCode } from '@/components/piktly/one-time-code';
+
+export function Example() {
+  return <OneTimeCode hint="It is in your mail" onComplete={async (code) => { await new Promise((r) => setTimeout(r, 900)); if (code !== '482913') throw new Error('That code isn’t right'); }} />;
+}
+
+// onComplete={async (code, signal) => ...}: the tick comes only when your promise has resolved.
+// Throw an Error if the code is wrong: its message is shown. Always check the code on your server
+// onResend={sendAnother} and wait={30} for "Send a new code". length={4}, letters, name="code" for forms
+```
+
+## OneTimeCode
+
+Every place is a line lying down. A digit is that same line, pulled up. When the code is right, all of them run together into one tick.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `onComplete` | `(code: string, signal: AbortSignal) => unknown` |  | Called when the last place is filled. Return a promise: the tick comes only when it has resolved. Throw an Error if the code is wrong: its message is shown. |
+| `onChange` | `(code: string) => void` |  | Called with the new value. |
+| `length` | `number` | `6` | How many characters there are. |
+| `group` | `number` |  | How many stand together. 0 for no gaps. |
+| `letters` | `boolean` |  | Letters too, not only digits. |
+| `hint` | `string` | `''` | Where the code is: "It is in your mail". |
+| `onResend` | `() => unknown` |  | Sends another one. |
+| `wait` | `number` | `30` | Seconds before that can be asked for. |
+| `label` | `string` | `'One-time code'` | What it is called. Read out by screen readers. |
+| `name` | `string` |  | Its name when a form is sent. |
+| `autoFocus` | `boolean` |  | Ready to type in as soon as it is there. |
+| `disabled` | `boolean` |  | Can be seen, but not used. |
+| `words` | `OneTimeCodeWords` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type OneTimeCodeWords = Partial<typeof WORDS>;
+```

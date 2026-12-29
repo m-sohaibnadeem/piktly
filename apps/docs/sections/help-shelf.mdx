@@ -1,0 +1,96 @@
+---
+title: "Help shelf"
+description: "Your help pages as books on a shelf. Write a word, and the pages that say something about it come up out of their books, also when it was written wrong."
+---
+
+[See it move](https://piktly.site/sections/help-shelf)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/help-shelf.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/help-shelf.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/help-shelf.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/help-shelf.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { HelpShelf, type HelpBook } from '@/components/piktly/help-shelf';
+const books: HelpBook[] = [
+  {
+    id: 'money',
+    title: 'Money',
+    color: '#ffc83a',
+    pages: [
+      {
+        id: 'refunds',
+        title: 'Refunds',
+        href: '/help/refunds',
+        text: ['We refund every payment within 30 days.', ['Open Settings, then Billing.', 'Press Refund.']],
+      },
+    ],
+  },
+];
+
+export function Example() {
+  return <HelpShelf title="What would you like to know?" books={books} most={['refunds']} />;
+}
+```
+
+## Made of
+
+- [Marked text](/components/marked-text)
+- [Book spine](/components/book-spine)
+- [Search field](/components/search-field)
+
+## HelpShelf
+
+Your help pages as books on a shelf. Every page is a slip of paper in its book: write a word, and the pages that say something about it come up.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `title` (needed) | `string` |  | The title. |
+| `text` | `ReactNode` |  | The words under the title. |
+| `books` (needed) | `HelpBook[]` |  | Your help pages, in books. |
+| `most` (needed) | `string[]` |  | The ids of the pages that are shown before anybody looks for something. |
+| `query` | `string` |  | What is written in the field. Keep it yourself, together with `onQuery`. |
+| `onQuery` | `(query: string) => void` |  | Called with what is being written. |
+| `friend` | `(state: 'waits' \| 'found' \| 'none') => ReactNode` |  | Somebody beside the books. |
+| `none` | `(query: string) => ReactNode` |  | What people can do when no page helps them, such as asking a person. |
+| `on` | `(part: ReactNode) => ReactNode` |  | Puts the shelf on a background: `(part) => <Folds>{part}</Folds>`. |
+| `small` | `string` |  | Words that say nothing, in your language, with spaces between them. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type HelpBook = {
+  id: string;
+  title: string;
+  color: string;
+  /** From 0.7 to 1. */
+  tall?: number;
+  pages: HelpPage[];
+};
+
+type HelpPage = {
+  id: string;
+  title: string;
+  href: string;
+  /** A sentence or two, or a list of steps. */
+  text: (string | string[])[];
+  /** Other words that people use for it. They are found, and never shown. */
+  also?: string;
+};
+```

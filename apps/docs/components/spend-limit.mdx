@@ -1,0 +1,57 @@
+---
+title: "Spend limit"
+description: "What was spent this month, where it is going, and a limit that you take and move. It says at once on which day the limit would be reached."
+---
+
+[See it move](https://piktly.site/components/spend-limit)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/spend-limit.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/spend-limit.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/spend-limit.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/spend-limit.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { SpendLimit } from '@/components/piktly/spend-limit';
+
+export function Example() {
+  return <SpendLimit spent={[9, 21, 30, 44, 58]} days={30} defaultLimit={500} max={600} />;
+}
+```
+
+## Made of
+
+- [Number stepper](/components/number-stepper)
+
+## SpendLimit
+
+What was spent this month, where it is going, and the line that it may not cross. Pull the line.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `spent` (needed) | `number[]` |  | What was spent until the end of each day so far. |
+| `days` | `number` | `30` | Days in this month. |
+| `limit` | `number` |  | Keep the limit yourself, together with `onLimit`. |
+| `defaultLimit` (needed) | `number` |  | The limit it begins with. |
+| `onLimit` | `(limit: number) => void` |  | Called when the limit is let go. |
+| `min` | `number` | `0` | The smallest value. |
+| `max` (needed) | `number` |  | The top of the picture, and the highest limit. |
+| `step` | `number` | `10` | How far one step goes. |
+| `sign` | `'$' \| '€' \| '£'` | `'$'` | The sign of the currency. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |

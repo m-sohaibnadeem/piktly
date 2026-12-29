@@ -1,0 +1,258 @@
+/* What you say is drawn. Your own colours: --pk-ink, --pk-pen, and --pk-glow for the pen. */
+.pkm-story {
+  container-type: inline-size;
+  width: 100%;
+}
+.pkm-story-line {
+  position: relative;
+  width: min(100%, calc(var(--n) * 250px));
+  margin: 0 auto;
+  transition:
+    scale calc(0.9s / var(--pk-pace, 1)) cubic-bezier(0.3, 0, 0.1, 1),
+    translate calc(0.9s / var(--pk-pace, 1)) cubic-bezier(0.3, 0, 0.1, 1);
+}
+/* Every picture is a way back to its question. */
+.pkm-story-line ol {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+.pkm-story-line button {
+  appearance: none;
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--pk-round, 1) * 14px);
+  background: none;
+  outline: none;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.pkm-story-line button:focus-visible {
+  box-shadow: 0 0 0 2px var(--_pen);
+}
+.pkm-story-line button > svg {
+  position: absolute;
+  left: calc(50% - 9px);
+  bottom: 0;
+  color: var(--_soft);
+  opacity: 0;
+  translate: 0 -4px;
+  transition:
+    opacity 0.2s,
+    translate calc(0.3s / var(--pk-pace, 1));
+}
+.pkm-story-ask {
+  position: relative;
+  width: min(100%, 720px);
+  margin: 0 auto;
+  padding-top: 28px;
+  text-align: center;
+}
+.pkm-story-one {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 330px;
+}
+.pkm-story-one > * {
+  max-width: 100%;
+}
+.pkm-story :is(h1, h2) {
+  margin: 0;
+  font-size: 28px;
+  font-size: clamp(28px, 6cqi, 42px);
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  outline: none;
+}
+.pkm-story-ask p {
+  max-width: 44ch;
+  margin: 10px 0 0;
+  color: var(--_soft);
+  text-wrap: pretty;
+}
+.pkm-story-write {
+  position: relative;
+  display: block;
+  width: min(100%, 420px);
+  margin-top: 26px;
+}
+.pkm-story-write input {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 56px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--_hair);
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 24px;
+  text-align: center;
+  letter-spacing: -0.01em;
+  outline: none;
+}
+.pkm-story-write input::placeholder {
+  color: var(--_soft);
+  opacity: 0.6;
+}
+.pkm-story-write i {
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  height: 2px;
+  background: var(--_pen);
+  transform: scaleX(0);
+  transition: transform calc(0.5s / var(--pk-pace, 1)) cubic-bezier(0.4, 0, 0.1, 1);
+}
+.pkm-story-write input:focus + i {
+  transform: none;
+}
+/* Things to choose from. Each is what will be drawn. */
+.pkm-story-ways {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
+  gap: 8px;
+  width: 100%;
+  margin-top: 24px;
+}
+.pkm-story-ways button {
+  appearance: none;
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  min-width: 0;
+  margin: 0;
+  padding: 14px 10px 14px;
+  border: 0;
+  border-radius: calc(var(--pk-round, 1) * 18px);
+  background: none;
+  color: var(--_ink);
+  font: inherit;
+  outline: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    scale 0.15s;
+}
+.pkm-story-ways button:active {
+  scale: 0.98;
+}
+.pkm-story-ways button:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--_pen);
+}
+.pkm-story-ways svg {
+  width: 100%;
+  max-width: 132px;
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pkm-story-ways svg path {
+  stroke: light-dark(rgb(24 34 28 / 0.32), rgb(255 255 255 / 0.34));
+}
+.pkm-story-ways svg path + path {
+  stroke: var(--_ink);
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  visibility: hidden;
+  transition:
+    stroke-dashoffset calc(0.8s / var(--pk-pace, 1)) cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0s calc(0.8s / var(--pk-pace, 1));
+}
+.pkm-story-ways button[aria-pressed='true'] svg path + path {
+  stroke-dashoffset: 0;
+  visibility: visible;
+  transition: stroke-dashoffset calc(0.8s / var(--pk-pace, 1)) cubic-bezier(0.4, 0, 0.2, 1);
+}
+.pkm-story-ways strong {
+  font-weight: 500;
+  line-height: 22px;
+  background: linear-gradient(var(--_pen), var(--_pen)) 0 100% / 0 2px no-repeat;
+  padding-bottom: 2px;
+  transition: background-size calc(0.35s / var(--pk-pace, 1)) cubic-bezier(0.4, 0, 0.1, 1);
+}
+.pkm-story-ways strong:dir(rtl) {
+  background-position-x: 100%;
+}
+.pkm-story-ways button[aria-pressed='true'] strong {
+  background-size: 100% 2px;
+}
+.pkm-story-ways small {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--_soft);
+  text-wrap: balance;
+}
+.pkm-story-go {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 26px;
+}
+.pkm-base .pkm-story-go .pkm-pill {
+  height: 44px;
+  padding: 0 22px;
+  border-radius: calc(var(--pk-round, 1) * 22px);
+}
+.pkm-story-go [data-busy] > svg {
+  margin-inline-start: -4px;
+}
+.pkm-story-ask p[role='alert'] {
+  min-height: 24px;
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--_error);
+}
+@media (hover: hover) {
+  .pkm-story-ways button:hover {
+    background: var(--_wash);
+  }
+  .pkm-story-line button:hover > svg {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+.pkm-story-line button:focus-visible > svg {
+  opacity: 1;
+  translate: 0 0;
+}
+@container (max-width: 520px) {
+  .pkm-story-ways {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .pkm-story-ways button {
+    padding: 10px 6px;
+  }
+  .pkm-story-ways svg {
+    max-width: 104px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-story * {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,66 @@
+---
+title: "Glass"
+description: "A background: a pane of ribbed glass, and a greenhouse behind it. Every rib is a lens, so the leaves come apart and together again. One light goes for a walk between them, your hand carries it, and a press lets a gust in."
+---
+
+[See it move](https://piktly.site/backgrounds/glass)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/glass.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/glass.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/glass.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/glass.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { Glass } from '@/components/piktly/glass';
+
+export function Example() {
+  return (
+    <Glass rib={30}>
+      <div style={{ height: '100vh' }} />
+    </Glass>
+  );
+}
+```
+
+## Glass
+
+A pane of ribbed glass, and a greenhouse behind it. Every rib is a lens, so the leaves come apart and together again. Your hand carries the light between them, and a press lets a gust in.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` |  | What stands in front of it. |
+| `rib` | `number` | `30` | How wide one rib of the glass is, in pixels: 30. |
+| `pane` | `{ x: number; y: number; w: number; h: number }` | `EVERYWHERE` | Where there is glass, in parts of the whole. Everywhere, unless you say it. |
+| `tall` | `number` | `1` | How tall the leaves are: 1. With more, they look over what stands in front of them. |
+| `say` | `string` |  | A word that stands behind the glass, between the leaves, at the foot. It is a picture: write it on your page as well. `--pk-say` is its size. |
+| `light` | `{ x: number; y: number }` |  | Where the light stays, in parts of the pane. It only leans towards the hand then. Without this it goes for a walk, and the hand carries it. With a word, it stays behind that. |
+| `around` | `RefObject<HTMLElement \| null>[]` |  | The glass is quiet here, so that words can be read. What is marked with `data-stone` inside it is found by itself. |
+| `from` | `RefObject<HTMLElement \| null>` |  | The light falls out of this, such as the full stop of a title, and goes behind the glass. It gets `data-gone` then. |
+| `one` | `boolean` | `true` | False: the point in front is not drawn, because that one point is on your page. |
+| `fade` | `number` | `0` | How much of it fades at the foot: 0. |
+| `part` | `number` | `0.2` | Wait until this much of it is in view. |
+| `ref` | `Ref<GlassHandle>` |  | Lets you tell it to do something from your code. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type GlassHandle = {
+  /** Lets a gust in from there, a place on the screen. */
+  wave: (at: { x: number; y: number }) => void;
+};
+```

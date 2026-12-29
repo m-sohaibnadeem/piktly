@@ -1,0 +1,59 @@
+---
+title: "Email sign-up"
+description: "An envelope you write your address on. The stamp lands when it could arrive, the postmark when it has been sent."
+---
+
+[See it move](https://piktly.site/components/email-sign-up)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/email-sign-up.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/email-sign-up.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/email-sign-up.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/email-sign-up.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { EmailSignUp } from '@/components/piktly/email-sign-up';
+
+export function Example({ join }: { join: (email: string) => Promise<void> }) {
+  return <EmailSignUp title="One good letter a month" text="New work from the studio." note="You can leave with one click." onJoin={join} />;
+}
+```
+
+## EmailSignUp
+
+An envelope. You write your address on it, the stamp lands when it could arrive, and the postmark when it has been sent.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `onJoin` (needed) | `(email: string, more: { bot: boolean }) => unknown` |  | Called once with the address. The postmark only comes down when the promise has resolved. Throw an Error to say what went wrong: its message is shown as it is. |
+| `title` | `ReactNode` |  | Where a letter says who it is from: what people sign up for. |
+| `text` | `ReactNode` |  | The words under the title. |
+| `stamp` | `ReactNode` |  | Your own picture on the stamp, 4 wide and 5 high. |
+| `onAgain` | `(email: string) => unknown` |  | Send the mail once more. Without it there is no "Send again". |
+| `wait` | `number` | `30` | Seconds before it can be sent again. |
+| `button` | `string` | `'Join'` | The words in the button, at rest, at work and after. |
+| `busy` | `string` | `'Joining'` | What the button says while it is being sent. |
+| `joined` | `string` | `'Joined'` | What the button says when it is done. |
+| `label` | `string` | `'Email address'` | What it is called. Read out by screen readers. |
+| `placeholder` | `string` | `'you@example.com'` | What the empty field says. |
+| `to` | `string` | `'To'` | Above the address, before and after. |
+| `done` | `string` | `'On its way to'` | What stands there afterwards. |
+| `note` | `ReactNode` |  | A quiet line at the bottom: what you will send, how to leave. |
+| `after` | `string` | `'Check your inbox.'` | The same place, once it worked and there is no "Send again". |
+| `inbox` | `boolean` | `true` | Offer to open Gmail, Outlook and others. Turn it off if you don't send a mail right away. |
+| `failed` | `string` |  | Said when it failed without a message of its own. |
+| `defaultEmail` | `string` | `''` | An address that is already filled in. |
+| `action` | `string` |  | Where the form goes before your JavaScript has loaded. |

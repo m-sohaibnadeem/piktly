@@ -1,0 +1,70 @@
+---
+title: "Quote picker"
+description: "What customers say, one at a time and large enough to be read, with everybody who said something beside it."
+---
+
+[See it move](https://piktly.site/sections/quote-picker)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/quote-picker.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/quote-picker.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/quote-picker.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/quote-picker.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { QuotePicker } from '@/components/piktly/quote-picker';
+
+export function Example() {
+  return (
+    <QuotePicker
+      label="What customers say"
+      items={[
+        { text: 'I get my evenings.', name: 'Owen Farrell', role: 'Halfmoon Bikes', fact: 'Replies in two minutes' },
+        { text: 'It says when it doesn’t know. That’s why I trust it.', name: 'Ines Duarte', role: 'Paper Harbour' },
+      ]}
+    />
+  );
+}
+```
+
+## QuotePicker
+
+What customers say, one at a time and large enough to be read, with everybody who said something beside it.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `items` (needed) | `Quote[]` |  | What is in it, in order. |
+| `label` (needed) | `string` |  | What this is, for people who can’t see it. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type Quote = {
+  text: string;
+  name: string;
+  /** What they do, and where. */
+  role: string;
+  /** Something that can be counted, in a few words. */
+  fact?: string;
+  /** Where there is more of it: the whole story. */
+  link?: { label: string; href: string };
+  /** A photo. Without one, there are the letters of the name. */
+  src?: string;
+  /** Or any other picture. */
+  face?: ReactNode;
+};
+```

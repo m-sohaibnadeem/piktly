@@ -1,0 +1,42 @@
+.pkm-quire-page {
+  height: 100%;
+  padding: 12% 13%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: clamp(13px, 1.45vw, 16px);
+  line-height: 1.62;
+}
+.pkm-quire-page p {
+  margin: 0;
+}
+.pkm-quire-page b {
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.pkm-quire-page[data-how='middle'] {
+  justify-content: center;
+}
+.pkm-quire-page[data-how='end'] {
+  justify-content: end;
+}
+.pkm-quire-page[data-how='cover'] {
+  justify-content: space-between;
+  color: #f3ecdf;
+  background: var(--pk-cloth-1, #22344f);
+}
+.pkm-quire-page strong {
+  font-size: clamp(28px, 4vw, 46px);
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+.pkm-quire-book {
+  width: min(860px, 100%);
+  margin-inline: auto;
+}
+.pkm-quire-line {
+  margin-inline: calc(50% - 50vw + 8px);
+}

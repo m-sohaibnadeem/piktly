@@ -1,0 +1,54 @@
+---
+title: "Hold to delete"
+description: "Hold, and a line crosses out what you are about to lose, then pulls it into the bin. With undo."
+---
+
+[See it move](https://piktly.site/components/hold-to-delete)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/hold-to-delete.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/hold-to-delete.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/hold-to-delete.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/hold-to-delete.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { HoldToDelete } from '@/components/piktly/hold-to-delete';
+
+export function Example({ remove, restore }: { remove: () => Promise<void>; restore: () => Promise<void> }) {
+  return <HoldToDelete name="Summer in Lisbon" note="248 photos" onDelete={remove} onUndo={restore} />;
+}
+```
+
+## HoldToDelete
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `name` (needed) | `string` |  | What is deleted. The line goes through these words. |
+| `note` | `ReactNode` |  | A quiet second line: "248 photos". |
+| `loses` | `string[]` |  | Everything that goes with it. Shown as a card, and crossed out one by one while you hold. |
+| `warning` | `string` |  | One sentence above that list. |
+| `onDelete` (needed) | `() => unknown` |  | Called once, when the hold is complete. "Deleted" is only said when the promise has resolved; if it fails, everything comes back out. |
+| `onUndo` | `() => unknown` |  | Brings it back. Without it there is no undo. |
+| `onGone` | `() => void` |  | The row has folded away: take it out of your list. |
+| `hold` | `number` | `loses ? 1900 : 1000` | Milliseconds to hold. Longer for things that matter more. |
+| `undo` | `number` | `6000` | Milliseconds in which it can be undone. |
+| `compact` | `boolean` |  | Only the bin, for lists. |
+| `twice` | `boolean` |  | Two presses instead of holding, for people who can't or don't want to hold. Screen readers get this by themselves. |
+| `icon` | `ReactNode` |  | Something in front of the name. |
+| `label` | `string` | `'Hold to delete'` | What it is called. Read out by screen readers. |
+| `failed` | `string` | `'That didn’t work. It’s still here.'` | What it says when it did not work. |
+| `disabled` | `boolean` |  | Can be seen, but not used. |
+| `ref` | `Ref<HTMLDivElement>` |  | Lets you tell it to do something from your code. |

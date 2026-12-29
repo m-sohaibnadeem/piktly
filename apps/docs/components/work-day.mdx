@@ -1,0 +1,68 @@
+---
+title: "Work day"
+description: "The end of a day at work: how much is left, when somebody goes home, and what there was time for besides."
+---
+
+[See it move](https://piktly.site/components/work-day)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/work-day.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/work-day.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/work-day.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/work-day.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { PaperFriend } from '@/components/piktly/paper-friend';
+import { WorkDay } from '@/components/piktly/work-day';
+
+export function Example() {
+  return (
+    <div style={{ height: 520 }}>
+      <WorkDay
+        when="March"
+        left={9}
+        home={18.25}
+        built={2}
+        friend={<PaperFriend shape="block" color="#ff6a4d" size="100%" />}
+      />
+    </div>
+  );
+}
+```
+
+## Made of
+
+- [Paper bike](/components/paper-bike)
+- [Paper pile](/components/paper-pile)
+- [Paper sky](/components/paper-sky)
+
+## WorkDay
+
+The end of a day at work: what is left, when they go home, and what there was time for besides.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `when` (needed) | `string` |  | When it was: "January". |
+| `left` (needed) | `number` |  | How much work was left at the end of the day. One sheet for each. |
+| `home` (needed) | `number` |  | When they went home: 17.5 is half past five. |
+| `built` (needed) | `PaperBikeProps['built']` |  | How far the bike is built. |
+| `riding` | `boolean` | `false` | They got on it. |
+| `friend` (needed) | `ReactNode` |  | Whose day it is. |
+| `arm` | `string` |  | The colour of that person’s arm. |
+| `most` | `number` | `left` | The most work that there can be, for the room above the pile. |
+| `locale` | `string` | `'en-US'` | The language and place to write numbers and dates for, such as `de-DE`. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |

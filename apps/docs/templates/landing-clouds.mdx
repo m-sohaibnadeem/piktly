@@ -1,0 +1,43 @@
+---
+title: "Pigeon"
+description: "A landing page that is printed. It begins under a sky of dots in two inks, has a ticket to tear off, and ends in its own name, made of the same dots."
+---
+
+[See it move](https://piktly.site/templates/landing-clouds)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/landing-clouds.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/landing-clouds.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/landing-clouds.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/landing-clouds.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { LandingClouds } from '@/components/piktly/landing-clouds';
+
+export default function Page() {
+  return <LandingClouds />;
+}
+```
+
+## Made of
+
+- [Ticket to tear](/sections/call-ticket)
+- [Feature grid](/sections/feature-grid)
+- [Footer in dots](/sections/footer-dots)
+- [Page frame](/sections/landing-page)
+- [Numbers](/sections/numbers-row)
+- [Opening under clouds](/sections/opening-clouds)
+- [Testimonials](/sections/testimonials)

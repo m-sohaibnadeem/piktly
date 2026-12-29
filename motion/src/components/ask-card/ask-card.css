@@ -1,0 +1,65 @@
+.pkm-askc {
+  --_turn: var(--pk-turn, light-dark(#d4490c, #ff9257));
+  font-size: 14px;
+  line-height: 20px;
+}
+.pkm-askc p {
+  margin: 0;
+}
+.pkm-askc .pkm-askc-q {
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+.pkm-askc-q + dl {
+  margin-top: 12px;
+}
+.pkm-askc dl {
+  margin: 0;
+}
+.pkm-askc dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 6px 0;
+  border-top: 1px solid var(--_hair);
+}
+.pkm-askc dt {
+  flex: none;
+  color: var(--_soft);
+}
+.pkm-askc dd {
+  min-width: 0;
+  margin: 0;
+  text-align: end;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.pkm-askc .pkm-askc-why {
+  padding: 7px 0 0;
+  border-top: 1px solid var(--_hair);
+  color: var(--_soft);
+  text-wrap: pretty;
+}
+.pkm-askc-do {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.pkm-base .pkm-pill[data-turn] {
+  background: var(--_turn, var(--pk-turn, light-dark(#d4490c, #ff9257)));
+  color: light-dark(#fff, #221006);
+}
+@media (hover: hover) {
+  .pkm-base .pkm-pill[data-turn]:hover:not(:disabled) {
+    background: color-mix(
+      in srgb,
+      var(--_turn, var(--pk-turn, light-dark(#d4490c, #ff9257))) 88%,
+      var(--_ink)
+    );
+  }
+}

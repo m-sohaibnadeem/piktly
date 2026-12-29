@@ -1,0 +1,71 @@
+---
+title: "Contact"
+description: "A letter to you, on ruled paper. When it is sent it folds itself into a plane, with the words on its wings, and flies for as long as the sending takes. If that fails, it comes back with everything on it."
+---
+
+[See it move](https://piktly.site/sections/contact)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/contact.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/contact.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/contact.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/contact.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { Contact } from '@/components/piktly/contact';
+import { send } from '@/lib/letters'; // yours
+
+export function Example() {
+  return (
+    <Contact
+      title="Tell us where the hole is"
+      topics={['Something to mend', 'An order', 'Something else']}
+      ways={[{ label: 'By email', text: 'nora@example.com', href: 'mailto:nora@example.com' }]}
+      onSend={send}
+    />
+  );
+}
+```
+
+## Made of
+
+- [Paper plane](/components/paper-plane)
+- [Section title](/components/section-title)
+
+## Contact
+
+A letter to you. Send it, and the sheet folds itself into a plane, with the words inside. It flies for as long as the sending takes, and arrives as the full stop of your thanks.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `title` (needed) | `string` |  | The title. |
+| `text` | `ReactNode` |  | The words under the title. |
+| `heading` | `1 \| 2 \| 3` | `2` | Which heading the title is, so that the outline of your page is right. |
+| `onSend` (needed) | `(letter: Letter) => Promise<unknown>` |  | Sends it. The plane flies for as long as this takes, and comes back when it throws: people read the message of the error. |
+| `topics` | `string[]` | `[]` | What it can be about. |
+| `ways` | `{ label: string; text: ReactNode; href?: string }[]` | `[]` | Other ways to reach you: an address with `mailto:` or `tel:`, a page, or only words. |
+| `note` | `ReactNode` |  | Something small beside the button, such as when you answer. |
+| `sent` | `{ title: string; text?: ReactNode }` | `{ title: 'On its way' }` | What is there when it has been sent. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type Letter = { name: string; email: string; topic?: string; message: string };
+```

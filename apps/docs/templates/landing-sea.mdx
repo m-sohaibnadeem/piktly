@@ -1,0 +1,53 @@
+---
+title: "Skerry"
+description: "A landing page that begins at the sea, with settings that read like a letter. The wind in the letter is the wind on the water."
+---
+
+[See it move](https://piktly.site/templates/landing-sea)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/landing-sea.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/landing-sea.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/landing-sea.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/landing-sea.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { LandingSea } from '@/components/piktly/landing-sea';
+import { save } from '@/lib/settings'; // yours
+
+export default function Page() {
+  return <LandingSea onSave={save} />;
+}
+```
+
+## Made of
+
+- [Closing](/sections/closing)
+- [Feature grid](/sections/feature-grid)
+- [Page frame](/sections/landing-page)
+- [Opening over the sea](/sections/opening-sea)
+- [Settings](/sections/settings-page)
+- [Testimonials](/sections/testimonials)
+
+## LandingSea
+
+A page that begins at the sea. The settings are a letter, and the wind in it is the wind on the water.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `onSave` (needed) | `(setting: string, value: unknown) => void \| Promise<void>` |  | Keep what was changed. Throw when it didn’t work: the letter takes it back. |

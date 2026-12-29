@@ -1,0 +1,230 @@
+.pkm-talk {
+  --_top: 20px;
+  position: relative;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  container-type: inline-size;
+}
+.pkm-talk-room {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+}
+.pkm-talk:not([data-started]) .pkm-talk-room {
+  justify-content: center;
+  padding-top: var(--_top);
+}
+.pkm-talk-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px max(20px, (100% - 680px) / 2) 44px;
+  -webkit-mask-image: linear-gradient(transparent, #000 12px, #000 calc(100% - 40px), transparent);
+  mask-image: linear-gradient(transparent, #000 12px, #000 calc(100% - 40px), transparent);
+  transition:
+    opacity 0.18s,
+    translate 0.18s ease-in;
+  outline: none;
+}
+.pkm-talk:not([data-started]) .pkm-talk-scroll {
+  flex: 0;
+  padding: 0;
+}
+.pkm-talk-scroll:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: inset 0 0 0 2px var(--_pen);
+  border-radius: calc(var(--pk-round, 1) * 12px);
+}
+.pkm-talk article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+.pkm-talk article + article {
+  margin-top: 40px;
+}
+.pkm-talk-mine {
+  justify-self: end;
+  max-width: min(86%, 480px);
+  padding: 10px 16px;
+  border-radius: calc(var(--pk-round, 1) * 20px);
+  background: light-dark(#e6ebe6, #242c27);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  transform-origin: 100% 0;
+}
+.pkm-talk-mine small {
+  display: block;
+  font-size: 14px;
+  color: var(--_soft);
+}
+.pkm-talk-dock {
+  position: relative;
+  flex: none;
+  width: min(680px, 100% - 24px);
+  margin: 0 auto;
+  padding-bottom: 16px;
+}
+.pkm-talk-head {
+  margin-bottom: 32px;
+  text-align: center;
+}
+.pkm-talk-head :is(h1, h2) {
+  margin: 0;
+  font-size: 42px;
+  font-size: clamp(36px, 7.4cqi, 76px);
+  line-height: 1.02;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.pkm-talk-head p {
+  max-width: 42ch;
+  margin: 16px auto 0;
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--_soft);
+  text-wrap: balance;
+}
+.pkm-talk-stop {
+  display: inline-block;
+  width: 0.15em;
+  height: 0.15em;
+  margin: 0 -0.22em -0.01em 0.07em;
+  border-radius: 50%;
+  background: var(--pk-glow, light-dark(#ee5a36, #ffe2b0));
+  vertical-align: baseline;
+  visibility: hidden;
+}
+.pkm-talk-stop[data-here] {
+  visibility: visible;
+}
+.pkm-talk-ideas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+.pkm-base .pkm-talk-ideas .pkm-pill {
+  font-weight: 400;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pkm-base .pkm-tap.pkm-talk-down {
+  position: absolute;
+  left: calc(50% - 18px);
+  top: -48px;
+  width: 36px;
+  height: 36px;
+  border-radius: calc(var(--pk-round, 1) * 18px);
+  background: var(--_surface);
+  box-shadow: var(--_low);
+  color: var(--_ink);
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 10px;
+  transition:
+    opacity 0.15s,
+    translate 0.2s,
+    visibility 0s 0.2s;
+}
+.pkm-base .pkm-talk-down[data-on] {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+  transition:
+    opacity 0.15s,
+    translate 0.2s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-base .pkm-tap.pkm-talk-down {
+    transition: none;
+    translate: 0 0;
+  }
+}
+.pkm-talk-scroll[data-leaving] {
+  opacity: 0;
+  translate: 0 48px;
+}
+.pkm-talk[data-rain][data-started] .pkm-talk-dock {
+  padding-bottom: 46px;
+}
+.pkm-talk-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: min(680px, 100% - 40px);
+  margin: 0 auto;
+  padding: var(--_top) 0 8px;
+}
+.pkm-talk-bar b {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pkm-base .pkm-talk-bar .pkm-pill {
+  flex: none;
+  gap: 6px;
+}
+.pkm-talk-bar .pkm-pill svg {
+  margin-inline-start: -4px;
+}
+.pkm-talk-next {
+  display: grid;
+  justify-items: start;
+  margin: -4px 0 0 -10px;
+}
+.pkm-talk-next button {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  max-width: 100%;
+  margin: 0;
+  padding: 6px 14px 6px 10px;
+  border: 0;
+  border-radius: calc(var(--pk-round, 1) * 20px);
+  outline: none;
+  background: none;
+  color: var(--_ink);
+  font: inherit;
+  font-size: 16px;
+  line-height: 24px;
+  text-align: start;
+  cursor: pointer;
+}
+.pkm-talk-next button svg {
+  flex: none;
+  color: var(--_pen);
+  transition: translate 0.2s;
+}
+.pkm-talk-next button:hover {
+  background: color-mix(in srgb, var(--_ink) 6%, transparent);
+}
+.pkm-talk-next button:hover svg {
+  translate: 2px 0;
+}
+.pkm-talk-next button:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: inset 0 0 0 2px var(--_pen);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-talk-scroll {
+    transition: none;
+  }
+  .pkm-talk-next button svg {
+    transition: none;
+  }
+}

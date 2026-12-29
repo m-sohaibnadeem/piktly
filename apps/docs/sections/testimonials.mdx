@@ -1,0 +1,76 @@
+---
+title: "Testimonials"
+description: "What people say. They stand behind a line, drawn with a pen: press one, and they stand up, the others look at them, and one point writes down what they say. Photos work too."
+---
+
+[See it move](https://piktly.site/sections/testimonials)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/testimonials.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/testimonials.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/testimonials.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/testimonials.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { Testimonials } from '@/components/piktly/testimonials';
+
+export function Example() {
+  return <Testimonials label="What people say" items={[{ text: 'It does what I expect, and it does it beautifully.', name: 'Aldo Ferri', role: 'Printer' }, { text: 'We changed one line and the page felt calmer.', name: 'Mara Lind', role: 'Designer' }]} />;
+}
+```
+
+## Made of
+
+- [Portrait](/components/portrait)
+
+## Testimonials
+
+People behind a line, drawn with a pen. Press one of them: they stand up, the others look at them, and one point writes down what they say.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `label` (needed) | `string` |  | What it is called. Read out by screen readers. |
+| `items` (needed) | `Testimonial[]` |  | What is in it, in order. |
+| `defaultIndex` | `number` | `0` | Who speaks first. |
+| `onChange` | `(index: number) => void` |  | Called with the new value. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type Person = {
+  tone?: Tone;
+  cloth?: Tone;
+  hair?: Hair;
+  glasses?: boolean;
+  beard?: boolean;
+  moustache?: boolean;
+  wear?: Wear;
+};
+
+type Testimonial = {
+  text: string;
+  name: string;
+  role?: string;
+  /** A photo. It stands on the line in place of the drawing. */
+  src?: string;
+  /**
+   * What they look like in the drawing. Without it their hair and clothes come from the name, and that says
+   * nothing about the person.
+   */
+  look?: Person;
+};
+```

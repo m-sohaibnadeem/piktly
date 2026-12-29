@@ -1,0 +1,20 @@
+/* In one bed of sand, the sections need room for the rake to go around them. */
+.pkm-land .pkm-land-sand > main {
+  gap: 260px;
+  padding-bottom: 260px;
+}
+@container (max-width: 640px) {
+  .pkm-land .pkm-land-sand > main {
+    gap: 170px;
+    padding-bottom: 170px;
+  }
+}
+.pkm-land-sand .pkm-land-first > .pkm-opening {
+  display: grid;
+  align-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+.pkm-land-sand .pkm-opening p {
+  color: color-mix(in srgb, var(--_ink) 78%, transparent);
+}

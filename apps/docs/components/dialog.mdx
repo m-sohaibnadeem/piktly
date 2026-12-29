@@ -1,0 +1,91 @@
+---
+title: "Dialog"
+description: "A dialog that is its own button: the button grows into it, its words become the title, its icon becomes the cross, and it folds back into the place that was kept for it. Waits for your code, says what went wrong, and never throws away what somebody typed without asking."
+---
+
+[See it move](https://piktly.site/components/dialog)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/dialog.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/dialog.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/dialog.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/dialog.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { Dialog, DialogField } from '@/components/piktly/dialog';
+
+export function Example() {
+  return (
+    <Dialog
+      label="Rename"
+      icon="pencil"
+      title="Rename project"
+      confirm="Rename"
+      done="Renamed"
+      onConfirm={async (data) => {
+        await new Promise((ready) => setTimeout(ready, 800)); // your own request
+        console.log(data.get('name'));
+      }}
+    >
+      <DialogField label="Name" name="name" defaultValue="Otter Studio" required />
+    </Dialog>
+  );
+}
+```
+
+## Made of
+
+- [Action button](/components/action-button)
+
+## Dialog
+
+A dialog that is its own button: the button grows into it, its words become the title, its icon becomes the cross, and it folds back into the place that was kept for it.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `label` | `string` |  | The button that becomes the dialog. Leave it out to open it yourself with `open`: it then comes out of the thing that had the focus. |
+| `icon` | `InkShape` |  | The icon before the words. Its line is redrawn when it changes. |
+| `disabled` | `boolean` |  | Can be seen, but not used. |
+| `title` | `string` | `label ?? ''` | Without it, the words of the button. |
+| `text` | `ReactNode` |  | The words under the title. |
+| `children` | `ReactNode \| ((close: () => void) => ReactNode)` |  | What is inside it. |
+| `confirm` | `string` |  | The button that does it, like "Rename". Without it there are no buttons. |
+| `cancel` | `string \| null` | `'Cancel'` | The word for no. `null` leaves it out. |
+| `onConfirm` | `(data: FormData, signal: AbortSignal) => unknown` |  | Gets everything that was filled in. Return a promise and it waits. Throw an Error to say what went wrong, return `false` to stay open. |
+| `done` | `string` |  | Said by the button for a moment when it has worked, like "Renamed". |
+| `tone` | `'ink' \| 'danger'` | `'ink'` | `danger` for what cannot be taken back. |
+| `guard` | `boolean` | `true` | Ask before closing it when something was changed inside. |
+| `mustAnswer` | `boolean` | `false` | Only the buttons close it, not a press beside it. |
+| `open` | `boolean` |  | Open or close it yourself, together with `onOpenChange`. |
+| `onOpenChange` | `(open: boolean) => void` |  | Called when it opens and when it closes. |
+| `onClosed` | `(worked: boolean) => void` |  | It is back in its place. `worked` when `onConfirm` went well. Take the thing it was about off the page here, not before. |
+| `width` | `number` | `440` | How wide it is when it is open, in pixels. |
+| `words` | `Partial<DialogWords>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## DialogField
+
+A field that is one line, drawn over by the pen while you write on it.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `label` (needed) | `string` |  | What it is called. Read out by screen readers. |
+
+## Types
+
+```ts
+type DialogWords = typeof WORDS;
+```

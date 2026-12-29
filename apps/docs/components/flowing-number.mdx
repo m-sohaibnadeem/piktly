@@ -1,0 +1,50 @@
+---
+title: "Flowing number"
+description: "A number made of one line per digit. When it changes, every digit is pulled into the next one."
+---
+
+[See it move](https://piktly.site/components/flowing-number)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/flowing-number.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/flowing-number.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/flowing-number.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/flowing-number.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { FlowingNumber } from '@/components/piktly/flowing-number';
+
+export function Example({ total }: { total: number }) {
+  return <FlowingNumber value={total} sign="$" decimals={2} size={56} />;
+}
+```
+
+## FlowingNumber
+
+A number made of one line per digit. When it changes, every digit is pulled into the next one.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `value` (needed) | `number` |  | Keep the value yourself, together with `onChange`. |
+| `size` | `number` | `48` | Height of the box in pixels. The digits fill three quarters of it, so they match text of about this size. |
+| `weight` | `number` | `Math.max(1.2, size * 0.062 + 0.6)` | Thickness of the line in pixels. Follows the size if you leave it out. |
+| `sign` | `'$' \| '€' \| '£'` |  | Drawn before the number, in the same line as the digits. |
+| `decimals` | `number` | `0` | How many digits after the point. |
+| `unit` | `string` |  | Written after it, like "%" or " kg". |
+| `locale` | `string` | `'en-US'` | Decides between 1,234.5 and 1.234,5 and 1 234,5. Set it, so that server and browser agree. |
+| `live` | `boolean` |  | The value is under a finger right now: the digits flow after it instead of being redrawn. |
+| `enter` | `boolean` |  | Draw it when it first appears. |
+| `className` | `string` |  | A class of your own on the outermost element. |

@@ -1,0 +1,97 @@
+.pkm-ledit {
+  --_done: var(--pk-done, light-dark(#0b8a5b, #4fd6a0));
+  --_work: var(--pk-work, light-dark(#3157f6, #8aa4ff));
+}
+.pkm-ledit p {
+  margin: 0;
+}
+.pkm-ledit .pkm-ledit-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--_hair);
+}
+.pkm-ledit-top b {
+  font-weight: 550;
+}
+.pkm-ledit-top span {
+  color: var(--_soft);
+}
+.pkm-ledit .pkm-ledit-text {
+  padding: 26px 18px 16px;
+  font-size: 15px;
+  line-height: 27px;
+  text-wrap: pretty;
+}
+.pkm-ledit del {
+  color: var(--_soft);
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--_soft) 60%, transparent);
+}
+.pkm-ledit ins {
+  position: relative;
+  text-decoration: none;
+}
+.pkm-ledit ins span {
+  padding: 2px 0;
+  background: linear-gradient(color-mix(in srgb, var(--_done) 17%, transparent) 0 0) 0 0 / 100% 100% no-repeat;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background-size 0.8s cubic-bezier(0.3, 0.7, 0.2, 1) 0.2s;
+}
+.pkm-ledit:not([data-seen]) ins span {
+  background-size: 0 100%;
+}
+/* Whose caret it is. */
+.pkm-ledit ins i {
+  position: relative;
+  display: inline-block;
+  width: 1.5px;
+  height: 19px;
+  vertical-align: -4px;
+  background: var(--_work);
+  font-style: normal;
+}
+.pkm-ledit ins em {
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  padding: 0 6px;
+  border-radius: calc(var(--pk-round, 1) * 6px) calc(var(--pk-round, 1) * 6px) calc(var(--pk-round, 1) * 6px)
+    0;
+  background: var(--_work);
+  color: var(--_surface);
+  font-style: normal;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.pkm-ledit ul {
+  margin: 0;
+  padding: 0 18px 10px;
+  list-style: none;
+}
+.pkm-ledit li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px solid var(--_hair);
+  color: var(--_soft);
+}
+.pkm-ledit li span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pkm-ledit li span:last-child {
+  flex: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-ledit ins span {
+    transition: none;
+  }
+}

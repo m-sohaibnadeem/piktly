@@ -1,0 +1,13 @@
+.pkm-open-town .pkm-opening > div {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-top: clamp(112px, 15svh, 170px);
+}
+.pkm-open-town:has(> .pkm-open-town-front) {
+  padding-bottom: 34vh;
+  padding-bottom: 34svh;
+}
+.pkm-open-town-front {
+  width: min(980px, 100% - 24px);
+  margin: 0 auto;
+}

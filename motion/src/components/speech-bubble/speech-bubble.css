@@ -1,0 +1,79 @@
+/* --pk-say: how large the words are. */
+.pkm-bubble {
+  appearance: none;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #1d1712;
+  font: inherit;
+  font-size: var(--pk-say, 20px);
+  line-height: 1.22;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  text-align: start;
+  cursor: pointer;
+  filter: drop-shadow(0 12px 16px rgb(20 0 70 / 0.3));
+}
+.pkm-bubble > span {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  padding: 22px 26px;
+  border-radius: calc(var(--pk-round, 1) * 28px);
+  background: var(--_tone);
+  text-wrap: balance;
+}
+.pkm-bubble > span + span {
+  background: #1d1712;
+  color: #fffdf8;
+  clip-path: circle(0 at var(--_x, 50%) var(--_y, 50%));
+  transition: clip-path 0.38s cubic-bezier(0.3, 0.6, 0.2, 1);
+}
+.pkm-bubble[data-on] > span + span {
+  clip-path: circle(150% at var(--_x, 50%) var(--_y, 50%));
+}
+.pkm-bubble::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  bottom: -15px;
+  left: calc(50% - 10px);
+  width: 30px;
+  height: 30px;
+  border-radius: 0 0 calc(var(--pk-round, 1) * 6px) 0;
+  background: var(--_tone);
+  clip-path: polygon(0 0, 100% 0, 30% 100%);
+  transition: background-color 0.2s 0.08s;
+}
+.pkm-bubble[data-on]::after {
+  background: #1d1712;
+}
+.pkm-bubble[data-tail='start']::after {
+  left: 32%;
+}
+.pkm-bubble[data-tail='end']::after {
+  left: 62%;
+}
+.pkm-bubble:focus-visible {
+  outline: none;
+}
+.pkm-bubble:focus-visible > span {
+  outline: 3px solid currentColor;
+  outline-offset: -8px;
+}
+@container (max-width: 420px) {
+  .pkm-bubble > span {
+    padding: 14px 16px;
+    border-radius: calc(var(--pk-round, 1) * 22px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-bubble > span + span,
+  .pkm-bubble::after {
+    transition: none;
+  }
+}

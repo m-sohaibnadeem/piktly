@@ -1,0 +1,76 @@
+---
+title: "Month days"
+description: "A month in which the free days are paper. Choose one, and the other weeks fold into its week."
+---
+
+[See it move](https://piktly.site/components/month-days)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/month-days.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/month-days.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/month-days.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/month-days.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { useState } from 'react';
+import { fromText } from '@/components/piktly/date-picker/days';
+import { MonthDays } from '@/components/piktly/month-days';
+
+const free = new Set([4, 5, 6, 11, 13, 19, 20].map((day) => fromText(`2027-01-${String(day).padStart(2, '0')}`)!));
+
+export function Example() {
+  const [month, setMonth] = useState(fromText('2027-01-01')!);
+  const [day, setDay] = useState<number | null>(null);
+  return (
+    <MonthDays
+      month={month}
+      onMonth={setMonth}
+      free={free}
+      value={day}
+      onChange={setDay}
+      folded={day !== null}
+      onUnfold={() => setDay(null)}
+    />
+  );
+}
+```
+
+## Made of
+
+- [Date picker](/components/date-picker)
+
+## MonthDays
+
+The days of a month, and the free ones are paper. Choose one, and the other weeks fold into its week.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `month` (needed) | `Day` |  | Any day of the month that is shown. |
+| `onMonth` (needed) | `(month: Day) => void` |  | Called with the first day of the month that somebody goes to. |
+| `free` (needed) | `ReadonlySet<Day>` |  | The days that can be chosen. |
+| `value` (needed) | `Day \| null` |  | Keep the value yourself, together with `onChange`. |
+| `onChange` (needed) | `(day: Day) => void` |  | Called with the new value. |
+| `folded` | `boolean` | `false` | Only the week of the chosen day is left. |
+| `onUnfold` | `() => void` |  | "All days" was pressed. Without it there is no such button. |
+| `wait` | `boolean` |  | The free days are still on their way. |
+| `first` | `Day` | `-Infinity` | The first and the last month that can be shown, as any day of them. |
+| `last` | `Day` | `Infinity` | The last day that can be chosen. |
+| `weekStart` | `number` |  | 0 is Sunday. Without it, what is usual for the `locale`. |
+| `locale` | `string` | `'en-US'` | The language and place to write numbers and dates for, such as `de-DE`. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |

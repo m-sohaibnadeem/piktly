@@ -1,0 +1,122 @@
+---
+title: "Plainrun"
+description: "A website, the way in, and the app behind it, for software that does work by itself: write what should happen, see the steps, answer its questions, look into every run and decide what it may do. All words are in one file, all addresses in another, and what needs your server in a third."
+---
+
+[See it move](https://piktly.site/templates/landing-workflow)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/landing-workflow.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/landing-workflow.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/landing-workflow.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/landing-workflow.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+// app/page.tsx
+import {
+  LandingWorkflow,
+  LandingWorkflowApprovals,
+  LandingWorkflowBroken,
+  LandingWorkflowEntry,
+  LandingWorkflowFlow,
+  LandingWorkflowFlows,
+  LandingWorkflowJoin,
+  LandingWorkflowLost,
+  LandingWorkflowRules,
+  LandingWorkflowRun,
+  LandingWorkflowRuns,
+  LandingWorkflowSettings,
+  LandingWorkflowText,
+  LandingWorkflowWelcome,
+} from '@/components/piktly/landing-workflow';
+
+export default function Page() {
+  return <LandingWorkflow />;
+}
+
+// The other pages, at the addresses in landing-workflow/places.ts
+export const Runs = () => <LandingWorkflowRuns />; // app/app/runs/page.tsx
+export const Run = ({ id }: { id: string }) => <LandingWorkflowRun id={id} />; // app/app/runs/[id]/page.tsx
+export const Flows = () => <LandingWorkflowFlows />; // app/app/workflows/page.tsx
+export const Flow = ({ id }: { id: string }) => <LandingWorkflowFlow id={id} />; // app/app/workflows/[id]/page.tsx
+export const Approvals = () => <LandingWorkflowApprovals />; // app/app/approvals/page.tsx
+export const Control = () => <LandingWorkflowRules />; // app/app/control/page.tsx
+export const Welcome = () => <LandingWorkflowWelcome />; // app/app/welcome/page.tsx
+export const Team = () => <LandingWorkflowSettings part="team" />; // app/app/settings/team/page.tsx, and you, tools, plan
+export const SignIn = () => <LandingWorkflowEntry page="in" />; // app/sign-in/page.tsx
+export const SignUp = () => <LandingWorkflowEntry page="up" />; // app/sign-up/page.tsx
+export const NewPassword = () => <LandingWorkflowEntry page="forgot" />; // app/new-password/page.tsx
+export const Join = ({ id }: { id: string }) => <LandingWorkflowJoin id={id} />; // app/join/[id]/page.tsx
+export const Security = () => <LandingWorkflowText page="security" />; // app/security/page.tsx, and privacy, terms
+export const Lost = () => <LandingWorkflowLost />; // app/not-found.tsx
+export const Broken = ({ reset }: { reset: () => void }) => <LandingWorkflowBroken onTry={reset} />; // app/error.tsx
+```
+
+## Made of
+
+- [Approval queue](/components/approval-queue)
+- [Dot ground](/backgrounds/dot-ground)
+- [Edit in place](/components/edit-in-place)
+- [Permission table](/components/permission-table)
+- [Record log](/components/record-log)
+- [Run list](/components/run-list)
+- [Run timeline](/components/run-timeline)
+- [Schedule picker](/components/schedule-picker)
+- [Spend limit](/components/spend-limit)
+- [Step marks](/components/step-marks)
+- [Switch](/components/switch)
+- [Tool mark](/components/tool-mark)
+- [Version list](/components/version-list)
+- [Workflow canvas](/components/workflow-canvas)
+- [Workflow writer](/components/workflow-writer)
+- [Closing behind glass](/sections/closing-glass)
+- [Job text](/components/job-text)
+- [Account form](/components/account-form)
+- [Ring picker](/components/ring-picker)
+- [Sheet sign-in](/sections/sheet-sign-in)
+- [Ask stack](/components/ask-stack)
+- [Contact piece](/components/contact-piece)
+- [Customer names](/sections/customer-names)
+- [A customer’s word](/sections/customer-word)
+- [Day bars](/components/day-bars)
+- [Feature tiles](/sections/feature-tiles)
+- [Glass](/backgrounds/glass)
+- [Invoice sheet](/components/invoice-sheet)
+- [Line edit](/components/line-edit)
+- [Opening with a window](/sections/opening-window)
+- [Page part](/sections/page-part)
+- [Plan fit](/sections/plan-fit)
+- [Questions](/sections/questions)
+- [Reply piece](/components/reply-piece)
+- [Report piece](/components/report-piece)
+- [Run map](/components/run-map)
+- [Run window](/sections/run-window)
+- [Spend bar](/components/spend-bar)
+- [Tool ring](/components/tool-ring)
+- [Tries](/components/tries-line)
+- [A week, before and now](/components/week-piece)
+- [Action button](/components/action-button)
+- [Bill list](/components/bill-list)
+- [Choice](/components/choice)
+- [Connection list](/components/connection-list)
+- [Member list](/components/member-list)
+- [Tabs](/components/tabs)
+- [App frame](/sections/app-frame)
+- [Night button](/components/night-button)
+- [Navigation bar](/sections/navigation-bar)
+- [Stopped run](/sections/stopped-run)
+- [Two texts](/sections/two-texts)
+- [Ask card](/components/ask-card)

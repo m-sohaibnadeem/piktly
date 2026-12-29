@@ -1,0 +1,19 @@
+.pkm-open-whale {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+.pkm-open-whale > .pkm-opening {
+  display: grid;
+  align-content: end;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+.pkm-open-whale > .pkm-opening > div {
+  padding-block: 110px 64px;
+}
+.pkm-open-whale > .pkm-opening :is(h1, h2) {
+  max-width: 14ch;
+}
+.pkm-open-whale > .pkm-opening p {
+  color: color-mix(in srgb, var(--_ink) 80%, transparent);
+}

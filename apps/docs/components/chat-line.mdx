@@ -1,0 +1,60 @@
+---
+title: "Chat line"
+description: "One thing that was said. What you write comes from where you wrote it. An answer first says what is being done, then writes itself at an even pace while its words come in gusts."
+---
+
+[See it move](https://piktly.site/components/chat-line)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/chat-line.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/chat-line.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/chat-line.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/chat-line.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { ChatLine } from '@/components/piktly/chat-line';
+
+export function Example({ answer, live }: { answer: string; live: boolean }) {
+  return (
+    <>
+      <ChatLine mine text="Can I get my money back?" />
+      <ChatLine name="Askerby" text={answer} live={live} wait="Reading our help pages" />
+    </>
+  );
+}
+```
+
+## ChatLine
+
+One thing that was said. What you wrote comes from where you wrote it; an answer first says what is being done.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `mine` | `boolean` |  | Said by you, on your side, or by somebody else. |
+| `text` (needed) | `string` |  | The words under the title. |
+| `wait` | `string` |  | What is being done until the first word is there: "Looking it up". |
+| `live` | `boolean` | `false` | More words may still come. |
+| `old` | `boolean` | `false` | It was there before, so it is not written again. |
+| `failed` | `boolean` |  | What it says when it did not work. |
+| `from` | `string` |  | Where it has it from. |
+| `href` | `string` |  | The page of that. |
+| `onFollow` | `(href: string) => void` |  | Called with the address when somebody presses a link in it. |
+| `tone` | `string` |  | The colour of whoever says it. |
+| `name` | `string` |  | Who says it, for people who can't see the sides. |
+| `origin` | `DOMRect` |  | Where it was written: it goes to its place from there. |
+| `onWritten` | `() => void` |  | Every word is there. |
+| `children` | `ReactNode` |  | Under the words, once they are all there. |
+| `className` | `string` |  | A class of your own on the outermost element. |

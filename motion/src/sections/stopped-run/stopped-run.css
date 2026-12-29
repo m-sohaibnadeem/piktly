@@ -1,0 +1,73 @@
+/* Your own colours: --pk-work for what went well, --pk-turn for what waits for somebody. */
+.pkm-halt {
+  --_work: var(--pk-work, light-dark(#0f7d59, #63d9ae));
+  --_turn: var(--pk-turn, light-dark(#c2410c, #ff9257));
+}
+.pkm-halt :is(h1, h2) {
+  margin: 0 0 40px;
+  font-size: clamp(36px, 6vw, 64px);
+  line-height: 1.04;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.pkm-halt ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* One line from step to step. Behind the one that stopped, it is only dots. */
+.pkm-halt li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 16px;
+  padding-bottom: 34px;
+}
+.pkm-halt li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 40px;
+  bottom: 0;
+  inset-inline-start: 19px;
+  width: 2px;
+  background: var(--_work);
+}
+.pkm-halt li:is([data-state='fail'], [data-state='run']):not(:last-child)::before {
+  background: repeating-linear-gradient(var(--_soft) 0 2px, transparent 2px 8px);
+  opacity: 0.55;
+}
+.pkm-halt li > span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: calc(var(--pk-round, 1) * 20px);
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  color: var(--_work);
+  transition: color 0.2s ease;
+}
+.pkm-halt li[data-state='fail'] > span {
+  color: var(--_error);
+}
+.pkm-halt li[data-state='run'] > span {
+  color: var(--_soft);
+}
+.pkm-halt li[data-state='ask'] > span {
+  color: var(--_turn);
+}
+.pkm-halt b {
+  display: block;
+  padding-top: 7px;
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 550;
+  letter-spacing: -0.014em;
+}
+.pkm-halt p {
+  margin: 2px 0 0;
+  color: var(--_soft);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}

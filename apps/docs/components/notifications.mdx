@@ -1,0 +1,104 @@
+---
+title: "Notifications"
+description: "A bell that all news comes out of and goes back into. It rings and opens into the note itself, a line shows how long it stays, and what you missed waits in the bell. Call notify() from anywhere: news, undo, trouble, and work that is still going on."
+---
+
+[See it move](https://piktly.site/components/notifications)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/notifications.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/notifications.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/notifications.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/notifications.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { Notifications, notify } from '@/components/piktly/notifications';
+
+export function Example() {
+  return (
+    <header style={{ display: 'flex', justifyContent: 'space-between' }}>
+      <button type="button" onClick={() => notify.done('3 files deleted', { action: { label: 'Undo', onClick: () => console.log('undo') } })}>
+        Delete
+      </button>
+      <Notifications />
+    </header>
+  );
+}
+
+// notify({ title: 'Mia answered you', text: 'Looks good to me', href: '/chats/mia' })
+// notify.trouble('Your card was declined')
+// notify.during(save(), { busy: 'Saving', done: 'Saved', failed: 'That didn’t work' })
+```
+
+## Notifications
+
+A bell that everything comes out of and goes back into. Put it where the bell of your app is.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `notifier` | `Notifier` | `notify` | Your own from `createNotifier()`, if one bell for the whole app isn't enough. |
+| `locale` | `string` | `'en-US'` | The language and place to write numbers and dates for, such as `de-DE`. |
+| `words` | `Partial<NotificationWords>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type NotificationWords = typeof WORDS;
+
+type Note = NoteOptions & {
+  id: string;
+  tone: Tone;
+  at: number;
+  /** Outside the bell right now. */
+  live: boolean;
+  read: boolean;
+  /** How often it was told. */
+  times: number;
+  /** Goes up with every change, so that the time starts again. */
+  turn: number;
+};
+
+type NoteOptions = {
+  /** Give the same one again to change what is there instead of adding another. */
+  id?: string;
+  title: string;
+  text?: string;
+  tone?: Tone;
+  icon?: InkShape;
+  /** A small picture, like a face. */
+  image?: string;
+  /** One thing to do about it, like "Undo". It goes away afterwards, unless you return `false`. */
+  action?: { label: string; onClick: () => unknown };
+  /** What happens when the note itself is pressed. */
+  onOpen?: () => void;
+  href?: string;
+  /**
+   * Milliseconds until it goes back into the bell by itself. `Infinity` to wait for a hand. Without it: 5 s,
+   * 8 s with an action, and trouble waits.
+   */
+  duration?: number;
+  /**
+   * Keep it in the bell afterwards. By default everything, except answers to something that was just done
+   * (`done` and `busy`).
+   */
+  keep?: boolean;
+};
+
+type Notifier = ReturnType<typeof createNotifier>;
+
+type Tone = 'info' | 'done' | 'warn' | 'trouble' | 'busy';
+```

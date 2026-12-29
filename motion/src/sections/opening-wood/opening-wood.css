@@ -1,0 +1,15 @@
+.pkm-open-wood {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+.pkm-open-wood .pkm-opening > div {
+  padding-top: clamp(104px, 14svh, 160px);
+}
+.pkm-open-wood-front {
+  width: min(620px, 100% - 40px);
+  margin: 40px auto 96px;
+}

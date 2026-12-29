@@ -1,0 +1,23 @@
+# Drawings: one icon on one line
+icons/
+
+# Written by a build
+packages/core
+packages/react
+packages/vue
+packages/svelte
+packages/web
+packages/flutter
+packages/swift
+packages/mcp/skills
+packages/mcp/links.js
+packages/mcp/**/*.json
+.claude-plugin
+apps/site/public
+apps/site/src/content/*.json
+apps/docs/**/*.mdx
+apps/docs/docs.json
+*.md
+llms*.txt
+pnpm-lock.yaml
+dist

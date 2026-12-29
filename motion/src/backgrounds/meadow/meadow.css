@@ -1,0 +1,34 @@
+/* Your own colours: --pk-pen for the grass, --pk-glow for the flowers and the fireflies. */
+.pkm-mead {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+}
+.pkm-mead > canvas {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--_pen);
+  border: 0 solid var(--pk-glow, light-dark(#ee5a36, #ffe2b0));
+  pointer-events: none;
+  transition:
+    color 1ms,
+    border-color 1ms;
+}
+.pkm-mead > [data-point] {
+  position: absolute;
+  z-index: 1;
+  left: -1px;
+  top: -1px;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: var(--pk-glow, light-dark(#ee5a36, #ffe2b0));
+  pointer-events: none;
+  will-change: transform;
+}
+.pkm-mead[data-plain] > canvas {
+  display: none;
+}

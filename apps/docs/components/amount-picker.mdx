@@ -1,0 +1,47 @@
+---
+title: "Amount picker"
+description: "A few amounts side by side, and one surface that goes to the one that you choose."
+---
+
+[See it move](https://piktly.site/components/amount-picker)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/amount-picker.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/amount-picker.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/amount-picker.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/amount-picker.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { AmountPicker } from '@/components/piktly/amount-picker';
+
+export function Example() {
+  return <AmountPicker label="How many a month?" amounts={[100, 500, 1000, 2500]} defaultValue={500} />;
+}
+```
+
+## AmountPicker
+
+A few amounts side by side. One surface goes to the one that you choose.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `label` (needed) | `string` |  | The question. |
+| `amounts` (needed) | `number[]` |  | The amounts to choose from. |
+| `value` | `number` |  | Keep the value yourself, together with `onChange`. |
+| `defaultValue` | `number` | `amounts[0]` | The value it begins with, when it keeps its own. |
+| `onChange` | `(value: number) => void` |  | Called with the new value. |
+| `locale` | `string` | `'en-US'` | The language and place to write numbers and dates for, such as `de-DE`. |
+| `className` | `string` |  | A class of your own on the outermost element. |

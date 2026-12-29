@@ -1,0 +1,70 @@
+---
+title: "Mist"
+description: "A background: mist, and one light behind your words. By day they throw their shadow through it. By night they are holes in the dark, and the light comes out of every letter. The words stay ordinary text. Your hand carries the light."
+---
+
+[See it move](https://piktly.site/backgrounds/mist)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/mist.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/mist.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/mist.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/mist.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { useRef } from 'react';
+import { Mist } from '@/components/piktly/mist';
+
+export function Example() {
+  const words = useRef<HTMLHeadingElement>(null);
+
+  return (
+    <Mist cast={words}>
+      <div style={{ display: 'grid', placeItems: 'center', height: '100vh' }}>
+        <h1 ref={words} style={{ fontSize: '14vw' }}>
+          Good morning
+        </h1>
+      </div>
+    </Mist>
+  );
+}
+```
+
+## Mist
+
+Mist, and one light behind your words. By day they throw their shadow through it. By night they are holes in the dark, and the light comes out of every letter. Your hand carries the light.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` |  | What stands in it. |
+| `cast` | `RefObject<HTMLElement \| null>` |  | The words that the light meets. They stay ordinary text of your page. |
+| `thick` | `number` | `0.5` | How thick it is, from 0 to 1. |
+| `around` | `RefObject<HTMLElement \| null>[]` |  | The shafts are weak here, so that words can be read. What is marked with `data-stone` inside it is found by itself. |
+| `from` | `RefObject<HTMLElement \| null>` |  | The light falls out of this, such as the full stop of a title, and goes behind the words. It gets `data-gone` then. |
+| `one` | `boolean` | `true` | False: the light itself is not drawn, because that one point is on your page. |
+| `fade` | `number` | `0.12` | How much of it fades at the foot: 0.12. |
+| `part` | `number` | `0.2` | Wait until this much of it is in view. |
+| `ref` | `Ref<MistHandle>` |  | Lets you tell it to do something from your code. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type MistHandle = {
+  /** Blows a hole into it, at a place on the screen. */
+  wave: (at: { x: number; y: number }) => void;
+};
+```

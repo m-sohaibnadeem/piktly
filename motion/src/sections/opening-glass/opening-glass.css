@@ -1,0 +1,24 @@
+.pkm-open-glass {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+.pkm-open-glass .pkm-opening {
+  display: grid;
+  align-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+.pkm-open-glass .pkm-opening > div {
+  padding-block: 104px 60px;
+}
+@container (max-width: 859px) {
+  .pkm-open-glass .pkm-opening > div {
+    min-height: 100svh;
+    align-content: start;
+  }
+}
+/* The words have half of the width. */
+.pkm-open-glass .pkm-opening :is(h1, h2) {
+  max-width: 13ch;
+  font-size: clamp(42px, min(6.1cqi, 11svh), 88px);
+}

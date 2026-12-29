@@ -1,0 +1,56 @@
+/* The chosen one has the colour of --pk-day, like the chosen day of `month-days`. */
+.pkm-slips {
+  --_day: var(--pk-day, #ffc83a);
+}
+.pkm-slips > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pkm-slips li {
+  position: relative;
+}
+.pkm-slips button {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 46px;
+  margin: 0;
+  padding: 0 8px;
+  border: 0;
+  border-radius: calc(var(--pk-round, 1) * 14px);
+  outline: none;
+  background: color-mix(in srgb, var(--_day) 30%, var(--_surface));
+  color: var(--_ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.15s;
+}
+.pkm-slips button:hover {
+  background: light-dark(
+    color-mix(in srgb, var(--_day) 62%, var(--_surface)),
+    color-mix(in srgb, var(--_day) 42%, var(--_surface))
+  );
+}
+.pkm-slips button[aria-pressed='true'] {
+  background: var(--_day);
+  color: #1d1604;
+}
+.pkm-slips button:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--_surface),
+    0 0 0 4px var(--_pen);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-slips button {
+    transition: none;
+  }
+}

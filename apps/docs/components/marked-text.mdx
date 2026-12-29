@@ -1,0 +1,49 @@
+---
+title: "Marked text"
+description: "Words with some of them marked, like with a felt pen. Say from which letter to which one."
+---
+
+[See it move](https://piktly.site/components/marked-text)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/marked-text.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/marked-text.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/marked-text.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/marked-text.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { MarkedText } from '@/components/piktly/marked-text';
+
+export function Example() {
+  return <MarkedText text="Refunds take three to five days." at={[[13, 31]]} />;
+}
+```
+
+## MarkedText
+
+Words with some of them marked, like with a felt pen. The marks may not cross each other.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `text` (needed) | `string` |  | The words under the title. |
+| `at` (needed) | `Marking[]` |  | From which letter to which one, for each mark. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type Marking = [from: number, to: number];
+```

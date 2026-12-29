@@ -1,0 +1,116 @@
+.pkm-lift-list {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pkm-lift-line {
+  position: absolute;
+  inset-inline: 0;
+  height: 0;
+}
+.pkm-lift-item {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  user-select: none;
+}
+.pkm-lift-item[data-up] {
+  z-index: 3;
+}
+.pkm-lift-item:not(:has(:disabled)) {
+  cursor: grab;
+}
+.pkm-lift-item[data-up] {
+  cursor: grabbing;
+}
+.pkm-lift-face {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+  padding: 0 4px;
+  border-radius: calc(var(--pk-round, 1) * 16px);
+  transition: padding 0.22s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.pkm-lift-face::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 3px 0;
+  border-radius: calc(var(--pk-round, 1) * 16px);
+  background: var(--_surface);
+  box-shadow: var(--_high);
+  opacity: 0;
+  transition: opacity 0.16s;
+}
+.pkm-lift-item[data-up] .pkm-lift-face {
+  padding: 0 14px;
+}
+.pkm-lift-item[data-up] .pkm-lift-face::before {
+  opacity: 1;
+}
+.pkm-lift-no {
+  display: grid;
+  justify-items: end;
+  width: 24px;
+  color: var(--_soft);
+}
+.pkm-lift-item[data-up] .pkm-lift-no {
+  color: var(--_pen);
+}
+.pkm-lift-icon {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  color: var(--_soft);
+}
+.pkm-lift-text {
+  flex: 1;
+  min-width: 0;
+}
+.pkm-lift-text > * {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pkm-lift-text > span {
+  font-weight: 500;
+}
+.pkm-lift-text small {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--_soft);
+}
+.pkm-lift .pkm-lift-grip {
+  cursor: grab;
+  touch-action: none;
+}
+.pkm-lift-item[data-up] .pkm-lift-grip {
+  cursor: grabbing;
+  color: var(--_pen);
+}
+.pkm-lift-grip svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.pkm-lift-grip path {
+  transition: transform 0.22s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.pkm-lift-item[data-up] .pkm-lift-grip path:first-child {
+  transform: translateY(-2px);
+}
+.pkm-lift-item[data-up] .pkm-lift-grip path:last-child {
+  transform: translateY(2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-lift-face,
+  .pkm-lift-face::before,
+  .pkm-lift-grip path {
+    transition: none;
+  }
+}

@@ -1,0 +1,115 @@
+/* Your own colour for the marker: --pk-marker. */
+.pkm-proof {
+  --_mark: var(--pk-marker, light-dark(#ffe08a, #6d5206));
+  container-type: inline-size;
+  border-radius: calc(var(--pk-round, 1) * 18px);
+  overflow: hidden;
+  background: var(--_surface);
+  box-shadow: var(--_low);
+}
+.pkm-proof :is(p, h4) {
+  margin: 0;
+}
+.pkm-proof-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.pkm-proof-talk {
+  padding: 28px;
+  font-size: 17px;
+  line-height: 28px;
+}
+.pkm-proof-talk > p:first-child {
+  width: fit-content;
+  max-width: 88%;
+  margin-inline-start: auto;
+  padding: 9px 16px;
+  border-radius: calc(var(--pk-round, 1) * 18px);
+  background: var(--_wash);
+  font-size: 16px;
+  line-height: 24px;
+}
+.pkm-proof-talk > p + p {
+  margin-top: 22px;
+  max-width: 30em;
+}
+.pkm-proof [role='button'],
+.pkm-proof-page p > span {
+  padding: 2px 0;
+  border-radius: calc(var(--pk-round, 1) * 4px);
+  background: linear-gradient(var(--_mark), var(--_mark)) 0 0 / 0 100% no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 0.45s cubic-bezier(0.3, 0.1, 0.2, 1);
+}
+.pkm-proof :is([aria-pressed='true'], [data-meant]) {
+  background-size: 100% 100%;
+}
+.pkm-proof [data-meant] {
+  color: var(--_ink);
+  transition-delay: 0.12s;
+}
+.pkm-proof [role='button'] {
+  cursor: pointer;
+  text-decoration: underline dotted 1px color-mix(in srgb, var(--_ink) 40%, transparent);
+  text-underline-offset: 5px;
+}
+.pkm-proof [role='button']:focus-visible {
+  outline: 2px solid var(--_pen);
+  outline-offset: 1px;
+}
+.pkm-proof small {
+  display: block;
+  margin-top: 18px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--_soft);
+}
+.pkm-proof-page {
+  display: grid;
+  padding: 28px;
+  border-inline-start: 1px solid var(--_hair);
+  background: light-dark(rgb(20 24 21 / 0.028), rgb(255 255 255 / 0.028));
+}
+.pkm-proof-page article {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.12s,
+    visibility 0s 0.12s;
+}
+.pkm-proof-page article[data-on] {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.2s 0.08s;
+}
+.pkm-proof-page h4 {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.pkm-proof-page p {
+  margin-top: 12px;
+  color: var(--_soft);
+  text-wrap: pretty;
+}
+@container (max-width: 760px) {
+  .pkm-proof-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pkm-proof-page {
+    border-inline: 0;
+    border-block-start: 1px solid var(--_hair);
+  }
+  .pkm-proof-talk,
+  .pkm-proof-page {
+    padding: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-proof [role='button'],
+  .pkm-proof-page p > span {
+    transition: none;
+  }
+}

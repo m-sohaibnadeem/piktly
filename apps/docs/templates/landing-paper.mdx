@@ -1,0 +1,82 @@
+---
+title: "Askerby"
+description: "A whole website on folded paper, for software in which an agent answers customers: the first page with the product at work, a customer’s story, a help centre to search, and signing in, signing up and a new password. All words are in one file, all addresses in another, and everything that needs your server in a third."
+---
+
+[See it move](https://piktly.site/templates/landing-paper)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/landing-paper.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/landing-paper.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/landing-paper.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/landing-paper.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+// app/page.tsx
+import { LandingPaper, LandingPaperDoor, LandingPaperHelp, LandingPaperStory } from '@/components/piktly/landing-paper';
+
+export default function Page() {
+  return <LandingPaper />;
+}
+
+// The other pages, at the addresses in landing-paper/addresses.ts
+export const Story = () => <LandingPaperStory />; // app/customers/halfmoon/page.tsx
+export const Help = () => <LandingPaperHelp />; // app/help/page.tsx
+export const HelpPage = ({ page }: { page: string }) => <LandingPaperHelp page={page} />; // app/help/[page]/page.tsx
+export const SignIn = () => <LandingPaperDoor page="in" />; // app/sign-in/page.tsx, and 'up' and 'forgot'
+```
+
+## Made of
+
+- [Bike road](/components/bike-road)
+- [Chat line](/components/chat-line)
+- [Cut strip](/components/cut-strip)
+- [Page part](/sections/page-part)
+- [Paper bike](/components/paper-bike)
+- [Paper friend](/components/paper-friend)
+- [Paper tag](/components/paper-tag)
+- [Quote picker](/sections/quote-picker)
+- [Story opening](/sections/story-opening)
+- [Story steps](/sections/story-steps)
+- [Work day](/components/work-day)
+- [Door sign-in](/sections/door-sign-in)
+- [Help book](/sections/help-book)
+- [Help shelf](/sections/help-shelf)
+- [Receipt button](/components/receipt-button)
+- [Agent inbox](/sections/agent-inbox)
+- [Agent start](/sections/agent-start)
+- [Customer names](/sections/customer-names)
+- [Demo booking](/sections/demo-booking)
+- [Language bubbles](/components/language-bubbles)
+- [Opening with a product](/sections/opening-product)
+- [Page shelf](/components/page-shelf)
+- [Paper things](/components/paper-things)
+- [Plan fit](/sections/plan-fit)
+- [Questions](/sections/questions)
+- [Show tiles](/sections/show-tile)
+- [Waiting line](/components/waiting-line)
+- [Week stacks](/components/week-stacks)
+- [Works with](/sections/works-with)
+- [Source book](/components/source-book)
+- [Chat button](/components/chat-button)
+- [Closing with a start](/sections/closing-start)
+- [Day switch](/components/day-switch)
+- [Email sign-up](/components/email-sign-up)
+- [Folds](/backgrounds/folds)
+- [Paper footer](/sections/footer-paper)
+- [Navigation bar](/sections/navigation-bar)
+- [Answer and source](/components/answer-source)
+- [Week report](/components/week-report)

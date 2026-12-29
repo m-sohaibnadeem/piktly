@@ -1,0 +1,31 @@
+{
+  "name": "piktly-monorepo",
+  "private": true,
+  "license": "MIT",
+  "homepage": "https://piktly.site",
+  "repository": "https://github.com/m-sohaibnadeem/piktly",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "registry": "pnpm --filter @piktly/motion registry && pnpm --filter @piktly/site content && node apps/docs/build.mjs",
+    "dev": "pnpm --filter @piktly/site dev",
+    "playground": "pnpm --filter @piktly/motion dev",
+    "format": "prettier --write .",
+    "lint": "prettier --check . && node tools/lint.mjs && pnpm --filter @piktly/motion lint",
+    "types": "pnpm --filter @piktly/motion --filter @piktly/site types",
+    "test": "node --test tests/*.test.mjs",
+    "release": "pnpm build && pnpm -r --filter \"./packages/*\" publish --access public"
+  },
+  "devDependencies": {
+    "pathkit-wasm": "1.0.0",
+    "prettier": "^3.10.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "svelte": "^5.0.0",
+    "svg2ttf": "6.1.0",
+    "svgicons2svgfont": "16.0.0",
+    "ttf2woff2": "8.0.1",
+    "vue": "^3.5.0"
+  },
+  "packageManager": "pnpm@10.28.0"
+}

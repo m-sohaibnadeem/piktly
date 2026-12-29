@@ -1,0 +1,66 @@
+---
+title: "Workflow writer"
+description: "Write what should happen, and the words fly over and become the steps. Point at a step, and you see the words it was made of."
+---
+
+[See it move](https://piktly.site/components/workflow-writer)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/workflow-writer.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/workflow-writer.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/workflow-writer.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/workflow-writer.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { useState } from 'react';
+import { WorkflowWriter } from '@/components/piktly/workflow-writer';
+
+/** `read` is yours: it finds the steps in the text, and where each of them stands. */
+export function Example({ read }: { read: (text: string) => { id: string; title: string; from: number; to: number }[] }) {
+  const [text, setText] = useState('');
+  const steps = read(text);
+  return <WorkflowWriter label="What should happen" text={text} onText={setText} steps={steps} parts={steps} />;
+}
+```
+
+## Made of
+
+- [Job text](/components/job-text)
+- [Workflow canvas](/components/workflow-canvas)
+
+## WorkflowWriter
+
+Write what should happen, and the words become the steps of a workflow. Point at a step, and you see the words that it was made of.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `text` (needed) | `string` |  | The words under the title. |
+| `onText` | `(text: string) => void` |  | Called with the text while somebody writes. |
+| `steps` (needed) | `FlowStep[]` |  | What was made of the text. The ids stay the same while the same step is meant. |
+| `parts` (needed) | `TextPart[]` |  | Which words each step was made of. |
+| `over` | `boolean` |  | The run is over, and the end of the line says so. |
+| `chosen` | `string \| null` |  | Pressed. A question in a step is always open. |
+| `onChoose` | `(id: string) => void` |  | Called with the step that was pressed. |
+| `onAdd` | `(place: FlowPlace) => void` |  | Called with the place between two steps where somebody wants to add one. |
+| `canAdd` | `(place: FlowPlace) => boolean` |  | Says for each place whether a step may be added there. |
+| `label` (needed) | `string` |  | What it is called. Read out by screen readers. |
+| `placeholder` | `string` |  | What the empty field says. |
+| `foot` | `ReactNode` |  | Under the words, on the same sheet. |
+| `above` | `ReactNode` |  | Over the text, such as the headline of a page. |
+| `beside` | `ReactNode` |  | Under the text. Where there is only one column, it comes after the workflow. |
+| `className` | `string` |  | A class of your own on the outermost element. |

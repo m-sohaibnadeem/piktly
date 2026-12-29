@@ -1,0 +1,134 @@
+/* A maze with real ways out. Your own colours: --pk-ink for the number, --pk-pen for the thread, --pk-glow for the point. */
+.pkm-maze {
+  container-type: inline-size;
+}
+.pkm-maze svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.pkm-maze svg[data-fine='1'] {
+  display: none;
+}
+.pkm-maze svg path {
+  vector-effect: non-scaling-stroke;
+}
+.pkm-maze-box {
+  position: relative;
+  border-radius: calc(var(--pk-round, 1) * 10px);
+  outline: none;
+}
+.pkm-maze-box:focus-visible {
+  box-shadow:
+    0 0 0 10px light-dark(#f7f7f5, #0d100e),
+    0 0 0 12px var(--_pen);
+}
+.pkm-maze-ground {
+  fill: color-mix(in srgb, var(--_ink) 9%, transparent);
+}
+svg[data-fine='1'] .pkm-maze-ground {
+  fill: color-mix(in srgb, var(--_ink) 20%, transparent);
+}
+.pkm-maze-light {
+  stroke: light-dark(rgb(24 34 28 / 0.2), rgb(255 255 255 / 0.2));
+  stroke-width: 1;
+}
+.pkm-maze-dark {
+  stroke: var(--_ink);
+  stroke-width: 1.75;
+}
+.pkm-maze-thread {
+  stroke: var(--_pen);
+  stroke-width: 2.25;
+}
+.pkm-maze-hint {
+  stroke: var(--_pen);
+  stroke-width: 2;
+  stroke-dasharray: 0 6;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.pkm-maze-hint[data-on] {
+  opacity: 0.75;
+}
+.pkm-maze-point {
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+.pkm-maze-point:active {
+  cursor: grabbing;
+}
+.pkm-maze-point circle:first-child {
+  fill: transparent;
+}
+.pkm-maze-point circle:last-child {
+  fill: var(--pk-glow, light-dark(#ee5a36, #ffb27a));
+}
+/* Under every way out stands where it goes. */
+.pkm-maze ul {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+.pkm-maze li a {
+  display: block;
+  margin: 0 4px;
+  padding: 14px 6px 10px;
+  border-radius: calc(var(--pk-round, 1) * 12px);
+  color: var(--_ink);
+  text-decoration: none;
+  outline: none;
+}
+.pkm-maze li a:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--_pen);
+}
+.pkm-maze li strong {
+  font-weight: 600;
+  line-height: 22px;
+  padding-bottom: 2px;
+  background: linear-gradient(var(--_pen), var(--_pen)) 0 100% / 0 2px no-repeat;
+  transition: background-size calc(0.4s / var(--pk-pace, 1)) cubic-bezier(0.4, 0, 0.1, 1);
+}
+.pkm-maze li strong:dir(rtl) {
+  background-position-x: 100%;
+}
+.pkm-maze li:is([data-out], :hover, :focus-within) strong {
+  background-size: 100% 2px;
+}
+.pkm-maze li small {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--_soft);
+  text-wrap: balance;
+}
+@container (max-width: 620px) {
+  .pkm-maze svg[data-fine='1'] {
+    display: block;
+  }
+  .pkm-maze svg[data-fine='2'] {
+    display: none;
+  }
+  .pkm-maze li a {
+    margin: 0;
+  }
+  .pkm-maze li small {
+    font-size: 13px;
+    line-height: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-maze * {
+    transition: none !important;
+  }
+}

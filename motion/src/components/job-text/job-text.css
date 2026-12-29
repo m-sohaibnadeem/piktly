@@ -1,0 +1,86 @@
+.pkm-job {
+  padding: 20px 22px 14px;
+  border-radius: calc(var(--pk-round, 1) * 18px);
+  background: var(--_surface);
+  box-shadow: var(--_low);
+  transition: box-shadow 0.2s;
+}
+.pkm-job:has(textarea:focus-visible) {
+  box-shadow:
+    0 0 0 2px var(--_pen),
+    0 16px 34px -14px light-dark(rgb(24 34 28 / 0.3), rgb(0 0 0 / 0.7));
+}
+.pkm-job-sheet {
+  display: grid;
+  font-size: var(--pk-size, 20px);
+  line-height: 1.6;
+  letter-spacing: -0.012em;
+}
+.pkm-job-sheet > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+.pkm-job-sheet > div {
+  color: transparent;
+  pointer-events: none;
+  min-height: 3.2em;
+}
+.pkm-base .pkm-job-sheet textarea {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  box-shadow: none;
+  resize: none;
+  overflow: hidden;
+  background: none;
+  color: var(--_ink);
+  caret-color: var(--_ink);
+  font: inherit;
+  letter-spacing: inherit;
+}
+.pkm-job-sheet textarea::placeholder {
+  color: var(--_soft);
+  opacity: 1;
+}
+/* The line under the words is drawn from the first to the last, also over the end of a row. */
+.pkm-job mark {
+  padding: 0.12em 0;
+  border-radius: 3px;
+  background: linear-gradient(currentColor, currentColor) 0 94% / 100% 1.5px no-repeat;
+  color: light-dark(rgb(24 34 28 / 0.28), rgb(255 255 255 / 0.34));
+  -webkit-text-fill-color: transparent;
+  animation: pkm-job-line 0.5s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+@keyframes pkm-job-line {
+  from {
+    background-size: 0 1.5px;
+  }
+}
+.pkm-job mark[data-active] {
+  background-color: var(--_wash);
+  color: var(--_ink);
+}
+.pkm-job-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 14px -8px 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-job mark {
+    animation: none;
+    transition: none;
+  }
+}

@@ -1,0 +1,43 @@
+/* Not there. Your own colours: see maze. */
+.pkm-lost {
+  width: min(960px, 100%);
+  margin-inline: auto;
+}
+.pkm-lost-say {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-bottom: 32px;
+}
+.pkm-lost-say > div {
+  flex: 1 1 380px;
+  min-width: 0;
+}
+.pkm-lost :is(h1, h2) {
+  margin: 0;
+  font-size: 34px;
+  font-size: clamp(32px, 6vw, 42px);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.pkm-lost-say p {
+  max-width: 52ch;
+  margin: 10px 0 0;
+  font-size: 17px;
+  line-height: 26px;
+  color: var(--_soft);
+  text-wrap: pretty;
+}
+.pkm-lost-say code {
+  font:
+    15px/24px ui-monospace,
+    'SF Mono',
+    Menlo,
+    monospace;
+  color: var(--_ink);
+  overflow-wrap: anywhere;
+}

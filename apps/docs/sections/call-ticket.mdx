@@ -1,0 +1,59 @@
+---
+title: "Ticket to tear"
+description: "A call to action that you tear off. A row of points holds the ticket together. Pull its end, and one after another they let go and roll into one, which is the button for the code. Press it instead, and it tears by itself."
+---
+
+[See it move](https://piktly.site/sections/call-ticket)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/call-ticket.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/call-ticket.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/call-ticket.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/call-ticket.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { CallTicket } from '@/components/piktly/call-ticket';
+
+export function Example() {
+  return (
+    <CallTicket
+      title="The first ones are on us"
+      text="Tear off the end, and use it whenever you like."
+      kind="Free"
+      worth="3 cards"
+      code="PIGEON-3"
+    />
+  );
+}
+```
+
+## CallTicket
+
+A ticket, and a row of points holds it together. Take its end and tear: one point after another lets go, and all of them roll into one, which is the button for the code.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `title` (needed) | `string` |  | The title. |
+| `text` | `ReactNode` |  | The words under the title. |
+| `children` | `ReactNode` |  | More buttons, under the text. |
+| `heading` | `2 \| 3` | `2` | Which heading the title is, so that the outline of your page is right. |
+| `worth` (needed) | `string` |  | What it is worth, big on the part that is torn off: “3 cards”. |
+| `kind` | `string` |  | A small line over it: “Free”. |
+| `code` (needed) | `string` |  | What is written there once it is torn off. Everybody can read it in the page, so it can't be a secret. |
+| `onTear` | `() => void` |  | When the last point has let go. |
+| `onCopy` | `(code: string) => void` |  | When the code has been copied. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |

@@ -1,0 +1,63 @@
+---
+title: "Opening in sand"
+description: "The first screen of a page: words that lie in raked sand like stones. The full stop of the title falls into it and rakes around them."
+---
+
+[See it move](https://piktly.site/sections/opening-sand)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/opening-sand.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/opening-sand.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/opening-sand.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/opening-sand.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { OpeningSand } from '@/components/piktly/opening-sand';
+
+export function Example() {
+  return (
+    <OpeningSand title="Nothing here is in a hurry" text="A house with six rooms, one garden and no programme.">
+      <a className="pkm-pill" data-strong href="#more">
+        Stay a while
+      </a>
+    </OpeningSand>
+  );
+}
+```
+
+## Made of
+
+- [Opening words](/components/opening)
+- [Sand](/backgrounds/sand)
+
+## OpeningSand
+
+Words that lie in raked sand like stones. The full stop of the title falls into it, and rakes around them.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `title` (needed) | `string` |  | One line, or two with a line break. Its full stop is drawn. |
+| `text` | `ReactNode` |  | The words under the title. |
+| `children` | `ReactNode` |  | Buttons. |
+| `stones` | `Stone[]` |  | Stones that lie there from the beginning. |
+| `day` | `number` |  | Where the light comes from: 0 in the morning, 1 in the evening. Change it, and the shadows wander. |
+| `laps` | `number` |  | How many times it goes around them, five lines at a time: 2. |
+| `long` | `boolean` |  | It is a whole page and not a part of one: the sand goes on for as long as the page does, and every part is raked when you come to it. |
+| `fade` | `number` |  | How much of it fades at the foot: 0.12. |
+| `heading` | `1 \| 2` |  | Which heading the title is, so that the outline of your page is right. |
+| `front` | `ReactNode` |  | What comes after the words, in the same sand. The rake goes around what is marked with `data-stone`. |
+| `ref` | `Ref<SandHandle>` |  | Lets you tell it to do something from your code. |
+| `className` | `string` |  | A class of your own on the outermost element. |

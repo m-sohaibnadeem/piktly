@@ -1,0 +1,66 @@
+---
+title: "Paper mouth"
+description: "A face in the corner. Its mouth opens, and is the room for whatever you put in."
+---
+
+[See it move](https://piktly.site/components/paper-mouth)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/paper-mouth.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/paper-mouth.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/paper-mouth.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/paper-mouth.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { PaperMouth } from '@/components/piktly/paper-mouth';
+
+export function Example() {
+  return (
+    <PaperMouth label="Tell us what you think" title="Feedback">
+      <p>Anything can stand here: a form, a list, a conversation.</p>
+    </PaperMouth>
+  );
+}
+```
+
+## Made of
+
+- [Paper eyes](/components/paper-eyes)
+- [Paper things](/components/paper-things)
+
+## PaperMouth
+
+A face in the corner. Press it, and its mouth opens: that is the room for whatever you put in.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `label` (needed) | `string` |  | What the button does, for people who can't see it: "Ask Askerby". |
+| `title` (needed) | `string` |  | Who it is. Stands beside the eyes when the mouth is open. |
+| `text` | `string` |  | A few words under the name. |
+| `children` (needed) | `ReactNode` |  | What is in the open mouth. Whatever can be written in first gets the keyboard. |
+| `open` | `boolean` |  | Open or close it yourself, together with `onOpenChange`. |
+| `defaultOpen` | `boolean` | `false` | What is open at the beginning. |
+| `onOpenChange` | `(open: boolean) => void` |  | Called when it opens and when it closes. |
+| `mood` | `Mood` | `'waits'` | How it feels while it is closed. |
+| `look` | `Look` |  | Where it looks: `pointer`, or a place from -1 to 1. |
+| `news` | `number` | `0` | How many new things wait inside. It holds them up on a slip of paper. |
+| `behind` | `ReactNode` |  | Somebody who stands behind it and looks over the edge. |
+| `place` | `'corner' \| 'here'` | `'corner'` | In the corner of the window, or of the box around it. That box needs `position: relative`. |
+| `above` | `string` |  | A selector for something at the end of the page that it should not cover. It goes up with that. |
+| `width` | `number` | `392` | How wide it is when it is open, in pixels. |
+| `height` | `number` | `620` | How tall it is, in pixels. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |

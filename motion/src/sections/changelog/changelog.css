@@ -1,0 +1,212 @@
+/* Your own colours: --pk-pen for the ring that is read, --pk-glow for the point, --pk-paper for what is behind it. */
+.pkm-log {
+  --_paper: var(--pk-paper, light-dark(#f7f7f5, #0d100f));
+  --_top: var(--pk-top, 0px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  min-width: 0;
+}
+.pkm-log-head {
+  margin-bottom: 20px;
+}
+.pkm-log-head :is(h1, h2, h3) {
+  margin: 0;
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.pkm-log-head p {
+  max-width: 52ch;
+  margin: 6px 0 0;
+  color: var(--_soft);
+  text-wrap: pretty;
+}
+.pkm-log-pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pkm-log-pick small {
+  font-size: 13px;
+  opacity: 0.62;
+  font-variant-numeric: tabular-nums;
+}
+.pkm-log-wood > div {
+  position: relative;
+}
+/* On a phone the wood is a strip that stays at the top, and you dig down through it. */
+.pkm-log:not([data-wide]) .pkm-log-wood {
+  position: sticky;
+  top: var(--_top);
+  z-index: 3;
+  margin: 12px 0 8px;
+}
+.pkm-log-here {
+  position: absolute;
+  top: 112px;
+  left: 50%;
+  display: flex;
+  gap: 8px;
+  translate: -50%;
+  padding: 1px 12px;
+  border-radius: calc(var(--pk-round, 1) * 13px);
+  background: var(--_paper);
+  font-size: 14px;
+  line-height: 24px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.pkm-log-here > :first-child {
+  font-weight: 600;
+}
+.pkm-log-here > :last-child {
+  color: var(--_soft);
+}
+.pkm-log[data-wide] .pkm-log-here {
+  display: none;
+}
+.pkm-log-list {
+  min-width: 0;
+}
+.pkm-log-list article {
+  padding: 28px 0 36px;
+  scroll-margin-top: calc(var(--_top) + 24px);
+}
+.pkm-log:not([data-wide]) article {
+  scroll-margin-top: calc(var(--_top) + 132px);
+}
+.pkm-log-list article > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 12px;
+}
+.pkm-log-list article > header > :first-child {
+  margin: 0;
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.pkm-log-list header a {
+  color: inherit;
+  text-decoration: none;
+  border-radius: calc(var(--pk-round, 1) * 6px);
+  outline: none;
+}
+.pkm-log-list header a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 5px;
+}
+.pkm-log-list header a:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: 0 0 0 2px var(--_pen);
+}
+.pkm-log-list time {
+  font-size: 15px;
+  color: var(--_soft);
+}
+.pkm-log-list article[data-none] > header {
+  opacity: 0.55;
+}
+.pkm-log-body {
+  padding-top: 6px;
+}
+.pkm-log-title {
+  margin: 0;
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+.pkm-log-text {
+  max-width: 58ch;
+  margin-top: 4px;
+  color: var(--_soft);
+  text-wrap: pretty;
+}
+.pkm-log-kind {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 4px;
+  padding-top: 16px;
+}
+.pkm-log-kind > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 24px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--_soft);
+}
+.pkm-log-kind ul {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pkm-log-kind li {
+  text-wrap: pretty;
+}
+.pkm-log-none {
+  margin: 2px 0 0;
+  font-size: 15px;
+  color: var(--_soft);
+}
+.pkm-log-read {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 36px 0 -8px;
+  font-size: 14px;
+  color: var(--_soft);
+}
+.pkm-log-read::before,
+.pkm-log-read::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--_hair);
+}
+.pkm-log[data-wide] {
+  grid-template-columns: minmax(300px, 44%) minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  column-gap: 64px;
+}
+.pkm-log[data-wide] .pkm-log-head {
+  grid-column: 2;
+}
+.pkm-log[data-wide] .pkm-log-pick {
+  grid-column: 2;
+}
+.pkm-log[data-wide] .pkm-log-list {
+  grid-column: 2;
+  padding-bottom: 12vh;
+}
+.pkm-log[data-wide] .pkm-log-wood {
+  grid-column: 1;
+  grid-row: 1 / 4;
+  min-width: 0;
+}
+.pkm-log[data-wide] .pkm-log-wood > div {
+  position: sticky;
+  top: calc(var(--_top) + 24px);
+  margin-inline-end: -64px;
+}
+.pkm-log[data-wide] canvas {
+  height: min(480px, 100vh - var(--_top) - 48px);
+}
+.pkm-log-wood:has([data-plain]) {
+  display: none;
+}
+@container (max-width: 420px) {
+  .pkm-log-kind {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

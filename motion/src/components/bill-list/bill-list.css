@@ -1,0 +1,57 @@
+.pkm-bill {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pkm-bill li {
+  border-top: 1px solid var(--_hair);
+}
+.pkm-bill li > button {
+  appearance: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(72px, auto) 16px;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 52px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--pk-round, 1) * 8px);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  outline: none;
+}
+.pkm-bill li > button:focus-visible {
+  box-shadow: 0 0 0 2px var(--_pen);
+}
+.pkm-bill li > button > :is(span, svg) {
+  color: var(--_soft);
+}
+.pkm-bill b {
+  font-weight: 550;
+}
+.pkm-bill li > button > span {
+  font-size: 14px;
+}
+.pkm-bill strong {
+  font-weight: 500;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.pkm-bill li[data-turn] > button > span {
+  color: var(--pk-turn, light-dark(#c2410c, #ff9257));
+}
+.pkm-bill-sheet {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  padding: 6px 2px 26px;
+}
+.pkm-bill-sheet > :first-child {
+  width: 100%;
+  max-width: 460px;
+}

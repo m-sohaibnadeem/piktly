@@ -1,0 +1,186 @@
+.pkm-booking {
+  container-type: inline-size;
+}
+.pkm-booking-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 580px;
+  border-radius: calc(var(--pk-round, 1) * 32px);
+  background: var(--_surface);
+  box-shadow: var(--_low);
+}
+.pkm-booking-card > .pkm-sky {
+  border-start-start-radius: calc(var(--pk-round, 1) * 32px);
+  border-end-start-radius: calc(var(--pk-round, 1) * 32px);
+}
+.pkm-booking-card > form {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 34px 32px 30px;
+}
+.pkm-booking-text {
+  margin: 0 0 6px;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--_soft);
+}
+/* Two people on the hill. When it is booked, they stand together. */
+.pkm-booking .pkm-sky-hill[data-near] {
+  z-index: 1;
+}
+.pkm-booking-who {
+  --_to: 0px;
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 13%;
+}
+.pkm-booking-card[data-over] .pkm-booking-who {
+  --_to: 26px;
+}
+.pkm-booking-who > div {
+  display: grid;
+  justify-items: center;
+  width: 38%;
+}
+.pkm-booking-who > div:last-child > * {
+  --_go: -1;
+}
+.pkm-booking:dir(rtl) .pkm-booking-who > div > * {
+  --_side: -1;
+}
+.pkm-booking-who > div > * {
+  translate: calc(var(--_to) * var(--_go, 1) * var(--_side, 1)) 0;
+  transition: translate calc(0.7s / var(--pk-pace, 1)) cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+.pkm-booking-who > div > div {
+  width: min(100%, 150px);
+  margin-bottom: -24px;
+}
+.pkm-booking .pkm-booking-who p {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  min-width: 104px;
+  margin: 0 0 22px;
+  padding: 7px 14px 8px;
+  border-radius: calc(var(--pk-round, 1) * 14px);
+  background: #fffdf8;
+  color: #1b1712;
+  font-size: 15px;
+  line-height: 20px;
+  text-align: center;
+}
+.pkm-booking-who p b {
+  font-weight: 650;
+}
+.pkm-booking-who p > span {
+  position: relative;
+  height: 20px;
+  font-variant-numeric: tabular-nums;
+}
+.pkm-booking-who p .pkm-written {
+  height: 100%;
+}
+.pkm-booking-times {
+  padding-top: 14px;
+}
+.pkm-booking-fields {
+  display: grid;
+  gap: 10px;
+  padding-top: 14px;
+}
+.pkm-booking-zone {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 18px;
+  font-size: 15px;
+  color: var(--_soft);
+}
+.pkm-booking-zone > span {
+  flex: none;
+}
+.pkm-booking-zone .pkm-pick {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 240px;
+}
+.pkm-booking-none {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding-top: 12px;
+}
+.pkm-booking-none p,
+.pkm-booking-wrong {
+  margin: 0;
+}
+.pkm-booking .pkm-booking-wrong {
+  padding-top: 14px;
+  color: var(--_error);
+}
+.pkm-booking-end {
+  padding-top: 18px;
+}
+.pkm-booking .pkm-booking-end > .pkm-receipt {
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: calc(var(--pk-round, 1) * 24px);
+  font-size: 16px;
+}
+.pkm-booking .pkm-booking-end > .pkm-receipt[data-over] {
+  padding-inline-start: 0;
+  font-size: 20px;
+}
+.pkm-booking .pkm-booking-after p {
+  max-width: 36ch;
+  margin: 4px 0 18px;
+  color: var(--_soft);
+  text-wrap: pretty;
+}
+@container (max-width: 780px) {
+  .pkm-booking-card {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+  .pkm-booking-card > .pkm-sky {
+    height: 300px;
+    border-radius: calc(var(--pk-round, 1) * 32px);
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+  .pkm-booking-card > form {
+    max-width: none;
+  }
+  .pkm-booking-who > div > div {
+    width: 104px;
+    margin-bottom: -20px;
+  }
+  .pkm-booking .pkm-sky-hill[data-near] {
+    height: 27%;
+  }
+  .pkm-booking .pkm-booking-who p {
+    margin-bottom: 14px;
+  }
+}
+@container (max-width: 460px) {
+  .pkm-booking-card > form {
+    padding: 24px 18px 22px;
+  }
+  .pkm-booking-card[data-over] .pkm-booking-who {
+    --_to: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-booking-who > div > * {
+    transition: none;
+  }
+}

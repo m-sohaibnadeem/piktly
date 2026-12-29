@@ -1,0 +1,83 @@
+---
+title: "Works with"
+description: "Press the tools that you have, and see what can be done with them, and what each of the others would add. The plugs go into their sockets."
+---
+
+[See it move](https://piktly.site/sections/works-with)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/works-with.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/works-with.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/works-with.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/works-with.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { WorksWith } from '@/components/piktly/works-with';
+
+export function Example() {
+  return (
+    <WorksWith
+      agent="Askerby"
+      groups={[
+        { title: 'Where people write', tools: [{ id: 'gmail', name: 'Gmail', on: true }, { id: 'slack', name: 'Slack' }] },
+        { title: 'What it can look up', tools: [{ id: 'stripe', name: 'Stripe', on: true }] },
+      ]}
+      abilities={[
+        { text: 'Answers emails', with: ['gmail'] },
+        { text: 'Pays money back', with: ['stripe'] },
+        { text: 'Asks you in Slack', with: ['slack'] },
+      ]}
+    />
+  );
+}
+```
+
+## Made of
+
+- [Plug cord](/components/plug-cord)
+
+## WorksWith
+
+Press the tools that you have, and see what can be done with them, and what each of the others would add.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `agent` (needed) | `string` |  | The name of the agent. |
+| `groups` (needed) | `ToolGroup[]` |  | The tools, in groups. |
+| `abilities` (needed) | `Ability[]` |  | What it can do, and which tools that takes. |
+| `onChange` | `(tools: string[]) => void` |  | Called with the new value. |
+| `face` | `ReactNode` |  | The agent itself. The tools are plugged into it. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type Tool = { id: string; name: string; on?: boolean };
+
+type ToolGroup = {
+  title: string;
+  tools: Tool[];
+  /** The colour of its cords. */
+  color?: string;
+};
+
+type Ability = {
+  text: string;
+  /** With one of these it can do it. */
+  with: string[];
+};
+```

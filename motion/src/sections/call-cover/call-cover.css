@@ -1,0 +1,236 @@
+/* Your own colours: --pk-water, --pk-ink-1 to --pk-ink-4, --pk-cloth-1 for the back of the book, --pk-label. */
+.pkm-make {
+  width: 100%;
+  container-type: inline-size;
+}
+.pkm-make-words {
+  margin-bottom: clamp(24px, 4cqi, 44px);
+}
+.pkm-make-tray {
+  position: relative;
+  border-radius: calc(var(--pk-round, 1) * 26px);
+  overflow: clip;
+  perspective: 1400px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: crosshair;
+  box-shadow: inset 0 0 0 1px var(--_hair);
+}
+.pkm-make-tray[data-lifted] {
+  cursor: default;
+  touch-action: auto;
+}
+.pkm-make-tray > .pkm-marble {
+  height: clamp(440px, 52cqi, 560px);
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  padding: 14px;
+}
+.pkm-make-tray::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    inset 0 6px 14px -4px light-dark(rgb(40 34 20 / 0.3), rgb(0 0 0 / 0.7)),
+    inset 0 0 0 1px light-dark(rgb(40 34 20 / 0.16), rgb(255 255 255 / 0.09));
+}
+/* What lies beside the tray. */
+.pkm-make-tools {
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 14px;
+  padding: 7px;
+  border-radius: calc(var(--pk-round, 1) * 27px);
+  background: var(--_surface);
+  box-shadow: var(--_high);
+  cursor: default;
+  transition:
+    translate 0.5s cubic-bezier(0.3, 0.9, 0.3, 1),
+    opacity 0.2s;
+}
+.pkm-make-tray[data-lifted] .pkm-make-tools {
+  translate: 0 100px;
+  opacity: 0;
+}
+.pkm-make-tools > div {
+  display: flex;
+  align-items: center;
+}
+.pkm-base .pkm-make-tools .pkm-tap {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: calc(var(--pk-round, 1) * 19px);
+  background: none;
+}
+.pkm-make-tools svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.pkm-base .pkm-make-tools [role='radio'] {
+  appearance: none;
+  position: relative;
+  width: 38px;
+  height: 38px;
+  margin: 0;
+  padding: 6px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.pkm-make-tools [role='radio'] i {
+  display: block;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow:
+    inset 0 0 0 1px light-dark(rgb(30 30 30 / 0.2), rgb(255 255 255 / 0.26)),
+    inset 0 3px 4px rgb(255 255 255 / 0.22);
+  transition: scale 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.pkm-make-tools [aria-checked='false'] i {
+  scale: 0.74;
+}
+.pkm-make-tools [role='radio']::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  border: 1.5px solid var(--_ink);
+  scale: 0.7;
+  opacity: 0;
+  transition:
+    scale 0.25s cubic-bezier(0.3, 1.4, 0.5, 1),
+    opacity 0.15s;
+}
+.pkm-make-tools [aria-checked='true']::after {
+  scale: 1;
+  opacity: 1;
+}
+.pkm-make-tools [role='radio']:focus-visible::after {
+  border-color: var(--_pen);
+  border-width: 2.5px;
+}
+.pkm-make-tools [role='radio']:active i {
+  scale: 0.6;
+}
+/* The book. */
+.pkm-make-cover {
+  position: absolute;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 1px 3px 3px 1px;
+  background: var(--pk-water, light-dark(#f3ecdf, #10151c));
+  box-shadow:
+    0 1px 2px rgb(20 20 30 / 0.3),
+    0 24px 44px -14px light-dark(rgb(40 34 20 / 0.55), rgb(0 0 0 / 0.9));
+}
+.pkm-make-cover > div,
+.pkm-make-cover canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pkm-make-cover > i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 27px;
+  transform-origin: 0 50%;
+  background:
+    linear-gradient(
+      90deg,
+      rgb(0 0 0 / 0.3),
+      rgb(255 255 255 / 0.12) 30%,
+      rgb(0 0 0 / 0.05) 80%,
+      rgb(0 0 0 / 0.34)
+    ),
+    var(--pk-cloth-1, light-dark(#22344f, #2b456b));
+}
+.pkm-make-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, rgb(255 255 255 / 0.16), transparent 40%, rgb(0 0 0 / 0.08));
+}
+.pkm-make-cover > span {
+  position: absolute;
+  top: 15%;
+  left: 44px;
+  right: 18px;
+  padding: 17px 13px 15px;
+  color: var(--_ink);
+  background: var(--pk-label, light-dark(#fdfaf3, #1a1f26));
+  box-shadow: 0 1px 2px rgb(20 20 30 / 0.3);
+  outline: 0.5px solid color-mix(in srgb, var(--_ink) 45%, transparent);
+  outline-offset: -5px;
+}
+.pkm-make-cover strong {
+  display: block;
+  font-size: 22px;
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.pkm-make-cover small {
+  display: block;
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 19px;
+  color: var(--_soft);
+}
+.pkm-make-done {
+  position: absolute;
+  z-index: 3;
+  inset: auto 14px 18px;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+.pkm-make-done > span:not(.pkm-sr) {
+  font-size: 15px;
+  line-height: 21px;
+  color: var(--_soft);
+}
+.pkm-make-done > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.pkm-base .pkm-make-done .pkm-pill:not([data-strong]) {
+  background: var(--_surface);
+  box-shadow: var(--_low);
+}
+@container (max-width: 560px) {
+  .pkm-make-tray > .pkm-marble {
+    padding: 10px;
+  }
+  .pkm-make-tools {
+    gap: 4px 8px;
+  }
+  .pkm-make-tools > .pkm-pill {
+    flex: 1 0 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-make-tools,
+  .pkm-make-tools i,
+  .pkm-make-tools [role='radio']::after {
+    transition: none !important;
+  }
+}

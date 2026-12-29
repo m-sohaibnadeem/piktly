@@ -1,0 +1,317 @@
+/* Rows have no surface of their own: put them in your list. With `loses` it is a card. */
+.pkm-hold {
+  --_surface: var(--pk-surface, light-dark(#fff, #1b201d));
+  --_ink: var(--pk-ink, light-dark(#141815, #f1f4f1));
+  --_soft: var(--pk-soft, light-dark(#5d655f, #a3aca6));
+  --_tint: var(--pk-tint, light-dark(rgb(20 24 21 / 0.055), rgb(255 255 255 / 0.075)));
+  --_error: light-dark(#c02626, #ff8080);
+  position: relative;
+  width: 100%;
+  color: var(--_ink);
+  font-size: 16px;
+  line-height: 24px;
+  text-align: start;
+  -webkit-tap-highlight-color: transparent;
+}
+.pkm-hold,
+.pkm-hold *,
+.pkm-hold *::before {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.pkm-hold :where(p, ul) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pkm-hold svg {
+  flex: none;
+  display: block;
+}
+.pkm-hold[data-phase='over'] {
+  overflow: hidden;
+}
+.pkm-hold .pkm-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.pkm-hold-in {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 68px;
+  padding: 10px 12px 10px 20px;
+}
+.pkm-hold-icon {
+  flex: none;
+  display: grid;
+  transition: opacity calc(0.25s / var(--pk-pace, 1));
+}
+.pkm-hold[data-inside] .pkm-hold-icon {
+  opacity: 0.35;
+}
+.pkm-hold-what {
+  position: relative;
+  flex: 1;
+}
+.pkm-hold-name {
+  font-weight: 500;
+}
+.pkm-hold-name > span {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.pkm-hold-note {
+  position: relative;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--_soft);
+  transition:
+    opacity 0.2s,
+    translate calc(0.35s / var(--pk-pace, 1)) cubic-bezier(0.5, 0, 0.8, 0.6);
+}
+.pkm-hold-size {
+  display: block;
+  visibility: hidden;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.pkm-hold-note .pkm-written {
+  position: absolute;
+  inset: 0;
+}
+.pkm-hold-note[data-trouble] {
+  color: var(--_error);
+}
+.pkm-hold:is([data-phase='taking'], [data-inside]) .pkm-hold-note {
+  opacity: 0;
+  translate: 14px 0;
+}
+.pkm-hold-gone {
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 24px;
+  margin-top: -12px !important;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--_soft);
+}
+.pkm-hold-gone .pkm-written {
+  flex: none;
+  width: 58px;
+  height: 24px;
+}
+.pkm-hold-gone .pkm-written > span {
+  overflow: visible;
+}
+.pkm-hold-gone i {
+  flex: 1;
+  height: 1.5px;
+  border-radius: 1px;
+  background: currentColor;
+  opacity: 0.55;
+  transform-origin: 100% 50%;
+}
+[dir='rtl'] .pkm-hold-gone i {
+  transform-origin: 0 50%;
+}
+.pkm-hold-gone[data-trouble] .pkm-written {
+  flex: 1;
+  width: auto;
+}
+.pkm-hold-gone[data-trouble] .pkm-written > span {
+  overflow: hidden;
+}
+.pkm-hold-gone[data-trouble] i {
+  flex: 0 0 28px;
+}
+.pkm-hold-gone i[data-waits] {
+  opacity: 0.25;
+}
+
+.pkm-hold-button {
+  appearance: none;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  margin: 0;
+  padding: 0 16px 0 13px;
+  border: 0;
+  color: inherit;
+  background: var(--_tint);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.pkm-hold-button:hover {
+  background: color-mix(in srgb, var(--_ink) 10%, transparent);
+}
+.pkm-hold-button:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: inset 0 0 0 2px var(--pk-pen, light-dark(#2b50c8, #8ca8ff));
+}
+.pkm-hold-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.pkm-hold:is([data-phase='holding'], [data-phase='sure'], [data-phase='taking']) .pkm-hold-button {
+  color: var(--_error);
+  background: color-mix(in srgb, var(--_error) 10%, transparent);
+}
+.pkm-hold-button[data-small] {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: calc(var(--pk-round, 1) * 22px) !important;
+}
+.pkm-hold-button[data-small]:not(:hover) {
+  background-color: transparent;
+}
+.pkm-hold-face {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.pkm-hold-bin {
+  position: relative;
+  flex: none;
+}
+.pkm-hold-bin > svg + svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  opacity: 0;
+}
+.pkm-hold:has(.pkm-hold-line[data-on='']) .pkm-hold-bin > svg {
+  opacity: 0;
+}
+.pkm-hold:has(.pkm-hold-line[data-on='']) .pkm-hold-bin > svg + svg {
+  opacity: 1;
+}
+.pkm-hold-words {
+  position: relative;
+  display: grid;
+}
+.pkm-hold-words > * {
+  grid-area: 1 / 1;
+}
+.pkm-hold-widest {
+  display: grid;
+  visibility: hidden;
+}
+.pkm-hold-widest > * {
+  grid-area: 1 / 1;
+}
+.pkm-hold-line {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+}
+.pkm-hold-line > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  color: var(--_error);
+}
+
+.pkm-hold[data-card] {
+  border-radius: calc(var(--pk-round, 1) * 30px);
+  background: linear-gradient(light-dark(rgb(255 255 255 / 0), rgb(255 255 255 / 0.035)), transparent 90px)
+    var(--_surface);
+  box-shadow:
+    0 0 0 0.5px light-dark(rgb(24 34 28 / 0.18), rgb(255 255 255 / 0.14)),
+    inset 0 1px 0 light-dark(#fff, rgb(255 255 255 / 0.1)),
+    0 3px 6px -1px light-dark(rgb(24 44 32 / 0.06), rgb(0 0 0 / 0.3)),
+    0 12px 24px -6px light-dark(rgb(24 44 32 / 0.1), rgb(0 0 0 / 0.45)),
+    0 32px 56px -16px light-dark(rgb(24 44 32 / 0.1), rgb(0 0 0 / 0.45));
+}
+:where(.pkm-hold)[data-card] > .pkm-hold-in {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 22px 24px 20px;
+}
+:where(.pkm-hold)[data-card] .pkm-hold-what {
+  flex: none;
+}
+:where(.pkm-hold)[data-card] .pkm-hold-name {
+  font-size: 22px;
+  line-height: 30px;
+  letter-spacing: -0.015em;
+}
+:where(.pkm-hold)[data-card] .pkm-hold-name > span {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.pkm-hold-loses {
+  overflow: clip;
+  overflow-clip-margin: 24px;
+}
+.pkm-hold-warn {
+  padding-top: 6px;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--_soft);
+  text-wrap: pretty;
+  transition: opacity 0.2s;
+}
+.pkm-hold:is([data-phase='taking'], [data-inside]) .pkm-hold-warn {
+  opacity: 0;
+}
+.pkm-hold-loses ul {
+  display: grid;
+  gap: 10px;
+  padding-top: 20px;
+}
+.pkm-hold-loses li > span {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+}
+:where(.pkm-hold)[data-card] .pkm-hold-button {
+  height: 48px;
+  margin-top: 24px;
+  border-radius: calc(var(--pk-round, 1) * 24px) !important;
+  font-size: 16px;
+}
+@media (max-width: 420px) {
+  .pkm-hold-in {
+    gap: 10px;
+    padding-left: 16px;
+  }
+  :where(.pkm-hold)[data-card] > .pkm-hold-in {
+    padding: 20px 20px 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-hold-note {
+    transition: opacity 0.2s;
+  }
+}

@@ -1,0 +1,55 @@
+---
+title: "Wren"
+description: "A landing page that begins with a sign-in, and birds that sit down on it. With numbers and features."
+---
+
+[See it move](https://piktly.site/templates/landing-birds)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/landing-birds.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/landing-birds.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/landing-birds.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/landing-birds.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { LandingBirds } from '@/components/piktly/landing-birds';
+import { checkCode, sendCode } from '@/lib/auth'; // yours
+
+export default function Page() {
+  return <LandingBirds onEmail={sendCode} onCode={checkCode} />;
+}
+```
+
+## Made of
+
+- [Closing](/sections/closing)
+- [Feature grid](/sections/feature-grid)
+- [Page frame](/sections/landing-page)
+- [Numbers](/sections/numbers-row)
+- [Sign in](/sections/sign-in)
+
+## LandingBirds
+
+A page that begins with a sign-in, and birds that sit down on it.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `note` | `ReactNode` |  | At the bottom: the terms, or a link to sign up. |
+| `onEmail` (needed) | `(email: string) => unknown` |  | Sends the code. |
+| `onCode` (needed) | `(code: string, email: string, signal: AbortSignal) => unknown` |  | Checks it. Throw an Error if it is wrong: its message is shown. |
+| `onDone` | `() => void` |  | The tick has been drawn. Go on from here. |

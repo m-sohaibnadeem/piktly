@@ -1,0 +1,708 @@
+/* Your own colours: --pk-pen, --pk-glow. --pk-top: how far the receipt stays from the top of a phone. */
+.pkm-till {
+  --_thin: 0;
+  container-type: inline-size;
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  scroll-margin-top: var(--pk-top, 0px);
+}
+.pkm-till-paper {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 372px);
+  justify-content: center;
+  filter: drop-shadow(0 0 0.6px light-dark(rgb(24 34 28 / 0.34), rgb(255 255 255 / 0.34)))
+    drop-shadow(0 2px 3px light-dark(rgb(24 34 28 / 0.05), rgb(0 0 0 / 0.3)))
+    drop-shadow(0 22px 28px light-dark(rgb(24 44 32 / 0.12), rgb(0 0 0 / 0.45)));
+}
+.pkm-till[data-state='paid'] .pkm-till-paper {
+  grid-template-columns: minmax(300px, 372px);
+}
+.pkm-till-paper > form,
+.pkm-till-paper > article {
+  --_x: 100%;
+  min-width: 0;
+  background: var(--_surface);
+  -webkit-mask: radial-gradient(circle at var(--_x) 50%, #0000 3px, #000 3.6px) 0 0 / 100% 12px;
+  mask: radial-gradient(circle at var(--_x) 50%, #0000 3px, #000 3.6px) 0 0 / 100% 12px;
+}
+.pkm-till-paper > article {
+  --_x: 0%;
+}
+[dir='rtl'] .pkm-till-paper > form {
+  --_x: 0%;
+}
+[dir='rtl'] .pkm-till-paper > article {
+  --_x: 100%;
+}
+.pkm-till-paper > form {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  margin: 0;
+  padding: 40px 48px 40px 40px;
+  padding-inline: 40px 56px;
+  border-start-start-radius: calc(var(--pk-round, 1) * 26px);
+  border-end-start-radius: calc(var(--pk-round, 1) * 26px);
+}
+.pkm-till-paper > form > .pkm-fold {
+  flex: none;
+  transition: margin calc(0.3s / var(--pk-pace, 1));
+}
+.pkm-till-paper > form > .pkm-fold[inert] {
+  margin-top: -26px;
+}
+.pkm-till-paper > form[hidden] {
+  display: none;
+}
+.pkm-till form > :is(h1, h2, h3) {
+  margin: 0 0 4px;
+  font-size: 32px;
+  line-height: 38px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.pkm-till-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 28px;
+}
+.pkm-till-row[data-three] {
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 0.8fr) minmax(0, 1fr);
+}
+.pkm-till-row[data-card] {
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.75fr) minmax(0, 1.05fr);
+}
+/* Words that change are written over the old ones, in a box that keeps its size. */
+.pkm-till label .pkm-written {
+  height: 20px;
+}
+.pkm-till-go p .pkm-written {
+  height: 40px;
+  display: grid;
+  align-items: center;
+}
+.pkm-till output .pkm-written,
+.pkm-till-sum .pkm-written {
+  height: 24px;
+}
+/* A field is a line to write on. Where you are, the line is ink. */
+.pkm-till-field {
+  min-width: 0;
+}
+.pkm-till-field label {
+  display: block;
+  overflow: clip;
+  overflow-clip-margin: 3px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--_soft);
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+.pkm-till-field[data-bad] label {
+  color: var(--_error);
+}
+.pkm-till input:not([type='radio']) {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 38px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--_hair);
+  border-radius: 0;
+  outline: none;
+  background: none;
+  color: var(--_ink);
+  font: inherit;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  caret-color: var(--_pen);
+}
+.pkm-till input::placeholder {
+  color: var(--_soft);
+  opacity: 0.45;
+}
+.pkm-till input:not([type='radio']):disabled {
+  opacity: 1;
+  -webkit-text-fill-color: currentColor;
+}
+.pkm-till-field[data-bad] input {
+  border-color: var(--_error);
+}
+.pkm-till input:is(:-webkit-autofill) {
+  -webkit-text-fill-color: var(--_ink);
+  box-shadow: inset 0 0 0 40px var(--_surface);
+}
+.pkm-till-pick {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.pkm-till-pick legend {
+  padding: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--_soft);
+}
+.pkm-till-pick > div {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0 28px;
+}
+.pkm-till-pick label {
+  position: relative;
+  display: block;
+  min-width: 0;
+  padding: 8px 0 9px;
+  border-bottom: 1px solid var(--_hair);
+  color: var(--_soft);
+  font-size: 18px;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.pkm-till-pick label > small {
+  display: block;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0;
+  color: var(--_soft);
+}
+.pkm-till-pick input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.pkm-till-pick label::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 1.5px;
+  border-radius: 1px;
+  background: var(--_pen);
+  scale: 0 1;
+  transform-origin: left;
+  transition: scale calc(0.3s / var(--pk-pace, 1)) cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+[dir='rtl'] .pkm-till-pick label::after {
+  transform-origin: right;
+}
+.pkm-till-pick label[data-on] {
+  color: var(--_ink);
+  font-weight: 500;
+}
+.pkm-till-pick label[data-on] > small {
+  font-weight: 400;
+}
+.pkm-till-pick label[data-on]::after {
+  scale: 1 1;
+}
+@media (hover: hover) {
+  .pkm-till-pick label:hover {
+    color: var(--_ink);
+  }
+}
+.pkm-till-pick label:has(:focus-visible) {
+  border-radius: calc(var(--pk-round, 1) * 4px);
+  box-shadow:
+    0 0 0 1px var(--_surface),
+    0 0 0 3px var(--_pen);
+}
+.pkm-till-pick[data-many] > div {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(auto-fit, minmax(116px, 1fr));
+  gap: 4px 20px;
+}
+.pkm-till-pick[data-many] label {
+  font-size: 16px;
+  padding: 7px 0 8px;
+}
+.pkm-till-go {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: auto;
+  padding-top: 10px;
+}
+.pkm-base .pkm-till-go .pkm-pill {
+  flex: none;
+  height: 52px;
+  padding: 0 28px;
+  border-radius: calc(var(--pk-round, 1) * 26px);
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.pkm-till-go p {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--_soft);
+  transition: color 0.2s;
+}
+.pkm-till-go p[data-bad] {
+  color: var(--_error);
+}
+.pkm-till-go p .pkm-written > span {
+  inset: auto 0;
+  white-space: normal;
+  text-wrap: balance;
+}
+/* The receipt. What is printed is ink-coloured, what you write is in pen. */
+.pkm-till-paper > article {
+  display: flex;
+  flex-direction: column;
+  padding: 40px 32px 28px;
+  border-start-end-radius: calc(var(--pk-round, 1) * 26px);
+  border-end-end-radius: calc(var(--pk-round, 1) * 26px);
+}
+.pkm-till article > header {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-height: 38px;
+}
+.pkm-till article > header strong {
+  flex: 1;
+  min-width: 0;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.pkm-till article > header span {
+  font-size: 14px;
+  color: var(--_soft);
+}
+.pkm-till article > header b,
+.pkm-till article > header button.pkm-tap {
+  display: none;
+}
+.pkm-till ul {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pkm-till li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 62px;
+  align-items: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 5px 0;
+  font-size: 16px;
+}
+.pkm-till li b {
+  position: relative;
+  font-weight: 500;
+}
+.pkm-till li b::after {
+  content: '';
+  position: absolute;
+  inset: 55% -4px auto;
+  height: 1.5px;
+  border-radius: 1px;
+  background: var(--_pen);
+  scale: 0 1;
+  transform-origin: left;
+  transition: scale calc(0.28s / var(--pk-pace, 1)) cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+.pkm-till li[data-none] b::after {
+  scale: 1 1;
+}
+.pkm-till li[data-none] :is(b, small, .pkm-till-sum) {
+  color: var(--_soft);
+}
+.pkm-till li small {
+  display: block;
+  text-wrap: balance;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--_soft);
+}
+.pkm-till-sum {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.pkm-till-sum .pkm-written {
+  justify-items: end;
+}
+.pkm-till-count {
+  display: flex;
+  align-items: center;
+}
+.pkm-base .pkm-till-count .pkm-tap {
+  width: 28px;
+  height: 32px;
+}
+.pkm-till-count .pkm-tap[aria-disabled] {
+  opacity: 0.35;
+}
+.pkm-till-count output {
+  min-width: 16px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.pkm-till[data-state='paid'] .pkm-till-count .pkm-tap {
+  display: none;
+}
+.pkm-till[data-state='paid'] .pkm-till-count::after {
+  content: '×';
+  margin-inline-start: 2px;
+  color: var(--_soft);
+}
+.pkm-till-plus {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  min-height: 32px;
+  margin: 0;
+  font-size: 14px;
+  color: var(--_soft);
+  font-variant-numeric: tabular-nums;
+}
+.pkm-till-plus > span {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.pkm-till-plus[data-off] {
+  color: var(--_pen);
+}
+.pkm-till[data-state='paid'] .pkm-till-plus .pkm-tap {
+  display: none;
+}
+.pkm-till-code {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+}
+.pkm-till .pkm-till-code input {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  font-size: 16px;
+}
+.pkm-till-ask {
+  appearance: none;
+  margin: 0;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--_soft);
+  font: inherit;
+  font-size: 14px;
+  text-decoration: underline;
+  text-decoration-color: var(--_hair);
+  text-underline-offset: 4px;
+  outline: none;
+  cursor: pointer;
+}
+.pkm-till-ask:focus-visible {
+  outline: 2px solid transparent;
+  border-radius: calc(var(--pk-round, 1) * 4px);
+  box-shadow: 0 0 0 2px var(--_pen);
+}
+.pkm-till-code input:focus-visible {
+  outline: 2px solid transparent;
+  border-color: var(--_pen);
+}
+.pkm-till-codebad {
+  margin: 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--_error);
+}
+.pkm-till-codebad:empty {
+  display: none;
+}
+.pkm-till dl {
+  margin: 14px 0 0;
+}
+.pkm-till [data-line] {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  align-items: end;
+  height: 36px;
+}
+.pkm-till dt {
+  font-size: 13px;
+  line-height: 20px;
+  padding-bottom: 3px;
+  color: var(--_soft);
+  white-space: nowrap;
+}
+.pkm-till dd {
+  min-width: 0;
+  height: 30px;
+  margin: 0;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--_hair);
+  overflow: clip;
+  overflow-clip-margin: 5px;
+  line-height: 28px;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--_pen);
+  white-space: pre;
+}
+.pkm-till dd > span {
+  display: inline-block;
+  white-space: pre;
+}
+.pkm-till-second {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows calc(0.3s / var(--pk-pace, 1)) cubic-bezier(0.3, 0.8, 0.3, 1),
+    visibility calc(0.3s / var(--pk-pace, 1));
+}
+.pkm-till-second[data-in] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+.pkm-till-second > div {
+  min-height: 0;
+  overflow: clip;
+  overflow-clip-margin: 5px;
+}
+.pkm-till .pkm-till-second:not([data-in]) > div {
+  height: auto;
+}
+.pkm-till-end {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 22px;
+  font-size: 18px;
+  font-weight: 500;
+}
+.pkm-till-sign {
+  position: relative;
+  margin-top: 10px;
+}
+.pkm-till-sign small {
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: 4px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--_soft);
+}
+.pkm-till-sign > div {
+  height: 74px;
+  margin-inline-start: 74px;
+  border-bottom: 1px solid var(--_hair);
+}
+.pkm-till-sign svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--_pen);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pkm-till-done {
+  padding: 26px 0 8px;
+}
+.pkm-till-done :is(h1, h2, h3) {
+  margin: 0;
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  outline: none;
+}
+.pkm-till-done i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-inline-start: 3px;
+  border-radius: 50%;
+}
+.pkm-till-done i[data-here] {
+  background: var(--pk-glow, light-dark(#ee5a36, #ffe2b0));
+}
+.pkm-till-done p {
+  margin: 6px 0 18px;
+  font-size: 16px;
+  color: var(--_soft);
+  text-wrap: pretty;
+}
+.pkm-till-ink {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.pkm-till-ink[data-on] {
+  opacity: 1;
+}
+.pkm-till-ink path {
+  fill: none;
+  stroke: var(--_pen);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pkm-till-ink circle {
+  fill: var(--pk-glow, light-dark(#ee5a36, #ffe2b0));
+}
+/* On a phone the receipt hangs at the top of the screen, and shows the line that you are writing. */
+@container (max-width: 780px) {
+  .pkm-till-paper,
+  .pkm-till[data-state='paid'] .pkm-till-paper {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pkm-till-paper > form,
+  .pkm-till-paper > article {
+    -webkit-mask: radial-gradient(circle at 50% var(--_y), #0000 3px, #000 3.6px) 0 0 / 12px 100%;
+    mask: radial-gradient(circle at 50% var(--_y), #0000 3px, #000 3.6px) 0 0 / 12px 100%;
+  }
+  .pkm-till-paper > form {
+    --_y: 0%;
+    padding: 32px 24px 28px;
+    border-radius: 0 0 calc(var(--pk-round, 1) * 26px) calc(var(--pk-round, 1) * 26px);
+  }
+  .pkm-till-paper > article {
+    --_y: 100%;
+    order: -1;
+    position: sticky;
+    top: var(--pk-top, 0px);
+    z-index: 2;
+    display: block;
+    padding: 14px 24px 16px;
+    border-radius: calc(var(--pk-round, 1) * 26px) calc(var(--pk-round, 1) * 26px) 0 0;
+  }
+  .pkm-till:not([data-state='paid']) .pkm-till-paper > article::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 1px;
+    background: var(--_hair);
+  }
+  .pkm-till article > header {
+    align-items: center;
+  }
+  .pkm-till article > header strong {
+    font-size: 18px;
+  }
+  .pkm-till article > header b {
+    display: inline;
+    font-size: 16px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  .pkm-till article > header button.pkm-tap {
+    display: inline-flex;
+    margin-inline-end: -8px;
+  }
+  .pkm-till-roll {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+      grid-template-rows calc(0.36s / var(--pk-pace, 1)) cubic-bezier(0.3, 0.8, 0.3, 1),
+      visibility calc(0.36s / var(--pk-pace, 1));
+  }
+  .pkm-till-roll > div {
+    min-height: 0;
+    overflow: clip;
+  }
+  article[data-open] > .pkm-till-roll {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+  .pkm-till article > dl {
+    margin-top: 0;
+  }
+  article:not([data-open]) > dl > :not([data-live]) {
+    display: none;
+  }
+  article:not([data-open]) > .pkm-till-end {
+    display: none;
+  }
+  .pkm-till[data-state='fill'] article > .pkm-till-sign {
+    display: none;
+  }
+  .pkm-till[data-state='busy'] article > dl {
+    display: none;
+  } /* As high as the line before it, so that nothing moves when you pay. */
+  article:not([data-open]) > dl {
+    padding-top: 12px;
+  }
+  .pkm-till-sign {
+    margin-top: 0;
+  }
+  .pkm-till-sign > div {
+    height: 48px;
+  }
+  .pkm-till-row,
+  .pkm-till-row[data-three],
+  .pkm-till-row[data-card] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 20px;
+  }
+  .pkm-till-row:not([data-three], [data-card]) > *,
+  :where(.pkm-till) [data-size='street'],
+  :where(.pkm-till) [data-size='number'] {
+    grid-column: 1 / -1;
+  }
+  .pkm-till-pick > div {
+    gap: 0 20px;
+  }
+  .pkm-till-go {
+    display: grid;
+    gap: 12px;
+  }
+  .pkm-till-go p {
+    text-align: center;
+  }
+  .pkm-till-go p .pkm-written {
+    justify-items: center;
+  }
+  .pkm-till[data-state='paid'] article {
+    position: relative;
+    top: 0;
+    border-radius: calc(var(--pk-round, 1) * 26px) calc(var(--pk-round, 1) * 26px) 0 0;
+    padding-bottom: 28px;
+  }
+  .pkm-till[data-state='paid'] article > header b,
+  .pkm-till[data-state='paid'] article > header button.pkm-tap {
+    display: none;
+  }
+}
+@container (max-width: 780px) {
+  .pkm-till-paper > * {
+    --_thin: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-till *,
+  .pkm-till *::after {
+    transition: none !important;
+  }
+}

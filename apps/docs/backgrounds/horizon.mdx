@@ -1,0 +1,68 @@
+---
+title: "Horizon"
+description: "A background: sky, hills, a sun and water, made only of lines and computed while you look at it. It is drawn out of one point, the water answers to the hand, the sun goes down as the page is scrolled, and at night it is a moon with stars. Rests when nobody sees it."
+---
+
+[See it move](https://piktly.site/backgrounds/horizon)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/horizon.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/horizon.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/horizon.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/horizon.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { Horizon } from '@/components/piktly/horizon';
+
+export function Example() {
+  return (
+    <Horizon level={0.6}>
+      <div style={{ height: 480, padding: 40 }}>Your words stand in the sky.</div>
+    </Horizon>
+  );
+}
+```
+
+## Horizon
+
+A landscape made only of lines. It comes out of one point, the water answers to your hand, and at night the sun is a moon. It is only a picture: readers of the screen are not told of it.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` |  | What stands in front of it. |
+| `level` | `number` | `0.66` | Where the water begins, from the top: 0.66. |
+| `sun` | `number` | `0.5` | Where the sun stands, from left to right: 0.5. |
+| `gap` | `number` | `7` | Pixels between two lines. |
+| `size` | `number` | `1` | How big the sun is. |
+| `quiet` | `EngraveOptions['quiet']` |  | Where your words stand, in pixels from the corner: the lines and the stars make room for them. |
+| `scroll` | `boolean` | `true` | The sun goes down as the page is scrolled. |
+| `wait` | `boolean` | `false` | Wait for `rise()` before anything is drawn. |
+| `ref` | `Ref<HorizonHandle>` |  | Lets you tell it to do something from your code. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type HorizonHandle = {
+  /**
+   * Draws it again. With a place on the screen, a point falls into the water from there first. False when
+   * this browser cannot draw it.
+   */
+  rise: (from?: { x: number; y: number; r?: number }) => boolean;
+  /** Something falls into the water at this place on the screen. */
+  drop: (x: number, y: number) => void;
+};
+```

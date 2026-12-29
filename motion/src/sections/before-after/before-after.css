@@ -1,0 +1,160 @@
+/* Your own colours: --pk-paper for the sheet, --pk-glow for the band around it. */
+.pkm-half {
+  --_roll: var(--pk-paper, light-dark(#fffdf8, #ece8dd));
+  --_roll-ink: #1d2420;
+  --_roll-dark: color-mix(in srgb, var(--_roll) 70%, #4a4638);
+  --_roll-side: color-mix(in srgb, var(--_roll) 92%, #4a4638);
+  --_band: var(--pk-glow, light-dark(#ee5a36, #ffe2b0));
+  margin: 0;
+  min-width: 0;
+}
+.pkm-half-box {
+  position: relative;
+}
+.pkm-half-clip {
+  position: relative;
+  overflow: clip;
+  border-radius: calc(var(--pk-round, 1) * 22px);
+  box-shadow: 0 0 0 1px var(--_hair);
+}
+.pkm-half-under {
+  position: relative;
+}
+.pkm-half-under > :first-child,
+.pkm-half-top > :first-child {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pkm-half-top {
+  position: absolute;
+  inset: 0;
+  background: var(--_roll);
+}
+.pkm-half-shade {
+  position: absolute;
+  inset: 0 auto 0 -30px;
+  width: 84px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgb(12 18 14 / 0.4) 30px,
+    rgb(12 18 14 / 0.24) 46px,
+    rgb(12 18 14 / 0.07) 62px,
+    transparent
+  );
+}
+.pkm-half-word {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  padding: 3px 10px 4px;
+  border-radius: calc(var(--pk-round, 1) * 6px);
+  background: var(--_roll);
+  color: var(--_roll-ink);
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 500;
+  pointer-events: none;
+  box-shadow: 0 0 0 1px rgb(29 36 32 / 0.85);
+}
+.pkm-half-word[data-end] {
+  left: auto;
+  right: 14px;
+}
+.pkm-half-roll {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(-1px 1px 2px rgb(12 18 14 / 0.22));
+}
+.pkm-half-band {
+  --g: 3px;
+}
+.pkm-half-band rect {
+  x: calc(-1 * var(--r, 14px) - var(--g));
+  width: calc(2 * var(--r, 14px) + 2 * var(--g));
+  y: -22px;
+  height: 44px;
+  rx: 7px;
+  fill: var(--_band);
+  stroke: var(--_roll-ink);
+  stroke-width: 1;
+  transition:
+    y 0.22s,
+    height 0.22s;
+}
+.pkm-half-band rect[data-ring] {
+  fill: none;
+  stroke: none;
+  x: calc(-1 * var(--r, 14px) - 8px);
+  width: calc(2 * var(--r, 14px) + 16px);
+  y: -27px;
+  height: 54px;
+  rx: 11px;
+}
+.pkm-half-band path {
+  fill: none;
+  stroke: #1b1714;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition:
+    translate calc(0.28s / var(--pk-pace, 1)) cubic-bezier(0.3, 1.5, 0.5, 1),
+    opacity 0.15s;
+}
+.pkm-half-band[data-end='right'] [data-side='right'],
+.pkm-half-band[data-end='left'] [data-side='left'] {
+  opacity: 0;
+}
+.pkm-half-band[data-end='right'] [data-side='left'] {
+  translate: 5px;
+}
+.pkm-half-band[data-end='left'] [data-side='right'] {
+  translate: -5px;
+}
+.pkm-half-box[data-held=''] [data-band] {
+  y: -20px;
+  height: 40px;
+}
+.pkm-half-box[data-held=''] [data-end=''] [data-side='left'] {
+  translate: 1.2px;
+}
+.pkm-half-box[data-held=''] [data-end=''] [data-side='right'] {
+  translate: -1.2px;
+}
+@media (hover: hover) {
+  .pkm-half-box:hover:not([data-held]) [data-end=''] [data-side='left'] {
+    translate: -2px;
+  }
+  .pkm-half-box:hover:not([data-held]) [data-end=''] [data-side='right'] {
+    translate: 2px;
+  }
+}
+.pkm-half input {
+  appearance: none;
+  position: absolute;
+  inset: 0 -18px;
+  width: calc(100% + 36px);
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.pkm-half-box[data-held] input {
+  cursor: grabbing;
+}
+.pkm-half-box:not([data-hand]):has(input:focus-visible) [data-ring] {
+  stroke: var(--_roll-ink);
+  stroke-width: 2;
+  fill: var(--_roll);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-half-band rect,
+  .pkm-half-band path {
+    transition: none;
+  }
+}

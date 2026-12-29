@@ -1,0 +1,70 @@
+---
+title: "Empty state"
+description: "What is there when there is nothing yet: a cat in a box, drawn with one line. It follows your hand and falls asleep when you are gone. With the first thing in the list it makes room, and the list comes out of the point."
+---
+
+[See it move](https://piktly.site/components/empty-state)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/empty-state.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/empty-state.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/empty-state.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/empty-state.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { useState } from 'react';
+import { EmptyState } from '@/components/piktly/empty-state';
+
+export function Example() {
+  const [letters, setLetters] = useState<string[]>([]);
+
+  return (
+    <EmptyState
+      empty={!letters.length}
+      title="Nothing in here but the cat"
+      text="Letters that you keep will be here."
+      action={
+        <button type="button" className="pkm-pill" data-strong onClick={() => setLetters(['Aunt Vera, on the pears'])}>
+          Keep a letter
+        </button>
+      }
+    >
+      <ul>
+        {letters.map((letter) => (
+          <li key={letter}>{letter}</li>
+        ))}
+      </ul>
+    </EmptyState>
+  );
+}
+```
+
+## EmptyState
+
+An empty box, and a cat has got into it. It looks after the point that hangs above, and after your hand, hits what comes too near, and falls asleep when nothing happens.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `title` (needed) | `string` |  | What is missing. |
+| `text` | `ReactNode` |  | The words under the title. |
+| `action` | `ReactNode` |  | The button that puts the first thing here. |
+| `empty` | `boolean` | `true` | Whether there is nothing. When that changes, the cat makes room and `children` come out of the point. |
+| `children` | `ReactNode` |  | What is here when it is not empty. |
+| `heading` | `2 \| 3` | `2` | Which heading the title is, so that the outline of your page is right. |
+| `bored` | `number` |  | After how many seconds without anything to look at it falls asleep. |
+| `className` | `string` |  | A class of your own on the outermost element. |

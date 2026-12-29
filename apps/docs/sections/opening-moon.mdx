@@ -1,0 +1,62 @@
+---
+title: "Opening beside a moon"
+description: "The first screen of a page: words on one side, and a moon on the other. The full stop of the title goes around it as its light. On a phone, the moon rises under the words."
+---
+
+[See it move](https://piktly.site/sections/opening-moon)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/opening-moon.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/opening-moon.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/opening-moon.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/opening-moon.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { OpeningMoon } from '@/components/piktly/opening-moon';
+
+export function Example() {
+  return (
+    <OpeningMoon title="Up all night" text="Take the light with your hand.">
+      <a className="pkm-pill" data-strong href="#more">
+        Begin
+      </a>
+    </OpeningMoon>
+  );
+}
+```
+
+## Made of
+
+- [Moon](/backgrounds/moon)
+- [Opening words](/components/opening)
+
+## OpeningMoon
+
+Words beside a moon. The full stop of the title falls, all dots come out of it, and then it goes around the moon as its light. Where there is little room, the moon rises under the words.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `title` (needed) | `string` |  | One line, or two with a line break. Its full stop is drawn. |
+| `text` | `ReactNode` |  | The words under the title. |
+| `children` | `ReactNode` |  | Buttons. |
+| `at` | `{ x: number; y: number }` |  | Where its middle is, from 0 to 1. Change it, and it goes there. |
+| `size` | `number` |  | How wide it is, as a part of the height of the scene: 1.3. |
+| `fade` | `number` |  | How much of it fades at the foot: 0.12. |
+| `gap` | `number` |  | From one dot to the next, in pixels: 4. |
+| `heading` | `1 \| 2` |  | Which heading the title is, so that the outline of your page is right. |
+| `front` | `ReactNode` |  | What comes after the words, in the same picture. The dots leave room for what is marked with `data-stone`. |
+| `ref` | `Ref<MoonHandle>` |  | Lets you tell it to do something from your code. |
+| `className` | `string` |  | A class of your own on the outermost element. |

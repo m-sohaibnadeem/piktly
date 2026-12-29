@@ -1,0 +1,66 @@
+.pkm-field {
+  min-width: 0;
+}
+.pkm-field > div:first-child {
+  position: relative;
+}
+.pkm-field input {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 56px;
+  margin: 0;
+  padding: 22px 16px 6px;
+  border: 0;
+  border-radius: calc(var(--pk-round, 1) * 16px);
+  outline: none;
+  background: var(--_wash);
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  line-height: 24px;
+  transition: box-shadow 0.15s;
+}
+.pkm-field input:focus-visible {
+  box-shadow: 0 0 0 2px var(--_pen);
+}
+.pkm-field[data-wrong] input {
+  box-shadow: 0 0 0 1.5px var(--_error);
+}
+.pkm-field label {
+  position: absolute;
+  inset-inline-start: 16px;
+  top: 16px;
+  color: var(--_soft);
+  transform-origin: 0 50%;
+  pointer-events: none;
+  transition:
+    translate calc(0.2s / var(--pk-pace, 1)) cubic-bezier(0.2, 0.8, 0.3, 1),
+    scale calc(0.2s / var(--pk-pace, 1)) cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+:dir(rtl) > label {
+  transform-origin: 100% 50%;
+}
+.pkm-field input:is(:focus, :not(:placeholder-shown)) + label {
+  translate: 0 -11px;
+  scale: 0.8125;
+}
+.pkm-base.pkm-field p {
+  position: relative;
+  height: 22px;
+  margin: 6px 16px 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--_soft);
+}
+.pkm-base.pkm-field[data-wrong] p {
+  color: var(--_error);
+}
+.pkm-field p > .pkm-written {
+  height: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-field label {
+    transition: none;
+  }
+}

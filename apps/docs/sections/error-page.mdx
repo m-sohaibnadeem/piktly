@@ -1,0 +1,63 @@
+---
+title: "Error page"
+description: "A page for when something has gone wrong. The plug is out, the cable says so, and putting it back is trying again. With a number that people can copy and send you."
+---
+
+[See it move](https://piktly.site/sections/error-page)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/error-page.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/error-page.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/error-page.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/error-page.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client'; // app/error.tsx
+
+import { ErrorPage } from '@/components/piktly/error-page';
+
+export function Example({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
+  return (
+    <ErrorPage
+      title="Something has come loose"
+      text="It is on our side, and we are looking for it."
+      code={error.digest}
+      onTry={reset}
+    />
+  );
+}
+```
+
+## Made of
+
+- [Try again](/components/try-again)
+
+## ErrorPage
+
+The page for when something broke on your side. A plug has come out, and everybody knows what to do about that.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `title` (needed) | `string` |  | The title. |
+| `text` | `ReactNode` |  | The words under the title. |
+| `onTry` (needed) | `() => unknown` |  | Tries it once more, such as `reset` of an error page in Next.js. When it throws, the plug comes out again. |
+| `onDone` | `() => void` |  | It worked, and the light is on. |
+| `code` | `string` |  | The number or the name under which you find it in your own records. It can be copied. |
+| `word` | `string` |  | A short word that the cable writes, from a to z. |
+| `children` | `ReactNode` |  | Other ways out of here. |
+| `heading` | `1 \| 2` | `1` | Which heading the title is, so that the outline of your page is right. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |

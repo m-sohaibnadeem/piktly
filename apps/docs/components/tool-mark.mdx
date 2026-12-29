@@ -1,0 +1,50 @@
+---
+title: "Tool mark"
+description: "Small signs for the tools that a workflow uses: email, chat, billing, a table, your own code."
+---
+
+[See it move](https://piktly.site/components/tool-mark)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/tool-mark.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/tool-mark.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/tool-mark.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/tool-mark.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { ToolMark } from '@/components/piktly/tool-mark';
+
+export function Example() {
+  return <ToolMark name="billing" />;
+}
+```
+
+## ToolMark
+
+The kind of a tool, as one line. For real products, put their own logos in its place.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `name` (needed) | `ToolName` |  | Its name when a form is sent. |
+| `size` | `number` | `20` | How large it is. |
+
+## Types
+
+```ts
+type ToolName = keyof typeof MARKS;
+```

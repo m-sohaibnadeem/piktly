@@ -1,0 +1,23 @@
+/* Your own colours: --pk-sky for the dots, --pk-glow for the sun and what it touches. A bright one is seen at night. */
+.pkm-clouds {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  overflow: clip;
+}
+.pkm-clouds > canvas {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--pk-sky, light-dark(#2f62c9, #c9d9f4));
+  border: 0 solid var(--pk-glow, light-dark(#ee5a36, #ffcf8a));
+  pointer-events: none;
+  transition:
+    color 1ms,
+    border-color 1ms;
+}
+.pkm-clouds[data-plain] > canvas {
+  display: none;
+}

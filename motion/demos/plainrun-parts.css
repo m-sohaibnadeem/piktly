@@ -1,0 +1,105 @@
+/* The ground on which the parts of Plainrun are shown one by one, with the colours of the template. */
+.pr-ground {
+  --pk-turn: light-dark(#d4490c, #ff9257);
+  --pk-ink: light-dark(#11231d, #eff5f2);
+  --pk-soft: light-dark(#55665f, #a0b0a9);
+  --pk-surface: light-dark(#fff, #151e1b);
+  --pk-pen: light-dark(#11231d, #eff5f2);
+  --pk-work: light-dark(#0f7d59, #63d9ae);
+  --pk-done: light-dark(#0f7d59, #63d9ae);
+  --pk-switch: light-dark(#0f7d59, #63a48d);
+  --pk-fit: light-dark(#eef5f1, #182621);
+  --pk-marker: light-dark(#d5e8de, #2a4239);
+  --pk-dots: light-dark(#eef4f0, #0f1815);
+  --pk-ask: var(--pk-soft);
+  --pk-on-stage: var(--pk-ink);
+  --pk-good: var(--pk-ink);
+  width: 100%;
+  margin: 0 auto;
+  color: var(--pk-ink);
+  text-align: start;
+  -webkit-font-smoothing: antialiased;
+}
+.pr-ground[data-size='slim'] {
+  max-width: 420px;
+}
+.pr-ground[data-size='mid'] {
+  max-width: 640px;
+}
+.pr-ground[data-size='fit'] {
+  width: fit-content;
+  max-width: 100%;
+}
+.pr-ground .pkm-pill[data-strong] {
+  background: light-dark(#0f3d30, #eff5f2);
+  color: light-dark(#fff, #10211b);
+}
+.pr-page {
+  box-sizing: border-box;
+  padding: 32px 24px;
+  background: light-dark(#fbfcfa, #0a110e);
+}
+.pr-page[data-bare] {
+  padding: 0;
+}
+.pr-marks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: 22px 8px;
+  width: min(440px, 100%);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pr-marks li {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--pk-soft);
+  text-align: center;
+}
+.pr-marks svg {
+  color: var(--pk-ink);
+}
+.pr-line {
+  margin: 0;
+  padding: 20px 22px;
+  font-size: 16px;
+  line-height: 25px;
+}
+.pr-line + .pr-line {
+  padding-top: 0;
+  color: var(--pk-soft);
+}
+.pr-dots {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  min-height: 760px;
+  text-align: center;
+}
+.pr-dots h2 {
+  margin: 0;
+  font-size: 42px;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+.pr-dots p {
+  max-width: 34ch;
+  margin: 0;
+  color: var(--pk-soft);
+}
+.pr-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  font-size: 15px;
+}
+.pr-foot p {
+  margin: 0;
+}

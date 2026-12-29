@@ -1,0 +1,66 @@
+---
+title: "People"
+description: "Overlapping circles that are the list: press them, and each one goes to its own line, and back into the stack. With names, notes, who is here, inviting and removing."
+---
+
+[See it move](https://piktly.site/components/people)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/people.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/people.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/people.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/people.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { useState } from 'react';
+import { People } from '@/components/piktly/people';
+
+export function Example() {
+  const [people, setPeople] = useState([{ id: 'a', name: 'Mara Lind', note: 'Design', here: true }, { id: 'b', name: 'Aldo Ferri', note: 'Print' }, { id: 'c', name: 'Zoe Park' }]);
+  return <People people={people} max={4} onRemove={(id) => setPeople(people.filter((p) => p.id !== id))} />;
+}
+
+// Give src for pictures. Without it there are initials
+```
+
+## People
+
+The circles are the list. Press them, and each one goes to its own line, and back into the stack.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `people` (needed) | `PeopleItem[]` |  | Who is in it. |
+| `max` | `number` | `4` | How many circles before "+3". |
+| `label` | `string` |  | What it is called. Read out by screen readers. |
+| `onRemove` | `(id: string) => void` |  | Called with what was taken out. |
+| `onAdd` | `() => void` |  | One more line at the end, such as "Invite someone". |
+| `add` | `string` | `'Invite someone'` | What that button says. |
+| `end` | `(p: PeopleItem) => ReactNode` |  | What stands at the end of a line. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type PeopleItem = {
+  id: string;
+  name: string;
+  src?: string;
+  note?: string;
+  /** A dot on the picture. */
+  here?: boolean;
+};
+```

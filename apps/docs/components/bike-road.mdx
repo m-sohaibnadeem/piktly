@@ -1,0 +1,55 @@
+---
+title: "Bike road"
+description: "A road over a hill of paper. Somebody rides in once and stops. Press them, and they ride a round."
+---
+
+[See it move](https://piktly.site/components/bike-road)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/bike-road.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/bike-road.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/bike-road.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/bike-road.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { BikeRoad } from '@/components/piktly/bike-road';
+import { PaperBike } from '@/components/piktly/paper-bike';
+import { PaperFriend } from '@/components/piktly/paper-friend';
+
+export function Example() {
+  return (
+    <BikeRoad label="Ride a round" size={220}>
+      {(gone) => (
+        <PaperBike gone={gone} size="100%" rider={<PaperFriend shape="block" color="#ff6a4d" size="100%" />} />
+      )}
+    </BikeRoad>
+  );
+}
+```
+
+## BikeRoad
+
+A road over a hill of paper. Somebody rides in once and stops. Press them, and they ride a round.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `children` (needed) | `(gone: MotionValue<number>) => ReactNode` |  | What goes along the road, and how far it has gone, in lengths of itself: for a `PaperBike`. |
+| `label` | `string` | `'Ride a round'` | What pressing it does, for everybody who can’t see it. |
+| `size` | `number` | `200` | How wide the bike is, in pixels. |
+| `at` | `number` | `0.5` | Where it stops: from 0, where lines begin, to 1. |
+| `className` | `string` |  | A class of your own on the outermost element. |

@@ -1,0 +1,57 @@
+---
+title: "Number stepper"
+description: "A number between two buttons. Press, hold to go faster, pull it sideways, or type. The digits are redrawn, and at the end the line of the button lies down."
+---
+
+[See it move](https://piktly.site/components/number-stepper)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/number-stepper.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/number-stepper.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/number-stepper.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/number-stepper.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { NumberStepper } from '@/components/piktly/number-stepper';
+
+export function Example() {
+  return <NumberStepper label="Guests" min={1} max={12} defaultValue={2} unit={(n) => (n === 1 ? 'guest' : 'guests')} />;
+}
+```
+
+## NumberStepper
+
+The number hangs between two buttons. Press, hold to go faster, pull it sideways, or type. At the end, the line of the button lies down.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `value` | `number` |  | Keep the value yourself, together with `onChange`. |
+| `defaultValue` | `number` | `0` | The value it begins with, when it keeps its own. |
+| `onChange` | `(value: number) => void` |  | Called with the new value. |
+| `min` | `number` | `0` | The smallest value. |
+| `max` | `number` | `99` | The largest value. |
+| `step` | `number` | `1` | How far one step goes. |
+| `large` | `number` | `step * 10` | With shift, or Page up. |
+| `decimals` | `number` | `0` | How many digits after the point. |
+| `label` (needed) | `string` |  | What it is called. Read out by screen readers. |
+| `hideLabel` | `boolean` |  | Leaves out the label. Screen readers still hear it. |
+| `unit` | `string \| ((value: number) => string)` |  | Stands after the number: "guests". |
+| `sign` | `'$' \| '€' \| '£'` |  | Drawn before the number. |
+| `small` | `boolean` |  | For a row with small text. |
+| `disabled` | `boolean` |  | Can be seen, but not used. |
+| `name` | `string` |  | Its name when a form is sent. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |

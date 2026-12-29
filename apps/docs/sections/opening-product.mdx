@@ -1,0 +1,67 @@
+---
+title: "Opening with a product"
+description: "A first screen for a product that can speak for itself. What it is, what to press and the product are there at once. Put all of it on any background."
+---
+
+[See it move](https://piktly.site/sections/opening-product)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/opening-product.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/opening-product.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/opening-product.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/opening-product.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { Folds } from '@/components/piktly/folds';
+import { OpeningProduct } from '@/components/piktly/opening-product';
+
+export function Example() {
+  return (
+    <OpeningProduct
+      title="Support that asks before it acts"
+      text="It answers from your own help pages, and asks you first about anything that costs money."
+      note="No card needed."
+      product={<img src="/product.png" alt="The inbox, with a refund that waits for your answer" />}
+      on={(page) => (
+        <Folds one={false} fade={0} part={0} fold={0.5}>
+          {page}
+        </Folds>
+      )}
+    >
+      <a className="pkm-pill" data-strong href="/sign-up">
+        Start free
+      </a>
+    </OpeningProduct>
+  );
+}
+```
+
+## OpeningProduct
+
+A first screen for a product that can speak for itself. What it is, what to press and the product are there at once, and nothing has to be waited for.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `bar` | `ReactNode` |  | The navigation. |
+| `title` (needed) | `string` |  | The title. |
+| `text` (needed) | `ReactNode` |  | The words under the title. |
+| `children` (needed) | `ReactNode` |  | The buttons. |
+| `note` | `string` |  | One quiet line under the buttons. |
+| `product` (needed) | `ReactNode` |  | The product itself, not a picture of it. |
+| `on` | `(page: ReactNode) => ReactNode` |  | Puts all of it on a background: `(page) => <Folds>{page}</Folds>`. The words are marked, so the background makes room for them. Without it, the product stands on one plain colour. |
+| `className` | `string` |  | A class of your own on the outermost element. |

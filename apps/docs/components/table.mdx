@@ -1,0 +1,88 @@
+---
+title: "Table"
+description: "The lines between the rows are the chart. Sort by an amount, and the line under every row is inked as far as its number goes, while the rows are carried to their new places. Press a box and pull down to choose several. The head becomes what you can do with them."
+---
+
+[See it move](https://piktly.site/components/table)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/table.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/table.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/table.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/table.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { useState } from 'react';
+import { Table } from '@/components/piktly/table';
+
+export function Example() {
+  const [rows, setRows] = useState([{ id: 'a', name: 'Mara Lind', city: 'Oslo', seats: 4 }, { id: 'b', name: 'Aldo Ferri', city: 'Turin', seats: 12 }]);
+  return (
+    <Table label="Guests" rows={rows} defaultSort={{ by: 'seats', down: true }} columns={[{ id: 'name', label: 'Name' }, { id: 'city', label: 'City' }, { id: 'seats', label: 'Seats', end: true, amount: true }]}
+      actions={(ids, clear) => <button className="pkm-pill" data-small data-quiet onClick={() => { setRows(rows.filter((r) => !ids.includes(r.id))); clear(); }}>Remove</button>} />
+  );
+}
+```
+
+## Made of
+
+- [Checklist](/components/checklist)
+
+## Table
+
+The lines between the rows are strings, and every row is carried on its own. Sort by an amount, and the lines are the chart.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `label` (needed) | `string` |  | What it is called. Read out by screen readers. |
+| `columns` (needed) | `TableColumn<T>[]` |  | What each row shows. Say how to sort it and how to draw it. |
+| `rows` (needed) | `T[]` |  | What is in it. |
+| `rowId` | `(row: T) => string` |  | Its `id`, if you leave it out. |
+| `rowName` | `(row: T) => string` |  | The name of a row, for people who can't see it. The first column, if you leave it out. |
+| `sort` | `TableSort` |  | Keep the order yourself, together with `onSort`. |
+| `defaultSort` | `TableSort` |  | The order at the beginning. |
+| `onSort` | `(sort: TableSort) => void` |  | Called with the column and the direction. |
+| `sorted` | `boolean` |  | The rows come sorted already, from a server. |
+| `chosen` | `string[]` |  | Keep the chosen rows yourself. |
+| `defaultChosen` | `string[]` | `[]` | The rows that are chosen at the beginning. |
+| `onChosen` | `(ids: string[]) => void` |  | Called with the chosen rows. |
+| `actions` | `(ids: string[], clear: () => void) => ReactNode` |  | What can be done with the chosen ones. Rows can only be chosen if you give this. |
+| `empty` | `ReactNode` |  | What stands there when there is nothing. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type TableSort = { by: string; down?: boolean };
+
+type TableColumn<T> = {
+  id: string;
+  label: string;
+  /** What it is sorted by, and shown if there is no `render`. */
+  value?: (row: T) => string | number;
+  render?: (row: T) => ReactNode;
+  end?: boolean;
+  /**
+   * Its numbers are amounts. Sort by it, and the line under every row is as long as its amount: the longest
+   * goes all the way. Not for years and the like.
+   */
+  amount?: boolean;
+  /** Can't be sorted. */
+  fixed?: boolean;
+  width?: number | string;
+};
+```

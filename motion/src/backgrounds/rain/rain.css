@@ -1,0 +1,49 @@
+/* Your own colours: --pk-pen for the water and the rain, --pk-glow for the one drop that is different. */
+.pkm-rain {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  overflow: clip;
+}
+.pkm-rain > canvas {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--_pen);
+  border: 0 solid var(--pk-glow, light-dark(#ee5a36, #ffe2b0));
+  pointer-events: none;
+  transition:
+    color 1ms,
+    border-color 1ms;
+}
+.pkm-rain > [data-point] {
+  position: absolute;
+  z-index: -1;
+  left: -1px;
+  top: -1px;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: var(--pk-glow, light-dark(#ee5a36, #ffe2b0));
+  pointer-events: none;
+  will-change: transform;
+}
+.pkm-base > svg[data-brolly] {
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  fill: none;
+  stroke: var(--_pen);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+  will-change: transform;
+}
+.pkm-rain[data-plain] > canvas {
+  display: none;
+}

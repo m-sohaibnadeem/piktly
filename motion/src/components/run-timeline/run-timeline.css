@@ -1,0 +1,169 @@
+.pkm-run {
+  --_turn: var(--pk-turn, light-dark(#d4490c, #ff9257));
+  container-type: inline-size;
+  font-size: 15px;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+}
+.pkm-run ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pkm-run-sum {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 0 0 14px;
+  padding: 0 10px;
+  color: var(--_soft);
+}
+.pkm-run-sum span:first-child {
+  color: var(--_ink);
+  font-weight: 550;
+}
+.pkm-run li {
+  border-radius: calc(var(--pk-round, 1) * 12px);
+  transition: background-color 0.2s;
+}
+.pkm-run li[data-open] {
+  background: var(--_wash);
+}
+.pkm-base .pkm-run-row {
+  appearance: none;
+  display: grid;
+  grid-template-columns: 18px minmax(120px, 13fr) minmax(0, 16fr) 104px 58px;
+  align-items: center;
+  gap: 0 14px;
+  width: 100%;
+  min-height: 46px;
+  margin: 0;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  outline: none;
+}
+.pkm-run button.pkm-run-row {
+  cursor: pointer;
+}
+.pkm-run-row:focus-visible {
+  box-shadow: 0 0 0 2px var(--_pen);
+}
+@media (hover: hover) {
+  .pkm-run li:not([data-open]):has(> button:hover) {
+    background: var(--_wash);
+  }
+}
+.pkm-run-state {
+  display: grid;
+  height: 18px;
+}
+.pkm-run-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  font-weight: 500;
+}
+.pkm-run-title > span:first-child:not(:last-child) {
+  flex: none;
+  color: var(--_soft);
+}
+.pkm-run-title > span:last-child {
+  min-width: 0;
+  text-wrap: pretty;
+}
+.pkm-run-lane {
+  position: relative;
+  height: 18px;
+  background: linear-gradient(var(--_hair), var(--_hair)) center / 100% 1px no-repeat;
+}
+.pkm-run-bar {
+  position: absolute;
+  top: 4px;
+  left: var(--_a);
+  width: max(4px, var(--_b));
+  height: 10px;
+  border-radius: calc(var(--pk-round, 1) * 5px);
+  background: var(--_ink);
+  transform-origin: 0 50%;
+}
+[dir='rtl'] .pkm-run-bar {
+  left: auto;
+  right: var(--_a);
+  transform-origin: 100% 50%;
+}
+.pkm-run:not([data-seen]) .pkm-run-bar {
+  scale: 0 1;
+}
+.pkm-run[data-seen] .pkm-run-bar {
+  transition: scale 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--_i) * 70ms);
+}
+/* A wait is not work: it is only an outline, and a long one is folded in the middle. */
+.pkm-run-bar[data-wait] {
+  background: color-mix(in srgb, var(--_turn) 16%, var(--_surface));
+  box-shadow: inset 0 0 0 1.5px var(--_turn);
+}
+.pkm-run-bar i {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  left: 50%;
+  width: 9px;
+  margin-left: -4px;
+  background: var(--pk-ground, var(--_surface));
+  border-inline: 1.5px solid var(--_turn);
+  transform: skewX(-18deg);
+}
+.pkm-run li[data-open] .pkm-run-bar i {
+  background: color-mix(in srgb, var(--_ink) 6%, var(--pk-ground, var(--_surface)));
+}
+.pkm-run li[data-state='fail'] .pkm-run-bar {
+  background: var(--_error);
+}
+.pkm-run li[data-state='fail'] .pkm-run-state {
+  color: var(--_error);
+}
+.pkm-run li[data-state='ask'] :is(.pkm-run-state, .pkm-run-time) {
+  color: var(--_turn);
+}
+.pkm-run li:is([data-state='skip'], [data-state='idle']) .pkm-run-title {
+  color: var(--_soft);
+  font-weight: 400;
+}
+.pkm-run :is(.pkm-run-time, .pkm-run-cost) {
+  text-align: end;
+  font-size: 14px;
+  color: var(--_soft);
+  white-space: nowrap;
+}
+.pkm-run-more {
+  padding: 2px 14px 16px 42px;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--_soft);
+  text-wrap: pretty;
+}
+@container (max-width: 640px) {
+  .pkm-base .pkm-run-row {
+    grid-template-columns: 18px minmax(0, 1fr) auto;
+    gap: 5px 12px;
+    padding-block: 9px;
+  }
+  .pkm-run-lane {
+    grid-column: 2 / 4;
+    grid-row: 2;
+  }
+  .pkm-run-cost {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-run[data-seen] .pkm-run-bar {
+    transition: none;
+  }
+}

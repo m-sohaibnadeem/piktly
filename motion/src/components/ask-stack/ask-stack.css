@@ -1,0 +1,97 @@
+.pkm-stack {
+  container-type: inline-size;
+  display: grid;
+  width: 100%;
+  max-width: 460px;
+  min-height: 196px;
+  margin: 0 auto;
+  padding-top: 18px;
+  font-size: 14px;
+  line-height: 20px;
+  isolation: isolate;
+  --_hair: light-dark(rgb(20 28 46 / 0.1), rgb(255 255 255 / 0.12));
+}
+.pkm-stack > * {
+  grid-area: 1 / 1;
+}
+.pkm-stack p {
+  margin: 0;
+}
+.pkm-stack-card {
+  transform-origin: 50% 0;
+  border-radius: calc(var(--pk-round, 1) * 16px);
+  background: var(--_surface);
+  box-shadow:
+    0 0 0 1px var(--_hair),
+    0 1px 2px light-dark(rgb(20 28 46 / 0.05), transparent),
+    0 14px 30px -16px light-dark(rgb(20 28 46 / 0.2), rgb(0 0 0 / 0.7));
+}
+.pkm-stack-card > div {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 20px;
+}
+.pkm-stack-top {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 13px;
+}
+.pkm-stack-top > span {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: calc(var(--pk-round, 1) * 12px);
+  background: var(--_wash);
+}
+.pkm-stack-top b {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+}
+.pkm-stack-top p {
+  color: var(--_soft);
+}
+.pkm-stack-top strong {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.pkm-stack .pkm-stack-why {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--_hair);
+  color: var(--_soft);
+}
+.pkm-stack-do {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 18px;
+}
+.pkm-stack-do > span {
+  margin-inline-start: auto;
+  color: var(--_soft);
+  font-size: 13px;
+}
+.pkm-stack-empty {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  color: var(--_soft);
+}
+@container (max-width: 340px) {
+  .pkm-stack-top {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .pkm-stack-top > span,
+  .pkm-stack-do > span {
+    display: none;
+  }
+}

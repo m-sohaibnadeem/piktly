@@ -1,0 +1,49 @@
+{
+  "name": "@piktly/vue",
+  "version": "1.0.0",
+  "type": "module",
+  "sideEffects": false,
+  "license": "MIT",
+  "dependencies": {
+    "@piktly/core": "workspace:^"
+  },
+  "description": "Piktly for Vue 3 — tree-shakable, typed, animated.",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./icons/*": {
+      "types": "./icons/*.d.ts",
+      "default": "./icons/*.js"
+    }
+  },
+  "files": [
+    "*.js",
+    "*.d.ts",
+    "icons"
+  ],
+  "peerDependencies": {
+    "vue": ">=3.5"
+  },
+  "keywords": [
+    "icons",
+    "svg",
+    "svg-icons",
+    "icon-library",
+    "piktly",
+    "vue"
+  ],
+  "homepage": "https://piktly.site",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/m-sohaibnadeem/piktly.git",
+    "directory": "packages/vue"
+  },
+  "bugs": "https://github.com/m-sohaibnadeem/piktly/issues",
+  "publishConfig": {
+    "access": "public"
+  }
+}

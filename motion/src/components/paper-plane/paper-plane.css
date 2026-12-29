@@ -1,0 +1,45 @@
+/* A sheet that folds itself. Your own colours: --pk-surface for the paper, --pk-glow for the point. */
+.pkm-dart {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.pkm-dart > * {
+  grid-area: 1 / 1;
+}
+.pkm-dart-sheet {
+  border-radius: calc(var(--pk-round, 1) * 3px);
+  background: light-dark(var(--_surface), color-mix(in srgb, var(--_surface), #fff 4%));
+  box-shadow: var(--_low);
+}
+.pkm-dart[data-held] > .pkm-dart-sheet {
+  visibility: hidden;
+}
+/* The canvas is told its colours here: ink, front, back and the point. */
+.pkm-dart > canvas {
+  position: absolute;
+  z-index: 3;
+  max-width: none;
+  pointer-events: none;
+  color: light-dark(#141815, #cfd6d1);
+  border: 0 solid;
+  border-left-color: light-dark(var(--_surface), color-mix(in srgb, var(--_surface), #fff 4%));
+  border-top-color: light-dark(#f4f1e9, #333b36);
+  border-right-color: light-dark(#fff, #000);
+  outline: 0 solid var(--pk-glow, light-dark(#ee5a36, #ffb27a));
+}
+.pkm-dart-after {
+  align-self: center;
+  min-width: 0;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity calc(0.4s / var(--pk-pace, 1));
+}
+.pkm-dart-after[data-on] {
+  visibility: visible;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-dart-after {
+    transition: none;
+  }
+}

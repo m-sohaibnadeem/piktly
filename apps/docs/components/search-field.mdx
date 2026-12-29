@@ -1,0 +1,49 @@
+---
+title: "Search field"
+description: "A large field to look for something. Its glass becomes the cross that empties it."
+---
+
+[See it move](https://piktly.site/components/search-field)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/search-field.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/search-field.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/search-field.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/search-field.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { useState } from 'react';
+import { SearchField } from '@/components/piktly/search-field';
+
+export function Example() {
+  const [query, setQuery] = useState('');
+  return <SearchField label="Look for a page" value={query} onChange={setQuery} />;
+}
+```
+
+## SearchField
+
+A large field to look for something. Its glass becomes the cross that empties it.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `label` (needed) | `string` |  | What it is called. Read out by screen readers. |
+| `value` (needed) | `string` |  | Keep the value yourself, together with `onChange`. |
+| `onChange` (needed) | `(value: string) => void` |  | Called with the new value. |
+| `clear` | `string` | `'Empty the field'` | What the cross says to those who can’t see it. |
+| `small` | `boolean` |  | For a bar with other things in it. |

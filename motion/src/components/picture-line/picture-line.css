@@ -1,0 +1,201 @@
+/* Your own colours: --pk-leaf for the paper of the prints, --pk-string for the string, --pk-peg for the pegs. */
+.pkm-hung {
+  --_leaf: var(--pk-leaf, light-dark(#fffdf8, #e9e4d8));
+  --_string: var(--pk-string, light-dark(#8b8471, #8d8a80));
+  --_peg: var(--pk-peg, light-dark(#d9b57e, #b8935c));
+  width: 100%;
+  min-width: 0;
+}
+.pkm-hung-room {
+  direction: ltr;
+  position: relative;
+  display: grid;
+  justify-content: safe center;
+  padding: 26px 26px 0;
+  overflow-x: auto;
+  overflow-y: clip;
+  scrollbar-width: none;
+}
+.pkm-hung-room > * {
+  grid-area: 1 / 1;
+}
+.pkm-hung-line {
+  height: 1px;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--_string);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.pkm-hung ul {
+  position: relative;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pkm-hung li {
+  position: absolute;
+  top: 0;
+  width: 0;
+  transform-origin: 0 0;
+}
+.pkm-base .pkm-hung-room li > button {
+  appearance: none;
+  display: block;
+  margin: 14px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.25s cubic-bezier(0.3, 1.4, 0.5, 1);
+  transform-origin: 50% 0;
+}
+.pkm-hung li > button:focus-visible .pkm-hung-card {
+  outline: 2px solid var(--_pen);
+  outline-offset: 4px;
+}
+.pkm-hung li[data-out] > button {
+  visibility: hidden;
+}
+@media (hover: hover) {
+  .pkm-hung li > button:hover {
+    scale: 1.025;
+  }
+}
+.pkm-hung-peg {
+  position: absolute;
+  top: -7px;
+  left: -7px;
+  pointer-events: none;
+  fill: var(--_peg);
+  stroke: rgb(70 46 12 / 0.45);
+  stroke-width: 0.7;
+  filter: drop-shadow(0 1px 1px rgb(30 20 0 / 0.3));
+}
+.pkm-hung-peg path {
+  stroke: light-dark(#8c8c88, #d6d6d0);
+  stroke-width: 2;
+}
+.pkm-hung-card {
+  display: block;
+  width: 100%;
+  padding: 4.5%;
+  background: var(--_leaf);
+  box-shadow:
+    0 0 0 0.5px light-dark(rgb(60 50 30 / 0.2), rgb(0 0 0 / 0.6)),
+    0 1px 2px light-dark(rgb(40 34 20 / 0.16), rgb(0 0 0 / 0.4)),
+    0 12px 22px -10px light-dark(rgb(40 34 20 / 0.4), rgb(0 0 0 / 0.8));
+}
+.pkm-hung-card > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.pkm-hung-card :is(img, svg) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* To look at one of them. */
+.pkm-hung-front {
+  position: fixed;
+  inset: 0;
+  display: none;
+  place-items: center;
+  align-content: center;
+  gap: 26px;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 24px 20px;
+  border: 0;
+  background: none;
+  color: var(--_ink);
+  overflow: hidden;
+}
+.pkm-hung-front[open] {
+  display: grid;
+}
+.pkm-hung-front::backdrop {
+  background: transparent;
+}
+.pkm-hung-front::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: light-dark(rgb(247 247 245 / 0.86), rgb(13 16 15 / 0.86));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.pkm-hung-front[data-on]::before {
+  opacity: 1;
+}
+@starting-style {
+  .pkm-hung-front[data-on]::before {
+    opacity: 0;
+  }
+}
+.pkm-hung-front figure {
+  position: relative;
+  grid-area: 1 / 1;
+  width: min(100vw - 40px, (100dvh - 230px) * var(--_ratio), 860px);
+  margin: 0;
+  will-change: transform;
+}
+.pkm-hung-front figure[data-home] {
+  z-index: 1;
+}
+.pkm-hung-words {
+  position: relative;
+  grid-area: 2 / 1;
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  min-height: 124px;
+  align-content: space-between;
+  text-align: center;
+  transition: opacity 0.2s;
+}
+.pkm-hung-front:not([data-on]) .pkm-hung-words {
+  opacity: 0;
+}
+.pkm-hung-words b {
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.pkm-hung-words p {
+  margin: 2px 0 0;
+  max-width: 30em;
+  font-size: 16px;
+  line-height: 23px;
+  color: var(--_soft);
+  text-wrap: balance;
+}
+.pkm-hung-words > div:last-child {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pkm-base .pkm-hung-words .pkm-tap {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: calc(var(--pk-round, 1) * 20px);
+  background: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-hung-front::before,
+  .pkm-hung-words {
+    transition: none;
+  }
+}

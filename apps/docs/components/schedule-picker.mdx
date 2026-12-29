@@ -1,0 +1,63 @@
+---
+title: "Schedule picker"
+description: "When something runs, as a sentence with a week under it. Change the words or press into the week."
+---
+
+[See it move](https://piktly.site/components/schedule-picker)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/schedule-picker.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/schedule-picker.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/schedule-picker.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/schedule-picker.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { SchedulePicker } from '@/components/piktly/schedule-picker';
+
+export function Example() {
+  return <SchedulePicker label="When it runs" defaultValue={{ every: 'week', day: 0, hour: 8, date: 1 }} />;
+}
+```
+
+## SchedulePicker
+
+When something runs, as a sentence whose words can be changed. Under it is the week, with every run in it.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `value` | `Schedule` |  | Keep the value yourself, together with `onChange`. |
+| `defaultValue` | `Schedule` |  | The value it begins with, when it keeps its own. |
+| `onChange` | `(value: Schedule) => void` |  | Called with the new value. |
+| `label` (needed) | `string` |  | What it is called. Read out by screen readers. |
+| `zone` | `string` |  | The place whose time it is. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type Schedule = {
+  every: 'hour' | 'day' | 'weekday' | 'week' | 'month';
+  /** From 0 to 23. */
+  hour: number;
+  /** From 0, Monday, to 6. */
+  day: number;
+  /** Of the month, from 1 to 28. */
+  date: number;
+};
+```

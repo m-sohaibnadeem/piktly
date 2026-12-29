@@ -1,0 +1,59 @@
+.pkm-rply {
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 21px;
+}
+.pkm-rply p {
+  margin: 0;
+  text-wrap: pretty;
+}
+.pkm-rply .pkm-rply-who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pkm-rply b {
+  font-weight: 550;
+}
+.pkm-rply-who > span:last-child {
+  color: var(--_soft);
+}
+.pkm-rply .pkm-rply-said {
+  justify-self: start;
+  max-width: 88%;
+  padding: 10px 14px;
+  border-radius: calc(var(--pk-round, 1) * 4px) calc(var(--pk-round, 1) * 14px)
+    calc(var(--pk-round, 1) * 14px);
+  background: var(--_wash);
+}
+.pkm-rply-back {
+  justify-self: end;
+  width: 88%;
+  margin-top: 6px;
+  padding: 12px 14px;
+  border-radius: calc(var(--pk-round, 1) * 14px) calc(var(--pk-round, 1) * 14px)
+    calc(var(--pk-round, 1) * 4px);
+  background: var(--_surface);
+  box-shadow:
+    0 0 0 1px var(--_hair),
+    0 10px 22px -14px light-dark(rgb(20 28 46 / 0.2), rgb(0 0 0 / 0.7));
+}
+.pkm-rply-back > p:first-child {
+  margin-bottom: 4px;
+  color: var(--_soft);
+  font-size: 13px;
+  line-height: 18px;
+}
+.pkm-rply-back > p:first-child b {
+  font-weight: 450;
+}
+.pkm-rply-back small {
+  display: block;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid var(--_hair);
+  color: var(--_soft);
+  font-size: 13px;
+  line-height: 18px;
+}

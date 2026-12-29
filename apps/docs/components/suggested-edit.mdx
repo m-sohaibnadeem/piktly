@@ -1,0 +1,83 @@
+---
+title: "Suggested edit"
+description: "One pen button that opens into the question, sends its ink through your text and folds up again. An AI edits the text in front of you. Each line that strikes a word out becomes the line the new one stands on, and you have the last word on every change."
+---
+
+[See it move](https://piktly.site/components/suggested-edit)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/suggested-edit.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/suggested-edit.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/suggested-edit.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/suggested-edit.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { SuggestedEdit } from '@/components/piktly/suggested-edit';
+
+export function Example() {
+  return (
+    <SuggestedEdit
+      defaultValue="We are very happy to just see you here today."
+      onChange={(text) => console.log(text)}
+      suggest={async ({ ask, text, before, after, signal }) => {
+        // your own route: send these to your model and return only the new words, or an async iterable of them
+        const answer = await fetch('/api/edit', { method: 'POST', body: JSON.stringify({ ask, text, before, after }), signal });
+        if (!answer.ok) throw new Error('That didn’t work. Your text is as it was.');
+        return answer.text();
+      }}
+    />
+  );
+}
+```
+
+## SuggestedEdit
+
+Text that an AI can edit in front of you, one change at a time, and you have the last word on each.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `value` | `string` |  | Keep the value yourself, together with `onChange`. |
+| `defaultValue` | `string` | `''` | The value it begins with, when it keeps its own. |
+| `onChange` | `(text: string) => void` |  | The person typed, kept an edit, or took one back. |
+| `suggest` (needed) | `(request: EditRequest) => Promise<string> \| AsyncIterable<string>` |  | Gives the new words, all at once or as they are written. |
+| `asks` | `EditAsk[]` | `ASKS` | Things to ask for with one press. |
+| `label` | `string` | `'Text'` | What it is called. Read out by screen readers. |
+| `placeholder` | `string` | `'Write something'` | What the empty field says. |
+| `askPlaceholder` | `string` | `'Say what to change'` | What the field for an own wish says. |
+
+## Types
+
+```ts
+type EditRequest = {
+  /** What the person asked for. */
+  ask: string;
+  /** The words to change: the selected ones, or all of them. */
+  text: string;
+  /** What stands around them. Don't send it back. */
+  before: string;
+  after: string;
+  signal: AbortSignal;
+};
+
+type EditAsk = {
+  id: string;
+  label: string;
+  /** What to send, if it is more than the label. */
+  ask?: string;
+  /** What to say while it is at work. */
+  doing?: string;
+};
+```

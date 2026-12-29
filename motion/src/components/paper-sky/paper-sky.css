@@ -1,0 +1,54 @@
+.pkm-sky {
+  overflow: hidden;
+  isolation: isolate;
+  min-height: 220px;
+  background: #a9d3ff;
+}
+.pkm-sky > div:first-child {
+  position: absolute;
+  inset: 0;
+}
+.pkm-sky-air {
+  position: absolute;
+  inset: 0;
+}
+.pkm-sky-stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #ffe9b0;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+}
+.pkm-base .pkm-sky-orb {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 84px;
+  height: 84px;
+  margin: -42px;
+  overflow: visible;
+}
+.pkm-base .pkm-sky-hill {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 36%;
+}
+.pkm-base .pkm-sky-hill[data-near] {
+  height: 21%;
+}
+/* At night the far hill is dark too. Whoever stands there keeps their colour. */
+.pkm-sky-dark {
+  position: absolute;
+  inset: auto 0 0;
+  height: 36%;
+  background: linear-gradient(transparent, #101a4a 60%);
+  mix-blend-mode: multiply;
+}
+.pkm-sky-who {
+  position: absolute;
+  inset: 0;
+}

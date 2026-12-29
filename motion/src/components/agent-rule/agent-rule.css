@@ -1,0 +1,15 @@
+.pkm-arule {
+  font-size: 15px;
+  line-height: 22px;
+}
+.pkm-arule > .pkm-sw {
+  display: flex;
+}
+.pkm-arule > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--_soft);
+}

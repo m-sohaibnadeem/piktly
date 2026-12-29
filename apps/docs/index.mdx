@@ -1,0 +1,37 @@
+---
+title: Everything starts with a point
+description: 2,601 icons and 134 motion components, drawn with one pen. They are free, and the code is yours.
+---
+
+Piktly has two halves. The icons are packages for React, Vue, Svelte, the web, Flutter and SwiftUI. The motion components are copied into your project, so you can change every line of them.
+
+<CardGroup cols={2}>
+  <Card title="The five rules" icon="sparkles" href="/motion/foundation">Why all of it feels like one thing.</Card>
+  <Card title="Your colours and your feel" icon="palette" href="/motion/colours">Five colours, and one number each for corners, pace and bounce.</Card>
+</CardGroup>
+
+## Your first component
+
+<Steps>
+  <Step title="Add it">
+    <CodeGroup>
+    ```bash title="npm"
+    npx shadcn@latest add https://piktly.site/r/string-slider.json
+    ```
+    ```bash title="pnpm"
+    pnpm dlx shadcn@latest add https://piktly.site/r/string-slider.json
+    ```
+    </CodeGroup>
+  </Step>
+  <Step title="Use it">
+    ```tsx app/page.tsx {4}
+    import { StringSlider } from '@/components/piktly/string-slider';
+
+    export default function Page() {
+      return <StringSlider label="Volume" defaultValue={40} unit="%" />;
+    }
+    ```
+  </Step>
+</Steps>
+
+<Note>The components need React 19 and `motion`. The command adds what is missing.</Note>

@@ -1,0 +1,72 @@
+---
+title: "Portrait"
+description: "Somebody, drawn with a pen, for whoever has no photo. Hair and clothes come from the name and stay the same, or you choose them. They look after your hand, blink when they look elsewhere, and can speak."
+---
+
+[See it move](https://piktly.site/components/portrait)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/portrait.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/portrait.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/portrait.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/portrait.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { Portrait } from '@/components/piktly/portrait';
+
+export function Example() {
+  return (
+    <>
+      <Portrait name="Mara Lindt" />
+      <Portrait name="Theo Okafor" look={{ hair: 'curls', glasses: true, cloth: 'lines' }} talking />
+    </>
+  );
+}
+```
+
+## Portrait
+
+Somebody, drawn with a pen for whoever has no photo. They look after your hand, blink when they look elsewhere, and can speak.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `name` (needed) | `string` |  | Without a `look`, hair and clothes come from the name, and stay the same. |
+| `look` | `Person` |  | Hair, glasses, beard and clothes. What you leave out comes from the name, and is always the same. |
+| `talking` | `boolean` | `false` | They speak. |
+| `watch` | `boolean` | `true` | They look after your hand. |
+| `size` | `number \| string` | `120` | How large it is. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type Hair =
+  'short' | 'side' | 'bob' | 'long' | 'bun' | 'curls' | 'round' | 'tail' | 'none' | 'cap' | 'scarf';
+
+type Person = {
+  tone?: Tone;
+  cloth?: Tone;
+  hair?: Hair;
+  glasses?: boolean;
+  beard?: boolean;
+  moustache?: boolean;
+  wear?: Wear;
+};
+
+type Tone = 'ink' | 'lines' | 'paper';
+
+type Wear = 'round' | 'collar' | 'roll' | 'hood' | 'open';
+```

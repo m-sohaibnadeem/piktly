@@ -1,0 +1,111 @@
+/* Follows the page's color-scheme. The other way round from the page, so that it can be read over anything. */
+.pkm-tip-at {
+  display: contents;
+}
+.pkm-tip {
+  --_back: var(--pk-ink, light-dark(#141815, #f1f4f1));
+  --_text: var(--pk-surface, light-dark(#fff, #1b201d));
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 2147483000;
+  width: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: none;
+  color: var(--_text);
+  font-size: 15px;
+  line-height: 20px;
+  text-align: start;
+  pointer-events: none;
+}
+.pkm-tip *,
+.pkm-tip *::before {
+  box-sizing: border-box;
+}
+.pkm-tip > svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  filter: drop-shadow(0 1px 1px light-dark(rgb(16 24 19 / 0.2), rgb(0 0 0 / 0.4)))
+    drop-shadow(0 8px 12px light-dark(rgb(16 24 19 / 0.2), rgb(0 0 0 / 0.4)));
+}
+.pkm-tip path {
+  fill: var(--_back);
+  pointer-events: auto;
+}
+.pkm-tip-size {
+  position: absolute;
+  left: 0;
+  top: 0;
+  visibility: hidden;
+  width: max-content;
+  max-width: min(264px, 100vw - 16px);
+}
+.pkm-tip-words {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: clip;
+  transform-origin: 0 0;
+}
+.pkm-tip-words > .pkm-written {
+  height: 100%;
+}
+.pkm-tip-words > .pkm-written > span {
+  width: max-content;
+  max-width: min(264px, 100vw - 16px);
+  height: max-content;
+  white-space: normal;
+  overflow: visible;
+}
+.pkm-tip-in {
+  display: block;
+  padding: 7px 12px 8px;
+}
+.pkm-tip-first {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.pkm-tip-first > span {
+  margin-inline-end: 4px;
+}
+.pkm-tip-first > span:last-child {
+  margin: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.pkm-tip kbd {
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  margin: 0 -4px 0 4px;
+  padding: 0 5px;
+  border: 0;
+  border-radius: calc(var(--pk-round, 1) * 6px);
+  font: inherit;
+  font-size: 13px;
+  line-height: 20px;
+  color: inherit;
+  background: color-mix(in srgb, var(--_text) 17%, transparent);
+}
+.pkm-tip kbd + kbd {
+  margin-inline-start: 2px;
+}
+.pkm-tip-more {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 19px;
+  text-wrap: pretty;
+  color: color-mix(in srgb, var(--_text) 76%, transparent);
+}

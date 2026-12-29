@@ -1,0 +1,14 @@
+.pkm-thing {
+  filter: drop-shadow(0 2px 2px rgb(40 20 0 / 0.22));
+}
+.pkm-thing text {
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  fill: #1b1712;
+}
+.pkm-thing-own {
+  display: block;
+  height: auto;
+  overflow: visible;
+}

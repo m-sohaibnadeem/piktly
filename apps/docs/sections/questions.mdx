@@ -1,0 +1,70 @@
+---
+title: "Questions"
+description: "Every question mark is a thread. Press a question, and its point runs through the answer, pulls the thread out of the question mark, and becomes the full stop. The last question is empty: people write their own, the question mark goes along with their words, and what is like it stays lit. Answer it from your help pages, an assistant or a person. Every answer is in the page for search engines."
+---
+
+[See it move](https://piktly.site/sections/questions)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/questions.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/questions.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/questions.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/questions.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { Questions } from '@/components/piktly/questions';
+
+export function Example() {
+  return (
+    <Questions
+      items={[{ q: 'Can I change it later?', a: 'Yes, at any time.' }, { q: 'How long does it take?', a: 'Three to five days.' }]}
+      onAsk={async (question) => {
+        // Ask your help pages, an assistant or a person here.
+        await new Promise((r) => setTimeout(r, 1200));
+        return `We have your question: ${question} Somebody will write to you.`;
+      }}
+    />
+  );
+}
+```
+
+## Questions
+
+Every question mark is a thread. Press a question, and its point runs through the answer, pulls the thread out of the question mark, and becomes the full stop.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `items` (needed) | `Question[]` |  | What is in it, in order. |
+| `onAsk` | `(question: string) => Promise<ReactNode>` |  | People can ask something of their own. Return the answer, from your help pages, an assistant or a person: it is written like the others. |
+| `many` | `boolean` |  | Several may be open at once. |
+| `defaultOpen` | `number[]` | `[]` | The first one is open. |
+| `onOpen` | `(open: number[]) => void` |  | Called when something is opened. |
+| `level` | `2 \| 3 \| 4` | `3` | The level of the headings. |
+| `words` | `Partial<QuestionsWords>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type Question = {
+  q: string;
+  a: ReactNode;
+  /** With this in the address, the question is open: /help#prices */
+  id?: string;
+};
+
+type QuestionsWords = typeof WORDS;
+```

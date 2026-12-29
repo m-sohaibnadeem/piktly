@@ -1,0 +1,64 @@
+---
+title: "Reorder list"
+description: "The lines between the rows are strings. The row that you carry plucks every one that it passes, and the others make room. With the mouse, a finger or the keyboard."
+---
+
+[See it move](https://piktly.site/components/reorder-list)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/reorder-list.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/reorder-list.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/reorder-list.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/reorder-list.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { useState } from 'react';
+import { ReorderList } from '@/components/piktly/reorder-list';
+
+export function Example() {
+  const [items, setItems] = useState([{ id: 'room', label: 'Book the room' }, { id: 'band', label: 'Call the band' }, { id: 'mail', label: 'Send the invitations' }]);
+  return <ReorderList label="Things to do" numbered items={items} onReorder={setItems} />;
+}
+
+// Return a promise from onReorder to save it: when it fails, the rows go back
+```
+
+## ReorderList
+
+The lines between the rows are strings. The row that you carry plucks every one that it passes, and the others make room.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `items` (needed) | `T[]` |  | What is in it, in order. |
+| `onReorder` (needed) | `(items: T[]) => unknown` |  | Called when a row is put down in another place. Return a promise to save it: when it fails, the rows go back. |
+| `label` (needed) | `string` |  | What it is called. Read out by screen readers. |
+| `numbered` | `boolean` |  | Writes the place in front of every row. |
+| `disabled` | `boolean` |  | Can be seen, but not used. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type ReorderItem = {
+  id: string;
+  label: string;
+  note?: string;
+  icon?: ReactNode;
+  /** Stands at the end of the row, before the grip. */
+  end?: ReactNode;
+};
+```

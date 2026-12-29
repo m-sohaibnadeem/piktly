@@ -1,0 +1,79 @@
+---
+title: "Permission table"
+description: "What an agent may do alone, what it asks first, and what it never does. One string goes through all of the knobs, so you see at a glance how far it may go."
+---
+
+[See it move](https://piktly.site/components/permission-table)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/permission-table.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/permission-table.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/permission-table.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/permission-table.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { PermissionTable } from '@/components/piktly/permission-table';
+
+export function Example() {
+  return <PermissionTable
+    label="What it may do"
+    rows={[
+      { id: 'mail', label: 'Send email', says: { free: 'Sends by itself', ask: 'Shows you each one', never: 'Only drafts' } },
+      { id: 'files', label: 'Delete files', says: { free: 'Deletes', ask: 'Asks you', never: 'Never deletes' } },
+    ]}
+    defaultValue={{ mail: { may: 'free' }, files: { may: 'never' } }}
+  />;
+}
+```
+
+## Made of
+
+- [Number stepper](/components/number-stepper)
+
+## PermissionTable
+
+What an agent may do alone, what it has to ask for, and what it may never do. One string runs through all the answers, so you see at a glance how much it is trusted with.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `rows` (needed) | `PermissionRow[]` |  | What it could do, and what each of the three answers means there. |
+| `value` | `PermissionValue` |  | Keep the value yourself, together with `onChange`. |
+| `defaultValue` (needed) | `PermissionValue` |  | The value it begins with, when it keeps its own. |
+| `onChange` | `(value: PermissionValue) => void` |  | Called with the new value. |
+| `label` (needed) | `string` |  | What it is called. Read out by screen readers. |
+| `sign` | `'$' \| '€' \| '£'` | `'$'` | The sign of the currency. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type Permission = 'free' | 'ask' | 'never';
+
+type PermissionRow = {
+  id: string;
+  label: string;
+  mark?: ReactNode;
+  /** What is true then, in a few words. */
+  says: Record<Permission, string>;
+  /** Alone only up to this much. Above it, it asks. */
+  limit?: { min: number; max: number; step: number };
+};
+
+type PermissionValue = Record<string, { may: Permission; limit?: number }>;
+```

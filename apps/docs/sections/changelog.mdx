@@ -1,0 +1,85 @@
+---
+title: "Changelog"
+description: "What has changed, as the rings of a tree. Every release is a ring as wide as there is in it, and the tree is as old as the one that you are reading. One line goes from the ring to its words. Look only at what is new, better or fixed, and the rings change with it. With an address for every release, and a mark where somebody stopped reading."
+---
+
+[See it move](https://piktly.site/sections/changelog)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/changelog.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/changelog.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/changelog.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/changelog.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { Changelog } from '@/components/piktly/changelog';
+
+export function Example() {
+  return (
+    <Changelog
+      title="What has grown"
+      read="v1"
+      releases={[
+        { id: 'v2', version: '2.0', date: '2026-05-01', big: true, title: 'Nobody talks any more', new: ['Episodes without a word.'], better: ['Half as long.'] },
+        { id: 'v1', version: '1.0', date: '2025-08-03', new: ['The first episode.'], fixed: ['A zip.'] },
+      ]}
+    />
+  );
+}
+```
+
+## Made of
+
+- [Tree rings](/components/tree-rings)
+
+## Changelog
+
+What has changed, as the rings of a tree. Every release is a ring as wide as there is in it, and the tree is as old as the one you are reading.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `releases` (needed) | `Release[]` |  | The newest first. |
+| `title` | `ReactNode` |  | The title. |
+| `text` | `ReactNode` |  | The words under the title. |
+| `read` | `string` |  | The `id` of the last one that this person has read. |
+| `first` | `number` | `6` | How many are open at first. The tree always has all its rings. |
+| `heading` | `1 \| 2 \| 3` | `2` | Which heading the title is, so that the outline of your page is right. |
+| `locale` | `string` | `'en-US'` | The language and place to write numbers and dates for, such as `de-DE`. |
+| `words` | `Partial<Words>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type Kind = 'new' | 'better' | 'fixed';
+
+type Release = {
+  /** For the address of it, such as "v2-4". */
+  id: string;
+  version: string;
+  /** As in "2026-05-14". */
+  date: string;
+  title?: string;
+  text?: ReactNode;
+  new?: ReactNode[];
+  better?: ReactNode[];
+  fixed?: ReactNode[];
+  /** A branch grew here: it gets a knot in the wood. */
+  big?: boolean;
+  /** Anything else, such as a picture. */
+  children?: ReactNode;
+};
+```

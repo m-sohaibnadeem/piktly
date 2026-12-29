@@ -1,0 +1,51 @@
+---
+title: "Contact piece"
+description: "Somebody new, with what was found out about them, and where it was found."
+---
+
+[See it move](https://piktly.site/components/contact-piece)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/contact-piece.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/contact-piece.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/contact-piece.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/contact-piece.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { ContactPiece } from '@/components/piktly/contact-piece';
+
+export function Example() {
+  return <ContactPiece name="Ida Holm" role="Halden Print" facts={[{ label: 'Does', value: 'Books and catalogues' }]} source="Found on their website" />;
+}
+```
+
+## Made of
+
+- [Piece](/components/piece)
+
+## ContactPiece
+
+Somebody new, with what was found out about them, and where it was found.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `name` (needed) | `string` |  | Its name when a form is sent. |
+| `role` (needed) | `string` |  | Where they work, or what they do. |
+| `facts` (needed) | `{ label: string; value: ReactNode }[]` |  | What was found out about them. |
+| `source` (needed) | `string` |  | Where all of it is from. |
+| `className` | `string` |  | A class of your own on the outermost element. |

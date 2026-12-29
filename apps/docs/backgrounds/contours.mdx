@@ -1,0 +1,73 @@
+---
+title: "Contours"
+description: "A background: a map in pen lines that stands up and becomes hills. They rise under the hand, and where you press. One point walks from summit to summit, goes round what is steep, and leaves a dotted line. It can be the full stop of your title."
+---
+
+[See it move](https://piktly.site/backgrounds/contours)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/contours.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/contours.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/contours.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/contours.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { useRef, useState } from 'react';
+import { Contours } from '@/components/piktly/contours';
+
+export function Example() {
+  const title = useRef<HTMLDivElement>(null);
+  const [flat, setFlat] = useState(false);
+  return (
+    <Contours tilt={flat ? 0 : 1} around={[title]}>
+      <section style={{ minHeight: '90svh', display: 'grid', justifyItems: 'center', alignContent: 'start', paddingTop: '15svh' }}>
+        <div ref={title}>
+          <h1>See the whole way</h1>
+          <button onClick={() => setFlat(!flat)}>{flat ? 'Stand it up' : 'From above'}</button>
+        </div>
+      </section>
+    </Contours>
+  );
+}
+```
+
+## Contours
+
+A map in pen lines that stands up and becomes hills. They rise under the hand, and one point walks from summit to summit. It is only a picture: readers of the screen are not told of it.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` |  | What stands in front of it. |
+| `level` | `number` | `0.62` | Where the middle of the land is, from 0 at the top to 1 at the foot. |
+| `tilt` | `number` | `1` | 0 is a map, seen from above. 1 stands up. Change it, and it glides there. |
+| `height` | `number` | `1` | How high the hills are: 1. |
+| `walk` | `boolean` | `true` | Somebody walks from summit to summit, and leaves a dotted line. |
+| `from` | `RefObject<HTMLElement \| null>` |  | The walker comes out of this, such as the full stop of a title. It gets `data-gone` then. |
+| `one` | `boolean` | `true` | False: the walker has no colour of its own, because that one is a point on your page. |
+| `fade` | `number` | `0.2` | How much of it fades at the foot: 0.2. |
+| `around` | `RefObject<HTMLElement \| null>[]` |  | It is not drawn over these, so that words can be read. |
+| `part` | `number` | `0.2` | Wait until this much of it is in view. |
+| `ref` | `Ref<ContoursHandle>` |  | Lets you tell it to do something from your code. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type ContoursHandle = {
+  /** A hill rises there, a place on the screen, and sinks again. */
+  lift: (at: { x: number; y: number }, much?: number) => void;
+};
+```

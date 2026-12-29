@@ -1,0 +1,65 @@
+---
+title: "Source book"
+description: "An answer, and the open book that it is from. A string goes from each sentence to its line, and under the page to the other side."
+---
+
+[See it move](https://piktly.site/components/source-book)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/source-book.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/source-book.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/source-book.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/source-book.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { SourceBook } from '@/components/piktly/source-book';
+
+export function Example() {
+  return (
+    <SourceBook
+      question="Do I get my money back?"
+      parts={[
+        { text: 'Yes, if you paid less than 30 days ago.', page: 0, line: 0 },
+        { text: 'It takes three to five days.', page: 0, line: 1 },
+      ]}
+      pages={[
+        {
+          title: 'Refund policy',
+          lines: ['We refund every payment within 30 days.', 'It goes back to your card in three to five days.'],
+        },
+        { title: 'Closing your account', lines: ['You can cancel at any time.', 'We keep your files for 90 days.'] },
+      ]}
+    />
+  );
+}
+```
+
+## Made of
+
+- [Answer and source](/components/answer-source)
+- [Open book](/components/open-book)
+
+## SourceBook
+
+An answer, and the open book that it is from. A string goes from each sentence to its line. When the line is on the right, the string goes under the page and comes up in the fold.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `question` (needed) | `string` |  | What was asked. |
+| `parts` (needed) | `AnswerPart[]` |  | The answer, sentence by sentence. Each names its page and its line. |
+| `pages` (needed) | `[BookPage, BookPage]` |  | Two pages: an open book. |
+| `reader` | `ReactNode \| ((line: number, page: number) => ReactNode)` |  | Somebody who reads along, over the edge of the book. |
+| `className` | `string` |  | A class of your own on the outermost element. |

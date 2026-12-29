@@ -1,0 +1,46 @@
+---
+title: "Dot ground"
+description: "A quiet ground of dots. When something happens on it, a wave goes through the dots from that place."
+---
+
+[See it move](https://piktly.site/backgrounds/dot-ground)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/dot-ground.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/dot-ground.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/dot-ground.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/dot-ground.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { DotGround } from '@/components/piktly/dot-ground';
+
+export function Example() {
+  return <DotGround>Your page</DotGround>;
+}
+```
+
+## DotGround
+
+A quiet ground of dots, for things that are connected. It rests until something happens on it.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `children` (needed) | `ReactNode` |  | What is inside it. |
+| `from` | `string \| null` |  | Where something has just happened: a CSS selector of something on the ground. When it changes, a ring goes through the dots from there. |
+| `turn` | `boolean` |  | The ring is in the colour of what waits for a person. |
+| `className` | `string` |  | A class of your own on the outermost element. |

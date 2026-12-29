@@ -1,0 +1,55 @@
+---
+title: "Spend bar"
+description: "What was used of a limit, and where it is going, in one bar."
+---
+
+[See it move](https://piktly.site/components/spend-bar)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/spend-bar.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/spend-bar.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/spend-bar.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/spend-bar.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { SpendBar } from '@/components/piktly/spend-bar';
+
+export function Example() {
+  return <SpendBar title="June" limit={500} used={240} expected={396} format={(value) => `$${value}`} />;
+}
+```
+
+## Made of
+
+- [Piece](/components/piece)
+
+## SpendBar
+
+What was used of a limit, and where it is going.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `title` (needed) | `string` |  | The title. |
+| `limit` (needed) | `number` |  | How much there may be of it. |
+| `used` (needed) | `number` |  | What was used so far. |
+| `expected` | `number` |  | What it comes to in the end, if it goes on like this. |
+| `format` | `(value: number) => string` | `String` | How a number is written. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `items` | `{ label: string; value: ReactNode }[]` |  | What it went on, under the bar. |
+| `whole` | `boolean` |  | All of the items are read. Otherwise they fade out towards the end, as in a picture. |
+| `className` | `string` |  | A class of your own on the outermost element. |

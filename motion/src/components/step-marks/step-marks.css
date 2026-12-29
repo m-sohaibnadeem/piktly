@@ -1,0 +1,31 @@
+.pkm-marks {
+  --_turn: var(--pk-turn, light-dark(#d4490c, #ff9257));
+  display: inline-flex;
+  align-items: center;
+}
+.pkm-marks > span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: calc(var(--pk-round, 1) * 9px);
+  background: var(--_wash);
+}
+.pkm-marks > span + span {
+  margin-inline-start: 12px;
+}
+.pkm-marks > span + span::before {
+  content: '';
+  position: absolute;
+  inset-inline-end: 100%;
+  top: 50%;
+  width: 12px;
+  height: 1.5px;
+  margin-top: -0.75px;
+  background: light-dark(rgb(24 34 28 / 0.2), rgb(255 255 255 / 0.2));
+}
+.pkm-marks > span[data-ask] {
+  background: color-mix(in srgb, var(--_turn) 13%, transparent);
+  color: var(--_turn);
+}

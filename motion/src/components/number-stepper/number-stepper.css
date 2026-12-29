@@ -1,0 +1,134 @@
+.pkm-by {
+  display: inline-grid;
+  gap: 8px;
+  justify-items: start;
+}
+.pkm-by[data-off] {
+  opacity: 0.5;
+}
+.pkm-by > label {
+  font-weight: 600;
+}
+.pkm-by-box {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 8px;
+  border-radius: calc(var(--pk-round, 1) * 24px);
+}
+.pkm-by-mid {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 60px;
+  height: 48px;
+  padding: 0 8px;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+}
+.pkm-by[data-off] .pkm-by-mid {
+  cursor: default;
+}
+.pkm-by-no {
+  display: block;
+  height: 22px;
+}
+.pkm-by-unit {
+  color: var(--_soft);
+  white-space: nowrap;
+}
+.pkm-base .pkm-by-mid input {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--pk-round, 1) * 12px);
+  outline: none;
+  background: none;
+  box-shadow: none;
+  color: transparent;
+  caret-color: transparent;
+  font: inherit;
+  font-size: 20px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  cursor: inherit;
+  pointer-events: none;
+}
+.pkm-by-mid input::selection {
+  background: none;
+}
+.pkm-base .pkm-by-mid input[data-typing] {
+  color: var(--_ink);
+  caret-color: var(--_pen);
+  pointer-events: auto;
+  cursor: text;
+}
+.pkm-by-mid input[data-typing]::selection {
+  background: color-mix(in srgb, var(--_pen) 24%, transparent);
+}
+.pkm-by-mid::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  width: 24px;
+  height: 2px;
+  margin-left: -12px;
+  border-radius: 1px;
+  background: var(--_pen);
+  scale: 0 1;
+  opacity: 0;
+  transition:
+    scale 0.2s cubic-bezier(0.2, 0.9, 0.3, 1),
+    opacity 0.1s;
+}
+.pkm-by-mid:has(input:focus-visible)::after {
+  scale: 1;
+  opacity: 1;
+}
+.pkm-by-box .pkm-tap {
+  color: var(--_ink);
+}
+.pkm-by-box .pkm-tap svg {
+  overflow: visible;
+}
+.pkm-by-box .pkm-tap[aria-disabled] {
+  color: var(--_soft);
+  cursor: default;
+}
+/* Small, but as easy to hit. */
+.pkm-by[data-small] .pkm-by-box {
+  height: 36px;
+  padding: 0 2px;
+  border-radius: calc(var(--pk-round, 1) * 18px);
+  box-shadow: none;
+  background: var(--_wash);
+}
+.pkm-by[data-small] .pkm-by-mid {
+  height: 36px;
+  min-width: 50px;
+  padding: 0 2px;
+}
+.pkm-by[data-small] .pkm-by-no {
+  height: 18px;
+}
+.pkm-by[data-small] .pkm-by-mid::after {
+  bottom: 5px;
+}
+.pkm-base.pkm-by[data-small] .pkm-by-mid input {
+  font-size: 16px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-by-mid::after {
+    transition: none;
+  }
+}

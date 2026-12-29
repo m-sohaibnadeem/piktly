@@ -1,0 +1,90 @@
+---
+title: "Approve an action"
+description: "Asks a person before an AI agent does something that matters. Shows exactly what will be used, and can still be stopped."
+---
+
+[See it move](https://piktly.site/components/approve-action)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/approve-action.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/approve-action.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/approve-action.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/approve-action.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { useState } from 'react';
+import { ApproveAction, type ActionStatus } from '@/components/piktly/approve-action';
+
+export function Example({ send }: { send: (values: Record<string, string>) => Promise<void> }) {
+  const [status, setStatus] = useState<ActionStatus>('asking');
+  return (
+    <ApproveAction
+      title="Send this email to Mia?" doing="Sending" done="Sent to Mia" undone="Nothing was sent"
+      to={{ label: 'Mail', icon: 'mail' }}
+      fields={[{ id: 'subject', label: 'Subject', value: 'Friday', edit: true }]}
+      status={status}
+      onApprove={async ({ values }) => {
+        setStatus('working');
+        await send(values).then(() => setStatus('done'), () => setStatus('failed'));
+      }}
+      onDeny={() => setStatus('denied')}
+    />
+  );
+}
+```
+
+## ApproveAction
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `title` (needed) | `string` |  | The question, with the facts in it: "Send this email to 240 people?" |
+| `doing` (needed) | `string` |  | While it happens: "Sending to 240 people". |
+| `done` (needed) | `string` |  | Afterwards: "Sent to 240 people". |
+| `undone` (needed) | `string` |  | When it is refused or runs out of time: "Nothing was sent". |
+| `status` (needed) | `ActionStatus` |  | Where it has got to. You keep it, because your code does the work. |
+| `error` | `string` |  | What went wrong, in your words. |
+| `from` | `string` |  | Who asks. |
+| `to` (needed) | `{ label: string; icon: InkShape }` |  | What it wants to reach. |
+| `why` | `string` |  | Why it wants this. |
+| `fields` | `ActionField[]` |  | Exactly what will be used. What you see here is what `onApprove` gets. |
+| `children` | `ReactNode` |  | Anything else to look at first. |
+| `yes` | `string` |  | The word for yes. |
+| `no` | `string` |  | The word for no. |
+| `sure` | `string` |  | For things that hurt if they are wrong: a second press with these words, such as "Yes, pay €1,240". |
+| `warning` | `string` |  | What cannot be undone, in one line. |
+| `grace` | `number` |  | Milliseconds in which it can still be stopped. Nothing happens before they are over. 0 turns it off. |
+| `scopes` | `{ id: string; label: string; note?: string }[]` |  | How long a yes is good for. The first one is chosen. |
+| `expires` | `number` |  | A moment, as from Date.now(), after which the question is withdrawn. |
+| `turn` | `boolean` |  | false: another question comes first. |
+| `onApprove` (needed) | `(answer: { values: Record<string, string>; scope?: string }) => void` |  | Called with the values as they were edited, and for how long the answer counts. |
+| `onDeny` (needed) | `() => void` |  | Called when the answer is no. |
+| `onInstead` | `(text: string) => void` |  | After a no: what it should do instead. |
+| `onExpire` | `() => void` |  | Called when the time is up. |
+| `onAgain` | `() => void` |  | Ask again, after it failed or ran out of time. |
+
+## Types
+
+```ts
+type ActionField = {
+  id: string;
+  label: string;
+  value: string;
+  /** The person may change it before saying yes. */
+  edit?: boolean;
+};
+
+type ActionStatus = 'asking' | 'working' | 'done' | 'failed' | 'denied' | 'expired';
+```

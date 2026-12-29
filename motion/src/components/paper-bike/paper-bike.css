@@ -1,0 +1,77 @@
+.pkm-bike {
+  position: relative;
+}
+.pkm-base .pkm-bike > svg,
+.pkm-bike > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+/* The saddle is 98 of 240 from the back, and 108 of 240 above the ground. */
+.pkm-bike-rider {
+  position: absolute;
+  left: 24%;
+  bottom: 0;
+  width: 34%;
+  margin-bottom: 44%;
+}
+.pkm-bike-tyre {
+  fill: #1b1712;
+}
+.pkm-bike-light {
+  fill: var(--_light);
+}
+.pkm-bike-dark {
+  fill: var(--_dark);
+}
+.pkm-bike-hub {
+  fill: #1b1712;
+}
+.pkm-bike-frame,
+.pkm-bike-metal,
+.pkm-bike-black,
+.pkm-bike-crease,
+.pkm-bike-arm {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pkm-bike-frame {
+  stroke: var(--_frame);
+  stroke-width: 9;
+}
+.pkm-bike-metal {
+  stroke: #dfe3e6;
+  stroke-width: 6;
+}
+.pkm-bike-black {
+  stroke: #1b1712;
+  stroke-width: 7;
+}
+.pkm-bike-seat {
+  fill: #1b1712;
+  stroke: #1b1712;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.pkm-bike-crease {
+  stroke: #fff;
+  stroke-width: 1.4;
+  opacity: 0.4;
+}
+.pkm-bike-arm {
+  stroke-width: 11;
+  stroke-dasharray: 0 2;
+  opacity: 0;
+}
+.pkm-bike-arm[data-on] {
+  stroke-dasharray: 1 2;
+  opacity: 1;
+  transition: stroke-dasharray calc(0.35s / var(--pk-pace, 1)) 0.2s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-bike-arm[data-on] {
+    transition: none;
+  }
+}

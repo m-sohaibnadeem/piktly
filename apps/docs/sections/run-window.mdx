@@ -1,0 +1,84 @@
+---
+title: "Run window"
+description: "Your app in a window, with one run open: where it is, what came of each step, the question that it stops at, and what it works on."
+---
+
+[See it move](https://piktly.site/sections/run-window)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/run-window.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/run-window.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/run-window.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/run-window.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { RunWindow } from '@/components/piktly/run-window';
+
+export function Example() {
+  return <RunWindow
+      logo="Plainrun"
+      here="runs"
+      pages={[{ id: 'runs', label: 'Runs', href: '/runs', mark: null, count: 1 }]}
+      title="Invoice for Halden Print"
+      state="ask"
+      status="Waits for you"
+      map={{ label: 'Steps', steps: [{ id: 'a', label: 'Invoice', state: 'done' }, { id: 'b', label: 'Ask you', state: 'ask' }] }}
+      steps={[
+        { id: 'a', title: 'Create the invoice', said: 'Invoice 1043', time: '920 ms', state: 'done' },
+        { id: 'b', title: 'Ask me', state: 'ask', more: <p>Send it to Halden Print?</p> },
+      ]}
+    />;
+}
+```
+
+## Made of
+
+- [Run map](/components/run-map)
+
+## RunWindow
+
+Your app in a window, with one run open: where it is, what came of each step, and what it works on.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `logo` (needed) | `ReactNode` |  | Your name or your sign. |
+| `pages` (needed) | `{ id: string; label: string; href: string; mark: ReactNode; count?: number }[]` |  | The pages of your app, at the side. |
+| `here` (needed) | `string` |  | The page that is open. |
+| `title` (needed) | `string` |  | The title. |
+| `status` (needed) | `ReactNode` |  | Where the run is right now, in two or three words. |
+| `state` (needed) | `MapState` |  | How the run stands. |
+| `actions` | `ReactNode` |  | What can be done with it. |
+| `map` (needed) | `RunMapProps` |  | The line of steps at the top. |
+| `steps` (needed) | `WindowStep[]` |  | What came of each step. |
+| `paper` | `ReactNode` |  | What it works on. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type WindowStep = {
+  id: string;
+  title: string;
+  state: MapState;
+  /** What came of it, in a few words. */
+  said?: ReactNode;
+  time?: ReactNode;
+  /** Opens under it: a question, for example. */
+  more?: ReactNode;
+};
+```

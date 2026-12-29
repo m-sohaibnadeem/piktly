@@ -1,0 +1,52 @@
+---
+title: "Day switch"
+description: "Light or dark. The sun goes across, is the moon when it gets there, and falls asleep."
+---
+
+[See it move](https://piktly.site/components/day-switch)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/day-switch.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/day-switch.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/day-switch.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/day-switch.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { DaySwitch } from '@/components/piktly/day-switch';
+
+export function Example() {
+  return <DaySwitch onChange={(night) => document.documentElement.classList.toggle('dark', night)} />;
+}
+```
+
+## Made of
+
+- [Paper eyes](/components/paper-eyes)
+
+## DaySwitch
+
+Day and night. The sun goes across and is the moon when it gets there, and falls asleep.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `night` | `boolean` |  | Whether it is night. Without it, the switch keeps that by itself. |
+| `defaultNight` | `boolean` | `false` | Dark at the beginning. |
+| `onChange` | `(night: boolean) => void` |  | Called with the new value. |
+| `label` | `string` | `'Dark mode'` | What it does, for everybody who can’t see it. |
+| `size` | `number` | `88` | How wide it is, in pixels. |
+| `className` | `string` |  | A class of your own on the outermost element. |

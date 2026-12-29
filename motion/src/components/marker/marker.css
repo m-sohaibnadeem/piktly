@@ -1,0 +1,94 @@
+/* Your own colours: --pk-marker for the pen, --pk-glow for the dot where somebody has written something. */
+.pkm-marker {
+  --_marker: var(--pk-marker, light-dark(#ffdf6b, #6e5a1c));
+  isolation: isolate;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+.pkm-marker > svg {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--_marker);
+}
+.pkm-marker > svg path {
+  stroke-linecap: butt;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: skewX(-7deg);
+  transition: stroke 0.2s;
+}
+.pkm-marker > svg path[data-on] {
+  stroke: color-mix(in srgb, var(--_marker), light-dark(#ff9d2e, #c79a2c) 38%);
+}
+.pkm-marker circle {
+  fill: var(--pk-glow, light-dark(#ee5a36, #ffb27a));
+  stroke: none;
+}
+.pkm-marker ::selection {
+  background: color-mix(in srgb, var(--_marker) 55%, transparent);
+}
+.pkm-marker-tool {
+  position: absolute;
+  z-index: 6;
+  width: 0;
+  height: 0;
+}
+.pkm-marker-tool > .pkm-plane {
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--_up) * 0px);
+  width: max-content;
+  max-width: min(340px, 100vw - 32px);
+  padding: 5px;
+  border-radius: calc(var(--pk-round, 1) * 21px);
+  box-shadow: var(--_high);
+  translate: calc(-50% + var(--_by, 0px)) calc((1 - var(--_up)) * 100%);
+}
+.pkm-marker-tool > .pkm-plane > div {
+  display: flex;
+  gap: 2px;
+  justify-content: end;
+}
+.pkm-marker-tool textarea {
+  display: block;
+  width: 300px;
+  max-width: 100%;
+  margin: 0 0 4px;
+  padding: 9px 11px;
+  border: 0;
+  border-radius: calc(var(--pk-round, 1) * 16px);
+  background: var(--_wash);
+  color: var(--_ink);
+  font: inherit;
+  font-size: 16px;
+  line-height: 23px;
+  resize: none;
+  outline: none;
+}
+.pkm-marker-tool textarea::placeholder {
+  color: var(--_soft);
+  opacity: 1;
+}
+.pkm-marker-tool textarea:focus-visible {
+  box-shadow: inset 0 0 0 1.5px var(--_pen);
+}
+.pkm-base .pkm-marker-tool .pkm-pill {
+  height: 32px;
+  padding: 0 11px;
+  gap: 7px;
+}
+/* The tip of the pen. */
+.pkm-marker-tool .pkm-pill > i {
+  width: 15px;
+  height: 12px;
+  background: var(--_marker);
+  transform: skewX(-12deg);
+  box-shadow: 0 0 0 0.5px light-dark(rgb(90 70 0 / 0.35), rgb(255 255 255 / 0.2));
+}

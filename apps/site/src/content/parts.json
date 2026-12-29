@@ -1,0 +1,2959 @@
+[
+ {
+  "name": "prompt-box",
+  "title": "Prompt box",
+  "about": "An AI prompt box with files, tools, models, effort and voice. The line under it moves the way the work does.",
+  "level": "component",
+  "group": "ai",
+  "uses": [],
+  "motion": true,
+  "files": 18,
+  "example": "import { PromptBox } from '@/components/piktly/prompt-box';\n\nexport function Example() {\n  return (\n    <PromptBox\n      placeholder=\"Ask anything\"\n      models={[{ id: 'fast', name: 'Fast', note: 'For quick questions' }, { id: 'deep', name: 'Deep', note: 'For hard ones' }]}\n      onSend={(message) => console.log(message.text, message.files, message.model)}\n    />\n  );\n}"
+ },
+ {
+  "name": "agent-steps",
+  "title": "Agent steps",
+  "about": "Shows what an AI agent is doing, step by step, on one thread. Can read the steps straight from the parts of an AI SDK message.",
+  "level": "component",
+  "group": "ai",
+  "uses": [],
+  "motion": true,
+  "files": 21,
+  "example": "import { AgentSteps, useSteps, type Part } from '@/components/piktly/agent-steps';\n\nexport function Example({ parts, running }: { parts: Part[]; running: boolean }) {\n  const { steps, writing } = useSteps(parts, { running }); // message.parts from the AI SDK\n  return <AgentSteps steps={steps} title=\"Fixing the checkout\" result=\"Fixed the checkout\" running={running} writing={writing} />;\n}"
+ },
+ {
+  "name": "streaming-answer",
+  "title": "Streaming answer",
+  "about": "Markdown that is written word by word at a calm pace while it streams in, with sources, code, tables and versions.",
+  "level": "component",
+  "group": "ai",
+  "uses": [],
+  "motion": true,
+  "files": 22,
+  "example": "import { StreamingAnswer } from '@/components/piktly/streaming-answer';\n\nexport function Example({ text, streaming }: { text: string; streaming: boolean }) {\n  return <StreamingAnswer text={text} status={streaming ? 'streaming' : 'done'} />;\n}"
+ },
+ {
+  "name": "approve-action",
+  "title": "Approve an action",
+  "about": "Asks a person before an AI agent does something that matters. Shows exactly what will be used, and can still be stopped.",
+  "level": "component",
+  "group": "ai",
+  "uses": [],
+  "motion": true,
+  "files": 17,
+  "example": "import { useState } from 'react';\nimport { ApproveAction, type ActionStatus } from '@/components/piktly/approve-action';\n\nexport function Example({ send }: { send: (values: Record<string, string>) => Promise<void> }) {\n  const [status, setStatus] = useState<ActionStatus>('asking');\n  return (\n    <ApproveAction\n      title=\"Send this email to Mia?\" doing=\"Sending\" done=\"Sent to Mia\" undone=\"Nothing was sent\"\n      to={{ label: 'Mail', icon: 'mail' }}\n      fields={[{ id: 'subject', label: 'Subject', value: 'Friday', edit: true }]}\n      status={status}\n      onApprove={async ({ values }) => {\n        setStatus('working');\n        await send(values).then(() => setStatus('done'), () => setStatus('failed'));\n      }}\n      onDeny={() => setStatus('denied')}\n    />\n  );\n}"
+ },
+ {
+  "name": "voice-mode",
+  "title": "Voice mode",
+  "about": "A conversation on one string. It shakes with your real voice, closes into a ring while the answer is found, and the ring speaks.",
+  "level": "component",
+  "group": "ai",
+  "uses": [
+   "dropdown-menu"
+  ],
+  "motion": true,
+  "files": 22,
+  "example": "import { useState } from 'react';\nimport { VoiceMode, useMicrophone, type VoiceState } from '@/components/piktly/voice-mode';\n\nexport function Example() {\n  const [state, setState] = useState<VoiceState>('off');\n  const [error, setError] = useState<string>();\n  const mic = useMicrophone();\n  const start = async () => {\n    setState('connecting');\n    try {\n      await mic.start(); // a MediaStream for your voice service\n      setState('listening');\n    } catch (e) {\n      setError((e as Error).message);\n      setState('failed');\n    }\n  };\n  const end = () => {\n    mic.stop();\n    setState('off');\n  };\n  return <VoiceMode state={state} level={mic.level} onMute={mic.mute} onStart={start} onRetry={start} onEnd={end} error={error} />;\n}"
+ },
+ {
+  "name": "suggested-edit",
+  "title": "Suggested edit",
+  "about": "One pen button that opens into the question, sends its ink through your text and folds up again. An AI edits the text in front of you. Each line that strikes a word out becomes the line the new one stands on, and you have the last word on every change.",
+  "level": "component",
+  "group": "ai",
+  "uses": [],
+  "motion": true,
+  "files": 16,
+  "example": "import { SuggestedEdit } from '@/components/piktly/suggested-edit';\n\nexport function Example() {\n  return (\n    <SuggestedEdit\n      defaultValue=\"We are very happy to just see you here today.\"\n      onChange={(text) => console.log(text)}\n      suggest={async ({ ask, text, before, after, signal }) => {\n        // your own route: send these to your model and return only the new words, or an async iterable of them\n        const answer = await fetch('/api/edit', { method: 'POST', body: JSON.stringify({ ask, text, before, after }), signal });\n        if (!answer.ok) throw new Error('That didn’t work. Your text is as it was.');\n        return answer.text();\n      }}\n    />\n  );\n}"
+ },
+ {
+  "name": "sources",
+  "title": "Sources",
+  "about": "The numbers in an AI answer. Each one opens into the page it stands for, shows which words it is for, and folds back into the number.",
+  "level": "component",
+  "group": "ai",
+  "uses": [],
+  "motion": true,
+  "files": 20,
+  "example": "import { Cite, Sources } from '@/components/piktly/sources';\n\nexport function Example() {\n  return (\n    <Sources\n      sources={[\n        { id: 'sleep', title: 'How sea otters sleep', url: 'https://example.com/sleep', quote: 'Pairs were seen holding paws.' },\n        { id: 'fur', title: 'Fur, not fat', url: 'https://example.com/fur', quote: 'The air in their dense fur keeps them warm.' },\n      ]}\n    >\n      <p>Sea otters sometimes hold paws.<Cite ids=\"sleep\" /> Their fur keeps them warm.<Cite ids=\"fur\" /></p>\n    </Sources>\n  );\n}"
+ },
+ {
+  "name": "mentions",
+  "title": "Mentions",
+  "about": "A text field in which the @ itself opens into everyone you can mean: people, agents, files. The one you choose travels into the text, and Backspace folds them back into the @.",
+  "level": "component",
+  "group": "ai",
+  "uses": [],
+  "motion": true,
+  "files": 17,
+  "example": "import { MentionField, type Mention } from '@/components/piktly/mentions';\n\nconst items: Mention[] = [\n  { id: 'mia', name: 'Mia Chen', note: 'Design', group: 'People' },\n  { id: 'leo', name: 'Leo Park', note: 'Engineering', group: 'People' },\n  { id: 'scout', name: 'Scout', note: 'Looks things up', group: 'Agents', kind: 'agent', icon: 'search' },\n  { id: 'brief', name: 'Logo brief', group: 'Files', icon: 'page' },\n];\n\nexport function Example() {\n  return (\n    <MentionField\n      items={items}\n      onSend={async ({ text, mentions }) => {\n        await new Promise((r) => setTimeout(r, 600)); // your request goes here\n        console.log(text, mentions.map((m) => m.id));\n      }}\n    />\n  );\n}"
+ },
+ {
+  "name": "image-maker",
+  "title": "Image being made",
+  "about": "What people see while an AI draws a picture: one line winds out of a point, shows how far it really is, sketches the preview in ink and turns into the picture. Then ask for a change, look at it large, copy or save it, and go back to an older version.",
+  "level": "component",
+  "group": "ai",
+  "uses": [],
+  "motion": true,
+  "files": 19,
+  "example": "import { ImageMaker } from '@/components/piktly/image-maker';\n\nexport function Example() {\n  return (\n    <ImageMaker\n      prompt=\"A lighthouse at dusk, its lamp just lit\"\n      auto={false}\n      make={async (prompt, { signal, from }) => {\n        // Your own route. If it can tell, also call onProgress(0.4) and onPreview(url).\n        const answer = await fetch('/api/image', { method: 'POST', body: JSON.stringify({ prompt, from: from?.src }), signal });\n        if (!answer.ok) throw new Error('The picture didn’t work out');\n        return (await answer.json()).url;\n      }}\n    />\n  );\n}"
+ },
+ {
+  "name": "answer-feedback",
+  "title": "Answer feedback",
+  "about": "Two thumbs under an answer. Press one and it takes the other one in, and the question why grows out of it. Folds back into a thank you.",
+  "level": "component",
+  "group": "ai",
+  "uses": [],
+  "motion": true,
+  "files": 16,
+  "example": "import { AnswerFeedback } from '@/components/piktly/answer-feedback';\n\nexport function Example({ send }: { send?: (x: { good: boolean; reasons: string[]; text: string }) => Promise<void> }) {\n  return <AnswerFeedback onVote={(good) => console.log(good)} onSend={(x) => send?.(x)} />;\n}"
+ },
+ {
+  "name": "usage-meter",
+  "title": "Usage meter",
+  "about": "What is left of a limit is the slack in a rope: deep while there is plenty, tight when it is used up. A small button that opens into the whole story: how much, for what, when it starts again and when it will run out at this pace.",
+  "level": "component",
+  "group": "ai",
+  "uses": [
+   "tabs"
+  ],
+  "motion": true,
+  "files": 25,
+  "example": "import { UsageMeter } from '@/components/piktly/usage-meter';\n\nexport function Example() {\n  return (\n    <UsageMeter\n      plan=\"Pro plan\"\n      more={{ label: 'Get more', onClick: () => console.log('more') }}\n      limits={[\n        {\n          id: 'month',\n          label: 'This month',\n          used: 1_240_000, // null while you are still asking your server\n          limit: 3_000_000,\n          unit: 'tokens',\n          parts: [\n            { label: 'Chats', used: 720_000 },\n            { label: 'Code', used: 390_000 },\n            { label: 'Pictures', used: 130_000 },\n          ],\n          // startsAt and resetsAt add the time that is left, and a guess of when it runs out\n        },\n      ]}\n    />\n  );\n}"
+ },
+ {
+  "name": "chat-button",
+  "title": "Chat button",
+  "about": "Your agent in the corner of your website: a face whose mouth opens and is the conversation. It says what it is reading, where an answer is from, and when it doesn’t know. A person can take over.",
+  "level": "component",
+  "group": "ai",
+  "uses": [
+   "chat-line",
+   "paper-eyes",
+   "paper-mouth",
+   "receipt-button",
+   "reply-line"
+  ],
+  "motion": true,
+  "files": 40,
+  "example": "'use client';\n\nimport { ChatButton } from '@/components/piktly/chat-button';\n\nexport function Example() {\n  return (\n    <ChatButton\n      name=\"Askerby\"\n      hello=\"Hi, I answer from our help pages.\"\n      ideas={['How much is it?', 'Can I cancel?']}\n      onAsk={async (question, { signal }) => {\n        const answer = await fetch('/api/ask', { method: 'POST', body: question, signal }); // yours\n        if (!answer.ok) throw new Error('That didn’t work. Try again?');\n        return answer.text();\n      }}\n    />\n  );\n}"
+ },
+ {
+  "name": "chat-line",
+  "title": "Chat line",
+  "about": "One thing that was said. What you write comes from where you wrote it. An answer first says what is being done, then writes itself at an even pace while its words come in gusts.",
+  "level": "component",
+  "group": "ai",
+  "uses": [],
+  "motion": true,
+  "files": 16,
+  "example": "import { ChatLine } from '@/components/piktly/chat-line';\n\nexport function Example({ answer, live }: { answer: string; live: boolean }) {\n  return (\n    <>\n      <ChatLine mine text=\"Can I get my money back?\" />\n      <ChatLine name=\"Askerby\" text={answer} live={live} wait=\"Reading our help pages\" />\n    </>\n  );\n}"
+ },
+ {
+  "name": "reply-line",
+  "title": "Reply line",
+  "about": "A line to write in that grows with what you write, up to five lines. Enter sends it. While somebody answers, the button is the one that stops them.",
+  "level": "component",
+  "group": "ai",
+  "uses": [],
+  "files": 13,
+  "example": "'use client';\n\nimport { ReplyLine } from '@/components/piktly/reply-line';\n\nexport function Example({ send }: { send: (text: string) => void }) {\n  return <ReplyLine label=\"Write a message\" onSend={send} />;\n}"
+ },
+ {
+  "name": "agent-rule",
+  "title": "Agent rule",
+  "about": "One thing that an agent may do without asking you, and up to how much. The sentence says what will happen now, and is rewritten when you change it.",
+  "level": "component",
+  "group": "ai",
+  "uses": [
+   "number-stepper",
+   "switch"
+  ],
+  "motion": true,
+  "files": 23,
+  "example": "'use client';\n\nimport { useState } from 'react';\nimport { AgentRule } from '@/components/piktly/agent-rule';\n\nexport function Example() {\n  const [permit, setPermit] = useState({ on: false, limit: 20 });\n  return (\n    <AgentRule\n      rule={{\n        id: 'refund',\n        label: 'Refunds',\n        on: 'Pays back without asking',\n        off: 'Always asks you',\n        limit: { start: 20, step: 10, min: 10, max: 200 },\n      }}\n      permit={permit}\n      onChange={(change) => setPermit((old) => ({ ...old, ...change }))}\n    />\n  );\n}"
+ },
+ {
+  "name": "draft-letter",
+  "title": "Draft letter",
+  "about": "A letter that somebody else wrote for you. Its edge is dashed while it is a draft and you can change it. When it is sent, the edge closes.",
+  "level": "component",
+  "group": "ai",
+  "uses": [
+   "edit-in-place"
+  ],
+  "motion": true,
+  "files": 18,
+  "example": "'use client';\n\nimport { useState } from 'react';\nimport { DraftLetter } from '@/components/piktly/draft-letter';\n\nexport function Example({ sent }: { sent: boolean }) {\n  const [text, setText] = useState('Hi Maya, I’ve sent $48.00 back to your card.');\n  return <DraftLetter title={sent ? 'Sent' : 'Draft'} text={text} sent={sent} onSave={sent ? undefined : setText} />;\n}"
+ },
+ {
+  "name": "found-list",
+  "title": "Found list",
+  "about": "What an agent found out before it did anything, and where. What it looked for and did not find is in the list too.",
+  "level": "component",
+  "group": "ai",
+  "uses": [],
+  "files": 13,
+  "example": "import { FoundList } from '@/components/piktly/found-list';\n\nexport function Example() {\n  return (\n    <FoundList\n      title=\"What it found\"\n      items={[\n        { text: 'Two payments of $48.00, four minutes apart', from: 'Stripe' },\n        { text: 'No page about schools', missing: true },\n      ]}\n    />\n  );\n}"
+ },
+ {
+  "name": "answer-source",
+  "title": "Answer and source",
+  "about": "An answer, and the page it is from beside it. Point at a sentence, and you see the line that it was made of.",
+  "level": "component",
+  "group": "ai",
+  "uses": [],
+  "files": 7,
+  "example": "import { AnswerSource } from '@/components/piktly/answer-source';\n\nexport function Example() {\n  return (\n    <AnswerSource\n      question=\"Do I get my money back?\"\n      parts={[\n        { text: 'Yes, if you paid less than 30 days ago.', page: 0, line: 0 },\n        { text: 'It takes three to five days.', page: 0, line: 1 },\n      ]}\n      pages={[\n        {\n          title: 'Refund policy',\n          lines: ['We refund every payment within 30 days.', 'It goes back to your card in three to five days.'],\n        },\n      ]}\n    />\n  );\n}"
+ },
+ {
+  "name": "page-gaps",
+  "title": "Page gaps",
+  "about": "What people ask that your pages don’t say, the most asked first, with a draft for each. Add one, and it is a page; press again, and it is not.",
+  "level": "component",
+  "group": "ai",
+  "uses": [
+   "receipt-button"
+  ],
+  "motion": true,
+  "files": 20,
+  "example": "'use client';\n\nimport { PageGaps } from '@/components/piktly/page-gaps';\n\nexport function Example({ add }: { add: (title: string, draft: string) => void }) {\n  return (\n    <PageGaps\n      gaps={[\n        { id: 'schools', question: 'Is there a price for schools?', people: 12, draft: 'Schools pay half. Write to us.' },\n        { id: 'invoice', question: 'Can we pay by invoice?', people: 9, draft: 'Yes, on the yearly plan.' },\n      ]}\n      onAdd={(gap) => add(gap.question, gap.draft)}\n    />\n  );\n}"
+ },
+ {
+  "name": "week-report",
+  "title": "Week report",
+  "about": "A week of an agent’s work in bars: what it did alone, and what it asked you about. Point at a day, and the numbers are those of that day.",
+  "level": "component",
+  "group": "ai",
+  "uses": [],
+  "motion": true,
+  "files": 14,
+  "example": "import { WeekReport } from '@/components/piktly/week-report';\n\nconst days = [\n  { label: 'Mon', name: 'Monday', alone: 38, shared: 6, reply: 40 },\n  { label: 'Tue', name: 'Tuesday', alone: 44, shared: 5, reply: 38 },\n  { label: 'Wed', name: 'Wednesday', alone: 41, shared: 9, reply: 52 },\n  { label: 'Thu', name: 'Thursday', alone: 47, shared: 4, reply: 35 },\n  { label: 'Fri', name: 'Friday', alone: 36, shared: 3, reply: 33 },\n];\n\nexport function Example() {\n  return <WeekReport agent=\"Askerby\" days={days} reply={40} />;\n}"
+ },
+ {
+  "name": "workflow-writer",
+  "title": "Workflow writer",
+  "about": "Write what should happen, and the words fly over and become the steps. Point at a step, and you see the words it was made of.",
+  "level": "component",
+  "group": "work",
+  "uses": [
+   "job-text",
+   "workflow-canvas"
+  ],
+  "files": 21,
+  "example": "'use client';\n\nimport { useState } from 'react';\nimport { WorkflowWriter } from '@/components/piktly/workflow-writer';\n\n/** `read` is yours: it finds the steps in the text, and where each of them stands. */\nexport function Example({ read }: { read: (text: string) => { id: string; title: string; from: number; to: number }[] }) {\n  const [text, setText] = useState('');\n  const steps = read(text);\n  return <WorkflowWriter label=\"What should happen\" text={text} onText={setText} steps={steps} parts={steps} />;\n}"
+ },
+ {
+  "name": "workflow-canvas",
+  "title": "Workflow canvas",
+  "about": "The steps of a workflow with the lines between them, and what happens in each: it works, it waits for somebody, it is finished, it went wrong. Ways part and come together again.",
+  "level": "component",
+  "group": "work",
+  "uses": [],
+  "files": 15,
+  "example": "'use client';\n\nimport { WorkflowCanvas } from '@/components/piktly/workflow-canvas';\n\nexport function Example() {\n  return <WorkflowCanvas label=\"Invoices\" steps={[\n  { id: 'a', title: 'When a contract is signed', state: 'done' },\n  { id: 'b', title: 'Create the invoice', state: 'run' },\n  { id: 'c', title: 'Send it to the customer' },\n]} />;\n}"
+ },
+ {
+  "name": "tool-mark",
+  "title": "Tool mark",
+  "about": "Small signs for the tools that a workflow uses: email, chat, billing, a table, your own code.",
+  "level": "component",
+  "group": "work",
+  "uses": [],
+  "files": 2,
+  "example": "'use client';\n\nimport { ToolMark } from '@/components/piktly/tool-mark';\n\nexport function Example() {\n  return <ToolMark name=\"billing\" />;\n}"
+ },
+ {
+  "name": "job-text",
+  "title": "Job text",
+  "about": "A field for a job in your own words. What was understood gets a line under it, and lights up when you point at what it became.",
+  "level": "component",
+  "group": "work",
+  "uses": [],
+  "files": 7,
+  "example": "'use client';\n\nimport { useState } from 'react';\nimport { JobText } from '@/components/piktly/job-text';\n\nexport function Example() {\n  const [text, setText] = useState('When a contract is signed, …');\n  return <JobText label=\"What should happen\" value={text} onChange={setText} parts={[{ id: 'a', from: 0, to: 25 }]} />;\n}"
+ },
+ {
+  "name": "step-marks",
+  "title": "Step marks",
+  "about": "A whole workflow in one line of small signs. Where somebody is asked, it has a colour.",
+  "level": "component",
+  "group": "work",
+  "uses": [],
+  "files": 7,
+  "example": "import { StepMarks } from '@/components/piktly/step-marks';\nimport { ToolMark } from '@/components/piktly/tool-mark';\n\nexport function Example() {\n  return (\n    <StepMarks\n      label=\"Invoices\"\n      marks={[\n        { id: 'a', mark: <ToolMark name=\"contract\" /> },\n        { id: 'b', mark: <ToolMark name=\"person\" />, ask: true },\n        { id: 'c', mark: <ToolMark name=\"mail\" /> },\n      ]}\n    />\n  );\n}"
+ },
+ {
+  "name": "schedule-picker",
+  "title": "Schedule picker",
+  "about": "When something runs, as a sentence with a week under it. Change the words or press into the week.",
+  "level": "component",
+  "group": "work",
+  "uses": [],
+  "motion": true,
+  "files": 8,
+  "example": "'use client';\n\nimport { SchedulePicker } from '@/components/piktly/schedule-picker';\n\nexport function Example() {\n  return <SchedulePicker label=\"When it runs\" defaultValue={{ every: 'week', day: 0, hour: 8, date: 1 }} />;\n}"
+ },
+ {
+  "name": "version-list",
+  "title": "Version list",
+  "about": "Everything it was before, on one line. Going back is a new version, so nothing is ever lost.",
+  "level": "component",
+  "group": "work",
+  "uses": [],
+  "motion": true,
+  "files": 16,
+  "example": "'use client';\n\nimport { VersionList } from '@/components/piktly/version-list';\n\nexport function Example() {\n  return <VersionList\n    label=\"Versions\"\n    versions={[\n      { id: 'b', title: 'Asks from $5,000 on', who: 'Mara Lindqvist', when: 'Tuesday' },\n      { id: 'a', title: 'First version', who: 'Mara Lindqvist', when: '2 June' },\n    ]}\n    onBack={(id) => console.log(id)}\n  />;\n}"
+ },
+ {
+  "name": "run-map",
+  "title": "Run map",
+  "about": "Where a run is: its steps on one line, the line as far as it has come, and the way around what it does not need.",
+  "level": "component",
+  "group": "work",
+  "uses": [],
+  "files": 13,
+  "example": "'use client';\n\nimport { RunMap } from '@/components/piktly/run-map';\n\nexport function Example() {\n  return <RunMap\n      label=\"Steps\"\n      steps={[\n        { id: 'a', label: 'Signed', state: 'done' },\n        { id: 'b', label: 'Over $5k?', state: 'done' },\n        { id: 'c', label: 'Ask you', state: 'ask' },\n        { id: 'd', label: 'Send', state: 'idle' },\n      ]}\n      around={{ from: 'b', to: 'd', label: 'if it is less' }}\n    />;\n}"
+ },
+ {
+  "name": "run-timeline",
+  "title": "Run timeline",
+  "about": "One run, step by step: when each began, how long it took, what it cost and what came of it. Long waits for people are folded, so the work stays readable.",
+  "level": "component",
+  "group": "work",
+  "uses": [],
+  "motion": true,
+  "files": 15,
+  "example": "'use client';\n\nimport { RunTimeline } from '@/components/piktly/run-timeline';\n\nexport function Example() {\n  return <RunTimeline\n    label=\"Invoice for Halden Print\"\n    steps={[\n      { id: 'a', title: 'Create the invoice', state: 'done', start: 0, end: 900, cost: 0.002, said: 'Invoice 1042' },\n      { id: 'b', title: 'Ask me', state: 'done', start: 900, end: 840900, wait: true },\n      { id: 'c', title: 'Send it', state: 'done', start: 840900, end: 842000, cost: 0.002 },\n    ]}\n  />;\n}"
+ },
+ {
+  "name": "run-list",
+  "title": "Run list",
+  "about": "Everything that ran, with what waits for you and what went wrong. Look through it by state or by words.",
+  "level": "component",
+  "group": "work",
+  "uses": [
+   "search-field",
+   "tabs"
+  ],
+  "motion": true,
+  "files": 21,
+  "example": "'use client';\n\nimport { RunList } from '@/components/piktly/run-list';\n\nexport function Example() {\n  return <RunList label=\"All runs\" runs={[{ id: '1', title: 'Invoices', about: 'Halden Print', state: 'ask', said: 'Send it?', when: '09:12' }]} />;\n}"
+ },
+ {
+  "name": "day-bars",
+  "title": "Day bars",
+  "about": "How much ran in a day, as bars of small marks. What waits and what stopped has a colour. Move over it, or use the arrow keys.",
+  "level": "component",
+  "group": "work",
+  "uses": [],
+  "files": 7,
+  "example": "'use client';\n\nimport { DayBars } from '@/components/piktly/day-bars';\n\nexport function Example() {\n  return <DayBars\n      from={8}\n      to={12}\n      runs={[\n        { id: 'a', at: 545, state: 'done' },\n        { id: 'b', at: 550, state: 'done' },\n        { id: 'c', at: 612, state: 'ask' },\n        { id: 'd', at: 660, state: 'fail' },\n      ]}\n    />;\n}"
+ },
+ {
+  "name": "approval-queue",
+  "title": "Approval queue",
+  "about": "All questions of your agents, one after the other, each with what would be sent. Y and N answer them.",
+  "level": "component",
+  "group": "work",
+  "uses": [
+   "ask-card"
+  ],
+  "motion": true,
+  "files": 17,
+  "example": "'use client';\n\nimport { ApprovalQueue } from '@/components/piktly/approval-queue';\n\nexport function Example() {\n  return <ApprovalQueue\n    items={[{ id: '1', question: 'Send it to the customer?', from: 'Invoices', when: '09:12', facts: [{ label: 'Amount', value: '$7,400' }] }]}\n    onAnswer={(id, yes) => console.log(id, yes)}\n  />;\n}"
+ },
+ {
+  "name": "permission-table",
+  "title": "Permission table",
+  "about": "What an agent may do alone, what it asks first, and what it never does. One string goes through all of the knobs, so you see at a glance how far it may go.",
+  "level": "component",
+  "group": "work",
+  "uses": [
+   "number-stepper"
+  ],
+  "motion": true,
+  "files": 16,
+  "example": "'use client';\n\nimport { PermissionTable } from '@/components/piktly/permission-table';\n\nexport function Example() {\n  return <PermissionTable\n    label=\"What it may do\"\n    rows={[\n      { id: 'mail', label: 'Send email', says: { free: 'Sends by itself', ask: 'Shows you each one', never: 'Only drafts' } },\n      { id: 'files', label: 'Delete files', says: { free: 'Deletes', ask: 'Asks you', never: 'Never deletes' } },\n    ]}\n    defaultValue={{ mail: { may: 'free' }, files: { may: 'never' } }}\n  />;\n}"
+ },
+ {
+  "name": "ask-card",
+  "title": "Ask card",
+  "about": "What an agent wants to do, with which data, and why it asks. Your answer stays where the question was.",
+  "level": "component",
+  "group": "work",
+  "uses": [],
+  "files": 13,
+  "example": "'use client';\n\nimport { AskCard } from '@/components/piktly/ask-card';\n\nexport function Example() {\n  return <AskCard question=\"Send it to the customer?\" facts={[{ label: 'Amount', value: '$7,400' }]} onAnswer={(yes) => console.log(yes)} />;\n}"
+ },
+ {
+  "name": "spend-limit",
+  "title": "Spend limit",
+  "about": "What was spent this month, where it is going, and a limit that you take and move. It says at once on which day the limit would be reached.",
+  "level": "component",
+  "group": "work",
+  "uses": [
+   "number-stepper"
+  ],
+  "motion": true,
+  "files": 15,
+  "example": "'use client';\n\nimport { SpendLimit } from '@/components/piktly/spend-limit';\n\nexport function Example() {\n  return <SpendLimit spent={[9, 21, 30, 44, 58]} days={30} defaultLimit={500} max={600} />;\n}"
+ },
+ {
+  "name": "spend-bar",
+  "title": "Spend bar",
+  "about": "What was used of a limit, and where it is going, in one bar.",
+  "level": "component",
+  "group": "work",
+  "uses": [
+   "piece"
+  ],
+  "files": 10,
+  "example": "'use client';\n\nimport { SpendBar } from '@/components/piktly/spend-bar';\n\nexport function Example() {\n  return <SpendBar title=\"June\" limit={500} used={240} expected={396} format={(value) => `$${value}`} />;\n}"
+ },
+ {
+  "name": "record-log",
+  "title": "Record log",
+  "about": "Who did what and when, people and agents. Look through it, or take it along as a table.",
+  "level": "component",
+  "group": "work",
+  "uses": [
+   "receipt-button",
+   "search-field",
+   "tabs"
+  ],
+  "motion": true,
+  "files": 28,
+  "example": "'use client';\n\nimport { RecordLog } from '@/components/piktly/record-log';\n\nexport function Example() {\n  return <RecordLog label=\"Record\" entries={[{ id: '1', day: 'Today', time: '08:42', did: 'posted in #finance', where: 'Invoices' }]} />;\n}"
+ },
+ {
+  "name": "tool-ring",
+  "title": "Tool ring",
+  "about": "The tools that it works with, in a circle around something that they do together. A rubber band lies around the words, and reaches for the tools that are in them. Point at a tool, and it lets go and catches others.",
+  "level": "component",
+  "group": "work",
+  "uses": [],
+  "motion": true,
+  "files": 10,
+  "example": "'use client';\n\nimport { ToolRing } from '@/components/piktly/tool-ring';\n\nexport function Example() {\n  return <ToolRing\n      label=\"Tools\"\n      tools={[\n        { id: 'mail', name: 'Email', mark: '@', text: 'When an [invoice] is late, send a friendly [email].', uses: ['billing', 'mail'] },\n        { id: 'contract', name: 'Contracts', mark: '§', text: 'When a [contract] is signed, create the [invoice] and post it in [#finance].', uses: ['contract', 'billing', 'chat'] },\n        { id: 'files', name: 'Files', mark: '/', text: 'When a [file] lands in Receipts, post it in [#finance].', uses: ['files', 'chat'] },\n        { id: 'billing', name: 'Billing', mark: '$', text: 'When an [invoice] is paid, tell [#finance].', uses: ['billing', 'chat'] },\n        { id: 'chat', name: 'Team chat', mark: '#', text: 'When somebody asks in [#support], find the answer in our [files].', uses: ['chat', 'files'] },\n      ]}\n    />;\n}"
+ },
+ {
+  "name": "ring-picker",
+  "title": "Ring picker",
+  "about": "Say what you use. The tools stand in a circle, a rubber band catches every one that you press, and lets it go again.",
+  "level": "component",
+  "group": "work",
+  "uses": [
+   "tool-ring"
+  ],
+  "motion": true,
+  "files": 12,
+  "example": "'use client';\n\nimport { useState } from 'react';\nimport { RingPicker } from '@/components/piktly/ring-picker';\n\nconst TOOLS = [\n  { id: 'mail', name: 'Email', mark: '@' },\n  { id: 'chat', name: 'Team chat', mark: '#' },\n  { id: 'files', name: 'Files', mark: '/' },\n  { id: 'billing', name: 'Billing', mark: '$' },\n  { id: 'contract', name: 'Contracts', mark: '§' },\n];\n\nexport function Example() {\n  const [tools, setTools] = useState<string[]>([]);\n  return (\n    <RingPicker label=\"Your tools\" tools={TOOLS} value={tools} onChange={setTools}>\n      <p>{tools.length} in use</p>\n    </RingPicker>\n  );\n}"
+ },
+ {
+  "name": "connection-list",
+  "title": "Connection list",
+  "about": "Which tools are connected, with whose account, and what uses them. It says when one needs you again, and before you cut one off, what will stop.",
+  "level": "component",
+  "group": "work",
+  "uses": [
+   "action-button"
+  ],
+  "motion": true,
+  "files": 19,
+  "example": "'use client';\n\nimport { ConnectionList } from '@/components/piktly/connection-list';\n\nexport function Example() {\n  return <ConnectionList\n      label=\"Your tools\"\n      tools={[{ id: 'mail', name: 'Email', mark: '@', state: 'on', as: 'mara@example.com', used: ['Invoices'] }, { id: 'chat', name: 'Team chat', mark: '#', state: 'lost', used: [] }]}\n      onConnect={(id) => console.log(id)}\n      onCut={(id) => console.log(id)}\n    />;\n}"
+ },
+ {
+  "name": "tries-line",
+  "title": "Tries",
+  "about": "Something did not work, it waited a little longer each time, and in the end it did.",
+  "level": "component",
+  "group": "work",
+  "uses": [
+   "piece"
+  ],
+  "files": 16,
+  "example": "'use client';\n\nimport { TriesLine } from '@/components/piktly/tries-line';\n\nexport function Example() {\n  return <TriesLine\n      title=\"Look up Okafor Studio\"\n      tries={[\n        { id: 'a', at: '09:12:04', text: 'No answer', wait: '30 seconds later' },\n        { id: 'b', at: '09:12:34', text: 'Found', ok: true },\n      ]}\n    />;\n}"
+ },
+ {
+  "name": "member-list",
+  "title": "Member list",
+  "about": "Who is in a team and what each of them may do, with one line to invite somebody. One person always keeps all the rights, and whoever loses access can get it back.",
+  "level": "component",
+  "group": "work",
+  "uses": [
+   "action-button",
+   "select",
+   "text-field"
+  ],
+  "motion": true,
+  "files": 32,
+  "example": "'use client';\n\nimport { MemberList } from '@/components/piktly/member-list';\n\nexport function Example() {\n  return <MemberList\n      label=\"People\"\n      me=\"a\"\n      members={[{ id: 'a', name: 'Mara Lindqvist', email: 'mara@example.com', role: 'all' }, { id: 'b', email: 'jonas@example.com', role: 'look', state: 'asked' }]}\n      roles={[{ id: 'all', label: 'Everything', text: 'May do everything.' }, { id: 'look', label: 'Looks', text: 'Sees everything, and changes nothing.' }]}\n      onInvite={(email, role) => console.log(email, role)}\n      onRole={(id, role) => console.log(id, role)}\n      onRemove={(id) => console.log(id)}\n      onBack={(id) => console.log(id)}\n    />;\n}"
+ },
+ {
+  "name": "bill-list",
+  "title": "Bill list",
+  "about": "Everything that was paid, one line for each. Press one, and the invoice itself lies there.",
+  "level": "component",
+  "group": "work",
+  "uses": [
+   "invoice-sheet"
+  ],
+  "motion": true,
+  "files": 18,
+  "example": "'use client';\n\nimport { BillList } from '@/components/piktly/bill-list';\n\nexport function Example() {\n  return <BillList\n      label=\"Invoices\"\n      from=\"Plainrun\"\n      to=\"Lindqvist Studio\"\n      bills={[{ number: '2206', date: '1 June', total: '$39.00', state: 'Paid', due: '1 June', lines: [{ text: 'Team, June', amount: '$39.00' }] }]}\n    />;\n}"
+ },
+ {
+  "name": "ask-stack",
+  "title": "Ask stack",
+  "about": "Questions of an agent, one on top of the other. Your answer takes the first one away, and the next is there.",
+  "level": "component",
+  "group": "work",
+  "uses": [],
+  "motion": true,
+  "files": 13,
+  "example": "'use client';\n\nimport { AskStack } from '@/components/piktly/ask-stack';\n\nexport function Example() {\n  return <AskStack\n      items={[\n        { id: 'a', title: 'Send invoice 1042', about: 'Halden Print, due in 14 days', value: '$7,400', why: 'It is over $5,000.', mark: null },\n        { id: 'b', title: 'Refund for ticket 318', about: 'Ines Duarte', value: '$120', why: 'You want to see every refund.', mark: null },\n      ]}\n    />;\n}"
+ },
+ {
+  "name": "week-piece",
+  "title": "A week, before and now",
+  "about": "A real week in a calendar, and what became of one thing in it: it moves and shrinks to the minutes that it takes now, to scale, and the rest of the day is free.",
+  "level": "component",
+  "group": "pieces",
+  "uses": [],
+  "motion": true,
+  "files": 8,
+  "example": "'use client';\n\nimport { WeekPiece } from '@/components/piktly/week-piece';\n\nexport function Example() {\n  return <WeekPiece\n      title=\"Ruth’s week\"\n      days={['Wed', 'Thu', 'Fri']}\n      before=\"Before\"\n      after=\"Now\"\n      events={[\n        { id: 'visit', day: 1, from: '9:30', to: '12:30', title: 'At Halden Print' },\n        { id: 'invoices', day: 2, from: '13:00', to: '16:40', title: '18 invoices', now: { day: 2, from: '11:05', to: '11:09', note: '4 minutes' } },\n      ]}\n    />;\n}"
+ },
+ {
+  "name": "invoice-sheet",
+  "title": "Invoice sheet",
+  "about": "An invoice as it is sent: from whom, for what, how much, and what has become of it.",
+  "level": "component",
+  "group": "pieces",
+  "uses": [],
+  "files": 7,
+  "example": "'use client';\n\nimport { InvoiceSheet } from '@/components/piktly/invoice-sheet';\n\nexport function Example() {\n  return <InvoiceSheet from=\"Plainrun\" number=\"1043\" to=\"Halden Print\" due=\"In 14 days\" total=\"$7,400\" state=\"Sent\" lines={[{ text: 'Design', amount: '$2,400' }, { text: 'Printing', amount: '$5,000' }]} />;\n}"
+ },
+ {
+  "name": "reply-piece",
+  "title": "Reply piece",
+  "about": "Somebody asked, and the answer is written already, with where it is from.",
+  "level": "component",
+  "group": "pieces",
+  "uses": [],
+  "files": 9,
+  "example": "'use client';\n\nimport { ReplyPiece } from '@/components/piktly/reply-piece';\n\nexport function Example() {\n  return <ReplyPiece who=\"Bram Visser\" when=\"08:22\" from=\"Draft by Plainrun\" reply=\"Hello Bram, please sign out on the phone once.\" source=\"From your help pages\">\n      My new password doesn’t work on the phone.\n    </ReplyPiece>;\n}"
+ },
+ {
+  "name": "report-piece",
+  "title": "Report piece",
+  "about": "The numbers of a week next to the week before, as they are posted.",
+  "level": "component",
+  "group": "pieces",
+  "uses": [
+   "piece"
+  ],
+  "files": 10,
+  "example": "'use client';\n\nimport { ReportPiece } from '@/components/piktly/report-piece';\n\nexport function Example() {\n  return <ReportPiece title=\"Orders\" where=\"#team\" value=\"1,284\" change=\"+12%\" now={[142, 168, 181, 176, 221]} before={[150, 149, 163, 171, 178]} labels={['Mon', 'Tue', 'Wed', 'Thu', 'Fri']} />;\n}"
+ },
+ {
+  "name": "contact-piece",
+  "title": "Contact piece",
+  "about": "Somebody new, with what was found out about them, and where it was found.",
+  "level": "component",
+  "group": "pieces",
+  "uses": [
+   "piece"
+  ],
+  "files": 18,
+  "example": "'use client';\n\nimport { ContactPiece } from '@/components/piktly/contact-piece';\n\nexport function Example() {\n  return <ContactPiece name=\"Ida Holm\" role=\"Halden Print\" facts={[{ label: 'Does', value: 'Books and catalogues' }]} source=\"Found on their website\" />;\n}"
+ },
+ {
+  "name": "line-edit",
+  "title": "Line edit",
+  "about": "A change to a text: what went, what came, and who is writing. Under it, what it was before.",
+  "level": "component",
+  "group": "pieces",
+  "uses": [
+   "piece"
+  ],
+  "files": 10,
+  "example": "'use client';\n\nimport { LineEdit } from '@/components/piktly/line-edit';\n\nexport function Example() {\n  return <LineEdit title=\"Invoices\" when=\"Tuesday\" text={['Ask me ', { in: 'if it’s over $5,000', by: 'Mara' }, ', then send it.']} before={[{ id: 'a', title: 'First version', when: '2 June' }]} />;\n}"
+ },
+ {
+  "name": "piece",
+  "title": "Piece",
+  "about": "A piece of your product for a picture: one surface with a thin edge, others behind it, and a soft end where it goes on.",
+  "level": "component",
+  "group": "pieces",
+  "uses": [],
+  "files": 7,
+  "example": "'use client';\n\nimport { Piece } from '@/components/piktly/piece';\n\nexport function Example() {\n  return <Piece stack fade>\n      <p style={{ margin: 0, padding: 20, height: 160 }}>Invoice 1042</p>\n    </Piece>;\n}"
+ },
+ {
+  "name": "one-time-code",
+  "title": "One-time code",
+  "about": "Every place is a line lying down, and a digit is that same line, pulled up. A wrong code lies down again. When it is right, all the lines run together into one tick. A whole message can be pasted, and phones fill it in by themselves.",
+  "level": "component",
+  "group": "forms",
+  "uses": [],
+  "motion": true,
+  "files": 15,
+  "example": "import { OneTimeCode } from '@/components/piktly/one-time-code';\n\nexport function Example() {\n  return <OneTimeCode hint=\"It is in your mail\" onComplete={async (code) => { await new Promise((r) => setTimeout(r, 900)); if (code !== '482913') throw new Error('That code isn’t right'); }} />;\n}\n\n// onComplete={async (code, signal) => ...}: the tick comes only when your promise has resolved.\n// Throw an Error if the code is wrong: its message is shown. Always check the code on your server\n// onResend={sendAnother} and wait={30} for \"Send a new code\". length={4}, letters, name=\"code\" for forms"
+ },
+ {
+  "name": "password",
+  "title": "Password",
+  "about": "The line under the field is a rope. It hangs loose while the password is easy to guess, and is pulled tight as it gets strong. Shows and hides it, checks your rules, and warns of caps lock.",
+  "level": "component",
+  "group": "forms",
+  "uses": [],
+  "motion": true,
+  "files": 19,
+  "example": "import { PasswordField } from '@/components/piktly/password';\n\nexport function Example() {\n  return <PasswordField label=\"New password\" fresh name=\"password\" rules={[{ text: 'At least 10 characters', test: (v) => v.length >= 10 }]} />;\n}\n\n// Without fresh it is for signing in. How strong it is, is an estimate: check your rules on the server too"
+ },
+ {
+  "name": "select",
+  "title": "Select",
+  "about": "The field is a window onto the list, one row high. It opens around the word that is chosen, which stays exactly where it is, and closes in on the next one. Long lists can be typed into. With more than one choice, each word goes from its row up to the line, and back again.",
+  "level": "component",
+  "group": "forms",
+  "uses": [],
+  "motion": true,
+  "files": 17,
+  "example": "import { Select } from '@/components/piktly/select';\n\nexport function Example() {\n  return <Select label=\"Language\" options={['Deutsch', 'English', 'Français']} defaultValue=\"English\" />;\n}\n\n// value=\"English\" and onChange={setLanguage} when you keep the choice yourself\n// options={[{ value: 'pro', label: 'Pro', hint: 'As many as you like', group: 'Plans', disabled: false }]}\n// filter adds a field to type in, for long lists. full, invalid, name=\"language\" and required for forms\n// import { MultiSelect } from the same file: value={['Monday']}, and most={3} to choose no more than three"
+ },
+ {
+  "name": "search",
+  "title": "Search",
+  "about": "A search field with a real magnifying glass. It leaves the field, slides over the results and lies on the word it found, which is larger under it. It looks around while your server is busy, and shakes its head when there is nothing.",
+  "level": "component",
+  "group": "forms",
+  "uses": [
+   "tabs"
+  ],
+  "motion": true,
+  "files": 23,
+  "example": "import { Search } from '@/components/piktly/search';\n\nconst pages = [\n  { id: 'start', title: 'Getting started', text: 'Install the package and add your first icon.', kind: 'Guide', href: '/docs/start' },\n  { id: 'sizes', title: 'Sizes', text: 'Which size to use next to which text.', kind: 'Guide', href: '/docs/sizes' },\n];\n\nexport function Example() {\n  return <Search items={pages} />;\n}\n\n// find={async (query, signal) => (await fetch('/api/search?q=' + encodeURIComponent(query), { signal })).json()} asks your server\n// compact shows only the glass until it is pressed, onSelect={(item) => ...} opens it your way\n// suggest={['icons', 'sizes']} remember=\"my-site\" all={(query) => '/search?q=' + query}"
+ },
+ {
+  "name": "date-picker",
+  "title": "Date picker",
+  "about": "Picks a day or a range. The button opens into one long roll of weeks, and the pen draws one line around the days, over the ends of the weeks. Type “friday” or “in 3 weeks” and it goes there, pull an end to another day, or go out to months and years.",
+  "level": "component",
+  "group": "forms",
+  "uses": [],
+  "motion": true,
+  "files": 17,
+  "example": "import { DatePicker } from '@/components/piktly/date-picker';\n\nexport function Example() {\n  return <DatePicker label=\"Due date\" />;\n}\n\n// value=\"2026-12-24\" and onChange={setDay} when you keep the date yourself\n// import { DateRangePicker } from the same file: value={{ from: '2026-12-24', to: '2027-01-02' }}\n// min, max and closed={(day) => taken.includes(day)} for days that can't be chosen\n// locale=\"de-DE\" changes the names, the order, the first day of the week and what you can type"
+ },
+ {
+  "name": "choice",
+  "title": "Choice",
+  "about": "One out of several. There is only one dot, because only one can be chosen: it is thrown from ring to ring and pulls a line behind it. As cards, or only the rings.",
+  "level": "component",
+  "group": "forms",
+  "uses": [],
+  "motion": true,
+  "files": 10,
+  "example": "import { Choice } from '@/components/piktly/choice';\n\nexport function Example() {\n  return <Choice label=\"Delivery\" defaultValue=\"post\" options={[{ value: 'post', label: 'By post', note: 'In three to five days', end: 'Free' }, { value: 'fast', label: 'Tomorrow', end: '$9' }]} />;\n}"
+ },
+ {
+  "name": "checklist",
+  "title": "Checklist",
+  "about": "Cross things out, as on paper. Pull the line out of the box and through the words, and it stays the way you drew it. Or press, and it draws itself. When nothing is left, the pen goes once around the number. With a single checkbox too.",
+  "level": "component",
+  "group": "forms",
+  "uses": [],
+  "motion": true,
+  "files": 13,
+  "example": "import { useState } from 'react';\nimport { Checkbox, Checklist, type ChecklistItem } from '@/components/piktly/checklist';\n\nexport function Example() {\n  const [items, setItems] = useState<ChecklistItem[]>([{ id: 'a', label: 'Water the plants' }, { id: 'b', label: 'Unlock the door', done: true }]);\n  return (\n    <div>\n      <Checklist title=\"Before we open\" sink items={items} onChange={(id, done, next) => setItems(next)} />\n      <Checkbox label=\"Tell me when a guest arrives\" name=\"tell\" />\n    </div>\n  );\n}"
+ },
+ {
+  "name": "switch",
+  "title": "Switch",
+  "about": "A switch whose knob is a drop. It leans to where it would go, can be pressed or pulled over, and lets its colour out over the track. When saving takes a moment, the colour waits until it is true, and when it fails it goes back and says why.",
+  "level": "component",
+  "group": "forms",
+  "uses": [],
+  "motion": true,
+  "files": 14,
+  "example": "import { Switch } from '@/components/piktly/switch';\n\nexport function Example() {\n  return <Switch label=\"Weekly summary\" text={{ on: 'You get an email every Monday', off: 'You get no email' }} />;\n}\n\n// checked and onChange={setOn} when you keep the state yourself\n// onChange={async (on) => { await save(on); }} waits; throw an Error to take it back and show its message\n// icons={{ on: 'moon', off: 'sun' }} side=\"start\" size={40} name=\"weekly\" disabled"
+ },
+ {
+  "name": "string-slider",
+  "title": "String slider",
+  "about": "A bead on a string. The string bends when you pull, and rings when you let go.",
+  "level": "component",
+  "group": "forms",
+  "uses": [
+   "flowing-number"
+  ],
+  "motion": true,
+  "files": 17,
+  "example": "import { StringSlider } from '@/components/piktly/string-slider';\n\nexport function Example() {\n  return <StringSlider label=\"Volume\" defaultValue={40} unit=\"%\" onCommit={(value) => console.log(value)} />;\n}"
+ },
+ {
+  "name": "number-stepper",
+  "title": "Number stepper",
+  "about": "A number between two buttons. Press, hold to go faster, pull it sideways, or type. The digits are redrawn, and at the end the line of the button lies down.",
+  "level": "component",
+  "group": "forms",
+  "uses": [],
+  "motion": true,
+  "files": 12,
+  "example": "import { NumberStepper } from '@/components/piktly/number-stepper';\n\nexport function Example() {\n  return <NumberStepper label=\"Guests\" min={1} max={12} defaultValue={2} unit={(n) => (n === 1 ? 'guest' : 'guests')} />;\n}"
+ },
+ {
+  "name": "tag-input",
+  "title": "Tag input",
+  "about": "Type a word and press Enter: a line is drawn round it and it is a tag, right where it was. Takes a pasted list, suggests words, and turns the last tag back into a word.",
+  "level": "component",
+  "group": "forms",
+  "uses": [],
+  "motion": true,
+  "files": 12,
+  "example": "import { TagInput } from '@/components/piktly/tag-input';\n\nexport function Example() {\n  return <TagInput label=\"Topics\" defaultValue={['Design']} placeholder=\"Add a topic\" suggestions={['Motion', 'Colour', 'Print']} max={8} />;\n}"
+ },
+ {
+  "name": "rating",
+  "title": "Rating",
+  "about": "Stars that fill with ink, which runs from one into the next. Whole or half stars, one word for each, or only the result with the number of ratings.",
+  "level": "component",
+  "group": "forms",
+  "uses": [],
+  "motion": true,
+  "files": 10,
+  "example": "import { Rating } from '@/components/piktly/rating';\n\nexport function Example() {\n  return (\n    <div>\n      <Rating label=\"How was your stay?\" says={['Bad', 'Poor', 'Fine', 'Good', 'Great']} />\n      <Rating label=\"Reviews\" value={4.3} readOnly count={1204} size={20} />\n    </div>\n  );\n}"
+ },
+ {
+  "name": "edit-in-place",
+  "title": "Edit in place",
+  "about": "Words that can be changed where they are. They lie on a line, and it becomes the line you write on: nothing else moves. Saves with a promise, and never loses what was typed.",
+  "level": "component",
+  "group": "forms",
+  "uses": [],
+  "motion": true,
+  "files": 15,
+  "example": "import { EditInPlace } from '@/components/piktly/edit-in-place';\n\nexport function Example({ save }: { save?: (name: string) => Promise<void> }) {\n  return <EditInPlace as=\"h2\" label=\"the name\" defaultValue=\"Summer catalogue\" onSave={save} />;\n}"
+ },
+ {
+  "name": "file-upload",
+  "title": "File upload",
+  "about": "Files fall on a line that gives way under their weight and throws them into a list. Each one stands on its own line, coloured as far as it has really been sent. Drop, choose or paste, stop, try again, limits, folders, and plain forms.",
+  "level": "component",
+  "group": "forms",
+  "uses": [],
+  "motion": true,
+  "files": 21,
+  "example": "import { FileUpload, sendTo } from '@/components/piktly/file-upload';\n\nexport function Example() {\n  return (\n    <FileUpload\n      accept=\"image/*,.pdf\"\n      maxSize={10_000_000}\n      hint=\"Up to 10 MB each\"\n      upload={sendTo('/api/upload')} // your own route, or any (file, { signal, onProgress }) => promise\n      onChange={(files) => console.log(files.map((f) => f.status))}\n    />\n  );\n}"
+ },
+ {
+  "name": "email-sign-up",
+  "title": "Email sign-up",
+  "about": "An envelope you write your address on. The stamp lands when it could arrive, the postmark when it has been sent.",
+  "level": "component",
+  "group": "forms",
+  "uses": [],
+  "motion": true,
+  "files": 18,
+  "example": "import { EmailSignUp } from '@/components/piktly/email-sign-up';\n\nexport function Example({ join }: { join: (email: string) => Promise<void> }) {\n  return <EmailSignUp title=\"One good letter a month\" text=\"New work from the studio.\" note=\"You can leave with one click.\" onJoin={join} />;\n}"
+ },
+ {
+  "name": "text-field",
+  "title": "Text field",
+  "about": "One line to write in. What it is for stands in it, and steps up when you begin to write. What is wrong is said under it.",
+  "level": "component",
+  "group": "forms",
+  "uses": [],
+  "motion": true,
+  "files": 11,
+  "example": "'use client';\n\nimport { useState } from 'react';\nimport { TextField } from '@/components/piktly/text-field';\n\nexport function Example() {\n  const [name, setName] = useState('');\n  return <TextField label=\"Your name\" value={name} onChange={setName} autoComplete=\"name\" />;\n}"
+ },
+ {
+  "name": "search-field",
+  "title": "Search field",
+  "about": "A large field to look for something. Its glass becomes the cross that empties it.",
+  "level": "component",
+  "group": "forms",
+  "uses": [],
+  "files": 13,
+  "example": "'use client';\n\nimport { useState } from 'react';\nimport { SearchField } from '@/components/piktly/search-field';\n\nexport function Example() {\n  const [query, setQuery] = useState('');\n  return <SearchField label=\"Look for a page\" value={query} onChange={setQuery} />;\n}"
+ },
+ {
+  "name": "secret-field",
+  "title": "Secret field",
+  "about": "A field for a password. The eye shows it, it is hidden again before it is sent, and it says when Caps Lock is on.",
+  "level": "component",
+  "group": "forms",
+  "uses": [
+   "text-field"
+  ],
+  "motion": true,
+  "files": 19,
+  "example": "'use client';\n\nimport { useState } from 'react';\nimport { SecretField } from '@/components/piktly/secret-field';\n\nexport function Example() {\n  const [secret, setSecret] = useState('');\n  return (\n    <SecretField\n      label=\"Password\"\n      hint=\"At least 8 characters\"\n      value={secret}\n      onChange={setSecret}\n      autoComplete=\"new-password\"\n    />\n  );\n}"
+ },
+ {
+  "name": "account-form",
+  "title": "Account form",
+  "about": "Signing in, signing up and a new password: three pages in one form. What two of them share stays where it is, and a code from the mail takes the place of the fields.",
+  "level": "component",
+  "group": "forms",
+  "uses": [
+   "action-button",
+   "one-time-code",
+   "secret-field",
+   "text-field"
+  ],
+  "motion": true,
+  "files": 31,
+  "example": "'use client';\n\nimport { AccountForm, type AccountPage } from '@/components/piktly/account-form';\nimport { checkCode, sendCode, setPassword, signIn, signUp } from '@/lib/auth'; // yours\n\nexport function Example({ page }: { page: AccountPage }) {\n  return (\n    <AccountForm\n      page={page}\n      links={{ in: '/sign-in', up: '/sign-up', forgot: '/new-password' }}\n      onSignIn={signIn} // throw an Error to say what is wrong\n      onSignUp={signUp}\n      onForgot={sendCode}\n      onCode={checkCode}\n      onPassword={setPassword}\n      after={<a href=\"/app\">Open the app</a>}\n    />\n  );\n}"
+ },
+ {
+  "name": "amount-picker",
+  "title": "Amount picker",
+  "about": "A few amounts side by side, and one surface that goes to the one that you choose.",
+  "level": "component",
+  "group": "forms",
+  "uses": [],
+  "motion": true,
+  "files": 8,
+  "example": "import { AmountPicker } from '@/components/piktly/amount-picker';\n\nexport function Example() {\n  return <AmountPicker label=\"How many a month?\" amounts={[100, 500, 1000, 2500]} defaultValue={500} />;\n}"
+ },
+ {
+  "name": "month-days",
+  "title": "Month days",
+  "about": "A month in which the free days are paper. Choose one, and the other weeks fold into its week.",
+  "level": "component",
+  "group": "forms",
+  "uses": [
+   "date-picker"
+  ],
+  "motion": true,
+  "files": 22,
+  "example": "'use client';\n\nimport { useState } from 'react';\nimport { fromText } from '@/components/piktly/date-picker/days';\nimport { MonthDays } from '@/components/piktly/month-days';\n\nconst free = new Set([4, 5, 6, 11, 13, 19, 20].map((day) => fromText(`2027-01-${String(day).padStart(2, '0')}`)!));\n\nexport function Example() {\n  const [month, setMonth] = useState(fromText('2027-01-01')!);\n  const [day, setDay] = useState<number | null>(null);\n  return (\n    <MonthDays\n      month={month}\n      onMonth={setMonth}\n      free={free}\n      value={day}\n      onChange={setDay}\n      folded={day !== null}\n      onUnfold={() => setDay(null)}\n    />\n  );\n}"
+ },
+ {
+  "name": "time-slips",
+  "title": "Time slips",
+  "about": "Times on slips of paper, dealt from one pile. Take one, and the others go under it. Press it, and they come back.",
+  "level": "component",
+  "group": "forms",
+  "uses": [],
+  "motion": true,
+  "files": 10,
+  "example": "'use client';\n\nimport { useState } from 'react';\nimport { TimeSlips } from '@/components/piktly/time-slips';\n\nconst items = ['9:00', '10:30', '14:00', '15:30'].map((label) => ({ id: label, label }));\n\nexport function Example() {\n  const [at, setAt] = useState<string | null>(null);\n  const [folded, setFolded] = useState(false);\n  return (\n    <TimeSlips\n      label=\"Times on Tuesday\"\n      items={items}\n      value={at}\n      onChange={(id) => {\n        setAt(id);\n        setFolded(true);\n      }}\n      folded={folded}\n      onUnfold={() => setFolded(false)}\n    />\n  );\n}"
+ },
+ {
+  "name": "soft-links",
+  "title": "Soft links",
+  "about": "Links that change the page without loading it anew. Put it once into your layout: every plain link goes through your router, and its page is on the way as soon as you point at it.",
+  "level": "component",
+  "group": "everyday",
+  "uses": [],
+  "files": 2,
+  "example": "'use client';\n\nimport { useRouter } from 'next/navigation';\nimport { SoftLinks } from '@/components/piktly/soft-links';\n\n/** Put <Links /> into your layout, next to the children. */\nexport function Links() {\n  const router = useRouter();\n  return <SoftLinks go={router.push} ready={router.prefetch} />;\n}"
+ },
+ {
+  "name": "action-button",
+  "title": "Action button",
+  "about": "One button that tells the whole story: what it does, that it is working, and how it went.",
+  "level": "component",
+  "group": "everyday",
+  "uses": [],
+  "motion": true,
+  "files": 13,
+  "example": "import { ActionButton } from '@/components/piktly/action-button';\n\nexport function Example({ save }: { save: () => Promise<void> }) {\n  return <ActionButton onPress={save} busy=\"Saving\" done=\"Saved\">Save</ActionButton>;\n}"
+ },
+ {
+  "name": "hold-to-delete",
+  "title": "Hold to delete",
+  "about": "Hold, and a line crosses out what you are about to lose, then pulls it into the bin. With undo.",
+  "level": "component",
+  "group": "everyday",
+  "uses": [],
+  "motion": true,
+  "files": 13,
+  "example": "import { HoldToDelete } from '@/components/piktly/hold-to-delete';\n\nexport function Example({ remove, restore }: { remove: () => Promise<void>; restore: () => Promise<void> }) {\n  return <HoldToDelete name=\"Summer in Lisbon\" note=\"248 photos\" onDelete={remove} onUndo={restore} />;\n}"
+ },
+ {
+  "name": "dropdown-menu",
+  "title": "Dropdown menu",
+  "about": "The button grows into the menu and folds back into it. With submenus, checks, choices, and feedback in the button.",
+  "level": "component",
+  "group": "everyday",
+  "uses": [],
+  "motion": true,
+  "files": 16,
+  "example": "import { DropdownMenu } from '@/components/piktly/dropdown-menu';\n\nexport function Example({ copy, remove }: { copy: () => Promise<void>; remove: () => Promise<void> }) {\n  return (\n    <DropdownMenu\n      label=\"Share\"\n      items={[\n        { id: 'copy', label: 'Copy link', icon: 'copy', onSelect: copy, done: 'Link copied' },\n        { type: 'line', id: 'line' },\n        { id: 'delete', label: 'Delete', icon: 'bin', danger: true, sure: 'Yes, delete it', onSelect: remove, done: 'Deleted' },\n      ]}\n    />\n  );\n}"
+ },
+ {
+  "name": "command-menu",
+  "title": "Command menu",
+  "about": "A search button that moves to the middle, grows into every command of your app, and folds back with the result in it. Finds things by a few letters, opens pages inside itself, and can let an AI answer.",
+  "level": "component",
+  "group": "everyday",
+  "uses": [],
+  "motion": true,
+  "files": 15,
+  "example": "import { CommandMenu, type Command } from '@/components/piktly/command-menu';\n\nconst commands: Command[] = [\n  { id: 'new', label: 'New note', icon: 'plus', group: 'Notes', words: 'create write', onSelect: () => console.log('new'), done: 'New note' },\n  { id: 'move', label: 'Move to a folder', icon: 'folder', group: 'Notes', ask: 'Which folder?', items: [\n    { id: 'home', label: 'Home', icon: 'folder', onSelect: () => console.log('home'), done: 'Moved to Home' },\n    { id: 'work', label: 'Work', icon: 'folder', onSelect: () => console.log('work'), done: 'Moved to Work' },\n  ] },\n  { id: 'delete', label: 'Delete this note', icon: 'bin', danger: true, sure: 'Yes, delete it', onSelect: () => console.log('delete'), done: 'Deleted' },\n];\n\nexport function Example() {\n  return <CommandMenu commands={commands} />; // opens with ⌘K, or Ctrl K\n}"
+ },
+ {
+  "name": "dialog",
+  "title": "Dialog",
+  "about": "A dialog that is its own button: the button grows into it, its words become the title, its icon becomes the cross, and it folds back into the place that was kept for it. Waits for your code, says what went wrong, and never throws away what somebody typed without asking.",
+  "level": "component",
+  "group": "everyday",
+  "uses": [
+   "action-button"
+  ],
+  "motion": true,
+  "files": 19,
+  "example": "import { Dialog, DialogField } from '@/components/piktly/dialog';\n\nexport function Example() {\n  return (\n    <Dialog\n      label=\"Rename\"\n      icon=\"pencil\"\n      title=\"Rename project\"\n      confirm=\"Rename\"\n      done=\"Renamed\"\n      onConfirm={async (data) => {\n        await new Promise((ready) => setTimeout(ready, 800)); // your own request\n        console.log(data.get('name'));\n      }}\n    >\n      <DialogField label=\"Name\" name=\"name\" defaultValue=\"Otter Studio\" required />\n    </Dialog>\n  );\n}"
+ },
+ {
+  "name": "sheet",
+  "title": "Sheet",
+  "about": "A button that grows into a sheet at the bottom of the screen. It follows the finger, stands at the heights you choose, and its line bends to the way it will go when you let go.",
+  "level": "component",
+  "group": "everyday",
+  "uses": [],
+  "motion": true,
+  "files": 15,
+  "example": "import { Sheet } from '@/components/piktly/sheet';\n\nexport function Example() {\n  return (\n    <Sheet label=\"Filters\" title=\"What are you looking for?\" snaps={[0.5, 0.9]} foot={(close) => <button className=\"pkm-pill\" data-strong onClick={close}>Show rooms</button>}>\n      <p>Anything can be in here.</p>\n    </Sheet>\n  );\n}"
+ },
+ {
+  "name": "tooltip",
+  "title": "Tooltip",
+  "about": "Words about a thing. They come out of it on a stem, and when you go on to the next thing the same drop swings over and its words are written again. With keys, a second sentence, and a name for buttons that are only an icon.",
+  "level": "component",
+  "group": "everyday",
+  "uses": [],
+  "files": 9,
+  "example": "import { Tooltip } from '@/components/piktly/tooltip';\n\nexport function Example() {\n  return (\n    <Tooltip text=\"Rename\" keys=\"⌘ R\">\n      <button type=\"button\">Edit</button>\n    </Tooltip>\n  );\n}\n\n// text=\"Copied\" while it is shown: the new words are written over the old\n// more=\"Anyone you invite can see it.\" adds a sentence\n// side=\"right\" puts it there if there is room"
+ },
+ {
+  "name": "notifications",
+  "title": "Notifications",
+  "about": "A bell that all news comes out of and goes back into. It rings and opens into the note itself, a line shows how long it stays, and what you missed waits in the bell. Call notify() from anywhere: news, undo, trouble, and work that is still going on.",
+  "level": "component",
+  "group": "everyday",
+  "uses": [],
+  "motion": true,
+  "files": 19,
+  "example": "import { Notifications, notify } from '@/components/piktly/notifications';\n\nexport function Example() {\n  return (\n    <header style={{ display: 'flex', justifyContent: 'space-between' }}>\n      <button type=\"button\" onClick={() => notify.done('3 files deleted', { action: { label: 'Undo', onClick: () => console.log('undo') } })}>\n        Delete\n      </button>\n      <Notifications />\n    </header>\n  );\n}\n\n// notify({ title: 'Mia answered you', text: 'Looks good to me', href: '/chats/mia' })\n// notify.trouble('Your card was declined')\n// notify.during(save(), { busy: 'Saving', done: 'Saved', failed: 'That didn’t work' })"
+ },
+ {
+  "name": "tabs",
+  "title": "Tabs",
+  "about": "Tabs and page are one sheet. Its edge goes up around the tab you choose, and runs to the next one like a wave that lifts every word it passes. Take the tab and carry it along, too. Without pages, it is one line under the words.",
+  "level": "component",
+  "group": "everyday",
+  "uses": [],
+  "motion": true,
+  "files": 8,
+  "example": "import { Tabs } from '@/components/piktly/tabs';\n\nexport function Example() {\n  return <Tabs label=\"Account\" items={[{ id: 'profile', label: 'Profile', panel: <p>Your name</p> }, { id: 'team', label: 'Team', panel: <p>Your people</p> }]} />;\n}"
+ },
+ {
+  "name": "table",
+  "title": "Table",
+  "about": "The lines between the rows are the chart. Sort by an amount, and the line under every row is inked as far as its number goes, while the rows are carried to their new places. Press a box and pull down to choose several. The head becomes what you can do with them.",
+  "level": "component",
+  "group": "everyday",
+  "uses": [
+   "checklist"
+  ],
+  "motion": true,
+  "files": 19,
+  "example": "import { useState } from 'react';\nimport { Table } from '@/components/piktly/table';\n\nexport function Example() {\n  const [rows, setRows] = useState([{ id: 'a', name: 'Mara Lind', city: 'Oslo', seats: 4 }, { id: 'b', name: 'Aldo Ferri', city: 'Turin', seats: 12 }]);\n  return (\n    <Table label=\"Guests\" rows={rows} defaultSort={{ by: 'seats', down: true }} columns={[{ id: 'name', label: 'Name' }, { id: 'city', label: 'City' }, { id: 'seats', label: 'Seats', end: true, amount: true }]}\n      actions={(ids, clear) => <button className=\"pkm-pill\" data-small data-quiet onClick={() => { setRows(rows.filter((r) => !ids.includes(r.id))); clear(); }}>Remove</button>} />\n  );\n}"
+ },
+ {
+  "name": "reorder-list",
+  "title": "Reorder list",
+  "about": "The lines between the rows are strings. The row that you carry plucks every one that it passes, and the others make room. With the mouse, a finger or the keyboard.",
+  "level": "component",
+  "group": "everyday",
+  "uses": [],
+  "motion": true,
+  "files": 14,
+  "example": "import { useState } from 'react';\nimport { ReorderList } from '@/components/piktly/reorder-list';\n\nexport function Example() {\n  const [items, setItems] = useState([{ id: 'room', label: 'Book the room' }, { id: 'band', label: 'Call the band' }, { id: 'mail', label: 'Send the invitations' }]);\n  return <ReorderList label=\"Things to do\" numbered items={items} onReorder={setItems} />;\n}\n\n// Return a promise from onReorder to save it: when it fails, the rows go back"
+ },
+ {
+  "name": "carousel",
+  "title": "Carousel",
+  "about": "Things next to each other to swipe through, with the scrolling of the browser. The thread below runs with your finger: it reaches for the next dot before it lets go of the last.",
+  "level": "component",
+  "group": "everyday",
+  "uses": [],
+  "files": 13,
+  "example": "import { Carousel } from '@/components/piktly/carousel';\n\nexport function Example() {\n  return (\n    <Carousel label=\"Rooms\" slide=\"85%\">\n      <div>The yellow room</div>\n      <div>The garden room</div>\n      <div>The attic</div>\n    </Carousel>\n  );\n}"
+ },
+ {
+  "name": "code-block",
+  "title": "Code block",
+  "about": "Tabs of code where only what is different changes: every word that both have walks to its new place. For install commands, or before and after. Copies, numbers lines and points at them.",
+  "level": "component",
+  "group": "everyday",
+  "uses": [
+   "tabs"
+  ],
+  "motion": true,
+  "files": 22,
+  "example": "import { CodeBlock } from '@/components/piktly/code-block';\n\nexport function Example() {\n  return <CodeBlock label=\"Install\" files={[{ name: 'npm', lang: 'sh', code: 'npm install motion' }, { name: 'pnpm', lang: 'sh', code: 'pnpm add motion' }]} />;\n}"
+ },
+ {
+  "name": "people",
+  "title": "People",
+  "about": "Overlapping circles that are the list: press them, and each one goes to its own line, and back into the stack. With names, notes, who is here, inviting and removing.",
+  "level": "component",
+  "group": "everyday",
+  "uses": [],
+  "motion": true,
+  "files": 15,
+  "example": "import { useState } from 'react';\nimport { People } from '@/components/piktly/people';\n\nexport function Example() {\n  const [people, setPeople] = useState([{ id: 'a', name: 'Mara Lind', note: 'Design', here: true }, { id: 'b', name: 'Aldo Ferri', note: 'Print' }, { id: 'c', name: 'Zoe Park' }]);\n  return <People people={people} max={4} onRemove={(id) => setPeople(people.filter((p) => p.id !== id))} />;\n}\n\n// Give src for pictures. Without it there are initials"
+ },
+ {
+  "name": "empty-state",
+  "title": "Empty state",
+  "about": "What is there when there is nothing yet: a cat in a box, drawn with one line. It follows your hand and falls asleep when you are gone. With the first thing in the list it makes room, and the list comes out of the point.",
+  "level": "component",
+  "group": "everyday",
+  "uses": [],
+  "motion": true,
+  "files": 15,
+  "example": "'use client';\n\nimport { useState } from 'react';\nimport { EmptyState } from '@/components/piktly/empty-state';\n\nexport function Example() {\n  const [letters, setLetters] = useState<string[]>([]);\n\n  return (\n    <EmptyState\n      empty={!letters.length}\n      title=\"Nothing in here but the cat\"\n      text=\"Letters that you keep will be here.\"\n      action={\n        <button type=\"button\" className=\"pkm-pill\" data-strong onClick={() => setLetters(['Aunt Vera, on the pears'])}>\n          Keep a letter\n        </button>\n      }\n    >\n      <ul>\n        {letters.map((letter) => (\n          <li key={letter}>{letter}</li>\n        ))}\n      </ul>\n    </EmptyState>\n  );\n}"
+ },
+ {
+  "name": "try-again",
+  "title": "Try again",
+  "about": "For when something has gone wrong. The plug is out, and the cable has written a word about it. Press, or put the plug in yourself. If it works the light comes on, and if it does not the plug falls out and says why.",
+  "level": "component",
+  "group": "everyday",
+  "uses": [
+   "one-line"
+  ],
+  "files": 20,
+  "example": "'use client';\n\nimport { TryAgain } from '@/components/piktly/try-again';\nimport { load } from '@/lib/letters'; // yours\n\nexport function Example() {\n  return <TryAgain word=\"oops\" onTry={load} />;\n}"
+ },
+ {
+  "name": "cookie-notice",
+  "title": "Cookie notice",
+  "about": "Asks about cookies, with a biscuit. What people say yes to jumps into it as a piece of chocolate, and out again when they say no. Afterwards it is a small biscuit in the corner, to change your mind with. No is as easy as yes.",
+  "level": "component",
+  "group": "everyday",
+  "uses": [],
+  "motion": true,
+  "files": 12,
+  "example": "import { CookieNotice } from '@/components/piktly/cookie-notice';\n\nexport function Example({ said, keep }: { said: string[] | null; keep: (kinds: string[]) => void }) {\n  return (\n    <CookieNotice\n      value={said}\n      onChange={keep}\n      kinds={[\n        { id: 'needed', label: 'What keeps the page working', needed: true },\n        { id: 'count', label: 'Counting', text: 'How many people read a page, not who' },\n      ]}\n      more={<a href=\"/privacy\">All of it, in long</a>}\n    />\n  );\n}"
+ },
+ {
+  "name": "receipt-button",
+  "title": "Receipt button",
+  "about": "A button that becomes what it did. It never leaves its place, so the keyboard does not lose it.",
+  "level": "component",
+  "group": "everyday",
+  "uses": [],
+  "motion": true,
+  "files": 15,
+  "example": "'use client';\n\nimport { useState } from 'react';\nimport { ReceiptButton } from '@/components/piktly/receipt-button';\n\nexport function Example() {\n  const [done, setDone] = useState(false);\n  return (\n    <ReceiptButton\n      strong\n      label={done ? 'Added to your calendar' : 'Add to calendar'}\n      shape={done ? 'check' : 'calendar'}\n      over={done ? 'good' : undefined}\n      onPress={() => setDone(true)}\n    />\n  );\n}"
+ },
+ {
+  "name": "day-switch",
+  "title": "Day switch",
+  "about": "Light or dark. The sun goes across, is the moon when it gets there, and falls asleep.",
+  "level": "component",
+  "group": "everyday",
+  "uses": [
+   "paper-eyes"
+  ],
+  "motion": true,
+  "files": 13,
+  "example": "'use client';\n\nimport { DaySwitch } from '@/components/piktly/day-switch';\n\nexport function Example() {\n  return <DaySwitch onChange={(night) => document.documentElement.classList.toggle('dark', night)} />;\n}"
+ },
+ {
+  "name": "night-button",
+  "title": "Night button",
+  "about": "Day and night in one small button. The sun becomes the moon with the same line.",
+  "level": "component",
+  "group": "everyday",
+  "uses": [],
+  "files": 13,
+  "example": "'use client';\n\nimport { NightButton } from '@/components/piktly/night-button';\n\nexport function Example() {\n  return <NightButton onChange={(night) => document.documentElement.classList.toggle('dark', night)} />;\n}"
+ },
+ {
+  "name": "book",
+  "title": "Book",
+  "about": "A book. Take a page anywhere at its edge and turn it: the paper bends where you hold it, and you see what is on its back. Two pages side by side where there is room, one on a phone. Arrow keys turn it too.",
+  "level": "component",
+  "group": "reading",
+  "uses": [],
+  "files": 16,
+  "example": "import { Book } from '@/components/piktly/book';\n\nconst pages = ['The Slow Ferry', '', 'The ferry has been late for as long as anybody can remember.', 'Nobody has ever minded.'];\n\nexport function Example() {\n  return (\n    <Book\n      label=\"The Slow Ferry\"\n      pages={pages.map((text, i) => (\n        <p key={i} style={{ padding: '12%' }}>\n          {text}\n        </p>\n      ))}\n    />\n  );\n}"
+ },
+ {
+  "name": "bookshelf",
+  "title": "Bookshelf",
+  "about": "Books on a shelf, each as thick as it is long, with marbled paper on the covers. Take one out, and it turns its front to you while the others move up. A ribbon hangs out of the one you have begun.",
+  "level": "component",
+  "group": "reading",
+  "uses": [],
+  "motion": true,
+  "files": 11,
+  "example": "import { Bookshelf } from '@/components/piktly/bookshelf';\n\nexport function Example() {\n  return (\n    <Bookshelf\n      label=\"Our books\"\n      defaultOpen={0}\n      books={[\n        { title: 'The Slow Ferry', by: 'Duarte', long: 212, text: 'Eleven people and a goat wait for a boat.', action: <a href=\"/ferry\">Read it</a>, begun: true },\n        { title: 'Small Repairs', by: 'Lindqvist', long: 96, text: 'Essays about glue and string.' },\n        { title: 'Salt', by: 'Haddad', long: 120, text: 'It is in everything, and she counts.' },\n      ]}\n    />\n  );\n}"
+ },
+ {
+  "name": "ribbon",
+  "title": "Ribbon",
+  "about": "The ribbon of a book instead of a progress bar. It hangs into the page as far as you have read, swings when you scroll, and says how long is left. Press it, and it unrolls the table of contents.",
+  "level": "component",
+  "group": "reading",
+  "uses": [],
+  "motion": true,
+  "files": 12,
+  "example": "import { useRef } from 'react';\nimport { Ribbon } from '@/components/piktly/ribbon';\n\nexport function Example() {\n  const text = useRef<HTMLDivElement>(null);\n  return (\n    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 28px', gap: 40 }}>\n      <div ref={text}>\n        <h2 id=\"water\">First, the water</h2>\n        <p>It has to be thicker than water.</p>\n      </div>\n      <Ribbon of={text} minutes={6} stops={[{ id: 'water', label: 'First, the water' }]} />\n    </div>\n  );\n}"
+ },
+ {
+  "name": "marker",
+  "title": "Marker",
+  "about": "A pen for marking what matters in a text. Choose some words, and it goes over them line by line, as a hand does. Press a mark to write a note to it, or to rub it out: then the pen goes back.",
+  "level": "component",
+  "group": "reading",
+  "uses": [],
+  "motion": true,
+  "files": 15,
+  "example": "import { Marker, type Mark } from '@/components/piktly/marker';\n\nexport function Example({ marks, save }: { marks: Mark[]; save: (marks: Mark[]) => void }) {\n  return (\n    <Marker value={marks} onChange={save}>\n      <p>The ink falls from a brush, and it does not mix. Choose some words here, and mark them.</p>\n    </Marker>\n  );\n}"
+ },
+ {
+  "name": "tear-off",
+  "title": "Tear-off calendar",
+  "about": "A pad of days on the wall. Pull the leaf down: it gives a little, tears from the side that you hold, and falls into its place under the pad. Nothing is lost: press a small leaf, and it flies back up.",
+  "level": "component",
+  "group": "reading",
+  "uses": [],
+  "motion": true,
+  "files": 16,
+  "example": "import { TearOff } from '@/components/piktly/tear-off';\n\nexport function Example() {\n  return (\n    <TearOff\n      label=\"Evenings\"\n      days={[\n        { date: '2027-01-14', title: 'Ines Duarte reads', text: '19:30' },\n        { date: '2027-01-23', title: 'Marble your own paper', text: '10:00' },\n      ]}\n    />\n  );\n}"
+ },
+ {
+  "name": "picture-line",
+  "title": "Pictures on a line",
+  "about": "Pictures on a string, with pegs. They swing when the page goes by. Take one down, and it comes to you while the string springs up without it. Then it is hung back in its place.",
+  "level": "component",
+  "group": "reading",
+  "uses": [],
+  "motion": true,
+  "files": 15,
+  "example": "import { PictureLine } from '@/components/piktly/picture-line';\n\nexport function Example() {\n  return (\n    <PictureLine\n      label=\"Prints\"\n      pictures={[\n        { src: '/ferry.jpg', alt: 'A small ferry', title: 'The nine o’clock ferry', text: 'Lino, four inks', ratio: 1.3 },\n        { src: '/rain.jpg', alt: 'A house in the rain', title: 'Under the roof', text: 'Lino, five inks', ratio: 0.8 },\n      ]}\n    />\n  );\n}"
+ },
+ {
+  "name": "open-book",
+  "title": "Open book",
+  "about": "Two pages, and a pen that marks the line that is meant. On a phone there is one page at a time, and the other is turned to.",
+  "level": "component",
+  "group": "reading",
+  "uses": [],
+  "files": 7,
+  "example": "import { OpenBook } from '@/components/piktly/open-book';\n\nexport function Example({ page, line }: { page: number; line: number }) {\n  return (\n    <OpenBook\n      pages={[\n        {\n          title: 'Refund policy',\n          lines: ['We refund every payment within 30 days.', 'It goes back to your card in three to five days.'],\n        },\n        { title: 'Closing your account', lines: ['You can cancel at any time.', 'We keep your files for 90 days.'] },\n      ]}\n      page={page}\n      line={line}\n    />\n  );\n}"
+ },
+ {
+  "name": "book-spine",
+  "title": "Book spine",
+  "about": "The back of a book, with its title. Put a few of them beside each other, and it is a shelf.",
+  "level": "component",
+  "group": "reading",
+  "uses": [],
+  "files": 7,
+  "example": "import { BookSpine } from '@/components/piktly/book-spine';\n\nexport function Example() {\n  return (\n    <div style={{ display: 'flex', alignItems: 'flex-end', gap: 3, height: 240 }}>\n      <BookSpine title=\"Refunds\" color=\"#ffc83a\" tall={0.74} />\n      <BookSpine title=\"Signing in\" color=\"#ff8a70\" tall={0.9} />\n    </div>\n  );\n}"
+ },
+ {
+  "name": "source-book",
+  "title": "Source book",
+  "about": "An answer, and the open book that it is from. A string goes from each sentence to its line, and under the page to the other side.",
+  "level": "component",
+  "group": "reading",
+  "uses": [
+   "answer-source",
+   "open-book"
+  ],
+  "motion": true,
+  "files": 14,
+  "example": "import { SourceBook } from '@/components/piktly/source-book';\n\nexport function Example() {\n  return (\n    <SourceBook\n      question=\"Do I get my money back?\"\n      parts={[\n        { text: 'Yes, if you paid less than 30 days ago.', page: 0, line: 0 },\n        { text: 'It takes three to five days.', page: 0, line: 1 },\n      ]}\n      pages={[\n        {\n          title: 'Refund policy',\n          lines: ['We refund every payment within 30 days.', 'It goes back to your card in three to five days.'],\n        },\n        { title: 'Closing your account', lines: ['You can cancel at any time.', 'We keep your files for 90 days.'] },\n      ]}\n    />\n  );\n}"
+ },
+ {
+  "name": "page-shelf",
+  "title": "Page shelf",
+  "about": "Your help pages as books, and an empty place for everything that people ask and no page says. Write it, and the book is put in.",
+  "level": "component",
+  "group": "reading",
+  "uses": [
+   "book-spine",
+   "page-gaps",
+   "receipt-button"
+  ],
+  "motion": true,
+  "files": 26,
+  "example": "import { PageShelf } from '@/components/piktly/page-shelf';\n\nexport function Example() {\n  return (\n    <PageShelf\n      books={[\n        { title: 'Inviting people', color: '#6f8ffb', tall: 0.86 },\n        { title: 'Refunds', color: '#ffc83a', tall: 0.74 },\n        { title: 'Signing in', color: '#ff8a70', tall: 0.8 },\n      ]}\n      between={[1]}\n      gaps={[\n        {\n          id: 'schools',\n          question: 'Is there a price for schools?',\n          title: 'For schools',\n          color: '#fff3d6',\n          people: 12,\n          draft: 'Schools pay half. Write to us from your school address.',\n        },\n      ]}\n    />\n  );\n}"
+ },
+ {
+  "name": "marked-text",
+  "title": "Marked text",
+  "about": "Words with some of them marked, like with a felt pen. Say from which letter to which one.",
+  "level": "component",
+  "group": "reading",
+  "uses": [],
+  "files": 7,
+  "example": "import { MarkedText } from '@/components/piktly/marked-text';\n\nexport function Example() {\n  return <MarkedText text=\"Refunds take three to five days.\" at={[[13, 31]]} />;\n}"
+ },
+ {
+  "name": "paper-friend",
+  "title": "Paper friend",
+  "about": "Somebody made of folded paper, in seven shapes and any colour. They look at what you do, hold things, and you see how they feel.",
+  "level": "component",
+  "group": "paper",
+  "uses": [
+   "paper-eyes"
+  ],
+  "motion": true,
+  "files": 14,
+  "example": "import { PaperFriend } from '@/components/piktly/paper-friend';\n\nexport function Example({ sent }: { sent: boolean }) {\n  return <PaperFriend shape=\"cat\" color=\"#ff6a4d\" mood={sent ? 'happy' : 'waits'} size={140} />;\n}"
+ },
+ {
+  "name": "waiting-line",
+  "title": "Waiting line",
+  "about": "People who wait behind something and look over its edge. When one has what they came for, they are glad and leave; taken back, they are there again.",
+  "level": "component",
+  "group": "paper",
+  "uses": [
+   "paper-friend"
+  ],
+  "motion": true,
+  "files": 17,
+  "example": "import { WaitingLine } from '@/components/piktly/waiting-line';\n\nexport function Example({ open, done }: { open: string; done: string[] }) {\n  return (\n    <WaitingLine\n      people={[\n        { id: 'maya', shape: 'hill', color: '#3f6cf6', at: 20 },\n        { id: 'tom', shape: 'cat', color: '#ff6a4d', at: 70 },\n      ]}\n      now={open}\n      gone={done}\n    >\n      <section>What they wait for</section>\n    </WaitingLine>\n  );\n}"
+ },
+ {
+  "name": "paper-eyes",
+  "title": "Paper eyes",
+  "about": "A pair of eyes for anything: a button, a card, your logo. They follow the pointer, blink, and have four moods.",
+  "level": "component",
+  "group": "paper",
+  "uses": [],
+  "motion": true,
+  "files": 10,
+  "example": "import { PaperEyes } from '@/components/piktly/paper-eyes';\n\nexport function Example() {\n  return <PaperEyes mood=\"waits\" mouth size={120} />;\n}"
+ },
+ {
+  "name": "paper-mouth",
+  "title": "Paper mouth",
+  "about": "A face in the corner. Its mouth opens, and is the room for whatever you put in.",
+  "level": "component",
+  "group": "paper",
+  "uses": [
+   "paper-eyes",
+   "paper-things"
+  ],
+  "motion": true,
+  "files": 24,
+  "example": "import { PaperMouth } from '@/components/piktly/paper-mouth';\n\nexport function Example() {\n  return (\n    <PaperMouth label=\"Tell us what you think\" title=\"Feedback\">\n      <p>Anything can stand here: a form, a list, a conversation.</p>\n    </PaperMouth>\n  );\n}"
+ },
+ {
+  "name": "paper-letters",
+  "title": "Paper letters",
+  "about": "A name folded from strips of paper, as wide as there is room. Pull a letter up, or press one, and all of them jump.",
+  "level": "component",
+  "group": "paper",
+  "uses": [
+   "paper-eyes"
+  ],
+  "motion": true,
+  "files": 14,
+  "example": "import { PaperWord } from '@/components/piktly/paper-letters';\n\nexport function Example() {\n  return <PaperWord text=\"Piktly\" colors={['#ffc83a', '#ff6a4d', '#a9d3ff', '#ff9ec4', '#14a06a']} />;\n}"
+ },
+ {
+  "name": "paper-things",
+  "title": "Paper things",
+  "about": "A slip with your own words, a calendar and a pencil: alone, or in the hand of a paper friend.",
+  "level": "component",
+  "group": "paper",
+  "uses": [],
+  "files": 7,
+  "example": "import { PaperFriend } from '@/components/piktly/paper-friend';\nimport { PaperSlip, PaperThing } from '@/components/piktly/paper-things';\n\nexport function Example() {\n  return (\n    <>\n      <PaperThing size={96}>\n        <PaperSlip text=\"$48\" />\n      </PaperThing>\n      <PaperFriend shape=\"hill\" color=\"#3f6cf6\" holds={<PaperSlip text=\"$48\" />} />\n    </>\n  );\n}"
+ },
+ {
+  "name": "speech-bubble",
+  "title": "Speech bubble",
+  "about": "A bubble with two sides. Point at it or press it, and the other side grows from where you touched it.",
+  "level": "component",
+  "group": "paper",
+  "uses": [],
+  "files": 7,
+  "example": "import { SpeechBubble } from '@/components/piktly/speech-bubble';\n\nexport function Example() {\n  return (\n    <SpeechBubble\n      text=\"Bonjour, où est mon colis ?\"\n      lang=\"fr\"\n      back=\"Hi, where is my parcel?\"\n      backLang=\"en\"\n      label=\"French\"\n    />\n  );\n}"
+ },
+ {
+  "name": "language-bubbles",
+  "title": "Language bubbles",
+  "about": "The same question in every language, as large as it was said. Point at one, and it is in yours.",
+  "level": "component",
+  "group": "paper",
+  "uses": [
+   "speech-bubble"
+  ],
+  "files": 10,
+  "example": "import { LanguageBubbles } from '@/components/piktly/language-bubbles';\n\nexport function Example() {\n  return (\n    <LanguageBubbles\n      yours=\"Where is my parcel?\"\n      items={[\n        { lang: 'fr', label: 'French', text: 'Où est mon colis ?', color: '#ffc83a' },\n        { lang: 'de', label: 'German', text: 'Wo ist mein Paket?', color: '#fffdf8' },\n        { lang: 'es', label: 'Spanish', text: '¿Dónde está mi paquete?', color: '#ff9ec4' },\n      ]}\n    />\n  );\n}"
+ },
+ {
+  "name": "paper-pile",
+  "title": "Paper pile",
+  "about": "A number that you can see: one sheet of paper for each. The marked ones on top can be lifted off.",
+  "level": "component",
+  "group": "paper",
+  "uses": [],
+  "motion": true,
+  "files": 8,
+  "example": "import { PaperPile } from '@/components/piktly/paper-pile';\n\nexport function Example({ up }: { up: boolean }) {\n  return <PaperPile count={24} marked={6} lifted={up} size={130} />;\n}"
+ },
+ {
+  "name": "week-stacks",
+  "title": "Week stacks",
+  "about": "A week as piles of paper, with one sheet for everything that was done. Choose a day, and the ones you were asked about are lifted off.",
+  "level": "component",
+  "group": "paper",
+  "uses": [
+   "paper-pile",
+   "week-report"
+  ],
+  "motion": true,
+  "files": 20,
+  "example": "import { WeekStacks } from '@/components/piktly/week-stacks';\n\nconst days = [\n  { label: 'Mon', name: 'Monday', alone: 38, shared: 6, reply: 40 },\n  { label: 'Tue', name: 'Tuesday', alone: 44, shared: 5, reply: 38 },\n  { label: 'Wed', name: 'Wednesday', alone: 41, shared: 9, reply: 52 },\n  { label: 'Thu', name: 'Thursday', alone: 47, shared: 4, reply: 35 },\n  { label: 'Fri', name: 'Friday', alone: 36, shared: 3, reply: 33 },\n];\n\nexport function Example() {\n  return <WeekStacks agent=\"Askerby\" days={days} reply={40} />;\n}"
+ },
+ {
+  "name": "cut-strip",
+  "title": "Cut strip",
+  "about": "One number before and now, as a strip of paper. It is as long as it was, and then the rest is cut off. Hold on to it, and the pieces go together again.",
+  "level": "component",
+  "group": "paper",
+  "uses": [],
+  "motion": true,
+  "files": 10,
+  "example": "import { CutStrip } from '@/components/piktly/cut-strip';\n\nexport function Example() {\n  return (\n    <CutStrip\n      label=\"Until the first reply\"\n      before={{ value: 540, text: '9 hours' }}\n      now={{ value: 20, text: '20 minutes' }}\n      piece=\"8 hours 40 minutes less to wait\"\n      rule={9}\n    />\n  );\n}"
+ },
+ {
+  "name": "plug-cord",
+  "title": "Plug cord",
+  "about": "A cord with a plug, for inside an `<svg>`. Give it a socket, and it goes there; take that away, and it hangs again.",
+  "level": "component",
+  "group": "paper",
+  "uses": [],
+  "motion": true,
+  "files": 9,
+  "example": "'use client';\n\nimport { useState } from 'react';\nimport { PlugCord } from '@/components/piktly/plug-cord';\n\nexport function Example() {\n  const [on, setOn] = useState(false);\n  return (\n    <>\n      <svg viewBox=\"0 0 300 200\" aria-hidden=\"true\">\n        <PlugCord from={[60, 40]} to={on ? [220, 120] : undefined} />\n      </svg>\n      <button type=\"button\" aria-pressed={on} onClick={() => setOn(!on)}>\n        Stripe\n      </button>\n    </>\n  );\n}"
+ },
+ {
+  "name": "paper-tag",
+  "title": "Paper tag",
+  "about": "A label on a string, with a few facts on it. Brush against it, and it swings.",
+  "level": "component",
+  "group": "paper",
+  "uses": [],
+  "motion": true,
+  "files": 8,
+  "example": "import { PaperTag } from '@/components/piktly/paper-tag';\n\nexport function Example() {\n  return (\n    <PaperTag\n      title=\"Halfmoon Bikes\"\n      items={[\n        { label: 'Makes', text: 'Bikes to order' },\n        { label: 'Team', text: '6 people' },\n      ]}\n    />\n  );\n}"
+ },
+ {
+  "name": "paper-sky",
+  "title": "Paper sky",
+  "about": "A sky of paper over hills. The sun goes to the time that you give it, and everything has the light of that hour.",
+  "level": "component",
+  "group": "paper",
+  "uses": [
+   "paper-eyes"
+  ],
+  "motion": true,
+  "files": 13,
+  "example": "import { PaperSky } from '@/components/piktly/paper-sky';\n\nexport function Example({ hour }: { hour: number }) {\n  return (\n    <div style={{ height: 260 }}>\n      <PaperSky hour={hour} />\n    </div>\n  );\n}"
+ },
+ {
+  "name": "paper-bike",
+  "title": "Paper bike",
+  "about": "A bicycle made of paper. It can be built from its parts, in your colours, and when it goes somewhere its wheels turn exactly that far.",
+  "level": "component",
+  "group": "paper",
+  "uses": [],
+  "motion": true,
+  "files": 8,
+  "example": "import { PaperBike } from '@/components/piktly/paper-bike';\n\nexport function Example() {\n  return <PaperBike built={3} color=\"#ff6a4d\" size={280} />;\n}"
+ },
+ {
+  "name": "bike-road",
+  "title": "Bike road",
+  "about": "A road over a hill of paper. Somebody rides in once and stops. Press them, and they ride a round.",
+  "level": "component",
+  "group": "paper",
+  "uses": [],
+  "motion": true,
+  "files": 8,
+  "example": "'use client';\n\nimport { BikeRoad } from '@/components/piktly/bike-road';\nimport { PaperBike } from '@/components/piktly/paper-bike';\nimport { PaperFriend } from '@/components/piktly/paper-friend';\n\nexport function Example() {\n  return (\n    <BikeRoad label=\"Ride a round\" size={220}>\n      {(gone) => (\n        <PaperBike gone={gone} size=\"100%\" rider={<PaperFriend shape=\"block\" color=\"#ff6a4d\" size=\"100%\" />} />\n      )}\n    </BikeRoad>\n  );\n}"
+ },
+ {
+  "name": "work-day",
+  "title": "Work day",
+  "about": "The end of a day at work: how much is left, when somebody goes home, and what there was time for besides.",
+  "level": "component",
+  "group": "paper",
+  "uses": [
+   "paper-bike",
+   "paper-pile",
+   "paper-sky"
+  ],
+  "motion": true,
+  "files": 28,
+  "example": "import { PaperFriend } from '@/components/piktly/paper-friend';\nimport { WorkDay } from '@/components/piktly/work-day';\n\nexport function Example() {\n  return (\n    <div style={{ height: 520 }}>\n      <WorkDay\n        when=\"March\"\n        left={9}\n        home={18.25}\n        built={2}\n        friend={<PaperFriend shape=\"block\" color=\"#ff6a4d\" size=\"100%\" />}\n      />\n    </div>\n  );\n}"
+ },
+ {
+  "name": "paper-door",
+  "title": "Paper door",
+  "about": "A front door with a round window. Somebody looks out, closes the blind while a password is written, and opens when it is right.",
+  "level": "component",
+  "group": "paper",
+  "uses": [],
+  "motion": true,
+  "files": 10,
+  "example": "import { PaperDoor } from '@/components/piktly/paper-door';\nimport { PaperFriend } from '@/components/piktly/paper-friend';\n\nexport function Example({ open, secret }: { open: boolean; secret: boolean }) {\n  return (\n    <PaperDoor name=\"Askerby\" open={open} blind={secret}>\n      <PaperFriend shape=\"hill\" color=\"#ffc83a\" size=\"88%\" mood={open ? 'happy' : 'waits'} />\n    </PaperDoor>\n  );\n}"
+ },
+ {
+  "name": "one-line",
+  "title": "One line",
+  "about": "Pictures drawn with one line, from the first to the last. The pen can be sent to any of them, or pulled by hand. Take from the pictures that are here, or give it paths of your own.",
+  "level": "component",
+  "group": "drawn",
+  "uses": [],
+  "files": 11,
+  "example": "import { OneLine } from '@/components/piktly/one-line';\n\nexport function Example() {\n  return <OneLine pictures={['cup', 'pencil', 'letter', 'van', 'house']} defaultAt={5} />;\n}"
+ },
+ {
+  "name": "paper-plane",
+  "title": "Paper plane",
+  "about": "A sheet of paper that folds itself into a plane, with everything that is written on it, and flies for as long as something takes. It leaves when that went well. When it did not, it comes back and opens again.",
+  "level": "component",
+  "group": "drawn",
+  "uses": [],
+  "files": 12,
+  "example": "'use client';\n\nimport { useState } from 'react';\nimport { PaperPlane, type PaperPlaneProps } from '@/components/piktly/paper-plane';\nimport { send } from '@/lib/letters'; // yours\n\nexport function Example() {\n  const [state, setState] = useState<PaperPlaneProps['state']>('here');\n\n  const go = async () => {\n    setState('away');\n    try {\n      await send();\n      setState('sent');\n    } catch {\n      setState('here');\n    }\n  };\n\n  return (\n    <PaperPlane state={state} after={<p>It is on its way.</p>}>\n      <div style={{ padding: 32 }}>\n        <p>Dear Nora, there is a hole in it again.</p>\n        <button type=\"button\" className=\"pkm-pill\" data-strong onClick={go}>\n          Send\n        </button>\n      </div>\n    </PaperPlane>\n  );\n}"
+ },
+ {
+  "name": "maze",
+  "title": "Maze",
+  "about": "A maze whose walls are a number, and a point that you pull through it. The corridors lead to real links, so nobody has to play. The keys work too: an arrow goes on to the next corner.",
+  "level": "component",
+  "group": "drawn",
+  "uses": [],
+  "files": 12,
+  "example": "import { Maze } from '@/components/piktly/maze';\n\nexport function Example() {\n  return (\n    <Maze\n      text=\"404\"\n      exits={[\n        { label: 'Home', href: '/' },\n        { label: 'Prices', href: '/prices' },\n        { label: 'Contact', href: '/contact' },\n      ]}\n    />\n  );\n}"
+ },
+ {
+  "name": "flowing-number",
+  "title": "Flowing number",
+  "about": "A number made of one line per digit. When it changes, every digit is pulled into the next one.",
+  "level": "component",
+  "group": "drawn",
+  "uses": [],
+  "motion": true,
+  "files": 12,
+  "example": "import { FlowingNumber } from '@/components/piktly/flowing-number';\n\nexport function Example({ total }: { total: number }) {\n  return <FlowingNumber value={total} sign=\"$\" decimals={2} size={56} />;\n}"
+ },
+ {
+  "name": "line-chart",
+  "title": "Line chart",
+  "about": "One line that bends into the next week, month or year, with a bead that never leaves it. Move over it, use the arrow keys, or open the same numbers as a table.",
+  "level": "component",
+  "group": "drawn",
+  "uses": [
+   "tabs"
+  ],
+  "motion": true,
+  "files": 21,
+  "example": "import { LineChart } from '@/components/piktly/line-chart';\n\nexport function Example() {\n  const week = [['Mon', 820], ['Tue', 932], ['Wed', 901], ['Thu', 1290]] as const; const last = [700, 810, 890, 940];\n  return <LineChart label=\"Sales\" sign=\"$\" ranges={[{ id: 'week', label: 'Week', points: week.map(([label, value], i) => ({ label, value, before: last[i] })) }]} />;\n}\n\n// before is optional: the same moment one period earlier, drawn quietly behind"
+ },
+ {
+  "name": "audio-player",
+  "title": "Audio player",
+  "about": "A recording as one line on a string. The point runs out of the button and along the wave: pull the line anywhere, and it goes on from there. Speed and volume are on the same line, chapters show their own piece of it, and a file that is lost breaks it. With the lock screen of a phone, the keyboard, and one sound at a time.",
+  "level": "component",
+  "group": "drawn",
+  "uses": [],
+  "motion": true,
+  "files": 20,
+  "example": "import { AudioPlayer } from '@/components/piktly/audio-player';\n\nexport function Example() {\n  return (\n    <AudioPlayer\n      src=\"/two-owls.mp3\"\n      title=\"Two owls, one of them late\"\n      by=\"Episode 12\"\n      duration={62}\n      peaks={[0.2, 0.3, 0.8, 0.4, 0.9, 0.3, 0.1, 0.1, 0.5, 0.6]} // or await peaksOf(src)\n      chapters={[{ at: 0, name: 'Walking in' }, { at: 12, name: 'An owl asks' }]}\n    />\n  );\n}"
+ },
+ {
+  "name": "tree-rings",
+  "title": "Tree rings",
+  "about": "A tree, cut through and drawn with one pen. Every ring is as wide as there is in it, the large ones have a knot, and the bark is where the tree ended then: go back through the years, and it gets younger. One line can go from the ring to the words that belong to it.",
+  "level": "component",
+  "group": "drawn",
+  "uses": [],
+  "files": 8,
+  "example": "import { useState } from 'react';\nimport { TreeRings } from '@/components/piktly/tree-rings';\n\nconst years = [3, 4, 2, 5, 7, 6, 3, 1, 2, 4];\n\nexport function Example() {\n  const [year, setYear] = useState(years.length - 1);\n  return (\n    <TreeRings\n      label=\"Year\"\n      rings={years.map((size, i) => ({ id: String(i), size, big: i === 4 }))}\n      value={year}\n      onChange={setYear}\n      name={(i) => String(2016 + i)}\n    />\n  );\n}"
+ },
+ {
+  "name": "portrait",
+  "title": "Portrait",
+  "about": "Somebody, drawn with a pen, for whoever has no photo. Hair and clothes come from the name and stay the same, or you choose them. They look after your hand, blink when they look elsewhere, and can speak.",
+  "level": "component",
+  "group": "drawn",
+  "uses": [],
+  "files": 10,
+  "example": "import { Portrait } from '@/components/piktly/portrait';\n\nexport function Example() {\n  return (\n    <>\n      <Portrait name=\"Mara Lindt\" />\n      <Portrait name=\"Theo Okafor\" look={{ hair: 'curls', glasses: true, cloth: 'lines' }} talking />\n    </>\n  );\n}"
+ },
+ {
+  "name": "signature",
+  "title": "Signature",
+  "about": "A name, signed with one pen. The line that you sign on is the ink: it is pulled through the pen and becomes the name, and when the name changes, it goes into the new one.",
+  "level": "component",
+  "group": "drawn",
+  "uses": [],
+  "files": 8,
+  "example": "import { useState } from 'react';\nimport { Signature } from '@/components/piktly/signature';\n\nexport function Example() {\n  const [signed, setSigned] = useState(false);\n  return (\n    <button type=\"button\" aria-pressed={signed} onClick={() => setSigned(!signed)} style={{ width: 280 }}>\n      <Signature name=\"Mara Lindt\" signed={signed} label=\"Signed by {name}\" />\n    </button>\n  );\n}"
+ },
+ {
+  "name": "opening",
+  "title": "Opening words",
+  "about": "The large words at the top of a page, with a line of text and buttons. The full stop is a point, and what comes next can begin with it: hand it to the sea, the town, the map or the wood, and the picture grows out of it.",
+  "level": "component",
+  "group": "drawn",
+  "uses": [],
+  "files": 7,
+  "example": "import { useRef } from 'react';\nimport { OpenSea } from '@/components/piktly/open-sea';\nimport { Opening } from '@/components/piktly/opening';\n\nexport function Example() {\n  const stop = useRef<HTMLElement>(null);\n  return (\n    <OpenSea from={stop}>\n      <Opening title=\"It ends in a point\" text=\"And the point falls into the water.\" stop={stop}>\n        <button type=\"button\" className=\"pkm-pill\" data-strong>\n          Begin\n        </button>\n      </Opening>\n    </OpenSea>\n  );\n}"
+ },
+ {
+  "name": "section-title",
+  "title": "Section title",
+  "about": "What a part of a page is called, and one line about it. All the titles of a page share one point. It is the full stop of the one you are reading, and when you read on, it jumps off the last word and lands at the end of the next.",
+  "level": "component",
+  "group": "drawn",
+  "uses": [],
+  "files": 11,
+  "example": "import { SectionTitle } from '@/components/piktly/section-title';\n\nexport function Example() {\n  return (\n    <>\n      <SectionTitle title=\"What happens while you sleep\" text=\"Four things, always in this order.\" />\n      {/* what you show about it, and then the next part of the page */}\n      <SectionTitle title=\"What you find in the morning\" text=\"Bread, and a clean kitchen.\" />\n    </>\n  );\n}"
+ },
+ {
+  "name": "opening-window",
+  "title": "Opening with a window",
+  "about": "A first screen: what it is, what to do, and the product itself under it, going on below the edge.",
+  "level": "section",
+  "uses": [],
+  "files": 7,
+  "example": "'use client';\n\nimport { OpeningWindow } from '@/components/piktly/opening-window';\n\nexport function Example() {\n  return <OpeningWindow title=\"Write it down once. It runs from then on.\" text=\"It stops where you want to decide.\" actions={<a className=\"pkm-pill\" data-strong href=\"/start\">Start free</a>}>\n      <img src=\"/app.png\" alt=\"\" />\n    </OpeningWindow>;\n}"
+ },
+ {
+  "name": "hero",
+  "title": "Hero",
+  "about": "The top of a page. The full stop falls out of the title and into the water, and where it falls in, a landscape made only of lines is drawn. Then it comes up as the sun, or as the moon at night.",
+  "level": "section",
+  "uses": [
+   "horizon"
+  ],
+  "files": 15,
+  "example": "import { Hero } from '@/components/piktly/hero';\n\nexport function Example() {\n  return (\n    <Hero title=\"Small things that feel made by hand\" text=\"One or two sentences about what it is.\" note=\"Free. No account.\">\n      <a className=\"pkm-pill\" data-strong href=\"/start\">Start</a>\n    </Hero>\n  );\n}\n\n// Search engines and screen readers get the title with the last word"
+ },
+ {
+  "name": "opening-product",
+  "title": "Opening with a product",
+  "about": "A first screen for a product that can speak for itself. What it is, what to press and the product are there at once. Put all of it on any background.",
+  "level": "section",
+  "uses": [],
+  "files": 7,
+  "example": "'use client';\n\nimport { Folds } from '@/components/piktly/folds';\nimport { OpeningProduct } from '@/components/piktly/opening-product';\n\nexport function Example() {\n  return (\n    <OpeningProduct\n      title=\"Support that asks before it acts\"\n      text=\"It answers from your own help pages, and asks you first about anything that costs money.\"\n      note=\"No card needed.\"\n      product={<img src=\"/product.png\" alt=\"The inbox, with a refund that waits for your answer\" />}\n      on={(page) => (\n        <Folds one={false} fade={0} part={0} fold={0.5}>\n          {page}\n        </Folds>\n      )}\n    >\n      <a className=\"pkm-pill\" data-strong href=\"/sign-up\">\n        Start free\n      </a>\n    </OpeningProduct>\n  );\n}"
+ },
+ {
+  "name": "opening-marble",
+  "title": "Words on marbled paper",
+  "about": "The first screen of a page: a title on a label, as on the cover of an old book, and around it paper that is being marbled. The full stop is the first drop of ink. Give it a comb from one of your buttons.",
+  "level": "section",
+  "uses": [
+   "marble",
+   "opening"
+  ],
+  "files": 18,
+  "example": "import { OpeningMarble } from '@/components/piktly/opening-marble';\n\nexport function Example() {\n  return (\n    <OpeningMarble above=\"A press for four books a year\" title=\"Read slowly\" text=\"Each one is set, printed and sewn in one room.\">\n      <a className=\"pkm-pill\" data-strong href=\"/books\">\n        See the books\n      </a>\n    </OpeningMarble>\n  );\n}"
+ },
+ {
+  "name": "opening-knit",
+  "title": "Words on wool",
+  "about": "The first screen of a page: a title on a jumper. The full stop falls on the chart, and from there it is knitted. Press it and it gets a hole, and the full stop comes and mends it.",
+  "level": "section",
+  "uses": [
+   "knit",
+   "opening"
+  ],
+  "files": 22,
+  "example": "import { OpeningKnit } from '@/components/piktly/opening-knit';\n\nexport function Example() {\n  return (\n    <OpeningKnit title=\"Things that last are mended\" text=\"Send us the jumper with the hole.\">\n      <a className=\"pkm-pill\" data-strong href=\"/start\">\n        Send us one\n      </a>\n    </OpeningKnit>\n  );\n}"
+ },
+ {
+  "name": "opening-mist",
+  "title": "Words in the mist",
+  "about": "The first screen of a page: your title at the foot of it, as large as it can be, and all the room above it is for its shadow. The full stop falls behind the letters and is the light. By night it comes out of every one of them.",
+  "level": "section",
+  "uses": [
+   "mist",
+   "opening"
+  ],
+  "files": 25,
+  "example": "import { OpeningMist } from '@/components/piktly/opening-mist';\n\nexport function Example() {\n  return (\n    <OpeningMist title=\"Be seen\" text=\"The light is behind the words, and your hand has it.\">\n      <a className=\"pkm-pill\" data-strong href=\"/start\">\n        Begin\n      </a>\n    </OpeningMist>\n  );\n}"
+ },
+ {
+  "name": "opening-glass",
+  "title": "Words beside glass",
+  "about": "The first screen of a page: words on one side, and a pane of ribbed glass on the other. The full stop of the title falls, goes behind the glass, and lights up what grows there. On a phone the pane stands under the words.",
+  "level": "section",
+  "uses": [
+   "glass",
+   "opening"
+  ],
+  "files": 26,
+  "example": "import { OpeningGlass } from '@/components/piktly/opening-glass';\n\nexport function Example() {\n  return (\n    <OpeningGlass title=\"Something grows in here\" text=\"There is a greenhouse behind the glass.\">\n      <a className=\"pkm-pill\" data-strong href=\"/start\">\n        Begin\n      </a>\n    </OpeningGlass>\n  );\n}"
+ },
+ {
+  "name": "opening-pool",
+  "title": "Words in a pool",
+  "about": "The first screen of a page: the title in one corner of a pool, and what comes after it in the other. The full stop falls into the water between them, and floats there.",
+  "level": "section",
+  "uses": [
+   "pool",
+   "opening"
+  ],
+  "files": 23,
+  "example": "import { OpeningPool } from '@/components/piktly/opening-pool';\n\nexport function Example() {\n  return (\n    <OpeningPool title=\"Jump in\" text=\"Draw through the water with your hand.\">\n      <a className=\"pkm-pill\" data-strong href=\"/start\">\n        Begin\n      </a>\n    </OpeningPool>\n  );\n}"
+ },
+ {
+  "name": "opening-clouds",
+  "title": "Opening under clouds",
+  "about": "The first screen of a page: words in a printed sky. The full stop of the title falls, all dots come out of it, and then it goes up and is the sun.",
+  "level": "section",
+  "uses": [
+   "clouds",
+   "opening"
+  ],
+  "files": 23,
+  "example": "import { OpeningClouds } from '@/components/piktly/opening-clouds';\n\nexport function Example() {\n  return (\n    <OpeningClouds title=\"It looks like rain later\" text=\"Two inks and nothing else.\">\n      <a className=\"pkm-pill\" data-strong href=\"#more\">\n        Begin\n      </a>\n    </OpeningClouds>\n  );\n}"
+ },
+ {
+  "name": "opening-moon",
+  "title": "Opening beside a moon",
+  "about": "The first screen of a page: words on one side, and a moon on the other. The full stop of the title goes around it as its light. On a phone, the moon rises under the words.",
+  "level": "section",
+  "uses": [
+   "moon",
+   "opening"
+  ],
+  "files": 23,
+  "example": "import { OpeningMoon } from '@/components/piktly/opening-moon';\n\nexport function Example() {\n  return (\n    <OpeningMoon title=\"Up all night\" text=\"Take the light with your hand.\">\n      <a className=\"pkm-pill\" data-strong href=\"#more\">\n        Begin\n      </a>\n    </OpeningMoon>\n  );\n}"
+ },
+ {
+  "name": "opening-whale",
+  "title": "Opening over a whale",
+  "about": "The first screen of a page that is written all over with your own story. A whale swims through what is written, and goes after the full stop of the title.",
+  "level": "section",
+  "uses": [
+   "opening",
+   "whale"
+  ],
+  "files": 23,
+  "example": "import { OpeningWhale } from '@/components/piktly/opening-whale';\n\nexport function Example() {\n  return (\n    <OpeningWhale\n      title=\"There is something under the words\"\n      story=\"Somewhere below all this there is an animal as long as a street.\"\n    >\n      <a className=\"pkm-pill\" data-strong href=\"#more\">\n        Begin\n      </a>\n    </OpeningWhale>\n  );\n}"
+ },
+ {
+  "name": "opening-map",
+  "title": "Opening over a map",
+  "about": "The first screen of a page: words over a map that stands up. The full stop of the title falls on it and goes for a walk.",
+  "level": "section",
+  "uses": [
+   "contours",
+   "opening"
+  ],
+  "files": 17,
+  "example": "import { OpeningMap } from '@/components/piktly/opening-map';\n\nexport function Example() {\n  return (\n    <OpeningMap title=\"Everybody works from somewhere\" text=\"The full stop goes for a walk.\">\n      <a className=\"pkm-pill\" data-strong href=\"#more\">\n        Begin\n      </a>\n    </OpeningMap>\n  );\n}"
+ },
+ {
+  "name": "opening-night",
+  "title": "Opening under stars",
+  "about": "The first screen of a page: words under the stars, and the whole sky turns around the full stop of the title. Put your product under it, and turn the sky from there.",
+  "level": "section",
+  "uses": [
+   "night-sky",
+   "opening"
+  ],
+  "files": 19,
+  "example": "import { OpeningNight } from '@/components/piktly/opening-night';\n\nexport function Example() {\n  return (\n    <OpeningNight title=\"It was a clear night\" text=\"The sky turns around the full stop.\">\n      <a className=\"pkm-pill\" data-strong href=\"#more\">\n        Begin\n      </a>\n    </OpeningNight>\n  );\n}"
+ },
+ {
+  "name": "opening-sea",
+  "title": "Opening over the sea",
+  "about": "The first screen of a page: words over the sea. The full stop of the title falls into it and comes up as a boat. Say how rough it is, and let a page come by in front of the water.",
+  "level": "section",
+  "uses": [
+   "open-sea",
+   "opening"
+  ],
+  "files": 18,
+  "example": "import { OpeningSea } from '@/components/piktly/opening-sea';\n\nexport function Example() {\n  return (\n    <OpeningSea title=\"The tide is at six\" text=\"The full stop goes to sea.\" rough={0.5}>\n      <a className=\"pkm-pill\" data-strong href=\"#more\">\n        Begin\n      </a>\n    </OpeningSea>\n  );\n}"
+ },
+ {
+  "name": "opening-town",
+  "title": "Opening over a town",
+  "about": "The first screen of a page: words over a town in the evening. The full stop of the title goes from window to window, and each new customer can be one more light.",
+  "level": "section",
+  "uses": [
+   "opening",
+   "rooftops"
+  ],
+  "files": 18,
+  "example": "import { OpeningTown } from '@/components/piktly/opening-town';\n\nexport function Example() {\n  return (\n    <OpeningTown title=\"Somebody is still up\" text=\"The full stop looks for a window.\" lights={0.4}>\n      <a className=\"pkm-pill\" data-strong href=\"#more\">\n        Begin\n      </a>\n    </OpeningTown>\n  );\n}"
+ },
+ {
+  "name": "opening-wood",
+  "title": "Opening over a wood",
+  "about": "The first screen of a page: words over a wood at night. The full stop of the title flies off as the first firefly, and the others come and listen when something plays.",
+  "level": "section",
+  "uses": [
+   "forest",
+   "opening"
+  ],
+  "files": 18,
+  "example": "import { OpeningWood } from '@/components/piktly/opening-wood';\n\nexport function Example() {\n  return (\n    <OpeningWood title=\"Nobody talks\" text=\"Press play, and see who comes to listen.\">\n      <a className=\"pkm-pill\" data-strong href=\"#more\">\n        Begin\n      </a>\n    </OpeningWood>\n  );\n}"
+ },
+ {
+  "name": "opening-sand",
+  "title": "Opening in sand",
+  "about": "The first screen of a page: words that lie in raked sand like stones. The full stop of the title falls into it and rakes around them.",
+  "level": "section",
+  "uses": [
+   "opening",
+   "sand"
+  ],
+  "files": 21,
+  "example": "import { OpeningSand } from '@/components/piktly/opening-sand';\n\nexport function Example() {\n  return (\n    <OpeningSand title=\"Nothing here is in a hurry\" text=\"A house with six rooms, one garden and no programme.\">\n      <a className=\"pkm-pill\" data-strong href=\"#more\">\n        Stay a while\n      </a>\n    </OpeningSand>\n  );\n}"
+ },
+ {
+  "name": "opening-folds",
+  "title": "Opening on folds",
+  "about": "The first screen of a page: words on a sheet of paper. The full stop of the title falls on it, and from there the whole sheet is folded.",
+  "level": "section",
+  "uses": [
+   "folds",
+   "opening"
+  ],
+  "files": 22,
+  "example": "import { OpeningFolds } from '@/components/piktly/opening-folds';\n\nexport function Example() {\n  return (\n    <OpeningFolds title=\"It fits in your pocket\" text=\"One sheet, folded from the full stop.\">\n      <a className=\"pkm-pill\" data-strong href=\"#more\">\n        Begin\n      </a>\n    </OpeningFolds>\n  );\n}"
+ },
+ {
+  "name": "opening-pins",
+  "title": "Opening in pins",
+  "about": "The first screen of a page: one word, said by thousands of pins that come up for it. Put your hand under them.",
+  "level": "section",
+  "uses": [
+   "pins"
+  ],
+  "files": 19,
+  "example": "import { OpeningPins } from '@/components/piktly/opening-pins';\n\nexport function Example() {\n  return (\n    <OpeningPins title=\"Hello\" text=\"Thousands of pins had to move so that you can read this.\">\n      <a className=\"pkm-pill\" data-strong href=\"#more\">\n        Begin\n      </a>\n    </OpeningPins>\n  );\n}"
+ },
+ {
+  "name": "feature-tiles",
+  "title": "Feature tiles",
+  "about": "Tiles on twelve columns, each with a name, a sentence, and one picture that may fade out below.",
+  "level": "section",
+  "uses": [],
+  "files": 7,
+  "example": "import { FeatureTile, FeatureTiles } from '@/components/piktly/feature-tiles';\nimport { SpendBar } from '@/components/piktly/spend-bar';\n\nexport default function Example() {\n  return (\n    <FeatureTiles>\n      <FeatureTile span={6} title=\"It stays under your limit\" text=\"You see early where it is going.\">\n        <SpendBar title=\"June\" limit={500} used={240} expected={396} />\n      </FeatureTile>\n      <FeatureTile span={6} ground=\"night\" title=\"You can look into every run\" text=\"What it did, and when.\">\n        <p>Your picture</p>\n      </FeatureTile>\n    </FeatureTiles>\n  );\n}"
+ },
+ {
+  "name": "run-window",
+  "title": "Run window",
+  "about": "Your app in a window, with one run open: where it is, what came of each step, the question that it stops at, and what it works on.",
+  "level": "section",
+  "uses": [
+   "run-map"
+  ],
+  "motion": true,
+  "files": 18,
+  "example": "'use client';\n\nimport { RunWindow } from '@/components/piktly/run-window';\n\nexport function Example() {\n  return <RunWindow\n      logo=\"Plainrun\"\n      here=\"runs\"\n      pages={[{ id: 'runs', label: 'Runs', href: '/runs', mark: null, count: 1 }]}\n      title=\"Invoice for Halden Print\"\n      state=\"ask\"\n      status=\"Waits for you\"\n      map={{ label: 'Steps', steps: [{ id: 'a', label: 'Invoice', state: 'done' }, { id: 'b', label: 'Ask you', state: 'ask' }] }}\n      steps={[\n        { id: 'a', title: 'Create the invoice', said: 'Invoice 1043', time: '920 ms', state: 'done' },\n        { id: 'b', title: 'Ask me', state: 'ask', more: <p>Send it to Halden Print?</p> },\n      ]}\n    />;\n}"
+ },
+ {
+  "name": "customer-word",
+  "title": "A customer’s word",
+  "about": "One customer, in their own words and large enough to be read, and beside it what they mean.",
+  "level": "section",
+  "uses": [],
+  "files": 9,
+  "example": "'use client';\n\nimport { CustomerWord } from '@/components/piktly/customer-word';\n\nexport function Example() {\n  return <CustomerWord label=\"What a customer says\" name=\"Ruth Fenn\" role=\"Bookkeeper, Fenn & Daughters\">\n      I used to lose Friday afternoon to invoices. Now they’re all out before lunch.\n    </CustomerWord>;\n}"
+ },
+ {
+  "name": "how-it-works",
+  "title": "How it works",
+  "about": "Your steps, drawn with one line that runs through all of them and into the button. It goes on at the pace of somebody who reads. Take the pen and go back, or press a step.",
+  "level": "section",
+  "uses": [
+   "one-line",
+   "section-title"
+  ],
+  "files": 20,
+  "example": "import { HowItWorks } from '@/components/piktly/how-it-works';\n\nexport function Example() {\n  return (\n    <HowItWorks\n      title=\"Mended in three stitches\"\n      steps={[\n        { picture: 'parcel', title: 'You send it', text: 'We send you a bag for it.' },\n        { picture: 'needle', title: 'We mend it', text: 'By hand, in a colour that you choose.' },\n        { picture: 'jumper', title: 'You wear it', text: 'For as long as it takes.' },\n      ]}\n    >\n      <a href=\"/start\">Send us one</a>\n    </HowItWorks>\n  );\n}"
+ },
+ {
+  "name": "logo-row",
+  "title": "Logo row",
+  "about": "The logos of your customers on one line. A point rolls along it. Where it stops, the logo goes into it and the next one comes out, so there is room for all of them and nothing slides past. Point at one, and the line says something about them. The point is also the button that stops it.",
+  "level": "section",
+  "uses": [],
+  "files": 8,
+  "example": "import { LogoRow } from '@/components/piktly/logo-row';\n\nexport function Example() {\n  return (\n    <LogoRow\n      title=\"They build on it\"\n      items={[\n        { name: 'Halden', mark: <b>Halden</b>, text: 'Halden moved in one afternoon.' },\n        { name: 'Oru', mark: <b>oru</b>, text: 'Oru uses it for every call.' },\n        { name: 'Tessel', mark: <b>TESSEL</b> },\n      ]}\n    />\n  );\n}\n\n// mark takes anything: <img src=\"/halden.svg\" alt=\"\" />, or a drawing in currentColor\n// href makes it a link, show={5} is how many stand there at most, every={1900} how long the point stays"
+ },
+ {
+  "name": "bento-grid",
+  "title": "Bento grid",
+  "about": "Four tiles that meet in one point. Take the point and pull it: the tile that you pull it away from gets the room, and the others make it. Or press a tile. What you put into it can read how much room it has, and grow with it.",
+  "level": "section",
+  "uses": [],
+  "motion": true,
+  "files": 8,
+  "example": "import { BentoGrid } from '@/components/piktly/bento-grid';\n\nexport function Example() {\n  return (\n    <BentoGrid\n      items={[\n        { title: 'It grows', text: 'The more room it has, the more it shows.' },\n        { title: 'It turns', text: 'Press a tile, and the point goes there.' },\n        { title: 'It fills', text: 'Or take the point yourself.' },\n        { title: 'It fits', text: 'On a phone they stand on top of each other.' },\n      ]}\n    />\n  );\n}\n\n// children is what a tile shows. In its CSS, var(--open) goes from 0 to 1 with the room it has:\n// .plant { scale: calc(0.4 + var(--open) * 0.6); }"
+ },
+ {
+  "name": "feature-grid",
+  "title": "Feature grid",
+  "about": "Every feature is one line. Folded up it is an icon; press it, and the same line runs out into a drawing, while the tile grows and the others make room. One point flies from drawing to drawing, and the line can be plucked. Six drawings come with it, or bring your own.",
+  "level": "section",
+  "uses": [],
+  "files": 16,
+  "example": "import { FeatureGrid } from '@/components/piktly/feature-grid';\n\nexport function Example() {\n  return <FeatureGrid items={[{ picture: 'calendar', title: 'One calendar', text: 'Every booking on one page.' }, { picture: 'plane', title: 'Kind reminders', text: 'One message the day before.' }, { picture: 'cup', title: 'Home by six', text: 'The day adds itself up.' }, { picture: 'pencil', title: 'Your own', text: 'One of our signs, which grows.' }]} />;\n}\n\n// Drawings: shop, calendar, people, plane, parcel, cup. Your own: picture={{ icon: 'M4 18L10 11…', line: 'M6 178H90…' }}, one stroke each: the icon on a 24 px grid, the line on 320 by 200, from the left edge at 178 to where the point should sit."
+ },
+ {
+  "name": "numbers-row",
+  "title": "Numbers",
+  "about": "All the numbers of a row are one wire, bent into figures. Press a number, and the wire lets go and runs through every value it has had; slide along it to read them. It never counts up: a number that was never true is never shown.",
+  "level": "section",
+  "uses": [],
+  "motion": true,
+  "files": 17,
+  "example": "import { NumbersRow } from '@/components/piktly/numbers-row';\n\nexport function Example() {\n  return (\n    <NumbersRow\n      items={[\n        // With a history, a number can be pressed. The oldest value comes first.\n        { value: 412, suffix: 'k', label: 'letters carried this year', history: [80, 151, 268, 412], times: ['March', 'June', 'September', 'December'] },\n        { value: 99.9, decimals: 1, suffix: '%', label: 'of the time online' },\n      ]}\n    />\n  );\n}"
+ },
+ {
+  "name": "before-after",
+  "title": "Before and after",
+  "about": "The first picture is a sheet of paper that lies on the second one. Roll it up, and the roll gets thicker; pull one end, and it goes ahead of the other. Throw it, press beside it, or use the arrow keys.",
+  "level": "section",
+  "uses": [],
+  "motion": true,
+  "files": 9,
+  "example": "import { BeforeAfter } from '@/components/piktly/before-after';\n\nexport function Example() {\n  return <BeforeAfter label=\"The old and the new page\" before={<img src=\"/old.png\" alt=\"The old page\" />} after={<img src=\"/new.png\" alt=\"The new page\" />} />;\n}"
+ },
+ {
+  "name": "testimonials",
+  "title": "Testimonials",
+  "about": "What people say. They stand behind a line, drawn with a pen: press one, and they stand up, the others look at them, and one point writes down what they say. Photos work too.",
+  "level": "section",
+  "uses": [
+   "portrait"
+  ],
+  "files": 18,
+  "example": "import { Testimonials } from '@/components/piktly/testimonials';\n\nexport function Example() {\n  return <Testimonials label=\"What people say\" items={[{ text: 'It does what I expect, and it does it beautifully.', name: 'Aldo Ferri', role: 'Printer' }, { text: 'We changed one line and the page felt calmer.', name: 'Mara Lind', role: 'Designer' }]} />;\n}"
+ },
+ {
+  "name": "changelog",
+  "title": "Changelog",
+  "about": "What has changed, as the rings of a tree. Every release is a ring as wide as there is in it, and the tree is as old as the one that you are reading. One line goes from the ring to its words. Look only at what is new, better or fixed, and the rings change with it. With an address for every release, and a mark where somebody stopped reading.",
+  "level": "section",
+  "uses": [
+   "tree-rings"
+  ],
+  "motion": true,
+  "files": 23,
+  "example": "import { Changelog } from '@/components/piktly/changelog';\n\nexport function Example() {\n  return (\n    <Changelog\n      title=\"What has grown\"\n      read=\"v1\"\n      releases={[\n        { id: 'v2', version: '2.0', date: '2026-05-01', big: true, title: 'Nobody talks any more', new: ['Episodes without a word.'], better: ['Half as long.'] },\n        { id: 'v1', version: '1.0', date: '2025-08-03', new: ['The first episode.'], fixed: ['A zip.'] },\n      ]}\n    />\n  );\n}"
+ },
+ {
+  "name": "customer-names",
+  "title": "Customer names",
+  "about": "Who uses it, in one quiet row. It does not move. A name can have its sign, be a logo, or lead to a story.",
+  "level": "section",
+  "uses": [],
+  "files": 8,
+  "example": "import { CustomerNames } from '@/components/piktly/customer-names';\n\nexport function Example() {\n  return (\n    <CustomerNames\n      title=\"Teams that let it answer\"\n      items={[{ name: 'Paper Harbour' }, { name: 'Halfmoon Bikes', href: '/customers/halfmoon' }, { name: 'Oatwell' }]}\n    />\n  );\n}"
+ },
+ {
+  "name": "horizon",
+  "title": "Horizon",
+  "about": "A background: sky, hills, a sun and water, made only of lines and computed while you look at it. It is drawn out of one point, the water answers to the hand, the sun goes down as the page is scrolled, and at night it is a moon with stars. Rests when nobody sees it.",
+  "level": "background",
+  "uses": [],
+  "files": 12,
+  "example": "import { Horizon } from '@/components/piktly/horizon';\n\nexport function Example() {\n  return (\n    <Horizon level={0.6}>\n      <div style={{ height: 480, padding: 40 }}>Your words stand in the sky.</div>\n    </Horizon>\n  );\n}"
+ },
+ {
+  "name": "agent-start",
+  "title": "Agent start",
+  "about": "How to begin with an agent, in three steps that can be done right here: let it read your pages, ask it what your customers ask, and decide where it answers.",
+  "level": "section",
+  "uses": [
+   "receipt-button",
+   "switch"
+  ],
+  "motion": true,
+  "files": 23,
+  "example": "import { AgentStart } from '@/components/piktly/agent-start';\n\nexport function Example() {\n  return (\n    <AgentStart\n      steps={[\n        { title: 'Let it read your help pages', text: 'Give it the address.' },\n        { title: 'Ask it what your customers ask', text: 'Every answer names its page.' },\n        { title: 'Choose where it answers', text: 'Begin with one place.' },\n      ]}\n      address=\"help.yourcompany.com\"\n      pages={['Inviting people', 'Refund policy', 'Signing in']}\n      trials={[\n        { question: 'Can I get my money back?', answer: 'Yes, within 30 days of paying.', from: 'Refund policy' },\n        { question: 'Do schools pay less?' },\n      ]}\n      places={[\n        { id: 'chat', label: 'Chat on your website', text: 'Day and night', on: true },\n        { id: 'email', label: 'Email', text: 'In the inbox that you have' },\n      ]}\n      careful={{ label: 'Show me every reply first', text: 'It writes, and you send', on: true }}\n      result={(places, careful) =>\n        `It ${careful ? 'writes' : 'sends'} replies for ${places.map((one) => one.label).join(' and ') || 'nobody yet'}.`\n      }\n    />\n  );\n}"
+ },
+ {
+  "name": "meadow",
+  "title": "Meadow",
+  "about": "A background: a hill of grass and flowers, drawn blade by blade and computed while you look at it. It grows out of one seed, the wind goes through it, the grass leans away from the hand, and at night the flowers close and let their lights fly. Rests when nobody sees it.",
+  "level": "background",
+  "uses": [],
+  "files": 11,
+  "example": "import { Meadow } from '@/components/piktly/meadow';\n\nexport function Example() {\n  return (\n    <Meadow level={0.5}>\n      <div style={{ height: 480, padding: 40 }}>Your words stand in the air.</div>\n    </Meadow>\n  );\n}"
+ },
+ {
+  "name": "works-with",
+  "title": "Works with",
+  "about": "Press the tools that you have, and see what can be done with them, and what each of the others would add. The plugs go into their sockets.",
+  "level": "section",
+  "uses": [
+   "plug-cord"
+  ],
+  "motion": true,
+  "files": 18,
+  "example": "import { WorksWith } from '@/components/piktly/works-with';\n\nexport function Example() {\n  return (\n    <WorksWith\n      agent=\"Askerby\"\n      groups={[\n        { title: 'Where people write', tools: [{ id: 'gmail', name: 'Gmail', on: true }, { id: 'slack', name: 'Slack' }] },\n        { title: 'What it can look up', tools: [{ id: 'stripe', name: 'Stripe', on: true }] },\n      ]}\n      abilities={[\n        { text: 'Answers emails', with: ['gmail'] },\n        { text: 'Pays money back', with: ['stripe'] },\n        { text: 'Asks you in Slack', with: ['slack'] },\n      ]}\n    />\n  );\n}"
+ },
+ {
+  "name": "flock",
+  "title": "Flock",
+  "about": "A background: hundreds of birds over a few wires, drawn in one colour and computed while you look. They come out of one point, turn in the sky as if they were one, part before a hand and come down to rest, and a wire swings when somebody lands on it. They can sit on the edge of your card and fly around your heading.",
+  "level": "background",
+  "uses": [],
+  "files": 12,
+  "example": "import { useRef } from 'react';\nimport { Flock, type FlockHandle } from '@/components/piktly/flock';\n\nexport function Example() {\n  const card = useRef<HTMLDivElement>(null);\n  const sky = useRef<FlockHandle>(null);\n  return (\n    <Flock ref={sky} perch={card}>\n      <section style={{ minHeight: '90svh', display: 'grid', placeItems: 'center' }}>\n        <div ref={card} style={{ padding: 32, borderRadius: 24, background: 'Canvas' }}>\n          <button onClick={() => sky.current?.startle()}>Clap your hands</button>\n        </div>\n      </section>\n    </Flock>\n  );\n}"
+ },
+ {
+  "name": "show-tile",
+  "title": "Show tiles",
+  "about": "Large tiles, each with one thing that works in it. A wide one has a row for itself, with its words above or beside. Any colour, any picture.",
+  "level": "section",
+  "uses": [],
+  "files": 7,
+  "example": "import { ShowTile, ShowTiles } from '@/components/piktly/show-tile';\nimport { SpeechBubble } from '@/components/piktly/speech-bubble';\n\nexport function Example() {\n  return (\n    <ShowTiles>\n      <ShowTile color=\"#6b4bea\" ink=\"#fff\" title=\"Every language\" text=\"It answers in theirs, and shows you yours.\">\n        <SpeechBubble text=\"Où est mon colis ?\" back=\"Where is my parcel?\" lang=\"fr\" backLang=\"en\" />\n      </ShowTile>\n      <ShowTile title=\"Your own words\" text=\"It writes the way you do.\">\n        <p>Something that can be pressed.</p>\n      </ShowTile>\n    </ShowTiles>\n  );\n}"
+ },
+ {
+  "name": "contours",
+  "title": "Contours",
+  "about": "A background: a map in pen lines that stands up and becomes hills. They rise under the hand, and where you press. One point walks from summit to summit, goes round what is steep, and leaves a dotted line. It can be the full stop of your title.",
+  "level": "background",
+  "uses": [],
+  "files": 11,
+  "example": "import { useRef, useState } from 'react';\nimport { Contours } from '@/components/piktly/contours';\n\nexport function Example() {\n  const title = useRef<HTMLDivElement>(null);\n  const [flat, setFlat] = useState(false);\n  return (\n    <Contours tilt={flat ? 0 : 1} around={[title]}>\n      <section style={{ minHeight: '90svh', display: 'grid', justifyItems: 'center', alignContent: 'start', paddingTop: '15svh' }}>\n        <div ref={title}>\n          <h1>See the whole way</h1>\n          <button onClick={() => setFlat(!flat)}>{flat ? 'Stand it up' : 'From above'}</button>\n        </div>\n      </section>\n    </Contours>\n  );\n}"
+ },
+ {
+  "name": "quote-picker",
+  "title": "Quote picker",
+  "about": "What customers say, one at a time and large enough to be read, with everybody who said something beside it.",
+  "level": "section",
+  "uses": [],
+  "motion": true,
+  "files": 9,
+  "example": "import { QuotePicker } from '@/components/piktly/quote-picker';\n\nexport function Example() {\n  return (\n    <QuotePicker\n      label=\"What customers say\"\n      items={[\n        { text: 'I get my evenings.', name: 'Owen Farrell', role: 'Halfmoon Bikes', fact: 'Replies in two minutes' },\n        { text: 'It says when it doesn’t know. That’s why I trust it.', name: 'Ines Duarte', role: 'Paper Harbour' },\n      ]}\n    />\n  );\n}"
+ },
+ {
+  "name": "rooftops",
+  "title": "Rooftops",
+  "about": "A background: a town in pen lines that grows out of one light. The light goes from window to window until people are at home, chimneys smoke, the clock on the tower shows the time, and a cat walks over the roofs and comes where you press. The light can be the full stop of your title. Say how many are at home, and change it when you like. In dark mode it is night.",
+  "level": "background",
+  "uses": [],
+  "files": 12,
+  "example": "import { useRef } from 'react';\nimport { Rooftops } from '@/components/piktly/rooftops';\n\nexport function Example() {\n  const stop = useRef<HTMLElement>(null);\n  const words = useRef<HTMLDivElement>(null);\n  return (\n    <Rooftops from={stop} around={[words]} lights={0.34}>\n      <div ref={words} style={{ minHeight: '90vh', paddingTop: '16vh', textAlign: 'center' }}>\n        <h1>Somebody is already up<i ref={stop} style={{ display: 'inline-block', width: 8, height: 8 }} /></h1>\n      </div>\n    </Rooftops>\n  );\n}\n"
+ },
+ {
+  "name": "journal",
+  "title": "Journal",
+  "about": "What there is to read, on a shelf: articles, books, papers or chapters. The longest one is the thickest. Press a spine, and it comes out and says what it is about.",
+  "level": "section",
+  "uses": [
+   "bookshelf",
+   "section-title"
+  ],
+  "motion": true,
+  "files": 20,
+  "example": "import { Journal } from '@/components/piktly/journal';\n\nexport function Example() {\n  return (\n    <Journal\n      title=\"What we wrote\"\n      text=\"The thick ones take an evening.\"\n      books={[\n        { title: 'Why we wait', by: 'March', long: 12, text: 'And what happens in the meantime.', action: <a href=\"/why-we-wait\">Read it</a> },\n        { title: 'On glue', by: 'May', long: 4, text: 'It holds.', action: <a href=\"/on-glue\">Read it</a> },\n        { title: 'Ten years', by: 'June', long: 25, text: 'All of them.', action: <a href=\"/ten-years\">Read it</a> },\n      ]}\n    >\n      <a className=\"pkm-pill\" href=\"/journal\">\n        All of them\n      </a>\n    </Journal>\n  );\n}"
+ },
+ {
+  "name": "open-sea",
+  "title": "Open sea",
+  "about": "A background: water in pen lines, computed while you look. Every line is a row of waves that rises and falls. It answers the hand, rings go out where you press, and a small boat rides on it and sails there. The boat can be the full stop of your title. Say how rough it is, and change it when you like.",
+  "level": "background",
+  "uses": [],
+  "files": 12,
+  "example": "import { useRef, useState } from 'react';\nimport { OpenSea } from '@/components/piktly/open-sea';\n\nexport function Example() {\n  const title = useRef<HTMLDivElement>(null);\n  const [rough, setRough] = useState(0.4);\n  return (\n    <OpenSea rough={rough} around={[title]}>\n      <section style={{ minHeight: '90svh', display: 'grid', justifyItems: 'center', alignContent: 'start', paddingTop: '15svh' }}>\n        <div ref={title}>\n          <h1>Out on the water</h1>\n          <button onClick={() => setRough(rough > 0.5 ? 0.1 : 0.9)}>{rough > 0.5 ? 'Calm it down' : 'More wind'}</button>\n        </div>\n      </section>\n    </OpenSea>\n  );\n}"
+ },
+ {
+  "name": "article",
+  "title": "Article",
+  "about": "A page for a long text. Its first letter is cut out of marbled paper, a ribbon hangs beside it as long as you have read, and there is a pen for what you want to keep. At the end it says what to read next.",
+  "level": "section",
+  "uses": [
+   "marker",
+   "ribbon"
+  ],
+  "motion": true,
+  "files": 26,
+  "example": "import { Article } from '@/components/piktly/article';\n\nexport function Example() {\n  return (\n    <Article\n      title=\"Four hundred covers, and no two alike\"\n      text=\"How a sheet of marbled paper is made.\"\n      by=\"Written by Tomas Brandt\"\n      minutes={6}\n      parts={[{ id: 'water', title: 'First, the water', text: <p>It has to be thicker than water.</p> }]}\n      next={{ title: 'Who sews the books', href: '/sewing' }}\n    >\n      <p>There is a room behind the press where nobody wears anything they like.</p>\n    </Article>\n  );\n}"
+ },
+ {
+  "name": "night-sky",
+  "title": "Night sky",
+  "about": "A background: the sky of an old star atlas, in pen lines. It turns around one point of your page, and when it turns every star draws its arc. A wandering star joins others into pictures, by itself and under the hand. Press for a shooting star.",
+  "level": "background",
+  "uses": [],
+  "files": 12,
+  "example": "import { useRef } from 'react';\nimport { NightSky, type NightSkyHandle } from '@/components/piktly/night-sky';\n\nexport function Example() {\n  const title = useRef<HTMLHeadingElement>(null);\n  const sky = useRef<NightSkyHandle>(null);\n  return (\n    <NightSky ref={sky} around={[title]} pole={{ x: 0.5, y: 0.6 }}>\n      <section style={{ minHeight: '90svh', display: 'grid', placeItems: 'center', alignContent: 'center' }}>\n        <h1 ref={title}>Look up</h1>\n        <button onClick={() => sky.current?.turn(40)}>Three hours later</button>\n      </section>\n    </NightSky>\n  );\n}"
+ },
+ {
+  "name": "whats-on",
+  "title": "What’s on",
+  "about": "What happens, and when. Press an evening in the list, and the calendar beside it tears its leaves off until it is there. Or tear them off yourself.",
+  "level": "section",
+  "uses": [
+   "section-title",
+   "tear-off"
+  ],
+  "motion": true,
+  "files": 26,
+  "example": "import { WhatsOn } from '@/components/piktly/whats-on';\n\nexport function Example() {\n  return (\n    <WhatsOn\n      title=\"Come and sit with us\"\n      events={[\n        { date: '2027-01-14', title: 'Ines Duarte reads, slowly', time: '19:30', place: 'in the workshop', text: 'There is soup.', action: <a href=\"/tickets\">Keep a chair</a> },\n        { date: '2027-01-23', title: 'Marble your own paper', time: '10:00', place: 'at the trays' },\n      ]}\n    />\n  );\n}"
+ },
+ {
+  "name": "rain",
+  "title": "Rain",
+  "about": "A background: rain on still water, in pen lines. Every drop lands where it falls, its ring goes out from there, and rings add up where they meet. An umbrella opens over the hand, drops land on the edge of your card, and a point of your page can fall into the water and come back.",
+  "level": "background",
+  "uses": [],
+  "files": 11,
+  "example": "import { useRef } from 'react';\nimport { Rain, type RainHandle } from '@/components/piktly/rain';\n\nexport function Example() {\n  const card = useRef<HTMLDivElement>(null);\n  const water = useRef<RainHandle>(null);\n  return (\n    <Rain ref={water} roofs={[card]} level={0.6}>\n      <section style={{ minHeight: '90svh', display: 'grid', placeItems: 'center' }}>\n        <div ref={card} style={{ padding: 32, borderRadius: 24, background: 'Canvas' }}>\n          <button onClick={(e) => water.current?.ring({ x: e.clientX }, 1.5, true)}>Throw a stone</button>\n        </div>\n      </section>\n    </Rain>\n  );\n}"
+ },
+ {
+  "name": "story-opening",
+  "title": "Story opening",
+  "about": "How a customer’s story begins: whose it is, what happened in one line, the facts beside it, and a picture they can walk into.",
+  "level": "section",
+  "uses": [],
+  "files": 14,
+  "example": "import { PaperTag } from '@/components/piktly/paper-tag';\nimport { StoryOpening } from '@/components/piktly/story-opening';\n\nexport function Example() {\n  return (\n    <StoryOpening\n      back={{ label: 'All stories', href: '/customers' }}\n      whose=\"Halfmoon Bikes\"\n      title=\"One person, 9,000 customers, and home by five\"\n      text=\"Owen Farrell answers every customer, and for a year that left him no time to build a bike.\"\n    >\n      <PaperTag title=\"Halfmoon Bikes\" items={[{ label: 'Team', text: '6 people, 1 in support' }]} />\n    </StoryOpening>\n  );\n}"
+ },
+ {
+  "name": "forest",
+  "title": "Forest",
+  "about": "A background: a wood in pen lines that grows around one firefly. Wind goes through it from tree to tree, fireflies fall into step by themselves and come to your hand, and an owl looks after you. They can also sit around something that plays, and shine with its sound. The first firefly can be the full stop of your title.",
+  "level": "background",
+  "uses": [],
+  "files": 12,
+  "example": "import { Forest } from '@/components/piktly/forest';\n\nexport function Example() {\n  return (\n    <Forest wind={0.5} fireflies={0.8}>\n      <div style={{ height: '100vh' }} />\n    </Forest>\n  );\n}"
+ },
+ {
+  "name": "story-steps",
+  "title": "Story steps",
+  "about": "A text in steps, and one picture that stays beside it while you read. The picture changes with what you read, and never jumps ahead.",
+  "level": "section",
+  "uses": [],
+  "files": 7,
+  "example": "'use client';\n\nimport { StorySteps } from '@/components/piktly/story-steps';\n\nexport function Example() {\n  return (\n    <StorySteps\n      label=\"Halfmoon Bikes, from January to June\"\n      items={[\n        { id: 'january', when: 'January', title: 'Sixty questions a day', text: <p>One person answered them.</p> },\n        { id: 'june', when: 'June', title: 'Home at five', text: <p>Two in three are solved already.</p> },\n      ]}\n      picture={(now) => <img src={`/story-${now + 1}.webp`} alt=\"\" />}\n    />\n  );\n}"
+ },
+ {
+  "name": "sand",
+  "title": "Sand",
+  "about": "A background: a bed of raked sand with real light on it. Your words are the stones in it: one point falls into the sand and rakes around them. The hand rakes too, and what it does is put in order again. Press, and a stone falls. It can lie under a whole page.",
+  "level": "background",
+  "uses": [],
+  "files": 15,
+  "example": "import { Sand } from '@/components/piktly/sand';\n\nexport function Example() {\n  return (\n    <Sand day={0.3}>\n      <div style={{ display: 'grid', placeItems: 'center', height: '100vh' }}>\n        <h1 data-stone=\"\">Take your time</h1>\n      </div>\n    </Sand>\n  );\n}"
+ },
+ {
+  "name": "help-shelf",
+  "title": "Help shelf",
+  "about": "Your help pages as books on a shelf. Write a word, and the pages that say something about it come up out of their books, also when it was written wrong.",
+  "level": "section",
+  "uses": [
+   "marked-text",
+   "book-spine",
+   "search-field"
+  ],
+  "motion": true,
+  "files": 27,
+  "example": "import { HelpShelf, type HelpBook } from '@/components/piktly/help-shelf';\nconst books: HelpBook[] = [\n  {\n    id: 'money',\n    title: 'Money',\n    color: '#ffc83a',\n    pages: [\n      {\n        id: 'refunds',\n        title: 'Refunds',\n        href: '/help/refunds',\n        text: ['We refund every payment within 30 days.', ['Open Settings, then Billing.', 'Press Refund.']],\n      },\n    ],\n  },\n];\n\nexport function Example() {\n  return <HelpShelf title=\"What would you like to know?\" books={books} most={['refunds']} />;\n}"
+ },
+ {
+  "name": "folds",
+  "title": "Folds",
+  "about": "A background: one sheet of paper, folded from one point, all at once, the way maps for space are folded. It lies flat under your words and under the hand. Press, and the folds run through it. A ball rolls along them and hops into the next one.",
+  "level": "background",
+  "uses": [],
+  "files": 16,
+  "example": "import { Folds } from '@/components/piktly/folds';\n\nexport function Example() {\n  return (\n    <Folds fold={0.62}>\n      <div style={{ display: 'grid', placeItems: 'center', height: '100vh' }}>\n        <h1 data-stone=\"\">Made of one sheet</h1>\n      </div>\n    </Folds>\n  );\n}"
+ },
+ {
+  "name": "help-book",
+  "title": "Help book",
+  "about": "One help page, in its book. What else is in it stands on the left, and another page is turned to. What you looked for is marked.",
+  "level": "section",
+  "uses": [
+   "help-shelf",
+   "marked-text"
+  ],
+  "motion": true,
+  "files": 30,
+  "example": "import { HelpBook } from '@/components/piktly/help-book';\nimport type { HelpBook as Book } from '@/components/piktly/help-shelf';\n\nconst book: Book = {\n  id: 'money',\n  title: 'Money',\n  color: '#ffc83a',\n  pages: [\n    {\n      id: 'refunds',\n      title: 'Refunds',\n      href: '/help/refunds',\n      text: ['We refund every payment within 30 days.', ['Open Settings, then Billing.', 'Press Refund.']],\n    },\n  ],\n};\n\nexport function Example({ page }: { page: string }) {\n  return <HelpBook book={book} page={page} back={{ label: 'All help pages', href: '/help' }} />;\n}"
+ },
+ {
+  "name": "pricing",
+  "title": "Pricing",
+  "about": "Plans that open into each other, with a price that redraws itself while you slide the number of people.",
+  "level": "section",
+  "uses": [],
+  "motion": true,
+  "files": 18,
+  "example": "import { Pricing } from '@/components/piktly/pricing';\n\nexport function Example() {\n  return (\n    <Pricing\n      plans={[\n        { id: 'solo', name: 'Solo', note: 'For yourself', price: 12, features: ['Unlimited projects'] },\n        { id: 'team', name: 'Team', note: 'For working together', price: 9, people: { min: 2, max: 50 }, features: ['Shared projects', 'Roles'] },\n      ]}\n      defaultPlan=\"team\"\n      onChoose={async (choice) => console.log(choice)}\n    />\n  );\n}"
+ },
+ {
+  "name": "pins",
+  "title": "Pins",
+  "about": "A background: thousands of steel pins that show the shape of the hand under them. Press, and a ring runs outwards. Give them a word, and they come up to say it. A ball rolls off whatever rises.",
+  "level": "background",
+  "uses": [],
+  "files": 16,
+  "example": "import { Pins } from '@/components/piktly/pins';\n\nexport function Example() {\n  return (\n    <Pins say=\"Hello\">\n      <div style={{ height: '100vh' }} />\n    </Pins>\n  );\n}"
+ },
+ {
+  "name": "compare-plans",
+  "title": "Compare plans",
+  "about": "Every plan is a thread, and there is a knot in it for everything it has. Press what you need, and the threads that do not have it let go. What all of them have is said once, at the top.",
+  "level": "section",
+  "uses": [
+   "section-title"
+  ],
+  "motion": true,
+  "files": 23,
+  "example": "import { ComparePlans } from '@/components/piktly/compare-plans';\n\nexport function Example() {\n  return (\n    <ComparePlans\n      title=\"How much do you wear out\"\n      plans={[\n        { name: 'Now and then', price: 0, per: 'a month' },\n        { name: 'Wardrobe', price: 9, per: 'a month' },\n        { name: 'Household', price: 24, per: 'a month' },\n      ]}\n      rows={[\n        { label: 'Free post both ways', values: [true, true, true] },\n        { label: 'Pieces a month', values: [1, 3, 10] },\n        { label: 'Socks', values: [false, true, true] },\n        { label: 'Everyone at home', values: [false, false, true] },\n      ]}\n      action={(plan) => (\n        <a className=\"pkm-pill\" data-strong href=\"/start\">\n          Take {plan.name}\n        </a>\n      )}\n    />\n  );\n}"
+ },
+ {
+  "name": "clouds",
+  "title": "Clouds",
+  "about": "A background: a printed sky. Two inks, a few thousand dots, and nothing else. All of them come out of one point, which goes up and is the sun. Your hand is the wind, and a press blows a hole into the clouds.",
+  "level": "background",
+  "uses": [],
+  "files": 17,
+  "example": "import { Clouds } from '@/components/piktly/clouds';\n\nexport function Example() {\n  return (\n    <Clouds cover={0.5}>\n      <div style={{ height: '100vh' }} />\n    </Clouds>\n  );\n}"
+ },
+ {
+  "name": "moon",
+  "title": "Moon",
+  "about": "A background: a moon made of one kind of dot. Each is there or it is not. The point is its light, and your hand carries it around, so that the moon waxes and wanes. Press it, and it has one more crater.",
+  "level": "background",
+  "uses": [],
+  "files": 17,
+  "example": "import { Moon } from '@/components/piktly/moon';\n\nexport function Example() {\n  return (\n    <Moon at={{ x: 0.7, y: 0.6 }} size={1}>\n      <div style={{ height: '100vh' }} />\n    </Moon>\n  );\n}"
+ },
+ {
+  "name": "checkout",
+  "title": "Checkout",
+  "about": "The form and the receipt are one sheet of paper. Every letter that you type runs along one line of ink and is written on the receipt. To pay, that line becomes your signature, and the receipt is torn off along the perforation. With amounts, a code, delivery or collection, times, card checks that never leave the page, and a place for your payment provider’s own card field.",
+  "level": "section",
+  "uses": [
+   "flowing-number",
+   "signature"
+  ],
+  "motion": true,
+  "files": 26,
+  "example": "import { Checkout, CheckoutError } from '@/components/piktly/checkout';\n\nexport function Example() {\n  return (\n    <Checkout\n      shop=\"Crumb & Son\"\n      items={[\n        { id: 'rye', name: 'Dark rye', note: 'Baked on Tuesday', price: 7.5 },\n        { id: 'bun', name: 'Cardamom bun', price: 3.2, count: 3 },\n      ]}\n      ways={[\n        { id: 'collect', name: 'I’ll collect it', note: 'Miller’s Lane 4', place: 'Miller’s Lane 4' },\n        { id: 'bring', name: 'Bring it to me', note: 'By bike', price: 3.5, address: true },\n      ]}\n      times={['Tomorrow, 8:00', 'Tomorrow, 10:00']}\n      onPay={async (order) => {\n        // Give the order to your payment provider here, and wait for it.\n        await new Promise((r) => setTimeout(r, 1200));\n        if (order.card?.number.endsWith('0002')) throw new CheckoutError('Your bank said no', 'number');\n        return { number: '1042', title: 'See you at the counter' };\n      }}\n    />\n  );\n}\n"
+ },
+ {
+  "name": "questions",
+  "title": "Questions",
+  "about": "Every question mark is a thread. Press a question, and its point runs through the answer, pulls the thread out of the question mark, and becomes the full stop. The last question is empty: people write their own, the question mark goes along with their words, and what is like it stays lit. Answer it from your help pages, an assistant or a person. Every answer is in the page for search engines.",
+  "level": "section",
+  "uses": [],
+  "motion": true,
+  "files": 13,
+  "example": "import { Questions } from '@/components/piktly/questions';\n\nexport function Example() {\n  return (\n    <Questions\n      items={[{ q: 'Can I change it later?', a: 'Yes, at any time.' }, { q: 'How long does it take?', a: 'Three to five days.' }]}\n      onAsk={async (question) => {\n        // Ask your help pages, an assistant or a person here.\n        await new Promise((r) => setTimeout(r, 1200));\n        return `We have your question: ${question} Somebody will write to you.`;\n      }}\n    />\n  );\n}"
+ },
+ {
+  "name": "whale",
+  "title": "Whale",
+  "about": "A background: a page of your own words, and a whale swims through them. The letters stay where they are and can be read. Only how bold they are moves. It goes after a light, and your hand has the light.",
+  "level": "background",
+  "uses": [],
+  "files": 17,
+  "example": "import { Whale } from '@/components/piktly/whale';\n\nexport function Example() {\n  return (\n    <Whale text=\"Somewhere below all this there is an animal as long as a street.\">\n      <div style={{ height: '100vh' }} />\n    </Whale>\n  );\n}"
+ },
+ {
+  "name": "contact",
+  "title": "Contact",
+  "about": "A letter to you, on ruled paper. When it is sent it folds itself into a plane, with the words on its wings, and flies for as long as the sending takes. If that fails, it comes back with everything on it.",
+  "level": "section",
+  "uses": [
+   "paper-plane",
+   "section-title"
+  ],
+  "files": 22,
+  "example": "'use client';\n\nimport { Contact } from '@/components/piktly/contact';\nimport { send } from '@/lib/letters'; // yours\n\nexport function Example() {\n  return (\n    <Contact\n      title=\"Tell us where the hole is\"\n      topics={['Something to mend', 'An order', 'Something else']}\n      ways={[{ label: 'By email', text: 'nora@example.com', href: 'mailto:nora@example.com' }]}\n      onSend={send}\n    />\n  );\n}"
+ },
+ {
+  "name": "glass",
+  "title": "Glass",
+  "about": "A background: a pane of ribbed glass, and a greenhouse behind it. Every rib is a lens, so the leaves come apart and together again. One light goes for a walk between them, your hand carries it, and a press lets a gust in.",
+  "level": "background",
+  "uses": [],
+  "files": 20,
+  "example": "import { Glass } from '@/components/piktly/glass';\n\nexport function Example() {\n  return (\n    <Glass rib={30}>\n      <div style={{ height: '100vh' }} />\n    </Glass>\n  );\n}"
+ },
+ {
+  "name": "marble",
+  "title": "Marble",
+  "about": "A background: ink on water, as marbled paper is made. Drops fall and push each other aside, and combs go through them. It gives way under your hand, and a press is a drop. In four patterns, with inks of your own.",
+  "level": "background",
+  "uses": [],
+  "files": 12,
+  "example": "import { Marble } from '@/components/piktly/marble';\n\nexport function Example() {\n  return (\n    <Marble pattern=\"waves\">\n      <div style={{ height: '100vh' }} />\n    </Marble>\n  );\n}"
+ },
+ {
+  "name": "plan-fit",
+  "title": "Plan fit",
+  "about": "Say how much you need, and every plan says what it would cost you. The one that costs least is marked, whichever that is.",
+  "level": "section",
+  "uses": [
+   "amount-picker",
+   "switch"
+  ],
+  "motion": true,
+  "files": 24,
+  "example": "import { PlanFit } from '@/components/piktly/plan-fit';\n\nexport function Example() {\n  return (\n    <PlanFit\n      amounts={[100, 500, 1000, 5000]}\n      defaultAmount={500}\n      plans={[\n        { id: 'free', name: 'Free', text: 'To try it', price: 0, included: 100, features: ['One place'] },\n        { id: 'team', name: 'Team', text: 'For most', price: 48, included: 1000, extra: 0.05, features: ['Every place'] },\n      ]}\n      action={(plan, { best }) => (\n        <a className=\"pkm-pill\" data-strong={best || undefined} href={`/sign-up?plan=${plan.id}`}>\n          Start with {plan.name}\n        </a>\n      )}\n    />\n  );\n}"
+ },
+ {
+  "name": "knit",
+  "title": "Knit",
+  "about": "A background: a jumper, knitted from a chart, stitch by stitch and out of one point. It stretches under your hand. Press it and it gets a hole, and the point mends it in a colour that you can see. With patterns, or a chart of your own.",
+  "level": "background",
+  "uses": [],
+  "files": 16,
+  "example": "import { Knit } from '@/components/piktly/knit';\n\nexport function Example() {\n  return (\n    <Knit chart=\"teeth\">\n      <div style={{ height: '100vh' }} />\n    </Knit>\n  );\n}"
+ },
+ {
+  "name": "demo-booking",
+  "title": "Demo booking",
+  "about": "A day, a time and a name. What you choose stays, and the rest folds into it. The sky shows what time of the day it will be, for you and for them.",
+  "level": "section",
+  "uses": [
+   "date-picker",
+   "email-sign-up",
+   "month-days",
+   "paper-eyes",
+   "paper-sky",
+   "receipt-button",
+   "select",
+   "text-field",
+   "time-slips"
+  ],
+  "motion": true,
+  "files": 56,
+  "example": "'use client';\n\nimport { DemoBooking } from '@/components/piktly/demo-booking';\nimport { book, freeTimes } from '@/lib/calendar'; // yours\n\nexport function Example() {\n  return (\n    <DemoBooking\n      text=\"30 minutes with Lena, by video\"\n      host={{ name: 'Lena', zone: 'Europe/Lisbon' }}\n      free={freeTimes} // (from, to) => dates as ISO strings\n      onBook={book} // give back 'taken' if somebody was faster\n      after={({ email }) => `The invitation is on its way to ${email}.`}\n    />\n  );\n}"
+ },
+ {
+  "name": "mist",
+  "title": "Mist",
+  "about": "A background: mist, and one light behind your words. By day they throw their shadow through it. By night they are holes in the dark, and the light comes out of every letter. The words stay ordinary text. Your hand carries the light.",
+  "level": "background",
+  "uses": [],
+  "files": 19,
+  "example": "import { useRef } from 'react';\nimport { Mist } from '@/components/piktly/mist';\n\nexport function Example() {\n  const words = useRef<HTMLHeadingElement>(null);\n\n  return (\n    <Mist cast={words}>\n      <div style={{ display: 'grid', placeItems: 'center', height: '100vh' }}>\n        <h1 ref={words} style={{ fontSize: '14vw' }}>\n          Good morning\n        </h1>\n      </div>\n    </Mist>\n  );\n}"
+ },
+ {
+  "name": "call-cover",
+  "title": "Make your own cover",
+  "about": "A call to action that people make themselves. Let ink fall on the water, draw through it, comb it, and lift the paper: the sheet goes around your book. You get it as a picture, to send with the order.",
+  "level": "section",
+  "uses": [
+   "marble",
+   "section-title"
+  ],
+  "motion": true,
+  "files": 21,
+  "example": "import { CallCover } from '@/components/piktly/call-cover';\n\nexport function Example({ order }: { order: (cover: HTMLCanvasElement) => void }) {\n  return (\n    <CallCover\n      title=\"Make the cover yourself\"\n      text=\"Let the ink fall, comb it, and lift the paper.\"\n      book={{ title: 'The Slow Ferry', by: 'Ines Duarte' }}\n      note=\"38, with the post\"\n      onCover={order}\n      action={\n        <a className=\"pkm-pill\" data-strong href=\"/order\">\n          Sew mine\n        </a>\n      }\n    />\n  );\n}"
+ },
+ {
+  "name": "pool",
+  "title": "Pool",
+  "about": "A background: a pool, and the net of light on its floor. Every wave bends the light, so what your hand does to the water is seen below it as well. One ball floats there, and by night it is a lamp.",
+  "level": "background",
+  "uses": [],
+  "files": 17,
+  "example": "import { Pool } from '@/components/piktly/pool';\n\nexport function Example() {\n  return (\n    <Pool deep={0.5}>\n      <div style={{ height: '100vh' }} />\n    </Pool>\n  );\n}"
+ },
+ {
+  "name": "call-full-stop",
+  "title": "Full stop to press",
+  "about": "A call to action with one sentence, and its full stop is all there is to do. It falls out of the sentence and is a button. Press it, and it opens for an email. When that is sent, it goes back up and is a full stop again.",
+  "level": "section",
+  "uses": [],
+  "motion": true,
+  "files": 11,
+  "example": "import { CallFullStop } from '@/components/piktly/call-full-stop';\nimport { subscribe } from '@/lib/letters'; // yours: returns a promise\n\nexport function Example() {\n  return (\n    <CallFullStop\n      title=\"That is all there is to say\"\n      text=\"Leave your email, and we write once a month.\"\n      label=\"Write to me\"\n      onEmail={subscribe}\n    />\n  );\n}"
+ },
+ {
+  "name": "call-lamp",
+  "title": "Under a lamp",
+  "about": "A call to action under a lamp that hangs on one line. It goes on when you come to it. Pull its cord, or give it a push: it swings like a real one, and the light goes over the words as it does. They can be read in the dark, too.",
+  "level": "section",
+  "uses": [],
+  "files": 9,
+  "example": "import { CallLamp } from '@/components/piktly/call-lamp';\n\nexport function Example() {\n  return (\n    <CallLamp title=\"We leave the light on\" text=\"Somebody is here until late.\">\n      <a className=\"pkm-pill\" data-strong href=\"/visit\">\n        Come in\n      </a>\n    </CallLamp>\n  );\n}"
+ },
+ {
+  "name": "call-ticket",
+  "title": "Ticket to tear",
+  "about": "A call to action that you tear off. A row of points holds the ticket together. Pull its end, and one after another they let go and roll into one, which is the button for the code. Press it instead, and it tears by itself.",
+  "level": "section",
+  "uses": [],
+  "files": 15,
+  "example": "import { CallTicket } from '@/components/piktly/call-ticket';\n\nexport function Example() {\n  return (\n    <CallTicket\n      title=\"The first ones are on us\"\n      text=\"Tear off the end, and use it whenever you like.\"\n      kind=\"Free\"\n      worth=\"3 cards\"\n      code=\"PIGEON-3\"\n    />\n  );\n}"
+ },
+ {
+  "name": "closing",
+  "title": "Closing",
+  "about": "The end of a page: the last sentence, a button, a meadow, and the links under the ground. The grass grows when you get there, one flower lets go of its light, and that light becomes the full stop.",
+  "level": "section",
+  "uses": [
+   "meadow"
+  ],
+  "files": 15,
+  "example": "import { Closing } from '@/components/piktly/closing';\n\nexport function Example() {\n  return (\n    <Closing title=\"Your first booking could be today\" text=\"Set it up in an afternoon.\" name=\"Otter\" note=\"Made by the sea.\" links={[{ title: 'Help', items: [{ label: 'First steps', href: '/help' }, { label: 'Write to us', href: '/contact' }] }]}>\n      <a className=\"pkm-pill\" data-strong href=\"/start\">Start free</a>\n    </Closing>\n  );\n}"
+ },
+ {
+  "name": "closing-start",
+  "title": "Closing with a start",
+  "about": "The last thing on a page: what to do now, and the form for it. Put it on any background.",
+  "level": "section",
+  "uses": [],
+  "files": 7,
+  "example": "'use client';\n\nimport { ClosingStart } from '@/components/piktly/closing-start';\nimport { EmailSignUp } from '@/components/piktly/email-sign-up';\nimport { join } from '@/lib/people'; // yours\n\nexport function Example() {\n  return (\n    <ClosingStart title=\"Let it answer the next one\" text=\"Nothing goes out without you until you say so.\">\n      <EmailSignUp title=\"Start free\" text=\"For 100 conversations a month.\" button=\"Start\" onJoin={join} />\n    </ClosingStart>\n  );\n}"
+ },
+ {
+  "name": "closing-glass",
+  "title": "Closing behind glass",
+  "about": "The end of a page, at night: one more thing to do, the footer, and your name in the light behind ribbed glass. A hand wipes the glass clear in front of it.",
+  "level": "section",
+  "uses": [
+   "glass"
+  ],
+  "files": 23,
+  "example": "'use client';\n\nimport { ClosingGlass } from '@/components/piktly/closing-glass';\n\nexport function Example() {\n  return <ClosingGlass name=\"Plainrun\" title=\"What would you like to never do by hand again?\" text=\"Write it down.\" foot={<p>Your footer</p>}>\n      <a className=\"pkm-pill\" data-strong href=\"/start\">Start free</a>\n    </ClosingGlass>;\n}"
+ },
+ {
+  "name": "footer-dots",
+  "title": "Footer in dots",
+  "about": "The end of a page, with your name over the whole width, made of dots in your own font. All of them come out of its full stop. Go through them with your hand, or press, and they find their way back.",
+  "level": "section",
+  "uses": [],
+  "files": 13,
+  "example": "import { FooterDots } from '@/components/piktly/footer-dots';\n\nexport function Example() {\n  return (\n    <FooterDots\n      name=\"Pigeon\"\n      note=\"Made by the sea.\"\n      links={[{ title: 'Help', items: [{ label: 'First steps', href: '/help' }, { label: 'Write to us', href: '/contact' }] }]}\n    />\n  );\n}"
+ },
+ {
+  "name": "footer-written",
+  "title": "Written footer",
+  "about": "The end of a page, written with one pen. The line writes your name in letters that can be read, turns around, and lies down over the links. Go to one of them, and the end of the line runs there and under it.",
+  "level": "section",
+  "uses": [],
+  "files": 13,
+  "example": "import { FooterWritten } from '@/components/piktly/footer-written';\n\nexport function Example() {\n  return (\n    <FooterWritten\n      name=\"Pigeon\"\n      note=\"Made by the sea.\"\n      links={[{ title: 'Help', items: [{ label: 'First steps', href: '/help' }, { label: 'Write to us', href: '/contact' }] }]}\n    />\n  );\n}"
+ },
+ {
+  "name": "footer-line",
+  "title": "Footer in one line",
+  "about": "The end of a page in one line. The point lies on a string and rolls to where your hand is. Press the way up, and it draws a line to the top of the page and takes you along.",
+  "level": "section",
+  "uses": [],
+  "motion": true,
+  "files": 11,
+  "example": "import { FooterLine } from '@/components/piktly/footer-line';\n\nexport function Example() {\n  return (\n    <FooterLine\n      name=\"Pigeon\"\n      note=\"2026\"\n      links={[{ label: 'Prices', href: '/prices' }, { label: 'Write to us', href: '/contact' }]}\n    />\n  );\n}"
+ },
+ {
+  "name": "footer-paper",
+  "title": "Paper footer",
+  "about": "The end of a page: every link that people come for, and your name in paper, whose letters look at the link you point at.",
+  "level": "section",
+  "uses": [
+   "paper-letters"
+  ],
+  "motion": true,
+  "files": 20,
+  "example": "import { FooterPaper } from '@/components/piktly/footer-paper';\n\nexport function Example() {\n  return (\n    <FooterPaper\n      name=\"Askerby\"\n      logo={<strong>Askerby</strong>}\n      text=\"Support that asks before it acts.\"\n      colors={['#ffc83a', '#ff6a4d', '#a9d3ff', '#ff9ec4', '#14a06a']}\n      links={[{ title: 'Product', items: [{ label: 'Pricing', href: '/pricing' }] }]}\n      note=\"© 2027 Askerby\"\n    />\n  );\n}"
+ },
+ {
+  "name": "app-frame",
+  "title": "App frame",
+  "about": "The frame of an app: its pages at the side, and at the bottom on a phone. What waits for you has a number.",
+  "level": "section",
+  "uses": [],
+  "motion": true,
+  "files": 9,
+  "example": "'use client';\n\nimport { AppFrame } from '@/components/piktly/app-frame';\n\nexport function Example() {\n  return (\n    <AppFrame logo=\"Plainrun\" here=\"runs\" pages={[{ id: 'runs', label: 'Runs', href: '/app/runs', mark: null, waits: 3 }]}>\n      <h1>Runs</h1>\n    </AppFrame>\n  );\n}"
+ },
+ {
+  "name": "sheet-sign-in",
+  "title": "Sheet sign-in",
+  "about": "Signing in, signing up and a new password on one sheet of paper, in front of ribbed glass. When it is right, the sheet grows until it is the page of your app.",
+  "level": "section",
+  "uses": [
+   "account-form",
+   "glass"
+  ],
+  "motion": true,
+  "files": 49,
+  "example": "'use client';\n\nimport { SheetSignIn } from '@/components/piktly/sheet-sign-in';\nimport type { AccountPage } from '@/components/piktly/account-form';\nimport { checkCode, sendCode, setPassword, signIn, signUp } from '@/lib/auth'; // yours\n\nexport function Example({ page }: { page: AccountPage }) {\n  return (\n    <SheetSignIn\n      page={page}\n      links={{ in: '/sign-in', up: '/sign-up', forgot: '/new-password' }}\n      onSignIn={signIn} // throw an Error to say what is wrong\n      onSignUp={signUp}\n      onForgot={sendCode}\n      onCode={checkCode}\n      onPassword={setPassword}\n      onOpen={() => location.assign('/app')}\n    />\n  );\n}"
+ },
+ {
+  "name": "stopped-run",
+  "title": "Stopped run",
+  "about": "For a page that is not there, or one that broke. It says what was done, where it stopped, and what you can do now.",
+  "level": "section",
+  "uses": [],
+  "files": 13,
+  "example": "'use client';\n\nimport { StoppedRun } from '@/components/piktly/stopped-run';\n\nexport function Example() {\n  return <StoppedRun\n      title=\"This run stopped at step two\"\n      label=\"What happened\"\n      steps={[\n        { id: 'a', title: 'Somebody opened a page', state: 'done' },\n        { id: 'b', title: 'Find the page', state: 'fail', text: 'There is nothing at this address.' },\n        { id: 'c', title: 'Ask where to go', state: 'ask', children: <a href=\"/help\">Help</a> },\n      ]}\n    />;\n}"
+ },
+ {
+  "name": "two-texts",
+  "title": "Two texts",
+  "about": "Terms, privacy and everything else that has to be exact. Beside every part stands what it means in plain words, and that alone is enough to read.",
+  "level": "section",
+  "uses": [],
+  "files": 7,
+  "example": "'use client';\n\nimport { TwoTexts } from '@/components/piktly/two-texts';\n\nexport function Example() {\n  return <TwoTexts\n      title=\"What we promise each other\"\n      parts={[{ id: 'end', title: 'The end', short: 'You can leave at any time.', text: ['You can close your account in the settings.'] }]}\n    />;\n}"
+ },
+ {
+  "name": "onboarding",
+  "title": "Onboarding",
+  "about": "The first questions, one at a time. Each answer becomes a picture on one line, and at the end that line is a small story about whoever answered. Go back to any picture and choose again.",
+  "level": "section",
+  "uses": [
+   "one-line"
+  ],
+  "motion": true,
+  "files": 23,
+  "example": "'use client';\n\nimport { Onboarding } from '@/components/piktly/onboarding';\nimport { save } from '@/lib/people'; // yours\n\nexport function Example() {\n  return (\n    <Onboarding\n      questions={[\n        { id: 'name', kind: 'text', title: 'What shall we call you' },\n        {\n          id: 'work',\n          kind: 'one',\n          title: 'What do you do all day',\n          options: [\n            { value: 'write', label: 'I write', picture: 'pencil' },\n            { value: 'build', label: 'I build things', picture: 'laptop' },\n          ],\n        },\n      ]}\n      onDone={save}\n      done={{ title: 'So this is you', text: 'We have put a desk by the window.' }}\n    />\n  );\n}"
+ },
+ {
+  "name": "ai-chat",
+  "title": "AI chat",
+  "about": "A whole conversation with an AI. It rains until somebody asks something. Then the full stop of the title falls into the water, and the rings go out while it thinks. Steps and sources are shown, and every answer can be stopped, written again and rated.",
+  "level": "section",
+  "uses": [
+   "agent-steps",
+   "answer-feedback",
+   "rain",
+   "prompt-box",
+   "streaming-answer"
+  ],
+  "motion": true,
+  "files": 49,
+  "example": "import { AIChat } from '@/components/piktly/ai-chat';\n\nexport function Example() {\n  return (\n    <div style={{ height: '100dvh' }}>\n      <AIChat\n        ideas={['Is one Sunday in Lisbon enough?', 'What should I cook tonight?']}\n        ask={async function* (text, { signal, step, next }) {\n          step('Thinking about it', 'Thought about it');\n          const answer = await fetch('/api/chat', { method: 'POST', body: JSON.stringify({ text }), signal }); // your own server\n          if (!answer.ok || !answer.body) throw new Error('The server did not answer.');\n          const reader = answer.body.pipeThrough(new TextDecoderStream()).getReader();\n          for (let r = await reader.read(); !r.done; r = await reader.read()) yield r.value;\n          next(['Tell me more']); // what could be asked after this\n        }}\n      />\n    </div>\n  );\n}"
+ },
+ {
+  "name": "agent-inbox",
+  "title": "Agent inbox",
+  "about": "An inbox in which an agent does the work and asks before it does what counts. The button you press becomes the receipt, the one beside it takes it back, and the draft is the letter that was sent. At the side you decide what it may do alone.",
+  "level": "section",
+  "uses": [
+   "agent-rule",
+   "draft-letter",
+   "found-list",
+   "receipt-button"
+  ],
+  "motion": true,
+  "files": 40,
+  "example": "'use client';\n\nimport { AgentInbox, type Talk } from '@/components/piktly/agent-inbox';\n\nconst talks: Talk[] = [\n  {\n    id: 'maya',\n    name: 'Maya Chen',\n    topic: 'Charged twice',\n    at: '9:41',\n    text: 'My card was charged $48 twice. Can you send one of them back?',\n    found: [{ text: 'Two payments of $48.00, four minutes apart', from: 'Stripe' }],\n    draft: 'Hi Maya, you’re right, and I’m sorry. I’ve sent $48.00 back to your card.',\n    ask: {\n      rule: 'refund',\n      amount: 48,\n      answers: [\n        { label: 'Refund $48 and reply', doing: 'Refunding $48', done: 'Refunded $48', to: 'solved' },\n        { label: 'I’ll answer', doing: '', done: 'This one is yours', reply: false, to: 'yours' },\n      ],\n    },\n  },\n];\n\nexport function Example({ answer }: { answer: (id: string, yes: boolean, reply?: string) => Promise<void> }) {\n  return (\n    <AgentInbox\n      agent=\"Askerby\"\n      talks={talks}\n      rules={[\n        {\n          id: 'refund',\n          label: 'Refunds',\n          on: 'Pays back without asking',\n          off: 'Always asks you',\n          limit: { start: 20, step: 10, min: 10, max: 200 },\n        },\n      ]}\n      onAnswer={(talk, which, reply) => answer(talk.id, which === 0, reply)}\n    />\n  );\n}"
+ },
+ {
+  "name": "sign-in",
+  "title": "Sign in",
+  "about": "A whole page to sign in with a code from an email, on one surface, with birds behind it that sit on its edge. The full stop of the title is one of them: it flies off when the code is sent, and comes back when the code is right. Room for a heading beside it.",
+  "level": "section",
+  "uses": [
+   "action-button",
+   "flock",
+   "one-time-code"
+  ],
+  "motion": true,
+  "files": 32,
+  "example": "import { SignIn } from '@/components/piktly/sign-in';\n\nexport function Example({ send, check }: { send: (email: string) => Promise<void>; check: (code: string, email: string) => Promise<void> }) {\n  return <SignIn onEmail={send} onCode={check} onDone={() => location.assign('/')} note={<>By going on you agree to our <a href=\"/terms\">terms</a>.</>} />;\n}\n\n// Throw an Error in onCode if the code is wrong: its message is shown. Always check the code on your server.\n// Children stand beside the card: <SignIn …><h1>Letters people wait for</h1><p>…</p></SignIn>\n// flock={false} gives the card alone, for a dialog or a page of your own."
+ },
+ {
+  "name": "door-sign-in",
+  "title": "Door sign-in",
+  "about": "Signing in, signing up and a new password: three pages in front of one door. Somebody looks out of its window, closes the blind while you write your password, and opens when it is right.",
+  "level": "section",
+  "uses": [
+   "account-form",
+   "paper-door",
+   "paper-eyes"
+  ],
+  "motion": true,
+  "files": 42,
+  "example": "'use client';\n\nimport { DoorSignIn, type DoorPage } from '@/components/piktly/door-sign-in';\nimport { PaperFriend } from '@/components/piktly/paper-friend';\nimport { checkCode, sendCode, setPassword, signIn, signUp } from '@/lib/auth'; // yours\n\nexport function Example({ page }: { page: DoorPage }) {\n  return (\n    <DoorSignIn\n      page={page}\n      links={{ in: '/sign-in', up: '/sign-up', forgot: '/new-password' }}\n      onSignIn={signIn} // throw an Error, and the door stays shut and says why\n      onSignUp={signUp}\n      onForgot={sendCode}\n      onCode={checkCode}\n      onPassword={setPassword}\n      home=\"Askerby\"\n      friend={({ mood, look }) => <PaperFriend shape=\"hill\" color=\"#ffc83a\" size=\"88%\" mood={mood} look={look} />}\n      after={<a href=\"/app\">Come in</a>}\n    />\n  );\n}"
+ },
+ {
+  "name": "dashboard",
+  "title": "Dashboard",
+  "about": "All your numbers at one moment, one of them large. Press another and they change places, and the point goes from line to line. Move along the line, and everything goes to that day, even the stars behind it. Put tables and anything else underneath.",
+  "level": "section",
+  "uses": [
+   "line-chart",
+   "night-sky",
+   "tabs"
+  ],
+  "motion": true,
+  "files": 33,
+  "example": "import { Dashboard } from '@/components/piktly/dashboard';\n\nconst days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];\nconst week = (values: number[]) => [{ id: 'week', label: 'Week', points: days.map((label, i) => ({ label, value: values[i] })) }];\n\nexport function Example() {\n  return (\n    <Dashboard\n      title=\"Good morning\"\n      text=\"Everything is where you left it.\"\n      numbers={[\n        { id: 'sales', label: 'Sales', sign: '$', ranges: week([520, 610, 480, 700, 640, 720, 540]) },\n        { id: 'wait', label: 'Time to answer', unit: 'min', less: true, mean: true, ranges: week([7, 6, 6, 5, 4, 5, 4]) },\n      ]}\n    />\n  );\n}"
+ },
+ {
+  "name": "settings-page",
+  "title": "Settings",
+  "about": "Settings that you read like a letter. The words you can change are underlined: press one, the line opens under it, and what you choose goes up into the sentence. Type in the middle of a sentence, pull a number, or press a word that has two sides. One press puts the same words into a list.",
+  "level": "section",
+  "uses": [
+   "flowing-number"
+  ],
+  "motion": true,
+  "files": 22,
+  "example": "import { SettingsPage } from '@/components/piktly/settings-page';\n\nexport function Example() {\n  return (\n    <SettingsPage\n      sections={[\n        { id: 'you', label: 'You', says: ['My name is ', { kind: 'text', id: 'name', label: 'Name', value: 'Mara' }, '. Write to me in ', { kind: 'pick', id: 'lang', label: 'Language', value: 'English', options: ['Deutsch', 'English', 'Français'] }, '.'] },\n        { id: 'mail', label: 'Mail', says: [{ kind: 'flip', id: 'week', label: 'Weekly summary', value: true, on: 'Send me', off: 'Don’t send me' }, ' a summary on Mondays, and tell me about ', { kind: 'some', id: 'news', label: 'News', value: ['tips'], options: ['new features', 'tips', 'offers'] }, '. Sign me out after ', { kind: 'amount', id: 'out', label: 'Sign out after', value: 30, min: 1, max: 90, unit: 'days' }, '.'] },\n      ]}\n    />\n  );\n}\n\n// Every setting takes onChange. Return a promise: it waits for it, and if that fails the old words come back and yours say why. { kind: 'open', says, panel } opens anything else."
+ },
+ {
+  "name": "team-page",
+  "title": "Team",
+  "about": "Everybody who works with you, drawn with a pen and standing on a line. Each role has its own: carry somebody to another line, and that is what they can do. Press them for the rest, find them, invite others, and take somebody out with a way back.",
+  "level": "section",
+  "uses": [
+   "portrait",
+   "dialog",
+   "notifications",
+   "select",
+   "tag-input"
+  ],
+  "motion": true,
+  "files": 54,
+  "example": "import { useState } from 'react';\nimport { Notifications } from '@/components/piktly/notifications';\nimport { TeamPage, type Member } from '@/components/piktly/team-page';\n\nexport function Example() {\n  const [members, set] = useState<Member[]>([{ id: 'a', name: 'Mara Lind', email: 'mara@example.com', role: 'Owner', me: true, since: 'May 2024' }, { id: 'b', name: 'Aldo Ferri', email: 'aldo@example.com', role: 'Can edit', since: 'Jan 2025' }]);\n  return (\n    <>\n      <Notifications />\n      <TeamPage\n        members={members}\n        roles={['Owner', 'Can edit', 'Can view']}\n        onInvite={async (emails, role) => set([...members, ...emails.map((email) => ({ id: email, name: email, email, role, waiting: true }))])}\n        onRole={async (id, role) => set(members.map((m) => (m.id === id ? { ...m, role } : m)))}\n        onRemove={async (ids) => set(members.filter((m) => !ids.includes(m.id)))}\n        onUndo={(gone) => set((now) => [...now, ...gone])}\n      />\n    </>\n  );\n}"
+ },
+ {
+  "name": "not-found",
+  "title": "Not found",
+  "about": "A page for an address that is not there. The 404 is a maze, and every way out of it is a real page. It reads the address that was typed, and the ways out are the pages that may have been meant.",
+  "level": "section",
+  "uses": [
+   "maze"
+  ],
+  "files": 19,
+  "example": "'use client'; // app/not-found.tsx\n\nimport { NotFound } from '@/components/piktly/not-found';\n\nexport function Example() {\n  return (\n    <NotFound\n      title=\"You have lost the thread\"\n      pages={[\n        { label: 'Home', href: '/', note: 'Where it all begins' },\n        { label: 'Prices', href: '/prices', words: 'plans pricing cost' },\n        { label: 'Contact', href: '/contact' },\n      ]}\n    />\n  );\n}"
+ },
+ {
+  "name": "error-page",
+  "title": "Error page",
+  "about": "A page for when something has gone wrong. The plug is out, the cable says so, and putting it back is trying again. With a number that people can copy and send you.",
+  "level": "section",
+  "uses": [
+   "try-again"
+  ],
+  "files": 26,
+  "example": "'use client'; // app/error.tsx\n\nimport { ErrorPage } from '@/components/piktly/error-page';\n\nexport function Example({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {\n  return (\n    <ErrorPage\n      title=\"Something has come loose\"\n      text=\"It is on our side, and we are looking for it.\"\n      code={error.digest}\n      onTry={reset}\n    />\n  );\n}"
+ },
+ {
+  "name": "navigation-bar",
+  "title": "Navigation bar",
+  "about": "The line under the words is your page: a point rolls along it as you read, and you can pull it to go somewhere else. The bar draws itself in while you read down and opens when you need it. Open a menu, and the same line runs down and under every link. On a phone the point sits on the button and goes along the list.",
+  "level": "section",
+  "uses": [],
+  "motion": true,
+  "files": 16,
+  "example": "import { NavigationBar } from '@/components/piktly/navigation-bar';\n\nexport function Example() {\n  return (\n    <NavigationBar logo={<a href=\"/\">Acme</a>} actions={<a className=\"pkm-pill\" data-strong href=\"/start\">Start</a>}\n      items={[{ label: 'Home', href: '/', here: true }, { label: 'Products', menu: [{ label: 'Paper', href: '/paper', note: 'Matt and gloss', icon: 'page' }, { label: 'Pens', href: '/pens', icon: 'pencil' }] }, { label: 'Prices', href: '/prices' }]} />\n  );\n}\n\n// Links that point to a place on the same page (href=\"#prices\") are followed as you read. For pages of their own, say which one it is with `here`."
+ },
+ {
+  "name": "page-part",
+  "title": "Page part",
+  "about": "One part of a page: what it is called, one sentence about it, and the thing itself, with the same room around every one of them.",
+  "level": "section",
+  "uses": [],
+  "files": 7,
+  "example": "import { PagePart } from '@/components/piktly/page-part';\n\nexport function Example() {\n  return (\n    <PagePart id=\"pricing\" title=\"Pay for what it solves\" text=\"Change or cancel at any time.\">\n      <p>The thing itself.</p>\n    </PagePart>\n  );\n}"
+ },
+ {
+  "name": "landing-page",
+  "title": "Page frame",
+  "about": "The frame of a landing page: navigation, a first screen, your sections, and the last word. You hand it the parts that you want, and nothing else is loaded.",
+  "level": "section",
+  "uses": [
+   "navigation-bar",
+   "section-title"
+  ],
+  "motion": true,
+  "files": 25,
+  "example": "import { Closing } from '@/components/piktly/closing';\nimport { LandingPage, LandingSection } from '@/components/piktly/landing-page';\nimport { OpeningMap } from '@/components/piktly/opening-map';\nimport { Questions } from '@/components/piktly/questions';\n\nexport default function Page() {\n  return (\n    <LandingPage\n      nav={{ logo: <a href=\"/\">Otter</a>, items: [{ label: 'Questions', href: '#ask' }] }}\n      opening={<OpeningMap title=\"The calm way to run a small shop\" text=\"Bookings, orders and people in one place.\" />}\n      closing={<Closing title=\"Your first booking could be today\" name=\"Otter\" />}\n    >\n      <LandingSection id=\"ask\" title=\"Good to know\" layout=\"slim\">\n        <Questions items={[{ q: 'Who owns the data?', a: 'You do. Take it with you whenever you like.' }]} />\n      </LandingSection>\n    </LandingPage>\n  );\n}"
+ },
+ {
+  "name": "landing-sunrise",
+  "title": "Otter",
+  "about": "A landing page that begins with a sunrise. With features and prices.",
+  "level": "page",
+  "uses": [
+   "closing",
+   "feature-grid",
+   "hero",
+   "landing-page",
+   "pricing"
+  ],
+  "motion": true,
+  "files": 59,
+  "example": "'use client';\n\nimport { LandingSunrise } from '@/components/piktly/landing-sunrise';\nimport { subscribe } from '@/lib/billing'; // yours\n\nexport default function Page() {\n  return <LandingSunrise onChoose={subscribe} />;\n}"
+ },
+ {
+  "name": "landing-birds",
+  "title": "Wren",
+  "about": "A landing page that begins with a sign-in, and birds that sit down on it. With numbers and features.",
+  "level": "page",
+  "uses": [
+   "closing",
+   "feature-grid",
+   "landing-page",
+   "numbers-row",
+   "sign-in"
+  ],
+  "motion": true,
+  "files": 65,
+  "example": "'use client';\n\nimport { LandingBirds } from '@/components/piktly/landing-birds';\nimport { checkCode, sendCode } from '@/lib/auth'; // yours\n\nexport default function Page() {\n  return <LandingBirds onEmail={sendCode} onCode={checkCode} />;\n}"
+ },
+ {
+  "name": "landing-rain",
+  "title": "Brolly",
+  "about": "A landing page that begins with your own AI chat, in the rain. With features and voices.",
+  "level": "page",
+  "uses": [
+   "ai-chat",
+   "closing",
+   "feature-grid",
+   "landing-page",
+   "testimonials"
+  ],
+  "motion": true,
+  "files": 89,
+  "example": "'use client';\n\nimport { LandingRain } from '@/components/piktly/landing-rain';\nimport { ask } from '@/lib/assistant'; // yours\n\nexport default function Page() {\n  return <LandingRain ask={ask} />;\n}"
+ },
+ {
+  "name": "landing-night",
+  "title": "Nightjar",
+  "about": "A landing page that begins with your dashboard under the stars. Move along its line, and the sky turns. With features and questions.",
+  "level": "page",
+  "uses": [
+   "closing",
+   "dashboard",
+   "feature-grid",
+   "landing-page",
+   "opening-night",
+   "questions"
+  ],
+  "motion": true,
+  "files": 74,
+  "example": "'use client';\n\nimport { LandingNight } from '@/components/piktly/landing-night';\nimport { numbers } from '@/lib/numbers'; // yours\n\nexport default function Page() {\n  return <LandingNight numbers={numbers} />;\n}"
+ },
+ {
+  "name": "landing-map",
+  "title": "Hillock",
+  "about": "A landing page that begins with a map that stands up. With a comparison, and everybody on the team.",
+  "level": "page",
+  "uses": [
+   "before-after",
+   "closing",
+   "feature-grid",
+   "landing-page",
+   "notifications",
+   "opening-map",
+   "team-page"
+  ],
+  "motion": true,
+  "files": 98,
+  "example": "'use client';\n\nimport { LandingMap } from '@/components/piktly/landing-map';\nimport { invite, members, remove, setRole } from '@/lib/team'; // yours\n\nexport default function Page() {\n  return <LandingMap members={members} onInvite={invite} onRole={setRole} onRemove={remove} />;\n}"
+ },
+ {
+  "name": "landing-sea",
+  "title": "Skerry",
+  "about": "A landing page that begins at the sea, with settings that read like a letter. The wind in the letter is the wind on the water.",
+  "level": "page",
+  "uses": [
+   "closing",
+   "feature-grid",
+   "landing-page",
+   "opening-sea",
+   "settings-page",
+   "testimonials"
+  ],
+  "motion": true,
+  "files": 77,
+  "example": "'use client';\n\nimport { LandingSea } from '@/components/piktly/landing-sea';\nimport { save } from '@/lib/settings'; // yours\n\nexport default function Page() {\n  return <LandingSea onSave={save} />;\n}"
+ },
+ {
+  "name": "landing-town",
+  "title": "Crumb & Son",
+  "about": "A landing page that begins in a town in the evening, with a checkout made of paper. When somebody has paid, one more house lights up.",
+  "level": "page",
+  "uses": [
+   "checkout",
+   "closing",
+   "feature-grid",
+   "landing-page",
+   "opening-town",
+   "questions",
+   "rooftops",
+   "testimonials"
+  ],
+  "motion": true,
+  "files": 85,
+  "example": "'use client';\n\nimport { LandingTown } from '@/components/piktly/landing-town';\nimport { CardField } from '@/components/card-field'; // from your payment provider\nimport { pay } from '@/lib/payments'; // yours\n\nexport default function Page() {\n  return <LandingTown onPay={pay} card={<CardField />} />;\n}"
+ },
+ {
+  "name": "landing-wood",
+  "title": "Hush",
+  "about": "A landing page that begins in a wood at night, with something to listen to. The fireflies hear it. With everything that has changed.",
+  "level": "page",
+  "uses": [
+   "audio-player",
+   "changelog",
+   "closing",
+   "feature-grid",
+   "landing-page",
+   "opening-wood",
+   "questions",
+   "testimonials"
+  ],
+  "motion": true,
+  "files": 86,
+  "example": "'use client';\n\nimport { LandingWood } from '@/components/piktly/landing-wood';\nimport peaks from '@/lib/episode-12.json'; // made once with peaksOf()\n\nexport default function Page() {\n  return <LandingWood src=\"/episode-12.mp3\" peaks={peaks} />;\n}"
+ },
+ {
+  "name": "landing-sand",
+  "title": "Linger",
+  "about": "A landing page that lies in one bed of sand from top to bottom. The full stop rakes around every section when you come to it.",
+  "level": "page",
+  "uses": [
+   "closing",
+   "feature-grid",
+   "landing-page",
+   "numbers-row",
+   "opening",
+   "questions",
+   "sand",
+   "testimonials"
+  ],
+  "motion": true,
+  "files": 78,
+  "example": "import { LandingSand } from '@/components/piktly/landing-sand';\n\nexport default function Page() {\n  return <LandingSand />;\n}"
+ },
+ {
+  "name": "landing-clouds",
+  "title": "Pigeon",
+  "about": "A landing page that is printed. It begins under a sky of dots in two inks, has a ticket to tear off, and ends in its own name, made of the same dots.",
+  "level": "page",
+  "uses": [
+   "call-ticket",
+   "feature-grid",
+   "footer-dots",
+   "landing-page",
+   "numbers-row",
+   "opening-clouds",
+   "testimonials"
+  ],
+  "motion": true,
+  "files": 81,
+  "example": "import { LandingClouds } from '@/components/piktly/landing-clouds';\n\nexport default function Page() {\n  return <LandingClouds />;\n}"
+ },
+ {
+  "name": "landing-glass",
+  "title": "Fern",
+  "about": "A landing page around one light, for a company that brings plants to offices. It is behind ribbed glass at the top, rolls along a line of logos, holds four tiles together, hangs from the ceiling, and ends as a point on the last line.",
+  "level": "page",
+  "uses": [
+   "bento-grid",
+   "call-lamp",
+   "footer-line",
+   "landing-page",
+   "logo-row",
+   "opening-glass",
+   "questions",
+   "testimonials",
+   "portrait"
+  ],
+  "motion": true,
+  "files": 82,
+  "example": "import { LandingGlass } from '@/components/piktly/landing-glass';\n\nexport default function Page() {\n  return <LandingGlass />;\n}"
+ },
+ {
+  "name": "landing-knit",
+  "title": "Ravel",
+  "about": "A landing page on wool, for a company that mends jumpers. It begins with a hole that mends itself, shows how that goes with one line, compares the plans thread by thread, and ends with a letter that flies away.",
+  "level": "page",
+  "uses": [
+   "compare-plans",
+   "contact",
+   "footer-written",
+   "how-it-works",
+   "knit",
+   "landing-page",
+   "opening-knit",
+   "questions"
+  ],
+  "motion": true,
+  "files": 78,
+  "example": "'use client';\n\nimport { LandingKnit } from '@/components/piktly/landing-knit';\nimport { send } from '@/lib/letters'; // yours\n\nexport default function Page() {\n  return <LandingKnit onSend={send} />;\n}"
+ },
+ {
+  "name": "landing-marble",
+  "title": "Quire",
+  "about": "A landing page on marbled paper, for a press that makes four books a year. There is a shelf to take them from, a book to turn the pages of, a calendar to tear, prints on a line, and a cover that you make yourself.",
+  "level": "page",
+  "uses": [
+   "book",
+   "call-cover",
+   "cookie-notice",
+   "footer-line",
+   "journal",
+   "landing-page",
+   "marble",
+   "opening-marble",
+   "picture-line",
+   "whats-on"
+  ],
+  "motion": true,
+  "files": 81,
+  "example": "'use client';\n\nimport { LandingMarble } from '@/components/piktly/landing-marble';\nimport { order } from '@/lib/orders'; // yours\n\nexport default function Page() {\n  return <LandingMarble onOrder={order} />;\n}"
+ },
+ {
+  "name": "landing-paper",
+  "title": "Askerby",
+  "about": "A whole website on folded paper, for software in which an agent answers customers: the first page with the product at work, a customer’s story, a help centre to search, and signing in, signing up and a new password. All words are in one file, all addresses in another, and everything that needs your server in a third.",
+  "level": "page",
+  "uses": [
+   "bike-road",
+   "chat-line",
+   "cut-strip",
+   "page-part",
+   "paper-bike",
+   "paper-friend",
+   "paper-tag",
+   "quote-picker",
+   "story-opening",
+   "story-steps",
+   "work-day",
+   "door-sign-in",
+   "help-book",
+   "help-shelf",
+   "receipt-button",
+   "agent-inbox",
+   "agent-start",
+   "customer-names",
+   "demo-booking",
+   "language-bubbles",
+   "opening-product",
+   "page-shelf",
+   "paper-things",
+   "plan-fit",
+   "questions",
+   "show-tile",
+   "waiting-line",
+   "week-stacks",
+   "works-with",
+   "source-book",
+   "chat-button",
+   "closing-start",
+   "day-switch",
+   "email-sign-up",
+   "folds",
+   "footer-paper",
+   "navigation-bar",
+   "answer-source",
+   "week-report"
+  ],
+  "motion": true,
+  "files": 269,
+  "example": "// app/page.tsx\nimport { LandingPaper, LandingPaperDoor, LandingPaperHelp, LandingPaperStory } from '@/components/piktly/landing-paper';\n\nexport default function Page() {\n  return <LandingPaper />;\n}\n\n// The other pages, at the addresses in landing-paper/addresses.ts\nexport const Story = () => <LandingPaperStory />; // app/customers/halfmoon/page.tsx\nexport const Help = () => <LandingPaperHelp />; // app/help/page.tsx\nexport const HelpPage = ({ page }: { page: string }) => <LandingPaperHelp page={page} />; // app/help/[page]/page.tsx\nexport const SignIn = () => <LandingPaperDoor page=\"in\" />; // app/sign-in/page.tsx, and 'up' and 'forgot'"
+ },
+ {
+  "name": "dot-ground",
+  "title": "Dot ground",
+  "about": "A quiet ground of dots. When something happens on it, a wave goes through the dots from that place.",
+  "level": "background",
+  "uses": [],
+  "files": 8,
+  "example": "'use client';\n\nimport { DotGround } from '@/components/piktly/dot-ground';\n\nexport function Example() {\n  return <DotGround>Your page</DotGround>;\n}"
+ },
+ {
+  "name": "landing-workflow",
+  "title": "Plainrun",
+  "about": "A website, the way in, and the app behind it, for software that does work by itself: write what should happen, see the steps, answer its questions, look into every run and decide what it may do. All words are in one file, all addresses in another, and what needs your server in a third.",
+  "level": "page",
+  "uses": [
+   "approval-queue",
+   "dot-ground",
+   "edit-in-place",
+   "permission-table",
+   "record-log",
+   "run-list",
+   "run-timeline",
+   "schedule-picker",
+   "spend-limit",
+   "step-marks",
+   "switch",
+   "tool-mark",
+   "version-list",
+   "workflow-canvas",
+   "workflow-writer",
+   "closing-glass",
+   "job-text",
+   "account-form",
+   "ring-picker",
+   "sheet-sign-in",
+   "ask-stack",
+   "contact-piece",
+   "customer-names",
+   "customer-word",
+   "day-bars",
+   "feature-tiles",
+   "glass",
+   "invoice-sheet",
+   "line-edit",
+   "opening-window",
+   "page-part",
+   "plan-fit",
+   "questions",
+   "reply-piece",
+   "report-piece",
+   "run-map",
+   "run-window",
+   "spend-bar",
+   "tool-ring",
+   "tries-line",
+   "week-piece",
+   "action-button",
+   "bill-list",
+   "choice",
+   "connection-list",
+   "member-list",
+   "tabs",
+   "app-frame",
+   "night-button",
+   "navigation-bar",
+   "stopped-run",
+   "two-texts",
+   "ask-card"
+  ],
+  "motion": true,
+  "files": 249,
+  "example": "// app/page.tsx\nimport {\n  LandingWorkflow,\n  LandingWorkflowApprovals,\n  LandingWorkflowBroken,\n  LandingWorkflowEntry,\n  LandingWorkflowFlow,\n  LandingWorkflowFlows,\n  LandingWorkflowJoin,\n  LandingWorkflowLost,\n  LandingWorkflowRules,\n  LandingWorkflowRun,\n  LandingWorkflowRuns,\n  LandingWorkflowSettings,\n  LandingWorkflowText,\n  LandingWorkflowWelcome,\n} from '@/components/piktly/landing-workflow';\n\nexport default function Page() {\n  return <LandingWorkflow />;\n}\n\n// The other pages, at the addresses in landing-workflow/places.ts\nexport const Runs = () => <LandingWorkflowRuns />; // app/app/runs/page.tsx\nexport const Run = ({ id }: { id: string }) => <LandingWorkflowRun id={id} />; // app/app/runs/[id]/page.tsx\nexport const Flows = () => <LandingWorkflowFlows />; // app/app/workflows/page.tsx\nexport const Flow = ({ id }: { id: string }) => <LandingWorkflowFlow id={id} />; // app/app/workflows/[id]/page.tsx\nexport const Approvals = () => <LandingWorkflowApprovals />; // app/app/approvals/page.tsx\nexport const Control = () => <LandingWorkflowRules />; // app/app/control/page.tsx\nexport const Welcome = () => <LandingWorkflowWelcome />; // app/app/welcome/page.tsx\nexport const Team = () => <LandingWorkflowSettings part=\"team\" />; // app/app/settings/team/page.tsx, and you, tools, plan\nexport const SignIn = () => <LandingWorkflowEntry page=\"in\" />; // app/sign-in/page.tsx\nexport const SignUp = () => <LandingWorkflowEntry page=\"up\" />; // app/sign-up/page.tsx\nexport const NewPassword = () => <LandingWorkflowEntry page=\"forgot\" />; // app/new-password/page.tsx\nexport const Join = ({ id }: { id: string }) => <LandingWorkflowJoin id={id} />; // app/join/[id]/page.tsx\nexport const Security = () => <LandingWorkflowText page=\"security\" />; // app/security/page.tsx, and privacy, terms\nexport const Lost = () => <LandingWorkflowLost />; // app/not-found.tsx\nexport const Broken = ({ reset }: { reset: () => void }) => <LandingWorkflowBroken onTry={reset} />; // app/error.tsx"
+ }
+]

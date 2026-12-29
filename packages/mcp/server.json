@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "io.github.m-sohaibnadeem/piktly",
+  "title": "Piktly",
+  "description": "Search 2601 icons and get exact code for React, Vue, Svelte, web, Flutter and SwiftUI.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/m-sohaibnadeem/piktly",
+    "source": "github",
+    "subfolder": "packages/mcp"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@piktly/mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

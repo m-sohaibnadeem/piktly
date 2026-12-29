@@ -1,0 +1,68 @@
+---
+title: "Tool ring"
+description: "The tools that it works with, in a circle around something that they do together. A rubber band lies around the words, and reaches for the tools that are in them. Point at a tool, and it lets go and catches others."
+---
+
+[See it move](https://piktly.site/components/tool-ring)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/tool-ring.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/tool-ring.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/tool-ring.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/tool-ring.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { ToolRing } from '@/components/piktly/tool-ring';
+
+export function Example() {
+  return <ToolRing
+      label="Tools"
+      tools={[
+        { id: 'mail', name: 'Email', mark: '@', text: 'When an [invoice] is late, send a friendly [email].', uses: ['billing', 'mail'] },
+        { id: 'contract', name: 'Contracts', mark: '§', text: 'When a [contract] is signed, create the [invoice] and post it in [#finance].', uses: ['contract', 'billing', 'chat'] },
+        { id: 'files', name: 'Files', mark: '/', text: 'When a [file] lands in Receipts, post it in [#finance].', uses: ['files', 'chat'] },
+        { id: 'billing', name: 'Billing', mark: '$', text: 'When an [invoice] is paid, tell [#finance].', uses: ['billing', 'chat'] },
+        { id: 'chat', name: 'Team chat', mark: '#', text: 'When somebody asks in [#support], find the answer in our [files].', uses: ['chat', 'files'] },
+      ]}
+    />;
+}
+```
+
+## ToolRing
+
+The tools that it works with, in a circle around something that they do together. The words lie in a rubber band.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `tools` (needed) | `RingTool[]` |  | Clockwise, from the top. |
+| `label` (needed) | `string` |  | What it is called. Read out by screen readers. |
+| `defaultTool` | `string` |  | The one that is shown first. |
+| `thenTool` | `string` |  | Where it goes once by itself if nobody has touched it, so that people see that it moves. |
+| `action` | `(text: string) => ReactNode` |  | Under the words, such as a link that opens it. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type RingTool = RingItem & {
+  /** Something real that it is used for. The words for the tools stand in brackets: “When a [contract] is signed, …” */
+  text: string;
+  /** The tools for it, in the order of the work. This one is among them. */
+  uses: [string, string] | [string, string, string];
+};
+```

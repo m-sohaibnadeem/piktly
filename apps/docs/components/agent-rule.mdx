@@ -1,0 +1,81 @@
+---
+title: "Agent rule"
+description: "One thing that an agent may do without asking you, and up to how much. The sentence says what will happen now, and is rewritten when you change it."
+---
+
+[See it move](https://piktly.site/components/agent-rule)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/agent-rule.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/agent-rule.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/agent-rule.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/agent-rule.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+'use client';
+
+import { useState } from 'react';
+import { AgentRule } from '@/components/piktly/agent-rule';
+
+export function Example() {
+  const [permit, setPermit] = useState({ on: false, limit: 20 });
+  return (
+    <AgentRule
+      rule={{
+        id: 'refund',
+        label: 'Refunds',
+        on: 'Pays back without asking',
+        off: 'Always asks you',
+        limit: { start: 20, step: 10, min: 10, max: 200 },
+      }}
+      permit={permit}
+      onChange={(change) => setPermit((old) => ({ ...old, ...change }))}
+    />
+  );
+}
+```
+
+## Made of
+
+- [Number stepper](/components/number-stepper)
+- [Switch](/components/switch)
+
+## AgentRule
+
+One thing that an agent may do without asking you, and up to how much.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `rule` (needed) | `AgentRuleShape` |  | What it is about, with a sentence for on and one for off. |
+| `permit` (needed) | `{ on: boolean; limit: number }` |  | Whether it is allowed now, and up to how much. |
+| `onChange` (needed) | `(change: { on?: boolean; limit?: number }) => void` |  | Called with the new value. |
+| `sign` | `'$' \| '€' \| '£'` | `'$'` | The sign of the currency. |
+| `limit` | `string` | `'Up to'` | The word before the limit. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type AgentRuleShape = {
+  id: string;
+  label: string;
+  /** What is true when it may, and when it may not. */
+  on: string;
+  off: string;
+  /** Up to how much, when it may. */
+  limit?: { start: number; min: number; max: number; step: number };
+};
+```

@@ -1,0 +1,72 @@
+---
+title: "Pictures on a line"
+description: "Pictures on a string, with pegs. They swing when the page goes by. Take one down, and it comes to you while the string springs up without it. Then it is hung back in its place."
+---
+
+[See it move](https://piktly.site/components/picture-line)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/picture-line.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/picture-line.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/picture-line.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/picture-line.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { PictureLine } from '@/components/piktly/picture-line';
+
+export function Example() {
+  return (
+    <PictureLine
+      label="Prints"
+      pictures={[
+        { src: '/ferry.jpg', alt: 'A small ferry', title: 'The nine o’clock ferry', text: 'Lino, four inks', ratio: 1.3 },
+        { src: '/rain.jpg', alt: 'A house in the rain', title: 'Under the roof', text: 'Lino, five inks', ratio: 0.8 },
+      ]}
+    />
+  );
+}
+```
+
+## PictureLine
+
+Pictures on a string, with pegs. They swing when the page goes by. Take one down, and it comes to you, while the string springs up without it. Then it is hung back.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `pictures` (needed) | `HungPicture[]` |  | What hangs on the line. Give each one its `ratio`, and nothing moves while they load. |
+| `open` | `number \| null` |  | Which one somebody has taken down to look at. Null: none. |
+| `defaultOpen` | `number \| null` | `null` | What is open at the beginning. |
+| `onOpen` | `(open: number \| null) => void` |  | Called when something is opened. |
+| `tall` | `number` | `196` | How high they are on the line, in pixels. |
+| `label` (needed) | `string` |  | What hangs here, for people who hear the page. |
+| `labels` | `Partial<typeof LABELS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type HungPicture = {
+  title: string;
+  text?: ReactNode;
+  /** An address, or something that is drawn. A drawing fills its box: give an SVG a `viewBox`. */
+  src?: string;
+  drawing?: ReactNode;
+  /** What is to be seen on it. Without it, the title says it. */
+  alt?: string;
+  /** Its width for a height of 1. */
+  ratio?: number;
+};
+```

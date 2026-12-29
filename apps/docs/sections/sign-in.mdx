@@ -1,0 +1,64 @@
+---
+title: "Sign in"
+description: "A whole page to sign in with a code from an email, on one surface, with birds behind it that sit on its edge. The full stop of the title is one of them: it flies off when the code is sent, and comes back when the code is right. Room for a heading beside it."
+---
+
+[See it move](https://piktly.site/sections/sign-in)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/sign-in.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/sign-in.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/sign-in.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/sign-in.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { SignIn } from '@/components/piktly/sign-in';
+
+export function Example({ send, check }: { send: (email: string) => Promise<void>; check: (code: string, email: string) => Promise<void> }) {
+  return <SignIn onEmail={send} onCode={check} onDone={() => location.assign('/')} note={<>By going on you agree to our <a href="/terms">terms</a>.</>} />;
+}
+
+// Throw an Error in onCode if the code is wrong: its message is shown. Always check the code on your server.
+// Children stand beside the card: <SignIn …><h1>Letters people wait for</h1><p>…</p></SignIn>
+// flock={false} gives the card alone, for a dialog or a page of your own.
+```
+
+## Made of
+
+- [Action button](/components/action-button)
+- [Flock](/backgrounds/flock)
+- [One-time code](/components/one-time-code)
+
+## SignIn
+
+One surface for all of it, with birds behind it that like to sit on its edge.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `onEmail` (needed) | `(email: string) => unknown` |  | Sends the code. |
+| `onCode` (needed) | `(code: string, email: string, signal: AbortSignal) => unknown` |  | Checks it. Throw an Error if it is wrong: its message is shown. |
+| `onDone` | `() => void` |  | The tick has been drawn. Go on from here. |
+| `logo` | `ReactNode` |  | Your name or your sign. |
+| `others` | `ReactNode` |  | Buttons for other ways, such as Google. |
+| `note` | `ReactNode` |  | At the bottom: the terms, or a link to sign up. |
+| `defaultEmail` | `string` | `''` | An address that is already filled in. |
+| `length` | `number` | `6` | How long the code is. |
+| `wait` | `number` | `30` | Seconds before another code can be sent. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `children` | `ReactNode` |  | Words beside the card: a heading and a sentence, for a page that also has to say what this is. |
+| `flock` | `false \| Pick<FlockProps, 'level' \| 'wires' \| 'birds' \| 'size' \| 'rest'>` |  | The birds behind it, and how they are. False for the card alone. |
+| `heading` | `1 \| 2` | `children ? 2 : 1` | 1 when the card is the page, 2 when there is a heading beside it. |
+| `className` | `string` |  | A class of your own on the outermost element. |

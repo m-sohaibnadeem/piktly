@@ -1,0 +1,14 @@
+:root {
+  color-scheme: light dark;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+body {
+  margin: 0;
+  font-family: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  background: light-dark(#fff, #111412);
+}

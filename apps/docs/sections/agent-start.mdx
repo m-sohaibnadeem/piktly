@@ -1,0 +1,91 @@
+---
+title: "Agent start"
+description: "How to begin with an agent, in three steps that can be done right here: let it read your pages, ask it what your customers ask, and decide where it answers."
+---
+
+[See it move](https://piktly.site/sections/agent-start)
+
+## Take it
+
+<CodeGroup>
+```bash title="npm"
+npx shadcn@latest add https://piktly.site/r/agent-start.json
+```
+```bash title="pnpm"
+pnpm dlx shadcn@latest add https://piktly.site/r/agent-start.json
+```
+```bash title="yarn"
+yarn dlx shadcn@latest add https://piktly.site/r/agent-start.json
+```
+```bash title="bun"
+bunx --bun shadcn@latest add https://piktly.site/r/agent-start.json
+```
+</CodeGroup>
+
+## Use it
+
+```tsx
+import { AgentStart } from '@/components/piktly/agent-start';
+
+export function Example() {
+  return (
+    <AgentStart
+      steps={[
+        { title: 'Let it read your help pages', text: 'Give it the address.' },
+        { title: 'Ask it what your customers ask', text: 'Every answer names its page.' },
+        { title: 'Choose where it answers', text: 'Begin with one place.' },
+      ]}
+      address="help.yourcompany.com"
+      pages={['Inviting people', 'Refund policy', 'Signing in']}
+      trials={[
+        { question: 'Can I get my money back?', answer: 'Yes, within 30 days of paying.', from: 'Refund policy' },
+        { question: 'Do schools pay less?' },
+      ]}
+      places={[
+        { id: 'chat', label: 'Chat on your website', text: 'Day and night', on: true },
+        { id: 'email', label: 'Email', text: 'In the inbox that you have' },
+      ]}
+      careful={{ label: 'Show me every reply first', text: 'It writes, and you send', on: true }}
+      result={(places, careful) =>
+        `It ${careful ? 'writes' : 'sends'} replies for ${places.map((one) => one.label).join(' and ') || 'nobody yet'}.`
+      }
+    />
+  );
+}
+```
+
+## Made of
+
+- [Receipt button](/components/receipt-button)
+- [Switch](/components/switch)
+
+## AgentStart
+
+How to begin with an agent, and each step can be done right here: let it read your pages, ask it what your customers ask, and decide where it answers.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `steps` (needed) | `[Step, Step, Step]` |  | What the three steps are called: read, try, switch on. |
+| `address` (needed) | `string` |  | Where the help pages are, and what they are called. |
+| `pages` (needed) | `string[]` |  | The names of the pages that it reads in the first step. |
+| `trials` (needed) | `Trial[]` |  | Questions to ask it. One without an answer shows what happens then. |
+| `places` (needed) | `Place[]` |  | Where it can answer. |
+| `careful` (needed) | `{ label: string; text: string; on?: boolean }` |  | It writes, and a person sends. |
+| `result` (needed) | `(places: Place[], careful: boolean) => string` |  | What is true with these places switched on. |
+| `words` | `Partial<typeof WORDS>` |  | Every word it says, so that you can translate it or say it your way. |
+| `friend` | `(step: number) => ReactNode` |  | Somebody who looks over the panel. It is told at which step you are. |
+| `className` | `string` |  | A class of your own on the outermost element. |
+
+## Types
+
+```ts
+type Trial = {
+  question: string;
+  /** Without one, the agent says that it doesn’t know. */
+  answer?: string;
+  /** The page it is from. */
+  from?: string;
+};
+
+type Place = { id: string; label: string; text: string; on?: boolean };
+```

@@ -1,0 +1,223 @@
+/* Your own colours: those of the ribbon, the pen and the marbled paper. The text takes the font of your page. */
+.pkm-article {
+  width: min(100%, 780px);
+  margin-inline: auto;
+  --_line: 30px;
+}
+.pkm-article > header {
+  display: grid;
+  gap: 18px;
+  margin-bottom: clamp(36px, 6cqi, 60px);
+  padding-inline-end: 72px;
+}
+.pkm-article h1,
+.pkm-article > header h2 {
+  margin: 0;
+  font-size: clamp(36px, 7.4vw, 68px);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.pkm-article > header p {
+  margin: 0;
+  max-width: 34em;
+  font-size: clamp(18px, 2.4vw, 23px);
+  line-height: 1.42;
+  letter-spacing: -0.012em;
+  color: var(--_soft);
+  text-wrap: pretty;
+}
+.pkm-article-above,
+.pkm-article-by {
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--_soft);
+}
+.pkm-article-by {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+.pkm-article-by > :first-child {
+  color: var(--_ink);
+}
+.pkm-article-room {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28px;
+  column-gap: 44px;
+}
+.pkm-article-side {
+  position: relative;
+  min-height: 100%;
+}
+.pkm-article-body {
+  font-size: 18px;
+  line-height: var(--_line);
+  letter-spacing: -0.006em;
+}
+.pkm-article-body p {
+  margin: 0;
+  text-wrap: pretty;
+  hanging-punctuation: first;
+}
+.pkm-article-body p + p {
+  margin-top: calc(var(--_line) * 0.6);
+}
+.pkm-article-body section {
+  margin-top: calc(var(--_line) * 1.7);
+}
+.pkm-article-body section > :is(h2, h3):first-child {
+  margin: 0 0 calc(var(--_line) * 0.4);
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 600;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+  scroll-margin-top: 72px;
+}
+.pkm-article-body a {
+  color: inherit;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+.pkm-article-body a:hover {
+  text-decoration-color: currentColor;
+}
+.pkm-article-body blockquote {
+  margin: calc(var(--_line) * 1.2) 0;
+  padding: 0;
+  font-size: 28px;
+  line-height: 36px;
+  letter-spacing: -0.026em;
+  text-wrap: balance;
+}
+.pkm-article-body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+/* The first letter, out of marbled paper. */
+.pkm-article-first {
+  display: flow-root;
+}
+.pkm-article-first > p:first-child::first-letter {
+  float: inline-start;
+  margin: 6px 11px 0 -4px;
+  padding: 0 0 2px;
+  font-size: 106px;
+  line-height: 76px;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  color: var(--pk-ink-1, light-dark(#22344f, #7c9cb5));
+}
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+  .pkm-article[data-cut] .pkm-article-first > p:first-child::first-letter {
+    color: transparent;
+    background: var(--_sheet) 50% 50% / cover;
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+}
+/* No paper of the colour of the page: the letter would have holes. */
+.pkm-article-sheet {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 130px;
+  height: 130px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.pkm-article-sheet .pkm-marbled-pots > i:nth-child(1) {
+  color: var(--pk-ink-1, light-dark(#22344f, #4a72a6));
+}
+.pkm-article-sheet .pkm-marbled-pots > i:nth-child(5) {
+  color: var(--pk-ink-2, light-dark(#5d7f9b, #a9c3d6));
+}
+.pkm-article-sheet .pkm-marbled-pots > i:nth-child(2) {
+  color: var(--pk-ink-1, light-dark(#2b4468, #587fb1));
+}
+/* What to read next. */
+.pkm-article-next {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  margin-top: clamp(56px, 9vw, 96px);
+  padding: 26px 130px 28px 0;
+  border-top: 1px solid var(--_hair);
+  color: var(--_ink);
+  text-decoration: none;
+  outline: none;
+}
+[dir='rtl'] .pkm-article-next {
+  padding: 26px 0 28px 130px;
+}
+.pkm-article-next span,
+.pkm-article-next small {
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--_soft);
+}
+.pkm-article-next b {
+  font-size: clamp(24px, 4vw, 34px);
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+.pkm-article-next svg {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(50% - 12px);
+  width: 96px;
+  height: 24px;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[dir='rtl'] .pkm-article-next svg {
+  scale: -1 1;
+}
+.pkm-article-next path:first-child {
+  stroke-dasharray: 100;
+  stroke-dashoffset: -56;
+  transition: stroke-dashoffset 0.45s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+.pkm-article-next:is(:hover, :focus-visible) path:first-child {
+  stroke-dashoffset: 0;
+}
+.pkm-article-next:focus-visible {
+  box-shadow:
+    0 0 0 6px var(--_surface),
+    0 0 0 8px var(--_pen);
+  border-radius: calc(var(--pk-round, 1) * 4px);
+}
+@media (max-width: 760px) {
+  .pkm-article > header {
+    padding-inline-end: 30px;
+  }
+  .pkm-article-room {
+    column-gap: 14px;
+  }
+  .pkm-article-body {
+    font-size: 18px;
+  }
+  .pkm-article-next {
+    padding-inline-end: 0;
+  }
+  [dir='rtl'] .pkm-article-next {
+    padding-inline: 0;
+  }
+  .pkm-article-next svg {
+    top: 26px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkm-article-next path:first-child {
+    transition: none;
+  }
+}
